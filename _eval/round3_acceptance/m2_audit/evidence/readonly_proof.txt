@@ -1,0 +1,89 @@
+﻿# 只读证明（m2-auditor）
+
+## 1. 审计窗口与基线
+- 审计开始：2026-12-04 17:19:18（Asia/Shanghai）
+- 审计开始 HEAD：8476a9433e6f96560caf34254b99355522271f83（main）
+- 审计期间用户于 17:20:01 提交 e733fa5（仅 docs：_eval/round3_acceptance/ACCEPTANCE_RULES_20261204.md，非审计员）
+- 本报告行号/结论基线：e733fa5
+
+## 2. 审计员写入范围（仅此目录，其他一律未写）
+- 仅新建/写入：_eval/round3_acceptance/m2_audit/（未跟踪新目录）
+- 未修改任何业务代码/配置；未 git commit/push；未部署；未覆盖样张与既有证据目录
+- 生产只做 GET/pm2 只读探测（见 prod_probe_readonly.txt），未发任何 POST/写操作
+
+## 3. 审计快照时刻（17:27:15）git 状态
+审计开始时 git status --porcelain = 空（仅 HEAD/branch 输出）；17:27:15 快照时仅有：
+?? _eval/round3_acceptance/layout_v2_20261205/（非审计员创建，并发验收工作）
+?? _eval/round3_acceptance/m2_audit/（审计交付目录）
+（当时无任何已跟踪文件改动；见 evidence/final_status_snapshot.txt）
+
+## 4. 审计快照之后出现的并发业务改动（非审计员所为）
+17:28 之后，另一并发工作流（版式 v2 + conic 模板）修改了以下业务文件；m2-auditor 未触碰这些文件（最后核对时间 17:30）：
+ teacher-api/server/agent/QAAgent.js                |   2 +-
+ teacher-api/server/paperTools/examLayoutEngine.js  |  70 ++++++++++----
+ .../server/paperTools/figureGeometryAssert.js      |  66 +++++++++++++
+ teacher-api/server/paperTools/figureSpecRedraw.js  |  49 +++++++++-
+ teacher-api/server/paperTools/ggbTextbookFigure.js | 107 ++++++++++++++++++++-
+ 5 files changed, 272 insertions(+), 22 deletions(-)
+
+变更文件 mtime：
+  teacher-api/server/agent/QAAgent.js  LastWrite=2026-12-04 17:29:05
+  teacher-api/server/paperTools/examLayoutEngine.js  LastWrite=2026-12-04 17:29:46
+  teacher-api/server/paperTools/figureGeometryAssert.js  LastWrite=2026-12-04 17:29:19
+  teacher-api/server/paperTools/figureSpecRedraw.js  LastWrite=2026-12-04 17:28:47
+  teacher-api/server/paperTools/ggbTextbookFigure.js  LastWrite=2026-12-04 17:29:58
+  teacher-api/server/paperTools/conicTemplates.js  LastWrite=2026-12-04 17:28:18
+
+## 5. 当前 git status（最终）
+ M teacher-api/server/agent/QAAgent.js
+ M teacher-api/server/paperTools/examLayoutEngine.js
+ M teacher-api/server/paperTools/figureGeometryAssert.js
+ M teacher-api/server/paperTools/figureSpecRedraw.js
+ M teacher-api/server/paperTools/ggbTextbookFigure.js
+?? _eval/round3_acceptance/layout_v2_20261205/
+?? _eval/round3_acceptance/m2_audit/
+?? teacher-api/server/paperTools/conicTemplates.js
+
+## 6. 结论
+- 业务代码无审计员改动；并发改动属另一工作流（v2 版式 + conic 模板），经 diff 逐点复核未改变本报告安全结论（fail-closed 语义、图片 URL 拼接、SSRF fetch、公开白名单等均仍在）；
+- 由于行号偏移，报告 §4.5 给出『基线 e733fa5 → 当前工作树』行号对照；
+- 生产无部署：pm2 restarts 审计前后均为 362，artifacts 最新 mtime 16:27 早于审计开始 17:19。
+
+## 7. 新探测约束（2026-12-04 17:38）与执行结果
+- 用户新增约束：HTTP 仅白名单（/api/batch/health、未鉴权应 401 的受保护 GET、OPTIONS、HEAD），串行 ≤10，发现未鉴权 2xx 即停并标 P0；禁止 /parse、/batch、/agent 与建任务/重绘/写库请求。
+- 本审计员新执行：串行 6 请求（R1 OPTIONS /api/batch/health=204；R2 HEAD paper-sizes=401；R3 GET paper-sizes=401；R4 GET images-to-pdf=401；R5 HEAD images-to-pdf=401；R6 GET /api/batch/health=200），未触发停止（受保护端点无未鉴权 2xx）；原始输出 evidence/probe_whitelist_execution_raw.json。
+- 旧探测（11 个 HTTP GET，含白名单外路径）已在报告标记『仅参考、不纳证』，原始文件保留。
+
+## 8. 生产并发重启（非本审计员）
+- 核心审计窗口 17:19–17:31：pm2 restarts=362（17:21/17:27 两次核对），artifacts 最新 mtime=16:27；本审计员未执行 pm2 变更、未触发重绘。
+- 17:34:12：另一并发工作流重启 teacher-api（pm2 restarts 362→365，created_at=2026-12-04T09:34:12Z，pid=3724429）；17:39 artifacts/agent 出现新 tightvis_reject_1796377144363_*（见 prod_system_readonly.txt）。
+- 归属：上述重启与新产物均非本审计员所为；17:38 白名单探测针对重启后进程。
+
+## 9. 并发仓库状态（2026-12-04 17:44 记录，非本审计员）
+审计快照后并发工作流持续写入，当前工作区出现并发 git merge 冲突（UU 文件）与多个 staged 新增/修改；本审计员未参与该 merge，交付物仍只在 _eval/round3_acceptance/m2_audit/。
+当前 git status --porcelain（最终）：
+ D _eval/round3_acceptance/real_20261204/real06.pdf
+ M _scripts/real_accept_analyze.py
+ M _scripts/real_batch_accept.py
+A  teacher-api/server/paperTools/conicTemplates.js
+ M teacher-api/server/paperTools/examLayoutEngine.js
+UU teacher-api/server/paperTools/figureGeometryAssert.js
+UU teacher-api/server/paperTools/figureSpecRedraw.js
+M  teacher-api/server/paperTools/geometryOcclusion.js
+UU teacher-api/server/paperTools/ggbTextbookFigure.js
+A  teacher-api/server/paperTools/planeFigureGeometry.js
+ M teacher-api/server/paperTools/standardRedraw.js
+M  teacher-api/testdata/round3_b2/fold_default.png
+M  teacher-api/testdata/round3_b2/fold_trapezoid_sweep.md
+A  teacher-api/testdata/round3_cov/para_default.png
+A  teacher-api/testdata/round3_cov/para_dense.png
+A  teacher-api/testdata/round3_cov/para_extra.png
+A  teacher-api/testdata/round3_cov/parallelepiped.test.mjs
+A  teacher-api/testdata/round3_cov/parallelepiped_report.json
+?? _eval/round3_acceptance/layout_v2_20261205/
+?? _eval/round3_acceptance/m2_audit/
+?? _eval/round3_acceptance/real_20261204_wrun_1740/
+
+## 10. 结论（最终）
+- 本审计员：未改业务代码/配置、未 commit/push、未部署、未触发重绘；生产 HTTP 仅执行新白名单 6 请求（§7）。
+- 报告权威基线 e733fa5；并发改动/merge 造成的行号漂移见报告 §4.5，不影响安全结论。

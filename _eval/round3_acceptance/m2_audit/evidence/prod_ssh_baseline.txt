@@ -1,0 +1,22 @@
+﻿[skip] root ʧ��: SSHException: encountered RSA key, expected OPENSSH key
+[skip] lighthouse ʧ��: SSHException: encountered RSA key, expected OPENSSH key
+[ok] �û��� ubuntu ��¼�ɹ�
+[ok] ������ 106.54.29.9:22
+
+$ hostname; date +%F %T %Z; pm2 jlist 2>/dev/null | head -c 1200; echo; echo --uptime/mem--; uptime; free -m | head -3; nproc
+----------------------------------------------------------------------
+VM-0-2-ubuntu
+[]
+--uptime/mem--
+ 17:21:02 up 182 days, 19:48,  2 users,  load average: 0.08, 0.05, 0.07
+               total        used        free      shared  buff/cache   available
+Mem:            3723        1075         626         141        2453        2648
+Swap:           1987          91        1896
+2
+
+--- stderr ---
+date: extra operand ��%T��
+Try 'date --help' for more information.
+
+----------------------------------------------------------------------
+[exit=0]

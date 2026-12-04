@@ -1,0 +1,80 @@
+{
+  "at": "2026-12-04T17:38:27+0800",
+  "host": "106.54.29.9",
+  "total_requests": 6,
+  "stopped_early": false,
+  "requests": [
+    {
+      "label": "R1",
+      "method": "OPTIONS",
+      "path": "/api/batch/health",
+      "http_code": "204",
+      "curl_time_s": "0.001485",
+      "wall_s": 0.7,
+      "expected": "CORS 预检 204",
+      "protected": false,
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "label": "R2",
+      "method": "HEAD",
+      "path": "/api/paper-tools/paper-sizes",
+      "http_code": "401",
+      "curl_time_s": "0.001523",
+      "wall_s": 0.09,
+      "expected": "受保护 GET，期望 401",
+      "protected": true,
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "label": "R3",
+      "method": "GET",
+      "path": "/api/paper-tools/paper-sizes",
+      "http_code": "401",
+      "curl_time_s": "0.002468",
+      "wall_s": 0.104,
+      "expected": "受保护 GET，期望 401",
+      "protected": true,
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "label": "R4",
+      "method": "GET",
+      "path": "/api/paper-tools/images-to-pdf",
+      "http_code": "401",
+      "curl_time_s": "0.002604",
+      "wall_s": 0.092,
+      "expected": "受保护 GET，期望 401",
+      "protected": true,
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "label": "R5",
+      "method": "HEAD",
+      "path": "/api/paper-tools/images-to-pdf",
+      "http_code": "401",
+      "curl_time_s": "0.002018",
+      "wall_s": 0.094,
+      "expected": "受保护 HEAD，期望 401",
+      "protected": true,
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "label": "R6",
+      "method": "GET",
+      "path": "/api/batch/health",
+      "http_code": "200",
+      "curl_time_s": "0.047768",
+      "wall_s": 0.139,
+      "expected": "白名单公开健康检查，期望 200",
+      "protected": false,
+      "rc": 0,
+      "stderr": ""
+    }
+  ]
+}

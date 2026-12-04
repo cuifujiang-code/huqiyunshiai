@@ -1,0 +1,71 @@
+# 生产系统级只读采集（非 HTTP 探测；密钥值不落盘）
+
+
+===== [time] rc=0 =====
+$ date -u +%FT%TZ; date +%FT%T%z
+2026-12-04T09:40:05Z
+2026-12-04T17:40:05+0800
+
+===== [pm2] rc=0 =====
+$ sudo -n pm2 describe teacher-api 2>/dev/null | grep -E 'status|uptime|restarts|script path|exec cwd|created at|Heap Usage'
+│ status            │ online                                │
+│ restarts          │ 365                                   │
+│ uptime            │ 5m                                    │
+│ script path       │ /var/teacher-api/server.js            │
+│ exec cwd          │ /var/teacher-api                      │
+│ unstable restarts │ 0                                     │
+│ created at        │ 2026-12-04T09:34:12.995Z              │
+│ Heap Usage             │ 95.95 %      │
+
+===== [port] rc=0 =====
+$ sudo -n ss -ltnp 2>/dev/null | grep -e 3001
+LISTEN 0      511          0.0.0.0:3001       0.0.0.0:*    users:(("node /var/teach",pid=3724429,fd=20))                                           
+
+===== [mem] rc=0 =====
+$ free -m | sed -n '1,3p'; nproc
+               total        used        free      shared  buff/cache   available
+Mem:            3723        1257         583         141        2313        2466
+Swap:           1987          91        1896
+2
+
+===== [artifacts] rc=0 =====
+$ sudo -n du -sh /var/teacher-api/artifacts 2>/dev/null; sudo -n ls -la --time-style=long-iso /var/teacher-api/artifacts/agent 2>/dev/null | tail -4
+40M	/var/teacher-api/artifacts
+-rw-rw-r-- 1 ubuntu ubuntu   3626 2026-12-04 16:27 tightvis_reject_1796372853703_meta.json
+-rw-rw-r-- 1 ubuntu ubuntu   9642 2026-12-04 17:39 tightvis_reject_1796377144363_bare.png
+-rw-rw-r-- 1 ubuntu ubuntu  18864 2026-12-04 17:39 tightvis_reject_1796377144363_input.png
+-rw-rw-r-- 1 ubuntu ubuntu   2248 2026-12-04 17:39 tightvis_reject_1796377144363_meta.json
+
+===== [env] rc=0 =====
+$ sudo -n grep -hE '^(BATCH_WORKER_SECRET|DECOMPOSE_PROCESS_SECRET|CRON_SECRET|AUTH_TOKEN_SECRET|DOUBAO_API_KEY|DOUBAO_VISION_MODEL|DEEPSEEK_API_KEY|RESOURCE_ADMIN_TOKEN|COMMANDER_MAX_CONCURRENCY|COMMANDER_BUDGET_MS|PAPER_MAX_REDRAW|ENABLE_TIGHT_VISUAL|ENABLE_GGB_REPRO_FALLBACK|NODE_ENV|DB_BACKEND|AGENT_WORKER_INLINE|AGENT_ARTIFACT_DIR)=' /var/teacher-api/.env.local /var/teacher-api/.env 2>/dev/null | sed 's/=.*/=<set>/'
+RESOURCE_ADMIN_TOKEN=<REDACTED>
+DOUBAO_API_KEY=<REDACTED>
+DEEPSEEK_API_KEY=<REDACTED>
+BATCH_WORKER_SECRET=<REDACTED>
+DB_BACKEND=<set>
+DOUBAO_VISION_MODEL=<set>
+DOUBAO_API_KEY=<REDACTED>
+ENV_PRESENCE={
+  "BATCH_WORKER_SECRET": "SET",
+  "DECOMPOSE_PROCESS_SECRET": "ABSENT",
+  "CRON_SECRET": "ABSENT",
+  "AUTH_TOKEN_SECRET": "ABSENT",
+  "DOUBAO_API_KEY": "SET",
+  "DOUBAO_VISION_MODEL": "SET",
+  "DEEPSEEK_API_KEY": "SET",
+  "RESOURCE_ADMIN_TOKEN": "SET",
+  "COMMANDER_MAX_CONCURRENCY": "ABSENT",
+  "COMMANDER_BUDGET_MS": "ABSENT",
+  "PAPER_MAX_REDRAW": "ABSENT",
+  "ENABLE_TIGHT_VISUAL": "ABSENT",
+  "ENABLE_GGB_REPRO_FALLBACK": "ABSENT",
+  "NODE_ENV": "ABSENT",
+  "DB_BACKEND": "SET",
+  "AGENT_WORKER_INLINE": "ABSENT",
+  "AGENT_ARTIFACT_DIR": "ABSENT"
+}
+
+===== [procenv] rc=0 =====
+$ sudo -n cat /proc/$(sudo -n cat /root/.pm2/pids/teacher-api-0.pid)/environ 2>/dev/null | tr '\0' '\n' | sed 's/=.*/=<set>/' | grep -E 'NODE_ENV|DB_BACKEND|SECRET|TOKEN|_KEY' | sort
+
+PROC_ENV_KEYS=[]

@@ -1,0 +1,16 @@
+﻿[skip] root ʧ��: SSHException: encountered RSA key, expected OPENSSH key
+[skip] lighthouse ʧ��: SSHException: encountered RSA key, expected OPENSSH key
+[ok] �û��� ubuntu ��¼�ɹ�
+[ok] ������ 106.54.29.9:22
+
+$ sudo -n cat /proc/3717307/environ | tr \0 \n | sed s/=.*/=<set>/ | grep -E NODE_ENV|DB_BACKEND|SECRET|TOKEN|_KEY | sort
+----------------------------------------------------------------------
+--- stderr ---
+bash: line 1: SECRET: command not found
+bash: line 1: set: No such file or directory
+bash: line 1: TOKEN: command not found
+bash: line 1: _KEY: command not found
+bash: line 1: DB_BACKEND: command not found
+
+----------------------------------------------------------------------
+[exit=0]

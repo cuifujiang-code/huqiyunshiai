@@ -1,0 +1,45 @@
+﻿[skip] root ʧ��: SSHException: encountered RSA key, expected OPENSSH key
+[skip] lighthouse ʧ��: SSHException: encountered RSA key, expected OPENSSH key
+[ok] �û��� ubuntu ��¼�ɹ�
+[ok] ������ 106.54.29.9:22
+
+$ ps -eo pid,user,pmem,pcpu,etime,args --sort=-pmem | grep -Ei node|pm2 | grep -v grep | head -20; echo ===== sudo pm2 =====; sudo -n pm2 jlist 2>/dev/null | head -c 1000; echo; echo ===== listen 3001 =====; sudo -n ss -ltnp 2>/dev/null | grep -E 3001|:80|:443 ; echo ===== dir =====; ls -la /var/teacher-api | head -20
+----------------------------------------------------------------------
+usage: pm2 [options] <command>
+
+pm2 -h, --help             all available commands and options
+pm2 examples               display pm2 usage examples
+pm2 <command> -h           help on a specific command
+
+Access pm2 files in ~/.pm2
+===== sudo pm2 =====
+[{"pid":3717307,"name":"teacher-api","pm2_env":{"name":"teacher-api","filter_env":[],"namespace":"default","cwd":"/var/teacher-api","env":{"SHELL":"/bin/bash","MEMORY_PRESSURE_WRITE":"c29tZSAyMDAwMDAgMjAwMDAwMAA=","PIDFILE":"/run/tat_agent.pid","PWD":"/var/teacher-api","LOGNAME":"root","SYSTEMD_EXEC_PID":"930","HOME":"/root","USERNAME":"root","LANG":"en_US.UTF-8","LS_COLORS":"rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31
+===== listen 3001 =====
+===== dir =====
+total 11928
+drwxrwxrwx  79 root   root     12288 Dec  4 17:13 .
+drwxr-xr-x  15 root   root      4096 Jun  4  2026 ..
+drwxrwxrwx  13 root   root      4096 Nov 27 15:13 api
+drwxr-xr-x   5 ubuntu ubuntu    4096 Dec  2 18:48 artifacts
+drwxrwxr-x   2 ubuntu ubuntu    4096 Nov  6 11:19 assets
+drwxr-xr-x   3 root   root      4096 Nov 20 11:31 backup_20261119
+drwxr-xr-x   2 root   root      4096 Nov 24 23:30 backup_20261124_rebuild
+drwxrwxr-x   2 ubuntu ubuntu    4096 Nov 25 08:19 backup_20261125_unified
+drwxr-xr-x   3 root   root      4096 Nov 26 11:57 backup_20261126_brainvision
+drwxr-xr-x   2 root   root      4096 Nov 26 14:08 backup_20261126_intentbuilder
+drwxrwxr-x   2 ubuntu ubuntu    4096 Nov 26 11:00 backup_20261126_scorefix
+drwxr-xr-x   3 root   root      4096 Nov 12 21:26 _backup_ai_cache
+drwxr-xr-x   3 root   root      4096 Nov 12 19:06 _backup_ai_opt
+drwxr-xr-x   3 root   root      4096 Nov 15 09:11 _backup_p0_091103
+drwxr-xr-x   3 root   root      4096 Nov 15 09:11 _backup_p0_091126
+drwxr-xr-x   3 root   root      4096 Nov 15 09:11 _backup_p0_091151
+drwxr-xr-x   3 root   root      4096 Nov 15 09:11 _backup_p0_091156
+drwxr-xr-x   4 ubuntu ubuntu    4096 Aug 18 16:31 _backup_p0_20260818_163128
+drwxr-xr-x   2 ubuntu ubuntu    4096 Aug 18 23:51 _backup_p1_20260818_235133
+
+--- stderr ---
+bash: line 1: :80: command not found
+bash: line 1: :443: command not found
+
+----------------------------------------------------------------------
+[exit=0]

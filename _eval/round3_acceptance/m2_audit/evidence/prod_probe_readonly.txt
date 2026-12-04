@@ -1,0 +1,152 @@
+
+===== [host_time] rc=0 =====
+$ date -u +%FT%TZ; date +%FT%T%z
+2026-12-04T09:22:32Z
+2026-12-04T17:22:32+0800
+
+===== [pm2_describe] rc=0 =====
+$ sudo -n pm2 describe teacher-api 2>/dev/null | grep -E 'status|uptime|restarts|script path|exec cwd|created at'
+│ status            │ online                                │
+│ restarts          │ 362                                   │
+│ uptime            │ 8m                                    │
+│ script path       │ /var/teacher-api/server.js            │
+│ exec cwd          │ /var/teacher-api                      │
+│ unstable restarts │ 0                                     │
+│ created at        │ 2026-12-04T09:13:50.359Z              │
+
+===== [pm2_json] rc=0 =====
+$ sudo -n pm2 jlist 2>/dev/null
+(jlist raw omitted from evidence; brief below)
+PM2_BRIEF=[{"name": "teacher-api", "pid": 3717307, "status": "online", "restarts": 362, "memory_mb": 121.6, "cpu": 0, "cwd": "/var/teacher-api", "node_version": "20.20.2"}, {"name": "formula-latex", "pid": 2291538, "status": "online", "restarts": 2, "memory_mb": 11.0, "cpu": 0, "cwd": "/var/teacher-api/_formula", "node_version": null}, {"name": "report-docx", "pid": 2052385, "status": "online", "restarts": 4, "memory_mb": 17.0, "cpu": 0, "cwd": "/var/teacher-api/server/office", "node_version": null}, {"name": "geometry-dsl", "pid": 2436473, "status": "online", "restarts": 5, "memory_mb": 111.4, "cpu": 0, "cwd": "/var/teacher-api/geometry_dsl", "node_version": null}, {"name": "agent-worker", "pid": 3162337, "status": "online", "restarts": 15, "memory_mb": 63.7, "cpu": 0, "cwd": "/var/teacher-api", "node_version": "20.20.2"}]
+
+===== [port] rc=0 =====
+$ sudo -n ss -ltnp 2>/dev/null | grep -e 3001
+LISTEN 0      511          0.0.0.0:3001       0.0.0.0:*    users:(("node /var/teach",pid=3717307,fd=20))                                           
+
+===== [mem] rc=0 =====
+$ free -m | sed -n '1,3p'
+               total        used        free      shared  buff/cache   available
+Mem:            3723        1086         614         141        2453        2637
+Swap:           1987          91        1896
+
+===== [load] rc=0 =====
+$ uptime
+ 17:22:32 up 182 days, 19:49,  2 users,  load average: 0.34, 0.12, 0.09
+
+===== [proc_env_keys] rc=0 =====
+$ sudo -n cat /proc/$(sudo -n cat /root/.pm2/pids/teacher-api-0.pid)/environ | tr '\0' '\n' | sed 's/=.*/=<set>/' | grep -E 'NODE_ENV|DB_BACKEND|SECRET|TOKEN|_KEY' | sort
+
+PROC_ENV_KEYS(进程实际环境, 仅键名)=[]
+
+===== [proc_environ_meta] rc=0 =====
+$ sudo -n wc -c /proc/$(sudo -n cat /root/.pm2/pids/teacher-api-0.pid)/environ 2>&1; sudo -n cat /proc/$(sudo -n cat /root/.pm2/pids/teacher-api-0.pid)/environ 2>&1 | tr '\0' '\n' | wc -l
+3521 /proc/3717307/environ
+70
+
+===== [pm2_env_node] rc=0 =====
+$ sudo -n pm2 env 0 2>/dev/null | grep -E '^NODE_ENV=|^DB_BACKEND=|^AGENT_WORKER_INLINE=' | sed 's/=.*/=<set>/'
+
+
+===== [artifacts_agent_tail] rc=0 =====
+$ sudo -n ls -la --time-style=long-iso /var/teacher-api/artifacts/agent 2>/dev/null | tail -6
+-rw-rw-r-- 1 ubuntu ubuntu   7625 2026-12-04 16:18 tightvis_reject_1796372295216_bare.png
+-rw-rw-r-- 1 ubuntu ubuntu  14794 2026-12-04 16:18 tightvis_reject_1796372295216_input.png
+-rw-rw-r-- 1 ubuntu ubuntu   3626 2026-12-04 16:18 tightvis_reject_1796372295216_meta.json
+-rw-rw-r-- 1 ubuntu ubuntu   7625 2026-12-04 16:27 tightvis_reject_1796372853703_bare.png
+-rw-rw-r-- 1 ubuntu ubuntu  14794 2026-12-04 16:27 tightvis_reject_1796372853703_input.png
+-rw-rw-r-- 1 ubuntu ubuntu   3626 2026-12-04 16:27 tightvis_reject_1796372853703_meta.json
+
+===== [artifacts_root] rc=0 =====
+$ sudo -n du -sh /var/teacher-api/artifacts 2>/dev/null; sudo -n ls -la /var/teacher-api/artifacts 2>/dev/null
+40M	/var/teacher-api/artifacts
+total 116
+drwxr-xr-x  5 ubuntu ubuntu  4096 Dec  2 18:48 .
+drwxrwxrwx 79 root   root   12288 Dec  4 17:13 ..
+drwxr-xr-x  2 ubuntu ubuntu 90112 Dec  4 16:27 agent
+drwxrwxr-x 12 ubuntu ubuntu  4096 Dec  3 17:59 geometry-repro
+drwxr-xr-x  2 ubuntu ubuntu  4096 Dec  2 10:48 handout
+
+===== [env_presence] rc=0 =====
+$ sudo -n grep -hE '^(BATCH_WORKER_SECRET|DECOMPOSE_PROCESS_SECRET|CRON_SECRET|AUTH_TOKEN_SECRET|DOUBAO_API_KEY|DOUBAO_VISION_MODEL|DEEPSEEK_API_KEY|RESOURCE_ADMIN_TOKEN|COMMANDER_MAX_CONCURRENCY|COMMANDER_BUDGET_MS|PAPER_MAX_REDRAW|ENABLE_TIGHT_VISUAL|ENABLE_GGB_REPRO_FALLBACK|NODE_ENV|DB_BACKEND|AGENT_WORKER_INLINE|AGENT_ARTIFACT_DIR)=' /var/teacher-api/.env.local /var/teacher-api/.env 2>/dev/null | sed 's/=.*/=<set>/'
+RESOURCE_ADMIN_TOKEN=<REDACTED>
+DOUBAO_API_KEY=<REDACTED>
+DEEPSEEK_API_KEY=<REDACTED>
+BATCH_WORKER_SECRET=<REDACTED>
+DB_BACKEND=<set>
+DOUBAO_VISION_MODEL=<set>
+DOUBAO_API_KEY=<REDACTED>
+ENV_PRESENCE(.env/.env.local, 值一律不落盘)={
+  "BATCH_WORKER_SECRET": "SET",
+  "DECOMPOSE_PROCESS_SECRET": "ABSENT",
+  "CRON_SECRET": "ABSENT",
+  "AUTH_TOKEN_SECRET": "ABSENT",
+  "DOUBAO_API_KEY": "SET",
+  "DOUBAO_VISION_MODEL": "SET",
+  "DEEPSEEK_API_KEY": "SET",
+  "RESOURCE_ADMIN_TOKEN": "SET",
+  "COMMANDER_MAX_CONCURRENCY": "ABSENT",
+  "COMMANDER_BUDGET_MS": "ABSENT",
+  "PAPER_MAX_REDRAW": "ABSENT",
+  "ENABLE_TIGHT_VISUAL": "ABSENT",
+  "ENABLE_GGB_REPRO_FALLBACK": "ABSENT",
+  "NODE_ENV": "ABSENT",
+  "DB_BACKEND": "SET",
+  "AGENT_WORKER_INLINE": "ABSENT",
+  "AGENT_ARTIFACT_DIR": "ABSENT"
+}
+
+===== [curl_api] rc=0 =====
+$ curl -s -o /dev/null -w 'GET /api -> %{http_code}\n' --max-time 8 http://127.0.0.1:3001/api
+GET /api -> 200
+
+===== [curl_paper_sizes] rc=0 =====
+$ curl -s -o /dev/null -w 'GET /api/paper-tools/paper-sizes(no auth) -> %{http_code}\n' --max-time 8 http://127.0.0.1:3001/api/paper-tools/paper-sizes
+GET /api/paper-tools/paper-sizes(no auth) -> 401
+
+===== [curl_parse_get] rc=0 =====
+$ curl -s -o /dev/null -w 'GET /api/paper-tools/parse(no auth) -> %{http_code}\n' --max-time 8 http://127.0.0.1:3001/api/paper-tools/parse
+GET /api/paper-tools/parse(no auth) -> 401
+
+===== [curl_agent_tools] rc=0 =====
+$ curl -s -o /dev/null -w 'GET /api/agent/tools(no auth) -> %{http_code}\n' --max-time 8 http://127.0.0.1:3001/api/agent/tools
+GET /api/agent/tools(no auth) -> 401
+
+===== [curl_agent_tasks] rc=0 =====
+$ curl -s -o /dev/null -w 'GET /api/agent/tasks(no auth) -> %{http_code}\n' --max-time 8 http://127.0.0.1:3001/api/agent/tasks
+GET /api/agent/tasks(no auth) -> 401
+
+===== [curl_batch_health] rc=0 =====
+$ curl -s -o /dev/null -w 'GET /api/batch/health(public) -> %{http_code}\n' --max-time 15 http://127.0.0.1:3001/api/batch/health
+GET /api/batch/health(public) -> 200
+
+===== [curl_batch_worker_get] rc=0 =====
+$ curl -s -w '\nGET /api/batch/worker -> %{http_code}\n' --max-time 8 http://127.0.0.1:3001/api/batch/worker | head -c 300
+{"success":false,"message":"Method Not Allowed"}
+GET /api/batch/worker -> 405
+
+===== [curl_ai_orchestrate_get] rc=0 =====
+$ curl -s -w '\nGET /api/ai/orchestrate -> %{http_code}\n' --max-time 8 http://127.0.0.1:3001/api/ai/orchestrate | head -c 300
+{"success":false,"message":"Method Not Allowed"}
+GET /api/ai/orchestrate -> 405
+
+===== [curl_decompose_process_get] rc=0 =====
+$ curl -s -w '\nGET /api/decompose-process -> %{http_code}\n' --max-time 8 http://127.0.0.1:3001/api/decompose-process | head -c 300
+{"success":false,"message":"Method Not Allowed"}
+GET /api/decompose-process -> 405
+
+===== [curl_debug_tasks_get] rc=0 =====
+$ curl -s -w '\nGET /api/debug-tasks(no secret) -> %{http_code}\n' --max-time 10 http://127.0.0.1:3001/api/debug-tasks | head -c 300
+{"success":false,"message":"未授权：需要有效的 x-batch-worker-secret"}
+GET /api/debug-tasks(no secret) -> 401
+
+===== [curl_batch_results_get] rc=0 =====
+$ curl -s -w '\nGET /api/batch/results(no auth) -> %{http_code}\n' --max-time 8 'http://127.0.0.1:3001/api/batch/results?taskId=x' | head -c 300
+{"success":false,"code":"LOGIN_REQUIRED","message":"请先登录"}
+GET /api/batch/results(no auth) -> 401
+
+===== [pm2_after] rc=0 =====
+$ sudo -n pm2 describe teacher-api 2>/dev/null | grep -E 'status|uptime|restarts'
+│ status            │ online                                │
+│ restarts          │ 362                                   │
+│ uptime            │ 8m                                    │
+│ unstable restarts │ 0                                     │

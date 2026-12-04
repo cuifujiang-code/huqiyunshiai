@@ -1,0 +1,112 @@
+{
+  "at": "2026-12-04T09:29:00.409Z",
+  "pass": 21,
+  "total": 21,
+  "results": [
+    {
+      "name": "复用：伪造「original-crop+已过脏图门禁」被接受",
+      "pass": true,
+      "detail": "figures=1 source=original-crop dataUrl保留=true"
+    },
+    {
+      "name": "复用：旧裁切图（无门禁标记）被 fail-closed 清空",
+      "pass": true,
+      "detail": "figures=0"
+    },
+    {
+      "name": "复用：source=tight-visual 可自报，且不加脚注",
+      "pass": true,
+      "detail": "source=tight-visual footnote=undefined"
+    },
+    {
+      "name": "复用：http(s) dataUrl 放行（HTML 注入/SSRF 面）",
+      "pass": true,
+      "detail": "url=https://evil.example/a.png\" onerror=\"alert(1)"
+    },
+    {
+      "name": "复用：1MB markdown 无长度上限被接受",
+      "pass": true,
+      "detail": "len=1048582"
+    },
+    {
+      "name": "确定性几何断言：8 种标准体",
+      "pass": true,
+      "detail": "8/8 全绿"
+    },
+    {
+      "name": "几何断言能抓出被遮挡实线（FIGURE_HIDDEN_LINE_BAD）",
+      "pass": true,
+      "detail": "failures=FIGURE_HIDDEN_LINE_BAD"
+    },
+    {
+      "name": "specRedraw.validateSpec 拦截非法结构（4 类）",
+      "pass": true,
+      "detail": "4/4 均被拦截"
+    },
+    {
+      "name": "并发闸门：9 并发峰值 ≤ max",
+      "pass": true,
+      "detail": "峰值=3 max=3 pending=0"
+    },
+    {
+      "name": "墙钟预算：超时抛 WALL_CLOCK_BUDGET_EXCEEDED",
+      "pass": true,
+      "detail": "aborted=true signalAborted=true"
+    },
+    {
+      "name": "记忆复核：拦截题干未出现的点 B",
+      "pass": true,
+      "detail": "ok=false reason=记忆含题干未出现的点：B"
+    },
+    {
+      "name": "记忆复核：点集一致放行",
+      "pass": true,
+      "detail": "ok=true reason=点集一致"
+    },
+    {
+      "name": "身份：未登录 POST /api/paper-tools/parse → 401",
+      "pass": true,
+      "detail": "{\"success\":false,\"code\":\"LOGIN_REQUIRED\",\"message\":\"请先登录\"}"
+    },
+    {
+      "name": "身份：伪造 Bearer → 401 INVALID_TOKEN",
+      "pass": true,
+      "detail": "{\"success\":false,\"code\":\"INVALID_TOKEN\",\"message\":\"登录态无效或已过期，请重新登录\"}"
+    },
+    {
+      "name": "身份：伪造 header/body userId 不能通过（无 Bearer 直接 401）",
+      "pass": true,
+      "detail": "status=401 bodyKeys=userId,teacherId"
+    },
+    {
+      "name": "白名单：POST /api/batch/worker 无身份直接放行",
+      "pass": true,
+      "detail": "next=true identity=undefined"
+    },
+    {
+      "name": "白名单：GET /api/debug-tasks 无身份直接放行",
+      "pass": true,
+      "detail": "next=true identity=undefined"
+    },
+    {
+      "name": "白名单：POST /api/ai/orchestrate 无身份直接放行",
+      "pass": true,
+      "detail": "next=true identity=undefined"
+    },
+    {
+      "name": "白名单：POST /api/decompose-process 无身份直接放行",
+      "pass": true,
+      "detail": "next=true identity=undefined"
+    },
+    {
+      "name": "白名单：GET /api/batch/health 无身份直接放行",
+      "pass": true,
+      "detail": "next=true identity=undefined"
+    },
+    {
+      "name": "白名单：GET /api/agent/artifacts/x.png 无身份直接放行",
+      "pass": true,
+      "detail": "next=true identity=undefined"
+    }
+  ]
+}

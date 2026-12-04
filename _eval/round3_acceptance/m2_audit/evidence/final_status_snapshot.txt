@@ -1,0 +1,50 @@
+﻿# 审计状态快照（m2-auditor）
+
+## 快照 A：审计会话基线（2026-12-04 17:27:15，审计员写入完成时）
+- HEAD: 8476a94 → e733fa5（17:20:01 用户 docs 提交）
+- git status: ?? _eval/round3_acceptance/layout_v2_20261205/ ; ?? _eval/round3_acceptance/m2_audit/
+- 已跟踪文件改动：无（git diff --stat 为空）
+
+## 快照 B：会话结束（2026-12-04 17:30，含并发改动）
+- HEAD: e733fa5ab2a09a5dbe018952f70264d96a713647
+- git status --porcelain:
+ M teacher-api/server/agent/QAAgent.js
+ M teacher-api/server/paperTools/examLayoutEngine.js
+ M teacher-api/server/paperTools/figureGeometryAssert.js
+ M teacher-api/server/paperTools/figureSpecRedraw.js
+ M teacher-api/server/paperTools/ggbTextbookFigure.js
+?? _eval/round3_acceptance/layout_v2_20261205/
+?? _eval/round3_acceptance/m2_audit/
+?? teacher-api/server/paperTools/conicTemplates.js
+- git diff --stat:
+ teacher-api/server/agent/QAAgent.js                |   2 +-
+ teacher-api/server/paperTools/examLayoutEngine.js  |  70 ++++++++++----
+ .../server/paperTools/figureGeometryAssert.js      |  66 +++++++++++++
+ teacher-api/server/paperTools/figureSpecRedraw.js  |  49 +++++++++-
+ teacher-api/server/paperTools/ggbTextbookFigure.js | 107 ++++++++++++++++++++-
+ 5 files changed, 272 insertions(+), 22 deletions(-)
+- 备注：快照 B 中的业务文件修改来自另一并发工作流（版式 v2 + conic 模板），非 m2-auditor；审计员所有写入均在 _eval/round3_acceptance/m2_audit/。
+
+## 交付文件
+_eval\round3_acceptance\m2_audit\AUDIT_REPORT_20261206.md  46979B
+_eval\round3_acceptance\m2_audit\M2_RISK_REGISTER.json  18311B
+_eval\round3_acceptance\m2_audit\OPEN_QUESTIONS.md  8119B
+_eval\round3_acceptance\m2_audit\evidence\final_status_snapshot.txt  1324B
+_eval\round3_acceptance\m2_audit\evidence\local_probe_console.txt  3110B
+_eval\round3_acceptance\m2_audit\evidence\local_probe_result.json  3416B
+_eval\round3_acceptance\m2_audit\evidence\prod_probe_console_redacted.txt  16614B
+_eval\round3_acceptance\m2_audit\evidence\prod_probe_readonly.txt  8376B
+_eval\round3_acceptance\m2_audit\evidence\prod_proc_env_keys.txt  760B
+_eval\round3_acceptance\m2_audit\evidence\prod_ssh_baseline.txt  953B
+_eval\round3_acceptance\m2_audit\evidence\prod_ssh_process.txt  3442B
+_eval\round3_acceptance\m2_audit\evidence\readonly_proof.txt  3164B
+_eval\round3_acceptance\m2_audit\evidence\_probe_local.mjs  9534B
+_eval\round3_acceptance\m2_audit\evidence\_probe_prod_readonly.py  7833B
+
+## 快照 C：新约束修订后（2026-12-04 17:41）
+- 新白名单探测：6 请求串行，R1=204 / R2-R5=401 / R6=200，未触发停止（见 evidence/probe_whitelist_execution_raw.json）
+- 生产并发重启（非审计员）：restarts 362→365，created_at 2026-12-04T09:34:12Z；17:39 新增 tightvis_reject 产物
+- 旧探测已标记『仅参考、不纳证』；系统级只读证据改用 evidence/prod_system_readonly.txt
+
+## 快照 D：并发 merge 状态（2026-12-04 17:44）
+工作区出现并发 git merge 冲突（UU：figureGeometryAssert.js / figureSpecRedraw.js / ggbTextbookFigure.js / round3_b2/fold_default.png）与多个 staged 变更（非本审计员）。本审计员未参与、未 resolve、未提交。
