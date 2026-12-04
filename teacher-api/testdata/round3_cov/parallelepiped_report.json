@@ -1,0 +1,72 @@
+{
+  "at": "2026-12-04T09:10:08.201Z",
+  "pass": 13,
+  "total": 13,
+  "rows": [
+    {
+      "name": "底面是对边相等的平行四边形",
+      "ok": true,
+      "detail": "AB=2.0000 BC=2.0000 CD=2.0000 DA=2.0000 平行=true"
+    },
+    {
+      "name": "侧棱平行且相等（平移关系）",
+      "ok": true,
+      "detail": "(0.600,0.000,2.600)/(0.600,0.000,2.600)/(0.600,0.000,2.600)/(0.600,0.000,2.600)"
+    },
+    {
+      "name": "侧棱不垂直底面（确为斜棱柱）",
+      "ok": true,
+      "detail": "侧棱水平分量=0.600"
+    },
+    {
+      "name": "确定性断言放行 8 种形态（含密集辅助线）",
+      "ok": true,
+      "detail": "8/8"
+    },
+    {
+      "name": "虚实线 = 遮挡独立重算（4 组）",
+      "ok": true,
+      "detail": "零失配"
+    },
+    {
+      "name": "autoHidden 复算能补回被清空的虚线",
+      "ok": true,
+      "detail": "dashed=AD,DC,DD1"
+    },
+    {
+      "name": "密集图标签自动挪离线段",
+      "ok": true,
+      "detail": "挪动 3 个标签（D,B1,E），断言 PASS"
+    },
+    {
+      "name": "非法参数全部拒绝（3 例）",
+      "ok": true,
+      "detail": "3/3 拒绝"
+    },
+    {
+      "name": "合法参数放行",
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "既有 7 种模板零回归",
+      "ok": true,
+      "detail": "7/7"
+    },
+    {
+      "name": "渲染 para_default.png",
+      "ok": true,
+      "detail": "13387 bytes"
+    },
+    {
+      "name": "渲染 para_dense.png",
+      "ok": true,
+      "detail": "15501 bytes"
+    },
+    {
+      "name": "渲染 para_extra.png",
+      "ok": true,
+      "detail": "13751 bytes"
+    }
+  ]
+}

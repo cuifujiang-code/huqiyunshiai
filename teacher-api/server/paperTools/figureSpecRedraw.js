@@ -13,8 +13,10 @@
 import { callDoubaoVisionAI, callDoubaoAI, isDoubaoConfigured } from '../doubaoClient.js'
 import { renderTextbookFigure, SHAPE_TEMPLATES, FOLD_TRAPEZOID_S_MIN, foldTrapezoidSMin, applyShapeTemplate } from './ggbTextbookFigure.js'
 import { FACES, occludedEdgeSet, edgeKey } from './geometryOcclusion.js'
+import { buildConicSpec } from './conicTemplates.js'
 
 const SHAPE_LIST = Object.keys(SHAPE_TEMPLATES).join('|')
+const CONIC_KINDS = 'ellipse|hyperbola|parabola|scatter'
 
 const SPEC_SYSTEM = `你是高中数学图形「结构解析器」。任务：把【题干 + 原图】翻译成一份**结构 JSON**，供下游绘图引擎精确出图。
 
@@ -34,12 +36,15 @@ const SPEC_SYSTEM = `你是高中数学图形「结构解析器」。任务：�
   "extraSegments": [["A","C"]],
   "extraDashed": [["B","D"]],
   "curves": [{"name":"c1","eq":"x^2/16+y^2/9=1"}],
+  "conic": {"kind":"ellipse","a":4,"b":3},
   "note": "一句话说明你如何理解这张图"
 }
 
 【字段说明】
 - shape：几何体类型。cube=正方体(ABCD-A1B1C1D1)、pyramid4=四棱锥(P-ABCD)、pyramid3=三棱锥(P-ABC)、
-  prism3=三棱柱(ABC-A1B1C1)、prism4=四棱柱、cuboid=长方体、fold-trapezoid=折叠梯形、square-trapezoid=梯形与正方形所在平面垂直（如「正方形ADEF与梯形ABCD所在平面互相垂直」）。
+  prism3=三棱柱(ABC-A1B1C1)、prism4=四棱柱、cuboid=长方体、fold-trapezoid=折叠梯形、
+  square-trapezoid=梯形与正方形所在平面垂直（如「正方形ADEF与梯形ABCD所在平面互相垂直」）、
+  parallelepiped=平行六面体/斜四棱柱（侧棱平行且相等、不垂直底面）。
   平面/圆锥曲线用 "none" 并填 curves。
 - base：**底面形状，必须按题干如实填写**，这是图形正确与否的关键。
   · kind="rhombus" 菱形：给 side（AB 边长）与 angleDeg（∠BAD 度数）。例「底面为菱形，AB=2，∠BAD=π/3」→ {"kind":"rhombus","side":2,"angleDeg":60}
@@ -47,6 +52,7 @@ const SPEC_SYSTEM = `你是高中数学图形「结构解析器」。任务：�
   · kind="square" 正方形：给 side。题干只说正方体/正方形底时可省略不写。
   · kind="trapezoid" 梯形（折叠梯形专用）：给 s（AB=BC=s，AD=2s）与 area（题干给的梯形面积；未给则省略）。高 h=area/(1.5s)，要求 s≥√(area/1.5)。
   · kind="square-trapezoid" 垂直组合体：给 side（AB=AD 长度）与 cdRatio（CD/AB，通常 2）；配合 shape="square-trapezoid"。
+  · kind="parallelogram" 平行四边形（平行六面体专用）：给 side 与 angleDeg（∠BAD）。
   · 底面还有高度差（棱柱）时加 "height"。
 - apexAt：顶点在哪个底顶点正上方。**题干说某条侧棱垂直底面时必须填**：
   · 「PA⊥平面ABCD」→ "A"；「PD⊥底面」→ "D"；没说垂直也无特殊要求则不填（顶点默认在底面中心上方）。
@@ -54,11 +60,20 @@ const SPEC_SYSTEM = `你是高中数学图形「结构解析器」。任务：�
 - extraPoints：附加点的**参数化定位**。edge 是它所在的棱（两个端点名），t 是从起点到终点的比例
   （中点 t=0.5，靠近起点三等分点 t=0.333，靠近终点 t=0.667）。**绝不给绝对坐标**。
 - extraSegments / extraDashed：题目图上画出来的辅助线（对角线、中线、垂线、连线）。被几何体遮挡看不见的画成虚线。
+- shear（平行六面体 / 斜四棱柱）：[dx, dy] 顶面相对底面的平移量，默认 [0.9, 0]。
+  题干说「斜棱柱」「平行六面体」「侧棱与底面不垂直」时必须体现倾斜；
+  题干说「直棱柱/正棱柱」则 shear 必须是 [0,0]。
 - fold（仅 fold-trapezoid）：{"t":0.5,"angleDeg":60}
   · t：折痕端点 E 在 AD 上的位置，0=A，1=D；**E 是 AD 中点时为 0.5**。
   · angleDeg：A 绕折痕 BE 折起的角度，(0,180)。
   · 折痕是 BE（B 与 E），**不是 DC/AC**；折后点命名 A1。
-- curves：平面解析几何图（椭圆/双曲线/抛物线/圆）写方程，如 "x^2/16+y^2/9=1"。
+- curves：平面解析几何图的**兜底**方程串，仅当 conic 无法描述时使用。
+- conic：**坐标图优先走本字段**（椭圆/双曲线/抛物线/散点），由代码按参数确定性生成，禁止手写方程：
+  · ellipse：{"kind":"ellipse","a":4,"b":3,"center":[0,0]}（题干 x²/16+y²/9=1 ⇒ a=4,b=3）。
+  · hyperbola：{"kind":"hyperbola","a":2,"b":3,"focusAxis":"x"|"y"}；渐近线自动画。
+  · parabola：{"kind":"parabola","p":2,"axis":"x"|"y","vertex":[0,0]}（y²=2px / x²=2py）。
+  · scatter：{"kind":"scatter","points":[[1,2],[2,3]],"fit":true|false}；fit=true 自动画最小二乘拟合线。
+  给了 conic 就不要手写 curves；焦点/顶点/渐近线由模板自动标注。
 
 【易错点，务必自查】
 1. **底面形状**：菱形≠正方形。看到「底面为菱形」必须写 base.kind=rhombus 并给 angleDeg，否则画出来就是错的。
@@ -69,10 +84,27 @@ const SPEC_SYSTEM = `你是高中数学图形「结构解析器」。任务：�
 6. 学生用笔手画的辅助线若与题意无关，不要收录。
 7. **折叠梯形**：折痕是 BE，E 在 AD 上（默认中点 t=0.5），绝不写成 E 在 DC 上；base.kind 必须是 trapezoid，面积按题干填 area，s 必须 ≥√(area/1.5)。
 8. **解析几何/坐标系图**：题干含「平面直角坐标系 / 轨迹 / 曲线 / 椭圆 / 双曲线 / 抛物线 / 圆 / 双纽线」且要求画图 → shape 必须是 "none"，
-   把曲线方程写进 curves（如 "x^2/2-y^2/3=1"）；**禁止**把解析几何题套成 cube/prism4/pyramid4 等立体模板。
+   优先用 conic 结构化参数（椭圆/双曲线/抛物线/散点）；无法归类时再写 curves（如 "x^2/2-y^2/3=1"）；**禁止**把解析几何题套成 cube/prism4/pyramid4 等立体模板。
 9. **正方形与梯形垂直**：题干出现「正方形 XXX 与梯形 XXX 所在平面互相垂直」→ shape="square-trapezoid"，base.kind="square-trapezoid"，
    给 side（AB=AD 长度）与 cdRatio（CD/AB，通常 2）；不得输出 none/其他立体模板。
-10. **立体 vs 解析判据**：题干没有三维顶点/棱/面描述（只有 xOy 坐标与方程）→ 一律 "none"+curves，不能画成立体图。`
+10. **立体 vs 解析判据**：题干没有三维顶点/棱/面描述（只有 xOy 坐标与方程）→ 一律 "none"+conic（或 curves），不能画成立体图。
+11. **坐标图模板优先**：能归类为椭圆/双曲线/抛物线/散点图的必须填 conic 并给准确参数；散点读数按原图如实列出，不要臆造。`
+
+/**
+ * 坐标图模板展开：AI 只给参数，焦点/顶点/渐近线/拟合线由代码确定性算出。
+ * 与既有 curves 通道同源，直接交给渲染器；模型手写的 curves/points 一律不采信。
+ */
+function applyConicTemplate(spec) {
+  if (!spec || typeof spec !== 'object' || !spec.conic || typeof spec.conic !== 'object') return spec
+  let built
+  try {
+    built = buildConicSpec(spec.conic)
+  } catch (e) {
+    throw Object.assign(new Error(`conic 参数非法：${e?.message || e}`), { code: 'CONIC_PARAM_INVALID' })
+  }
+  const { conic, curves: _curves, points: _points, captions: _captions, labelPlacement: _placement, ...rest } = spec
+  return { ...rest, ...built, conic, sourceCurveFallback: false }
+}
 
 /** 字母标签归一化：A_1 / A₁ / a1 → A1（AI 三种写法都出现过，会让拓扑计数/遮挡键错位） */
 function normalizeLabels(spec) {
@@ -145,16 +177,46 @@ function extractJson(text) {
  * 【题干 + 刚生成的图】同时送多模态模型，不符即打回 Fixer 重写结构参数。
  * 这里只做结构自洽体检，绝不用"看到四棱锥就强改"的作坊逻辑冒充质检。
  */
-export function validateSpec(spec) {
+/**
+ * 题干点名的「直线」必须真的画出来。
+ * ─────────────────────────────────────────────
+ * 2026-12-04 实证：题干「异面直线 BE 与 CD1 所成角」，AI 只画了 BE，
+ * CD1 整条缺失，而粗粒度视觉终审只会说「这是平行六面体，符合」——查不出漏线。
+ * 这不是阈值问题，是「完整性」问题：题干点了名却没画，必须打回重画。
+ */
+function namedLinesOf(stem) {
+  const text = String(stem || '')
+  const out = new Set()
+  // 只认「直线/异面直线/棱/边」后面紧跟的两个大写点名（A、A1、B1 等）
+  const push = (a, b) => { if (a && b && a !== b) out.add([a, b].sort().join('-')) }
+  // ① 关键词直接带点名：「直线 BE」「棱 AA1」
+  const re1 = /(?:异面直线|直线|棱|边)\s*([A-Z][0-9]?)\s*([A-Z][0-9]?)(?![A-Za-z0-9])/g
+  for (const m of text.matchAll(re1)) push(m[1], m[2])
+  // ② 并列结构：「BE 与 CD1」「AB 和 CD」——后半段往往不再重复「直线」二字
+  const re2 = /([A-Z][0-9]?)\s*([A-Z][0-9]?)\s*(?:与|和|、)\s*([A-Z][0-9]?)\s*([A-Z][0-9]?)(?![A-Za-z0-9])/g
+  for (const m of text.matchAll(re2)) { push(m[1], m[2]); push(m[3], m[4]) }
+  return out
+}
+
+export function validateSpec(spec, stem = '') {
   const problems = []
   if (!spec || typeof spec !== 'object') return ['非对象']
+  // 坐标图：参数必须能被模板确定性展开，禁止手写方程串蒙混过关
+  if (spec.conic && typeof spec.conic === 'object') {
+    const kind = String(spec.conic.kind || '').toLowerCase()
+    if (!CONIC_KINDS.split('|').includes(kind)) {
+      problems.push(`conic.kind="${spec.conic.kind}" 非法（支持 ${CONIC_KINDS}）`)
+    } else {
+      try { buildConicSpec(spec.conic) } catch (e) { problems.push(`conic 参数错误：${e?.message || e}`) }
+    }
+  }
   if (spec.shape && spec.shape !== 'none' && !SHAPE_TEMPLATES[spec.shape]) {
     problems.push(`未知几何体类型 ${spec.shape}`)
   }
   const tpl = SHAPE_TEMPLATES[spec.shape]
   if (spec.base) {
     const k = String(spec.base.kind || '').toLowerCase()
-    if (!['rhombus', 'rect', 'square', 'trapezoid', 'square-trapezoid'].includes(k)) problems.push(`base.kind="${spec.base.kind}" 非法`)
+    if (!['rhombus', 'rect', 'square', 'trapezoid', 'square-trapezoid', 'parallelogram'].includes(k)) problems.push(`base.kind="${spec.base.kind}" 非法`)
     if (k === 'rhombus' && !(Number(spec.base.side) > 0)) problems.push('菱形底缺少 side')
     if (k === 'rhombus') {
       const a = Number(spec.base.angleDeg)
@@ -178,6 +240,22 @@ export function validateSpec(spec) {
       }
     }
   }
+  if (spec.shape === 'parallelepiped' || spec.shear) {
+    const sh = Array.isArray(spec.shear) ? spec.shear : [spec.shear?.dx, spec.shear?.dy]
+    if (spec.shape === 'parallelepiped' && !spec.shear) {
+      // 缺省 shear 由模板给，合法
+    } else if (!Array.isArray(sh) || sh.some((v) => !Number.isFinite(Number(v)))) {
+      problems.push('shear 必须是 [dx, dy] 两个有限数')
+    } else {
+      const side = Number(spec.base?.side || spec.base?.w || 2)
+      const mag = Math.hypot(Number(sh[0]), Number(sh[1]))
+      if (mag > side * 1.6) problems.push(`shear 模长 ${mag.toFixed(2)} 过大（>1.6×底边 ${side}），会画出倾倒的多面体`)
+    }
+    if (spec.shape === 'parallelepiped' && spec.base && String(spec.base.kind || '').toLowerCase() === 'square') {
+      problems.push('平行六面体底面不能声明 square（必须是平行四边形/菱形），否则与侧棱倾斜矛盾')
+    }
+  }
+
   if (spec.shape === 'fold-trapezoid') {
     if (!spec.base || String(spec.base.kind || '').toLowerCase() !== 'trapezoid') {
       problems.push('fold-trapezoid 必须声明 base.kind="trapezoid" 并给 s')
@@ -202,6 +280,31 @@ export function validateSpec(spec) {
     const t = Number(def.t)
     if (Number.isFinite(t) && (t < 0 || t > 1)) problems.push(`${name} 的 t=${t} 越界（应在 0~1）`)
   }
+  // ★ 完整性：题干点名的直线必须出现在 segments / dashed / extraSegments / extraDashed 中
+  // 只对「异面直线 X 与 Y」这种必须把两条线都画出来的题强制完整性；
+  // 普通「直线 AB 与平面 α 所成角」不强制（教材图也常省略），避免误杀（三棱柱实测）。
+  const strictLines = /异面直线/.test(String(stem || ''))
+  if (strictLines && spec && typeof spec === 'object') {
+    const want = namedLinesOf(stem)
+    if (want.size) {
+      const have = new Set()
+      const collect = (list) => {
+        for (const e of Array.isArray(list) ? list : []) {
+          if (Array.isArray(e) && e.length === 2) have.add([String(e[0]), String(e[1])].sort().join('-'))
+        }
+      }
+      collect(spec.segments); collect(spec.dashed)
+      collect(spec.extraSegments); collect(spec.extraDashed)
+      // 模板自带棱也算（含底面/侧棱）
+      const tpl2 = SHAPE_TEMPLATES[spec.shape]
+      if (tpl2) { collect(tpl2.segments); collect(tpl2.dashed) }
+      const missing = [...want].filter((k) => !have.has(k))
+      if (missing.length) {
+        problems.push(`题干点名的直线未画出：${missing.map((k) => k.replace('-', '')).join('、')}（必须补进 extraSegments 或 extraDashed）`)
+      }
+    }
+  }
+
   return problems
 }
 
@@ -251,8 +354,16 @@ export async function specRedraw({ stem = '', caption = '', imageBase64 = '', mi
 
     // Fixer 可按 QA 断言确定性覆写几何参数（比例 / 顶点高度），覆写后再做结构体检
     if (overrides && typeof overrides === 'object') spec = { ...spec, ...overrides }
+    // ★ 坐标图模板：AI 只给参数，方程/焦点/顶点/渐近线/拟合线全部由代码确定性生成
+    try {
+      spec = applyConicTemplate(spec)
+    } catch (e) {
+      lastErr = `${e?.message || e}（code=${e?.code || 'CONIC_EXPAND_FAILED'}）`
+      retryFeedback = lastErr
+      continue
+    }
     // 形实一致性不在这里用关键词篡改；交给 Commander → Vision QA → Fixer 闭环。
-    const problems = validateSpec(spec)
+    const problems = validateSpec(spec, stem)
     if (problems.length) {
       lastErr = problems.join('；')
       retryFeedback = `${lastErr}。请修正后重新输出，extraPoints 必须用 edge+t 参数化。`

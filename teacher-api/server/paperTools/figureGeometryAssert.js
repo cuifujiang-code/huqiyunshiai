@@ -16,9 +16,9 @@ import {
   pointSegmentDistance, segmentIntersectsRect, sub, cross, len,
 } from './geometryOcclusion.js'
 
-const QUAD_SHAPES = new Set(['cube', 'cuboid', 'prism4', 'pyramid4'])
+const QUAD_SHAPES = new Set(['cube', 'cuboid', 'prism4', 'pyramid4', 'parallelepiped'])
 const CONE_SHAPES = new Set(['pyramid4', 'pyramid3'])
-const PRISM_SHAPES = new Set(['cube', 'cuboid', 'prism4', 'prism3'])
+const PRISM_SHAPES = new Set(['cube', 'cuboid', 'prism4', 'prism3', 'parallelepiped'])
 
 /** 投影宽高比允许区间（超出即视为“瘦长/压扁”畸形） */
 const ASPECT_MIN = 0.75
@@ -37,9 +37,73 @@ function push(checks, code, name, ok, detail) {
  * @param {object} rawSpec 结构 JSON（未展开模板）
  * @returns {{ok:boolean, shape:string|null, checks:Array<{code:string,name:string,ok:boolean,detail:string}>, geometry:object|null}}
  */
+/** 坐标图确定性断言：由 conic 参数复算焦点/拟合线，与模板输出逐点比对（1e-6） */
+function assertConicSpec(rawSpec, checks) {
+  const meta = rawSpec?.conicMeta || {}
+  const pts = rawSpec?.points || {}
+  const curveText = (rawSpec?.curves || []).map((c) => String(c?.eq || '')).join(' ')
+  const near = (a, b, tag) => push(checks, 'CONIC_PARAM_BAD', tag, Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) < 1e-6,
+    `${Number(a).toFixed(6)} vs ${Number(b).toFixed(6)}`)
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1])
+
+  if (meta.kind === 'ellipse') {
+    const big = Math.max(meta.a, meta.b), small = Math.min(meta.a, meta.b)
+    const c = Math.sqrt(big * big - small * small)
+    near(meta.c, c, '椭圆焦距 c=√(a²-b²)')
+    const center = meta.center || [0, 0]
+    for (const [name, sign] of [['F1', -1], ['F2', 1]]) {
+      const expect = meta.a >= meta.b ? [center[0] + sign * c, center[1]] : [center[0], center[1] + sign * c]
+      push(checks, 'CONIC_FOCUS_BAD', `${name} 焦点坐标`, !!pts[name] && dist(pts[name], expect) < 1e-6,
+        `期望 ${expect.map((v) => v.toFixed(4))}，实际 ${JSON.stringify(pts[name] || null)}`)
+    }
+    const denoms = [...curveText.matchAll(/\/\s*([0-9]+(?:\.[0-9]+)?)/g)].map((m) => Number(m[1]))
+    push(checks, 'CONIC_EQ_BAD', '椭圆方程含正确半轴',
+      denoms.some((v) => Math.abs(v - meta.a * meta.a) < 1e-6) && denoms.some((v) => Math.abs(v - meta.b * meta.b) < 1e-6),
+      curveText.slice(0, 120))
+  } else if (meta.kind === 'hyperbola') {
+    const c = Math.sqrt(meta.a * meta.a + meta.b * meta.b)
+    near(meta.c, c, '双曲线焦距 c=√(a²+b²)')
+    const center = meta.center || [0, 0]
+    for (const [name, sign] of [['F1', -1], ['F2', 1]]) {
+      const expect = meta.focusAxis === 'y' ? [center[0], center[1] + sign * c] : [center[0] + sign * c, center[1]]
+      push(checks, 'CONIC_FOCUS_BAD', `${name} 焦点坐标`, !!pts[name] && dist(pts[name], expect) < 1e-6,
+        `期望 ${expect.map((v) => v.toFixed(4))}，实际 ${JSON.stringify(pts[name] || null)}`)
+    }
+  } else if (meta.kind === 'parabola') {
+    const [h, k] = meta.vertex || [0, 0]
+    const expect = meta.axis === 'y' ? [h, k + meta.p / 2] : [h + meta.p / 2, k]
+    push(checks, 'CONIC_FOCUS_BAD', '抛物线焦点坐标', !!pts.F && dist(pts.F, expect) < 1e-6,
+      `期望 ${expect.map((v) => v.toFixed(4))}，实际 ${JSON.stringify(pts.F || null)}`)
+  } else if (meta.kind === 'scatter') {
+    const line = meta.fitLine
+    if (line) {
+      const data = Object.entries(pts).filter(([n]) => /^P\d+$/.test(n)).map(([, v]) => v)
+      const n = data.length
+      const sx = data.reduce((a, p) => a + p[0], 0), sy = data.reduce((a, p) => a + p[1], 0)
+      const sxx = data.reduce((a, p) => a + p[0] ** 2, 0), sxy = data.reduce((a, p) => a + p[0] * p[1], 0)
+      const den = n * sxx - sx * sx
+      const k = Math.abs(den) > 1e-12 ? (n * sxy - sx * sy) / den : null
+      const b0 = k === null ? null : (sy - k * sx) / n
+      near(line.k, k, '散点拟合斜率最小二乘复算')
+      near(line.b, b0, '散点拟合截距最小二乘复算')
+      for (const endpoint of ['L1', 'L2']) {
+        const p = pts[endpoint]
+        push(checks, 'CONIC_FIT_BAD', `${endpoint} 落在拟合线上`, !!p && k !== null && Math.abs(p[1] - (k * p[0] + b0)) < 1e-6, JSON.stringify(p || null))
+      }
+    }
+  } else {
+    push(checks, 'CONIC_KIND_BAD', '坐标图类型受支持', false, String(meta.kind))
+  }
+}
+
 export function assertFigureGeometry(rawSpec = {}) {
   const checks = []
   const shape = String(rawSpec?.shape || '')
+  // 坐标图没有 3D 模板，但同样要有代码级断言，不能只靠视觉模型
+  if (rawSpec?.conic || rawSpec?.conicMeta) {
+    assertConicSpec(rawSpec, checks)
+    return { ok: checks.every((c) => c.ok), shape: 'none', checks, geometry: null }
+  }
   const tpl = SHAPE_TEMPLATES[shape]
   if (!tpl) {
     return { ok: true, shape: null, checks: [{ code: 'GEOMETRY_SKIPPED', name: '非标准模板几何体，跳过确定性断言', ok: true, detail: shape || 'none' }], geometry: null }
@@ -91,7 +155,8 @@ export function assertFigureGeometry(rawSpec = {}) {
     const BC = len(sub(points.C, points.B))
     const CD = len(sub(points.D, points.C))
     const DA = len(sub(points.A, points.D))
-    const kind = String(rawSpec?.base?.kind || (shape === 'cuboid' ? 'rect' : 'square')).toLowerCase()
+    const kind = String(rawSpec?.base?.kind
+      || (shape === 'cuboid' ? 'rect' : shape === 'parallelepiped' ? 'parallelogram' : 'square')).toLowerCase()
     const opposite = Math.abs(AB - CD) < 1e-6 && Math.abs(BC - DA) < 1e-6
     push(checks, 'FIGURE_EDGE_RATIO_BAD', '底面四边形对边等长', opposite,
       `AB=${AB.toFixed(4)} BC=${BC.toFixed(4)} CD=${CD.toFixed(4)} DA=${DA.toFixed(4)}`)
@@ -108,37 +173,49 @@ export function assertFigureGeometry(rawSpec = {}) {
     }
   }
   if (PRISM_SHAPES.has(shape)) {
-    const vs = [['A', 'A1'], ['B', 'B1'], ['C', 'C1'], ['D', 'D1']]
+    const vecs = [['A', 'A1'], ['B', 'B1'], ['C', 'C1'], ['D', 'D1']]
       .filter(([a, b]) => points[a] && points[b])
-      .map(([a, b]) => len(sub(points[b], points[a])))
-    const ok = vs.length >= 3 && vs.every((v) => Math.abs(v - vs[0]) < 1e-6)
-    push(checks, 'FIGURE_EDGE_RATIO_BAD', '侧棱等长且垂直底面', ok, vs.map((v) => v.toFixed(4)).join('/'))
+      .map(([a, b]) => sub(points[b], points[a]))
+    const lens = vecs.map((v) => len(v))
+    // 平行六面体 / 显式剪切：判据是「侧棱向量完全相同」（平行且相等），而非垂直
+    const sheared = shape === 'parallelepiped' || Boolean(rawSpec?.shear)
+    if (sheared) {
+      const same = vecs.length >= 3 && vecs.every((v) => len(sub(v, vecs[0])) < 1e-6)
+      push(checks, 'FIGURE_EDGE_RATIO_BAD', '侧棱平行且相等（斜棱柱定义）', same,
+        vecs.map((v) => `(${v.map((x) => x.toFixed(3)).join(',')})`).join('/'))
+    } else {
+      const ok = lens.length >= 3 && lens.every((v) => Math.abs(v - lens[0]) < 1e-6)
+      push(checks, 'FIGURE_EDGE_RATIO_BAD', '侧棱等长且垂直底面', ok, lens.map((v) => v.toFixed(4)).join('/'))
+    }
   }
 
   // ③.5 折叠梯形不变量（Q18 类：AD∥BC，AB=BC=s，AD=2s，折痕 BE，A→A1）
   if (shape === 'fold-trapezoid') {
     const meta = spec.foldMeta || {}
     const s = Number(meta.s) || Number(rawSpec?.base?.s) || 0
-    const A = meta.A
+    // ★ 折叠图会绕 z 轴做「折痕可读角」旋转，旋转后 B[1]-A[1] 不再等于高 h。
+    //   不变量必须在旋转前的坐标系里判（旋转是刚体变换，长度关系不受影响）。
+    const P = (rawSpec?.points && Object.keys(rawSpec.points).length) ? points : (meta.points || points)
+    const A = meta.A || P.A
     const need = ['A1', 'B', 'C', 'D', 'E']
-    if (!A || !(s > 0) || !need.every((n) => points[n])) {
+    if (!A || !(s > 0) || !need.every((n) => P[n])) {
       push(checks, 'FIGURE_FOLD_GEOMETRY_BAD', '折叠梯形元数据完整', false, '缺少 A/s/绘制点')
     } else {
       const d = (x, y) => len(sub(x, y))
       const rows = [
-        ['AD = 2s', Math.abs(d(points.D, A) - 2 * s) < 1e-6, `AD=${d(points.D, A).toFixed(6)} 2s=${(2 * s).toFixed(6)}`],
-        ['AB = s', Math.abs(d(points.B, A) - s) < 1e-6, `AB=${d(points.B, A).toFixed(6)} s=${s.toFixed(6)}`],
-        ['BC = s', Math.abs(d(points.C, points.B) - s) < 1e-6, `BC=${d(points.C, points.B).toFixed(6)}`],
-        ['E 在 AD 上且 AE=2s·t', Math.abs(d(points.E, A) - 2 * s * (meta.t ?? 0.5)) < 1e-6
-          && Math.abs(d(points.D, points.E) - 2 * s * (1 - (meta.t ?? 0.5))) < 1e-6,
-          `AE=${d(points.E, A).toFixed(6)} ED=${d(points.D, points.E).toFixed(6)} t=${meta.t ?? 0.5}`],
-        ['BC ∥ AD', Math.abs(cross(sub(points.C, points.B), sub(points.D, A))[2]) < 1e-9,
-          `叉积z=${cross(sub(points.C, points.B), sub(points.D, A))[2].toExponential(2)}`],
-        ['高 h 与面积参数一致', Math.abs((points.B[1] - A[1]) - (Number(meta.h) || 0)) < 1e-6,
-          `h=${(points.B[1] - A[1]).toFixed(6)} 期望=${(Number(meta.h) || 0).toFixed(6)}（area=${meta.area ?? '默认'}）`],
-        ['|A1B| = |AB|', Math.abs(d(points.A1, points.B) - s) < 1e-6, `A1B=${d(points.A1, points.B).toFixed(6)}`],
-        ['|A1E| = |AE|', Math.abs(d(points.A1, points.E) - d(points.E, A)) < 1e-6,
-          `A1E=${d(points.A1, points.E).toFixed(6)} AE=${d(points.E, A).toFixed(6)}`],
+        ['AD = 2s', Math.abs(d(P.D, A) - 2 * s) < 1e-6, `AD=${d(P.D, A).toFixed(6)} 2s=${(2 * s).toFixed(6)}`],
+        ['AB = s', Math.abs(d(P.B, A) - s) < 1e-6, `AB=${d(P.B, A).toFixed(6)} s=${s.toFixed(6)}`],
+        ['BC = s', Math.abs(d(P.C, P.B) - s) < 1e-6, `BC=${d(P.C, P.B).toFixed(6)}`],
+        ['E 在 AD 上且 AE=2s·t', Math.abs(d(P.E, A) - 2 * s * (meta.t ?? 0.5)) < 1e-6
+          && Math.abs(d(P.D, P.E) - 2 * s * (1 - (meta.t ?? 0.5))) < 1e-6,
+          `AE=${d(P.E, A).toFixed(6)} ED=${d(P.D, P.E).toFixed(6)} t=${meta.t ?? 0.5}`],
+        ['BC ∥ AD', Math.abs(cross(sub(P.C, P.B), sub(P.D, A))[2]) < 1e-9,
+          `叉积z=${cross(sub(P.C, P.B), sub(P.D, A))[2].toExponential(2)}`],
+        ['高 h 与面积参数一致', Math.abs((P.B[1] - A[1]) - (Number(meta.h) || 0)) < 1e-6,
+          `h=${(P.B[1] - A[1]).toFixed(6)} 期望=${(Number(meta.h) || 0).toFixed(6)}（area=${meta.area ?? '默认'}）`],
+        ['|A1B| = |AB|', Math.abs(d(P.A1, P.B) - s) < 1e-6, `A1B=${d(P.A1, P.B).toFixed(6)}`],
+        ['|A1E| = |AE|', Math.abs(d(P.A1, P.E) - d(P.E, A)) < 1e-6,
+          `A1E=${d(P.A1, P.E).toFixed(6)} AE=${d(P.E, A).toFixed(6)}`],
       ]
       for (const [name, ok, detail] of rows) push(checks, 'FIGURE_FOLD_GEOMETRY_BAD', name, ok, detail)
     }
@@ -186,20 +263,28 @@ export function assertFigureGeometry(rawSpec = {}) {
   }
 
   // ⑥ 标注压线 / 标签互相重叠（投影后 2D）
+  //   ★ 2026-12-04：判的是「标签真实位置」——渲染器支持 labelPlacement 偏移，
+  //   引擎会自动把挤在线上的字母挪到空白处。若仍按顶点坐标判，就会误杀已经摆好的图。
   const diag = Math.hypot(bb.w, bb.h) || 1
   const r = LABEL_RADIUS_RATIO * diag
+  const labelPos = { ...projected }
+  const lp = spec.labelPlacement && typeof spec.labelPlacement === 'object' ? spec.labelPlacement : {}
+  for (const [n, off] of Object.entries(lp)) {
+    if (!labelPos[n] || !Array.isArray(off) || off.length < 2) continue
+    labelPos[n] = [labelPos[n][0] + Number(off[0]), labelPos[n][1] + Number(off[1])]
+  }
   const names = Object.keys(projected)
   const overlaps = []
   for (let i = 0; i < names.length; i++) {
     for (let j = i + 1; j < names.length; j++) {
-      const p = projected[names[i]]
-      const q = projected[names[j]]
+      const p = labelPos[names[i]]
+      const q = labelPos[names[j]]
       if (Math.abs(p[0] - q[0]) < 2 * r && Math.abs(p[1] - q[1]) < 2 * r) overlaps.push(`${names[i]}×${names[j]}`)
     }
   }
   const crossings = []
   for (const n of names) {
-    const p = projected[n]
+    const p = labelPos[n]
     for (const [a, b] of allEdges) {
       if (a === n || b === n) continue
       const A = projected[a]

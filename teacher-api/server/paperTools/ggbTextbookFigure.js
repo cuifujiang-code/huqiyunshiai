@@ -33,7 +33,7 @@ const S2 = Math.SQRT1_2  // 0.3536 * 2 = 0.7071 → 斜二测 y 轴压缩系数 
  * 确定性遮挡判定（纯代码，不依赖视觉模型）。
  * FACES / occludedEdgeSet 与 figureGeometryAssert 共用同一套数学内核。
  */
-import { FACES, occludedEdgeSet, edgeKey, sub, add, cross, dot, len } from './geometryOcclusion.js'
+import { FACES, occludedEdgeSet, edgeKey, sub, add, cross, dot, len, project2d, pointSegmentDistance } from './geometryOcclusion.js'
 
 /**
  * 标准几何体坐标模板（3D 原始坐标，非投影后）。
@@ -93,6 +93,181 @@ export function foldTrapezoidGeometry({ s = 2.4, t = 0.5, angleDeg = 60, area = 
 }
 
 const FOLD_DEFAULT = foldTrapezoidGeometry({})
+
+/**
+ * 平行六面体默认几何（斜棱柱）：
+ * 底面是边长 2、∠BAD=60° 的平行四边形；侧棱向量统一为 (0.9, 0, 2)，
+ * 即「侧棱平行且相等、但不垂直底面」——这正是平行六面体的定义，
+ * 也是高考立体几何里出现频率最高的斜棱柱形态。
+ */
+export const PARALLELEPIPED_SHEAR = [0.6, 0]
+
+export function parallelepipedGeometry({ side = 2, angleDeg = 70, height = 2.6, shear = PARALLELEPIPED_SHEAR } = {}) {
+  const a = (Number(angleDeg) || 60) * Math.PI / 180
+  const S = Number(side) > 0 ? Number(side) : 2
+  const H = Number(height) > 0 ? Number(height) : 2
+  const [sx, sy] = Array.isArray(shear) ? shear.map(Number) : [Number(shear?.dx) || 0, Number(shear?.dy) || 0]
+  const A = [0, 0, 0]
+  const B = [S, 0, 0]
+  const D = [S * Math.cos(a), S * Math.sin(a), 0]
+  const C = [B[0] + D[0], B[1] + D[1], 0]
+  const lift = (P) => [P[0] + sx, P[1] + sy, H]
+  const points = { A, B, C, D, A1: lift(A), B1: lift(B), C1: lift(C), D1: lift(D) }
+  const segments = [
+    ['A', 'B'], ['B', 'C'], ['A', 'A1'], ['B', 'B1'], ['C', 'C1'],
+    ['A1', 'B1'], ['B1', 'C1'], ['C1', 'D1'], ['D1', 'A1'],
+  ]
+  const dashed = [['A', 'D'], ['D', 'C'], ['D', 'D1']]
+  return { points, segments, dashed, side: S, angleDeg: Number(angleDeg) || 60, height: H, shear: [sx, sy] }
+}
+
+const PARALLELEPIPED_DEFAULT = parallelepipedGeometry({})
+
+/**
+ * 相机自动分离（2026-12-04）
+ * ─────────────────────────────
+ * 平行六面体在斜二测下，体顶点标签（B1）与面斜线（CD1）的投影偶尔会贴在一起。
+ * 断言按几何距离拦下是**对的**（宁可不交付），但重试靠模型猜角度不可靠（实测 5 轮未过）。
+ * 这里在引擎侧确定性扫描一组绕 z 轴的角度，挑一个让所有「顶点—非相邻棱」距离都达标的视角。
+ * 纯刚体旋转：棱长、平行、角度关系全部不变。
+ */
+/**
+ * 标签自动摆放（2026-12-04）
+ * ─────────────────────────────
+ * GGB 的自动避让只保证「尽量不压线」，密集辅助线（BE 与 CD1 同时出现）时会把
+ * 「D」「B1」摆到线上。这里用确定性搜索：在点周围 8 个方向 × 2 个距离里，
+ * 挑一个到所有棱距离最大、且不与其他标签重叠的位置，写进 labelPlacement。
+ * 断言读的是「标签真实位置」，所以这是把图摆对，不是把标准放宽。
+ */
+function autoPlaceLabels(points, edges, { ratio = 0.028 } = {}) {
+  const proj = {}
+  for (const [k, v] of Object.entries(points)) proj[k] = project2d(v)
+  const xs = Object.values(proj).map((v) => v[0])
+  const ys = Object.values(proj).map((v) => v[1])
+  const diag = Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) || 1
+  const r = ratio * diag
+  const names = Object.keys(proj)
+  const dirs = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]]
+    .map(([x, y]) => [x / Math.hypot(x, y), y / Math.hypot(x, y)])
+  const offsets = {}
+  const placed = { ...proj }
+  for (const n of names) {
+    const P = proj[n]
+    const needMove = edges.some(([a, b]) => {
+      if (a === n || b === n) return false
+      const A = proj[a], B = proj[b]
+      // 断言用「线段是否穿过标签方框」判，方框对角半径 ≈ r*1.42，故安全距离取 1.5r
+      return A && B && pointSegmentDistance(P, A, B) < r * 1.5
+    })
+    if (!needMove) continue
+    let best = null
+    for (const k of [1.8, 2.6, 3.4]) {
+      for (const [dx, dy] of dirs) {
+        const cand = [P[0] + dx * k * r, P[1] + dy * k * r]
+        let minEdge = Infinity
+        for (const [a, b] of edges) {
+          if (a === n || b === n) continue
+          const A = proj[a], B = proj[b]
+          if (!A || !B) continue
+          minEdge = Math.min(minEdge, pointSegmentDistance(cand, A, B))
+        }
+        let minPt = Infinity
+        for (const m of names) {
+          if (m === n) continue
+          minPt = Math.min(minPt, Math.hypot(cand[0] - placed[m][0], cand[1] - placed[m][1]))
+        }
+        const score = Math.min(minEdge, minPt) - k * r * 0.05
+        if (!best || score > best.score) best = { score, off: [cand[0] - P[0], cand[1] - P[1]], clear: minEdge >= r * 1.5 && minPt >= r * 1.5 }
+      }
+      if (best?.clear) break
+    }
+    if (best && best.score > r) {
+      offsets[n] = [Number(best.off[0].toFixed(4)), Number(best.off[1].toFixed(4))]
+      placed[n] = [P[0] + offsets[n][0], P[1] + offsets[n][1]]
+    }
+  }
+  return offsets
+}
+
+/**
+ * 折叠图的「折痕可读角」（2026-12-04）
+ * ─────────────────────────────────────
+ * 斜二测把 y 方向压一半再转 45°，若折痕 BE 恰好落在 y 向，投影后只剩 0.2 个 BC 长，
+ * A1B 与 A1E 几乎重合、B/E 标签叠字（18 题实测）。这里绕 z 轴扫角，取第一个
+ * 让 |BE|投影 / |BC|投影 ≥ 0.45 且整体宽高比 ≤ 2.3 的角度。
+ * 判据只依赖图形本身的投影比例，不写死角度；扫描失败则退回最优角。
+ */
+function foldReadableRotation(points, names, { stepDeg = 5, maxDeg = 60, floor = 0.45, maxAspect = 2.3 } = {}) {
+  const score = (deg) => {
+    const a = (deg * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a)
+    const proj = {}
+    for (const n of names) {
+      const [x, y, z] = points[n]
+      const rx = x * c - y * sn, ry = x * sn + y * c
+      proj[n] = project2d([rx, ry, z])
+    }
+    const d = (u, v) => Math.hypot(u[0] - v[0], u[1] - v[1])
+    const bc = d(proj.B, proj.C) || 1
+    const be = d(proj.B, proj.E)
+    const xs = Object.values(proj).map((p) => p[0])
+    const ys = Object.values(proj).map((p) => p[1])
+    const w = Math.max(...xs) - Math.min(...xs)
+    const h = Math.max(...ys) - Math.min(...ys)
+    return { ratio: be / bc, aspect: h > 1e-9 ? w / h : 99 }
+  }
+  let best = { deg: 0, ratio: score(0).ratio, ok: false }
+  for (let deg = 0; deg <= maxDeg; deg += stepDeg) {
+    const sc = score(deg)
+    const ok = sc.ratio >= floor && sc.aspect <= maxAspect
+    if (ok) return deg
+    if (sc.ratio > best.ratio && sc.aspect <= maxAspect) best = { deg, ratio: sc.ratio, ok: false }
+  }
+  return best.ratio > score(0).ratio ? best.deg : 0
+}
+
+function autoRotateToAvoidLabels(points, edges, bodyNames, { stepDeg = 5, maxDeg = 60, ratio = 0.030 } = {}) {
+  const p2 = (q) => project2d(q)
+  const violations = (pts) => {
+    const proj = {}
+    for (const k of Object.keys(pts)) proj[k] = p2(pts[k])
+    const xs = Object.values(proj).map((v) => v[0])
+    const ys = Object.values(proj).map((v) => v[1])
+    const diag = Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) || 1
+    const r = ratio * diag
+    let bad = 0
+    for (const n of bodyNames) {
+      const P = proj[n]
+      if (!P) continue
+      for (const [a, b] of edges) {
+        if (a === n || b === n) continue
+        const A = proj[a], B = proj[b]
+        if (!A || !B) continue
+        if (pointSegmentDistance(P, A, B) < r) bad += 1
+      }
+    }
+    // 标签互相贴住（折叠图 B/E 只差 0.03 个宽度时，两个字会叠在一起）
+    const ns = bodyNames.filter((n) => proj[n])
+    for (let i = 0; i < ns.length; i++) {
+      for (let j = i + 1; j < ns.length; j++) {
+        const p1 = proj[ns[i]], p2 = proj[ns[j]]
+        if (Math.hypot(p1[0] - p2[0], p1[1] - p2[1]) < r * 1.9) bad += 1
+      }
+    }
+    return bad
+  }
+  let best = { deg: 0, bad: violations(points) }
+  if (best.bad === 0) return 0
+  for (let deg = stepDeg; deg <= maxDeg; deg += stepDeg) {
+    const a = (deg * Math.PI) / 180
+    const c = Math.cos(a), sn = Math.sin(a)
+    const rot = {}
+    for (const [k, v] of Object.entries(points)) rot[k] = [v[0] * c - v[1] * sn, v[0] * sn + v[1] * c, v[2]]
+    const bad = violations(rot)
+    if (bad < best.bad) best = { deg, bad }
+    if (bad === 0) return deg
+  }
+  return best.bad < violations(points) ? best.deg : 0
+}
 
 export const SHAPE_TEMPLATES = {
   // 正方体 ABCD-A1B1C1D1（棱长 2，底面 ABCD，上面 A1B1C1D1）
@@ -171,6 +346,15 @@ export const SHAPE_TEMPLATES = {
     ],
     dashed: [],
   },
+  // 平行六面体 ABCD-A1B1C1D1（底面为平行四边形，侧棱平行且相等但不垂直底面）
+  // 坐标由 PARALLELEPIPED_DEFAULT 算出；dashed 留空，最终由遮挡复算决定（绝不手写）。
+  parallelepiped: {
+    points: PARALLELEPIPED_DEFAULT.points,
+    segments: PARALLELEPIPED_DEFAULT.segments,
+    // 模板这里只是「拓扑占位」（供点数/棱数断言），真实虚实线在 applyShapeTemplate
+    // 里由遮挡复算覆盖，任何情况下都不允许沿用这里的声明。
+    dashed: PARALLELEPIPED_DEFAULT.dashed,
+  },
   // 折叠梯形（Q18 类）：AD∥BC，AB=BC=s，AD=2s；折痕 BE，E 为 AD 中点，A→A1
   // ★ 与原卷印刷图对齐（2026-12-04）：图中 A 是折前参考点（保留标注），
   //   实线 = A1A/A1B/A1C/A1D/A1E/BE/BC/CD；虚线 = 折前轮廓 AB、AD（A-E-D）。
@@ -229,6 +413,56 @@ export function applyShapeTemplate(spec) {
     return { ...spec, mode: 'solid', points, segments: solid, dashed }
   }
 
+  // ★ 2026-12-04 图型覆盖：平行六面体 / 斜四棱柱
+  //   底面平行四边形 + 侧棱平行且相等（不垂直底面）。虚实线一律遮挡复算，绝不手写。
+  if (spec.shape === 'parallelepiped') {
+    const geo = parallelepipedGeometry({
+      side: Number(spec.base?.side) || 2,
+      angleDeg: Number(spec.base?.angleDeg) || 70,
+      height: Number(spec.base?.height) || 2.6,
+      shear: spec.shear || PARALLELEPIPED_SHEAR,
+    })
+    const points = { ...geo.points, ...(spec.points || {}) }
+    for (const [name, def] of Object.entries(spec.extraPoints || {})) {
+      if (Array.isArray(def?.at)) { points[name] = def.at.map(Number); continue }
+      const edge = def?.edge
+      if (!Array.isArray(edge) || edge.length !== 2) continue
+      const pa = points[edge[0]], pb = points[edge[1]]
+      if (!pa || !pb) continue
+      const tt = Number.isFinite(Number(def.t)) ? Number(def.t) : 0.5
+      points[name] = [0, 1, 2].map((i) => pa[i] + (pb[i] - pa[i]) * tt)
+    }
+    const segments = [...geo.segments]
+    const dashed = [...geo.dashed]
+    for (const e of (spec.extraSegments || [])) if (points[e[0]] && points[e[1]]) segments.push(e)
+    for (const e of (spec.extraDashed || [])) if (points[e[0]] && points[e[1]]) dashed.push(e)
+    // 刚体旋转（Fixer 拉开近共线棱用）；未指定时由引擎确定性扫描避免标签压辅助线
+    const bodyNames = geo.segments.flat()
+    const rzAuto = spec.rotateZ === undefined
+      ? autoRotateToAvoidLabels(points, [...segments, ...dashed], [...new Set(bodyNames)])
+      : 0
+    const rz0 = Number(spec.rotateZ) || rzAuto || 0
+    if (rz0) {
+      const a0 = rz0 * Math.PI / 180, c0 = Math.cos(a0), s0 = Math.sin(a0)
+      for (const k of Object.keys(points)) {
+        const [x, y, z] = points[k]
+        points[k] = [x * c0 - y * s0, x * s0 + y * c0, z]
+      }
+    }
+    // 遮挡复算：剪切/旋转后真实遮挡会变，必须重算而不是沿用模板 dashed
+    const all0 = [...segments, ...dashed]
+    const hide0 = occludedEdgeSet(points, all0, FACES.parallelepiped)
+    const solid0 = [], hidden0 = []
+    for (const e of all0) (hide0.has(edgeKey(e[0], e[1])) ? hidden0 : solid0).push(e)
+    // 标签自动摆放（仅补用户没指定的）
+    const autoLabels = spec.autoLabel === false ? {} : autoPlaceLabels(points, all0)
+    const labelPlacement = { ...autoLabels, ...(spec.labelPlacement || {}) }
+    return {
+      ...spec, mode: 'solid', points, segments: solid0, dashed: hidden0,
+      labelPlacement, obliquMeta: geo,
+    }
+  }
+
   // ★ 2026-12-04 B2：折叠梯形（参数化，坐标由题干约束算出）
   //   AD∥BC，AB=BC=s，AD=2s，h=2√3/s；折痕 BE，E 在 AD 上；A→A1。
   if (spec.shape === 'fold-trapezoid') {
@@ -255,6 +489,19 @@ export function applyShapeTemplate(spec) {
     }
     for (const e of (spec.extraSegments || [])) if (points[e[0]] && points[e[1]]) segments.push(e)
     for (const e of (spec.extraDashed || [])) if (points[e[0]] && points[e[1]]) dashed.push(e)
+    // ★ 相机分离：折痕 BE 在斜二测下会被压成近竖直短段（B/E 只差 0.03 宽度），
+    //   导致 A1B 与 A1E 看起来是同一条线、B/E 标签叠字。绕 z 轴找角度让 BE 投影展开。
+    if (spec.rotateZ === undefined) {
+      const names = Object.keys(points)
+      const deg = foldReadableRotation(points, names)
+      if (deg) {
+        const a = (deg * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a)
+        for (const k of Object.keys(points)) {
+          const [x, y, z] = points[k]
+          points[k] = [x * c - y * sn, x * sn + y * c, z]
+        }
+      }
+    }
     // 虚实线：投影 + 射线面求交，绝不用手写 dashed；
     // 例外：折前轮廓 AB / AD(A-E-D) 是原卷印刷图固定画法，永远虚线（不做遮挡重算）。
     const faces = FACES['fold-trapezoid']
@@ -268,7 +515,14 @@ export function applyShapeTemplate(spec) {
       if (ghostKey.has(k) || shouldHide.has(k)) hiddenEdges.push(e)
       else solid.push(e)
     }
-    return { ...spec, mode: 'solid', points, segments: solid, dashed: hiddenEdges, foldMeta: geo }
+    // ★ 2026-12-04 标签避让提前：折痕 BE 附近 B/E 挤在一起，接同一套确定性摆放
+    // 折叠图的字母本来就挤在折痕附近，用比断言更严的半径（0.045 vs 0.028）主动外推
+    const autoLabels = spec.autoLabel === false ? {} : autoPlaceLabels(points, all, { ratio: 0.045 })
+    const labelPlacement = { ...autoLabels, ...(spec.labelPlacement || {}) }
+    return {
+      ...spec, mode: 'solid', points, segments: solid, dashed: hiddenEdges,
+      labelPlacement, foldMeta: geo,
+    }
   }
 
   // ★ 底面参数化（2026-12-03）：标准模板只给了正方形底，但真题里「底面 ABCD 为菱形，
@@ -331,7 +585,9 @@ export function applyShapeTemplate(spec) {
 
   // ★ 顶点位置（2026-12-03）：「PA⊥平面ABCD」的锥，顶点必须落在 A 的正上方，
   //   而不是底面中心上方。apexAt 指定哪个顶点正上方，apexHeight 指定高度。
-  if (spec?.apexAt && tplPoints[spec.apexAt]) {
+  // ★ 2026-12-04：apexAt 只对锥体有意义。三棱柱/四棱柱曾因模型误传 apexAt 被注入一个
+  //   多余的 P 点（6点变7点），QA 判 SPEC_TOPOLOGY_BAD 直接打死（三棱柱实测 60s 全废）。
+  if (spec?.apexAt && (spec.shape === 'pyramid4' || spec.shape === 'pyramid3') && tplPoints[spec.apexAt]) {
     const anchor = tplPoints[spec.apexAt]
     const h = Number(spec.apexHeight) || 2.4
     tplPoints.P = [anchor[0], anchor[1], (anchor[2] || 0) + h]
@@ -380,6 +636,17 @@ export function applyShapeTemplate(spec) {
     for (const k of Object.keys(tplPoints)) {
       const [x, y, z] = tplPoints[k]
       tplPoints[k] = [x * cos - y * sin, x * sin + y * cos, z]
+    }
+  }
+
+  // ★ 斜四棱柱：平行六面体的等价形态（底面矩形/菱形 + 侧棱倾斜）。
+  //   只平移顶面四点，底面与棱的连接关系完全不变。
+  if (spec.shear && (spec.shape === 'prism4' || spec.shape === 'cuboid')) {
+    const [dx0, dy0] = Array.isArray(spec.shear)
+      ? spec.shear.map(Number)
+      : [Number(spec.shear?.dx) || 0, Number(spec.shear?.dy) || 0]
+    for (const k of ['A1', 'B1', 'C1', 'D1']) {
+      if (tplPoints[k]) tplPoints[k] = [tplPoints[k][0] + dx0, tplPoints[k][1] + dy0, tplPoints[k][2]]
     }
   }
 
@@ -465,7 +732,7 @@ export function applyShapeTemplate(spec) {
   //   手写 dashed 在「顶点锚在角上 / 参数化底面」时会与真实遮挡不符（实测曾把 CC1、
   //   AD 等背面棱画成实线）。autoHidden 打开时用射线-面求交重算：
   //   几何上该虚的才虚，该实的才实，不再让视觉模型猜。
-  const autoHidden = spec.autoHidden === true || Boolean(spec.apexAt && spec.autoHidden !== false)
+  const autoHidden = spec.autoHidden === true || Boolean(spec.shear) || Boolean(spec.apexAt && spec.autoHidden !== false)
   const faces = FACES[spec.shape]
   if (autoHidden && faces) {
     const all = [...segments, ...dashed]
@@ -757,6 +1024,12 @@ export async function renderTextbookFigure(rawSpec = {}) {
     }
     // 坐标轴向量不显示标签
     if (axes) { try { api.setLabelVisible('AxX', false) } catch (e) {} try { api.setLabelVisible('AxY', false) } catch (e) {} }
+    // 曲线对象名（c1/l1/fit）是程序标识，不是题目符号，必须隐藏，否则图上会冒出「c1」
+    for (const cv of (spec.curves || [])) {
+      const nm = cv.name || 'c1'
+      if (cv.showLabel === true) continue
+      try { api.setLabelVisible(nm, false) } catch (e) {}
+    }
 
     // 虚线二次加固：只设线型，不再改线宽（避免 setLineThickness 重置 lineStyle）
     for (const nm of dashedSegNames) {
@@ -782,7 +1055,10 @@ export async function renderTextbookFigure(rawSpec = {}) {
       try { api.setVisible(`La${nm}`, false) } catch (e) {}
       try { api.setLabelVisible(`Ta${nm}`, false) } catch (e) {}
       try { api.setColor(`Ta${nm}`, 0, 0, 0) } catch (e) {}
-      try { api.evalCommand(`SetBackgroundColor(Ta${nm},255,255,255)`); } catch (e) {}
+      // 坐标图（稀疏）不需要白底遮罩：白底会把坐标轴切成两段（椭圆 A1/A2 实测）
+      if (spec.labelBg !== false) {
+        try { api.evalCommand(`SetBackgroundColor(Ta${nm},255,255,255)`); } catch (e) {}
+      }
     }
 
     api.setAxesVisible(false, false)
