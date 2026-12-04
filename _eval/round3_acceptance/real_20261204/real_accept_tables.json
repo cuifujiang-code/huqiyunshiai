@@ -1,0 +1,613 @@
+{
+ "A": [
+  {
+   "id": "real01",
+   "src": "2027届三校联考数学（2026.10）",
+   "page": 1,
+   "content": "单选1-8、多选9-11前半",
+   "notes": "红笔批注极多，含分数89",
+   "题号": "1,2,3,4,5,6,7,8,9",
+   "题干完整": "Y",
+   "选项完整": "Y",
+   "小问完整": "Y",
+   "公式缺字": "N",
+   "手写混入": "N",
+   "issues": {
+    "form": [],
+    "opt": [],
+    "sub": [],
+    "hand": []
+   },
+   "figures": [],
+   "stats": {
+    "figureCount": 0,
+    "failedFigures": 0,
+    "tightVisualFigures": 0,
+    "standardRedrawFigures": 0,
+    "commanderRedrawFigures": 0,
+    "unverifiedSchematicFigures": 0,
+    "originalCropFigures": 0
+   }
+  },
+  {
+   "id": "real02",
+   "src": "2027届三校联考数学",
+   "page": 2,
+   "content": "图1/图2散点、10正方体、11函数、填空12-14、15统计",
+   "notes": "含折线图与正方体线稿",
+   "题号": "10,11,12,13,14,15",
+   "题干完整": "Y",
+   "选项完整": "Y",
+   "小问完整": "Y",
+   "公式缺字": "N",
+   "手写混入": "N",
+   "issues": {
+    "form": [],
+    "opt": [],
+    "sub": [],
+    "hand": []
+   },
+   "figures": [
+    {
+     "page": 2,
+     "qno": "10",
+     "type": "cube",
+     "source": "redrawn-commander",
+     "wrong": 0,
+     "unverified": 0,
+     "missing": 0,
+     "hasImg": true,
+     "caption": "标注有顶点A,B,C,D,A₁,B₁,C₁,D₁,E,F,M,N的正方体立体图",
+     "id": "real02"
+    }
+   ],
+   "stats": {
+    "figureCount": 1,
+    "failedFigures": 0,
+    "tightVisualFigures": 0,
+    "standardRedrawFigures": 0,
+    "commanderRedrawFigures": 1,
+    "unverifiedSchematicFigures": 0,
+    "originalCropFigures": 0
+   }
+  },
+  {
+   "id": "real03",
+   "src": "2027届三校联考数学",
+   "page": 3,
+   "content": "16三角形、17数列",
+   "notes": "题干含手写推导",
+   "题号": "16,17",
+   "题干完整": "Y",
+   "选项完整": "Y",
+   "小问完整": "Y",
+   "公式缺字": "N",
+   "手写混入": "N",
+   "issues": {
+    "form": [],
+    "opt": [],
+    "sub": [],
+    "hand": []
+   },
+   "figures": [],
+   "stats": {
+    "figureCount": 0,
+    "failedFigures": 0,
+    "tightVisualFigures": 0,
+    "standardRedrawFigures": 0,
+    "commanderRedrawFigures": 0,
+    "unverifiedSchematicFigures": 0,
+    "originalCropFigures": 0
+   }
+  },
+  {
+   "id": "real04",
+   "src": "2027届三校联考数学",
+   "page": 4,
+   "content": "18圆锥曲线、19函数",
+   "notes": "含手写坐标系草图",
+   "题号": "18,19",
+   "题干完整": "Y",
+   "选项完整": "Y",
+   "小问完整": "Y",
+   "公式缺字": "N",
+   "手写混入": "N",
+   "issues": {
+    "form": [],
+    "opt": [],
+    "sub": [],
+    "hand": []
+   },
+   "figures": [
+    {
+     "page": 4,
+     "qno": "18",
+     "type": "none",
+     "source": "redrawn-commander",
+     "wrong": 0,
+     "unverified": 0,
+     "missing": 0,
+     "hasImg": true,
+     "caption": "平面直角坐标系内绘制的双曲线及相关点、辅助线示意图",
+     "id": "real04"
+    }
+   ],
+   "stats": {
+    "figureCount": 1,
+    "failedFigures": 0,
+    "tightVisualFigures": 0,
+    "standardRedrawFigures": 0,
+    "commanderRedrawFigures": 1,
+    "unverifiedSchematicFigures": 0,
+    "originalCropFigures": 0
+   }
+  },
+  {
+   "id": "real05",
+   "src": "浦江中学高二数学限时练10.29",
+   "page": 1,
+   "content": "单选1-8",
+   "notes": "含第5题直四棱柱小图",
+   "题号": "1,2,3,4,5,6,7,8",
+   "题干完整": "Y",
+   "选项完整": "Y",
+   "小问完整": "Y",
+   "公式缺字": "N",
+   "手写混入": "N",
+   "issues": {
+    "form": [],
+    "opt": [],
+    "sub": [],
+    "hand": []
+   },
+   "figures": [
+    {
+     "page": 1,
+     "qno": "?",
+     "type": "缺失",
+     "source": "figure-missing",
+     "wrong": 0,
+     "unverified": 0,
+     "missing": 1,
+     "hasImg": false,
+     "caption": "直四棱柱$ABCD-A_1B_1C_1D_1$的立体示意图，标注点$M$在棱$B_1C_1$上",
+     "id": "real05"
+    }
+   ],
+   "stats": {
+    "figureCount": 0,
+    "failedFigures": 1,
+    "tightVisualFigures": 0,
+    "standardRedrawFigures": 0,
+    "commanderRedrawFigures": 0,
+    "unverifiedSchematicFigures": 0,
+    "originalCropFigures": 0
+   }
+  },
+  {
+   "id": "real06",
+   "src": "浦江中学高二数学限时练",
+   "page": 2,
+   "content": "9平行六面体、10-11、填空12-14、15",
+   "notes": "含平行六面体线稿",
+   "题号": "9,10,11,12,13,14,15",
+   "题干完整": "Y",
+   "选项完整": "Y",
+   "小问完整": "Y",
+   "公式缺字": "N",
+   "手写混入": "N",
+   "issues": {
+    "form": [],
+    "opt": [],
+    "sub": [],
+    "hand": []
+   },
+   "figures": [
+    {
+     "page": 2,
+     "qno": "?",
+     "type": "缺失",
+     "source": "figure-missing",
+     "wrong": 0,
+     "unverified": 0,
+     "missing": 1,
+     "hasImg": false,
+     "caption": "平行六面体ABCD-A₁B₁C₁D₁，标注所有顶点及体对角线BD₁",
+     "id": "real06"
+    },
+    {
+     "page": 2,
+     "qno": "?",
+     "type": "缺失",
+     "source": "figure-missing",
+     "wrong": 0,
+     "unverified": 0,
+     "missing": 1,
+     "hasImg": false,
+     "caption": "中心在原点的椭圆，焦点F₁、F₂在x轴上，标注顶点A、B及点P",
+     "id": "real06"
+    }
+   ],
+   "stats": {
+    "figureCount": 0,
+    "failedFigures": 2,
+    "tightVisualFigures": 0,
+    "standardRedrawFigures": 0,
+    "commanderRedrawFigures": 0,
+    "unverifiedSchematicFigures": 0,
+    "originalCropFigures": 0
+   }
+  },
+  {
+   "id": "real07",
+   "src": "浦江中学高二数学限时练",
+   "page": 3,
+   "content": "16正方形ADEF与梯形ABCD",
+   "notes": "含空间坐标系图",
+   "题号": "1",
+   "题干完整": "Y",
+   "选项完整": "Y",
+   "小问完整": "Y",
+   "公式缺字": "N",
+   "手写混入": "N",
+   "issues": {
+    "form": [],
+    "opt": [],
+    "sub": [],
+    "hand": []
+   },
+   "figures": [
+    {
+     "page": 3,
+     "qno": "?",
+     "type": "缺失",
+     "source": "figure-missing",
+     "wrong": 0,
+     "unverified": 0,
+     "missing": 1,
+     "hasImg": false,
+     "caption": "由正方形ADEF和梯形ABCD组成的空间立体图形，标注顶点A,B,C,D,E,F",
+     "id": "real07"
+    }
+   ],
+   "stats": {
+    "figureCount": 0,
+    "failedFigures": 1,
+    "tightVisualFigures": 0,
+    "standardRedrawFigures": 0,
+    "commanderRedrawFigures": 0,
+    "unverifiedSchematicFigures": 0,
+    "originalCropFigures": 0
+   }
+  },
+  {
+   "id": "real08",
+   "src": "浦江中学高二数学限时练",
+   "page": 4,
+   "content": "17椭圆",
+   "notes": "含椭圆坐标图",
+   "题号": "17",
+   "题干完整": "Y",
+   "选项完整": "Y",
+   "小问完整": "Y",
+   "公式缺字": "N",
+   "手写混入": "N",
+   "issues": {
+    "form": [],
+    "opt": [],
+    "sub": [],
+    "hand": []
+   },
+   "figures": [
+    {
+     "page": 4,
+     "qno": "17",
+     "type": "none",
+     "source": "redrawn-commander",
+     "wrong": 0,
+     "unverified": 0,
+     "missing": 0,
+     "hasImg": true,
+     "caption": "中心在原点的椭圆，标注上顶点D、左右焦点F₁/F₂、点A/B/M",
+     "id": "real08"
+    }
+   ],
+   "stats": {
+    "figureCount": 1,
+    "failedFigures": 0,
+    "tightVisualFigures": 0,
+    "standardRedrawFigures": 0,
+    "commanderRedrawFigures": 1,
+    "unverifiedSchematicFigures": 0,
+    "originalCropFigures": 0
+   }
+  },
+  {
+   "id": "real09",
+   "src": "浦江中学高二数学周练",
+   "page": 1,
+   "content": "单选1-7",
+   "notes": "含三棱锥P-ABC、双曲线草图",
+   "题号": "1,2,3,4,5,6,7",
+   "题干完整": "Y",
+   "选项完整": "N",
+   "小问完整": "Y",
+   "公式缺字": "Y",
+   "手写混入": "N",
+   "issues": {
+    "form": [
+     "第7题:含截断/缺失标记「无法识别」",
+     "第7题:含截断/缺失标记「被遮挡」"
+    ],
+    "opt": [
+     "第7题:选项不全（ABC）"
+    ],
+    "sub": [],
+    "hand": []
+   },
+   "figures": [
+    {
+     "page": 1,
+     "qno": "5",
+     "type": "pyramid3",
+     "source": "redrawn-commander",
+     "wrong": 0,
+     "unverified": 0,
+     "missing": 0,
+     "hasImg": true,
+     "caption": "三棱锥P-ABC，点D在侧棱PB上，连接AD、CD",
+     "id": "real09"
+    }
+   ],
+   "stats": {
+    "figureCount": 1,
+    "failedFigures": 0,
+    "tightVisualFigures": 0,
+    "standardRedrawFigures": 0,
+    "commanderRedrawFigures": 1,
+    "unverifiedSchematicFigures": 0,
+    "originalCropFigures": 0
+   }
+  },
+  {
+   "id": "real10",
+   "src": "浦江中学高二数学周练",
+   "page": 2,
+   "content": "8等腰直角三角形反射、9-11、填空12-17",
+   "notes": "含光线反射图、抛物线",
+   "题号": "12,13,14,15,16,17",
+   "题干完整": "Y",
+   "选项完整": "Y",
+   "小问完整": "Y",
+   "公式缺字": "N",
+   "手写混入": "N",
+   "issues": {
+    "form": [],
+    "opt": [],
+    "sub": [],
+    "hand": []
+   },
+   "figures": [
+    {
+     "page": 2,
+     "qno": "12",
+     "type": "none",
+     "source": "redrawn-commander",
+     "wrong": 0,
+     "unverified": 0,
+     "missing": 0,
+     "hasImg": true,
+     "caption": "平面直角坐标系中关于原点对称的双纽线，形似数字“8”，中心在原点",
+     "id": "real10"
+    },
+    {
+     "page": 2,
+     "qno": "13",
+     "type": "prism4",
+     "source": "redrawn-commander",
+     "wrong": 0,
+     "unverified": 0,
+     "missing": 0,
+     "hasImg": true,
+     "caption": "直四棱柱$ABCD-A_1B_1C_1D_1$，标注顶点$A,B,C,D,A_1,B_1,C_1,D_1$，点$P$在棱",
+     "id": "real10"
+    }
+   ],
+   "stats": {
+    "figureCount": 2,
+    "failedFigures": 0,
+    "tightVisualFigures": 0,
+    "standardRedrawFigures": 0,
+    "commanderRedrawFigures": 2,
+    "unverifiedSchematicFigures": 0,
+    "originalCropFigures": 0
+   }
+  },
+  {
+   "id": "real11",
+   "src": "浦江中学高二数学周练",
+   "page": 3,
+   "content": "18三棱柱、19椭圆",
+   "notes": "含三棱柱与椭圆坐标图",
+   "题号": "18,19",
+   "题干完整": "Y",
+   "选项完整": "Y",
+   "小问完整": "Y",
+   "公式缺字": "N",
+   "手写混入": "N",
+   "issues": {
+    "form": [],
+    "opt": [],
+    "sub": [],
+    "hand": []
+   },
+   "figures": [
+    {
+     "page": 3,
+     "qno": "18",
+     "type": "prism3",
+     "source": "redrawn-commander",
+     "wrong": 0,
+     "unverified": 0,
+     "missing": 0,
+     "hasImg": true,
+     "caption": "三棱柱$ABC-A_1B_1C_1$，标注各顶点，$O$为$AB$中点",
+     "id": "real11"
+    }
+   ],
+   "stats": {
+    "figureCount": 1,
+    "failedFigures": 0,
+    "tightVisualFigures": 0,
+    "standardRedrawFigures": 0,
+    "commanderRedrawFigures": 1,
+    "unverifiedSchematicFigures": 0,
+    "originalCropFigures": 0
+   }
+  }
+ ],
+ "B": [
+  {
+   "page": 2,
+   "qno": "10",
+   "type": "cube",
+   "source": "redrawn-commander",
+   "wrong": 0,
+   "unverified": 0,
+   "missing": 0,
+   "hasImg": true,
+   "caption": "标注有顶点A,B,C,D,A₁,B₁,C₁,D₁,E,F,M,N的正方体立体图",
+   "id": "real02"
+  },
+  {
+   "page": 4,
+   "qno": "18",
+   "type": "none",
+   "source": "redrawn-commander",
+   "wrong": 0,
+   "unverified": 0,
+   "missing": 0,
+   "hasImg": true,
+   "caption": "平面直角坐标系内绘制的双曲线及相关点、辅助线示意图",
+   "id": "real04"
+  },
+  {
+   "page": 1,
+   "qno": "?",
+   "type": "缺失",
+   "source": "figure-missing",
+   "wrong": 0,
+   "unverified": 0,
+   "missing": 1,
+   "hasImg": false,
+   "caption": "直四棱柱$ABCD-A_1B_1C_1D_1$的立体示意图，标注点$M$在棱$B_1C_1$上",
+   "id": "real05"
+  },
+  {
+   "page": 2,
+   "qno": "?",
+   "type": "缺失",
+   "source": "figure-missing",
+   "wrong": 0,
+   "unverified": 0,
+   "missing": 1,
+   "hasImg": false,
+   "caption": "平行六面体ABCD-A₁B₁C₁D₁，标注所有顶点及体对角线BD₁",
+   "id": "real06"
+  },
+  {
+   "page": 2,
+   "qno": "?",
+   "type": "缺失",
+   "source": "figure-missing",
+   "wrong": 0,
+   "unverified": 0,
+   "missing": 1,
+   "hasImg": false,
+   "caption": "中心在原点的椭圆，焦点F₁、F₂在x轴上，标注顶点A、B及点P",
+   "id": "real06"
+  },
+  {
+   "page": 3,
+   "qno": "?",
+   "type": "缺失",
+   "source": "figure-missing",
+   "wrong": 0,
+   "unverified": 0,
+   "missing": 1,
+   "hasImg": false,
+   "caption": "由正方形ADEF和梯形ABCD组成的空间立体图形，标注顶点A,B,C,D,E,F",
+   "id": "real07"
+  },
+  {
+   "page": 4,
+   "qno": "17",
+   "type": "none",
+   "source": "redrawn-commander",
+   "wrong": 0,
+   "unverified": 0,
+   "missing": 0,
+   "hasImg": true,
+   "caption": "中心在原点的椭圆，标注上顶点D、左右焦点F₁/F₂、点A/B/M",
+   "id": "real08"
+  },
+  {
+   "page": 1,
+   "qno": "5",
+   "type": "pyramid3",
+   "source": "redrawn-commander",
+   "wrong": 0,
+   "unverified": 0,
+   "missing": 0,
+   "hasImg": true,
+   "caption": "三棱锥P-ABC，点D在侧棱PB上，连接AD、CD",
+   "id": "real09"
+  },
+  {
+   "page": 2,
+   "qno": "12",
+   "type": "none",
+   "source": "redrawn-commander",
+   "wrong": 0,
+   "unverified": 0,
+   "missing": 0,
+   "hasImg": true,
+   "caption": "平面直角坐标系中关于原点对称的双纽线，形似数字“8”，中心在原点",
+   "id": "real10"
+  },
+  {
+   "page": 2,
+   "qno": "13",
+   "type": "prism4",
+   "source": "redrawn-commander",
+   "wrong": 0,
+   "unverified": 0,
+   "missing": 0,
+   "hasImg": true,
+   "caption": "直四棱柱$ABCD-A_1B_1C_1D_1$，标注顶点$A,B,C,D,A_1,B_1,C_1,D_1$，点$P$在棱",
+   "id": "real10"
+  },
+  {
+   "page": 3,
+   "qno": "18",
+   "type": "prism3",
+   "source": "redrawn-commander",
+   "wrong": 0,
+   "unverified": 0,
+   "missing": 0,
+   "hasImg": true,
+   "caption": "三棱柱$ABC-A_1B_1C_1$，标注各顶点，$O$为$AB$中点",
+   "id": "real11"
+  }
+ ],
+ "C": {
+  "content_ok": 10,
+  "total": 11,
+  "hand_bad": 0,
+  "wrong": 0,
+  "missing": 4,
+  "unverified": 0,
+  "delivered": 7,
+  "expected": 11
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "parseHttp": 200,
+ "success": true,
+ "title": "数学立体几何专项练习题",
+ "markdown": "# 数学立体几何专项练习题\n\n## 一、解答题（本题共1小题，共40分）\n\n1. 如图，正方形 $ADEF$ 与梯形 $ABCD$ 所在平面互相垂直，已知 $AB \\parallel CD$，$AD \\perp CD$，$AB = AD = \\frac{1}{2}CD$。\n> （图形 p1_f1 提取失败，已留白，请核对原图）\n(1) 求证：$CD \\perp ED$；\n(2) 求平面 $BDF$ 与平面 $CDE$ 夹角的余弦值；\n(3) 线段 $EC$ 上是否存在点 $M$，使平面 $MDF \\perp$ 平面 $BDF$？若存在，求出 $\\frac{EM}{EC}$ 的值；若不存在，请说明理由。\n",
+ "stats": {
+  "mathCount": 13,
+  "questionCount": 1,
+  "duplicatesRemoved": 0,
+  "duplicatesMerged": 0,
+  "figureCount": 0,
+  "failedFigures": 1,
+  "skippedFigures": 0,
+  "originalCropFigures": 0,
+  "commanderRedrawFigures": 0,
+  "tightVisualFigures": 0,
+  "standardRedrawFigures": 0,
+  "unverifiedSchematicFigures": 0,
+  "dirtyForcedRedraw": 0,
+  "redrawnFigures": 0,
+  "expertRedrawFigures": 0,
+  "redrawFallbacks": 1
+ },
+ "warnings": [
+  "第 1 页图形「p1_f1」检测到手写/噪点（裁切混入题干文字 1 行（7 笔画），裁切框需收紧），已强制矢量重绘，不使用原卷裁切。",
+  "第 1 页图形「p1_f1」1:1 紧复刻未过原图比对（F1 0.5722 / SSIM 0.6887 / chamfer 2.487px / recall 0.4478；judge：复刻图顶点连线、虚实线与原卷不一致，缺失D-C实线等），已转下一级引擎。",
+  "第 1 页图形「p1_f1」脏图重绘全部失败，已留白（拒绝未验证示意图）。",
+  "第 1 页图形「p1_f1」未能精确裁切，原位置已留白，请核对原图。"
+ ],
+ "figures": [
+  {
+   "id": "p1_f1",
+   "source": "figure-missing",
+   "hasImg": false,
+   "note": "",
+   "redraw": null,
+   "caption": "由正方形ADEF和梯形ABCD组成的空间立体图形，标注顶点A,B,C,D,E,F",
+   "srcW": 457,
+   "srcH": 267
+  }
+ ],
+ "parseMs": 74775,
+ "pdfHttp": 200,
+ "pdfBytes": 237361,
+ "batch": {
+  "id": "real07",
+  "file": "real07.jpg",
+  "source": "浦江中学高二数学限时练",
+  "page": 3,
+  "content": "16正方形ADEF与梯形ABCD",
+  "notes": "含空间坐标系图",
+  "elapsedMs": 77885
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "parseHttp": 200,
+ "success": true,
+ "title": "数学试题",
+ "markdown": "# 数学试题\n\n## 一、选择题（本题共 4 小题，每小题 5 分）\n\n12. 如图，图中外形轮廓像阿拉伯数字“8”的曲线叫双纽线，它不仅在数学曲线领域占有至关重要的地位，同时也具有艺术美，是形成其他一些常见的漂亮图案的基石。图中双纽线 $C$ 的方程：$(x^2+y^2)^2=9(x^2-y^2)$，对于此曲线，下列结论正确的是\n\n[[FIG:p1_f1]]\n\nA. 曲线 $C$ 关于原点对称\n\nB. 曲线 $C$ 经过 5 个整点（横、纵坐标均为整数的点）\n\nC. 曲线 $C$ 上任意一点到坐标原点 $O$ 的距离都不超过 3\n\nD. 若直线 $y=kx$ 与曲线 $C$ 只有一个交点，则实数 $k$ 的取值范围为 $(-\\infty,1]\\cup[1,+\\infty)$\n\n13. 在直四棱柱 $ABCD-A_1B_1C_1D_1$ 中，$\\angle BAD=60^\\circ$，$AB=AD=AA_1=2$，$P$ 为 $CC_1$ 中点，点 $Q$ 满足 $\\overrightarrow{DQ}=\\lambda\\overrightarrow{DC}+\\mu\\overrightarrow{DD_1}$，（$\\lambda\\in[0,1]$，$\\mu\\in[0,1]$）。下列结论正确的是\n\n[[FIG:p1_f2]]\n\nA. 若 $\\lambda+\\mu=1$，则四面体 $A_1BPQ$ 的体积为定值\n\nB. 若 $AQ\\parallel$ 平面 $A_1BP$，则 $AQ$ 的最小值为 $\\sqrt{5}$\n\nC. 若 $\\triangle A_1BQ$ 的外心为 $M$，则 $\\overrightarrow{A_1B}\\cdot\\overrightarrow{A_1M}$ 为定值 2\n\nD. 若 $AQ=\\sqrt{7}$，则点 $Q$ 的轨迹长度为 $\\frac{2\\pi}{3}$\n\n## 二、填空题\n\n14. 已知函数 $f(x)=\\ln\\left|\\frac{1}{x}-\\frac{1}{4}\\right|$，则函数 $f(x)$ 的对称中心为______\n\n15. 已知椭圆 $C$：$\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1(a>b>0)$ 的右焦点为 $F(c,0)$，左、右顶点分别为 $A$，$B$，点 $M$ 是 $C$ 上第一象限内的一点，$|MF|$ 与 $M$ 到直线 $x=\\frac{a^2}{c}$ 的距离比是 $\\frac{\\sqrt{3}}{2}$，且 $\\angle MBA=2\\angle MAB$，则 $\\frac{|MA|}{|MB|}=$______\n\n16. 已知四个平面向量 $\\vec{a}$、$\\vec{b}$、$\\vec{e_1}$、$\\vec{e_2}$，$\\vec{e_1}$ 和 $\\vec{e_2}$ 是两个互相垂直的单位向量，若 $|\\vec{a}-4\\vec{e_1}|=2\\sqrt{2}$，$|\\vec{b}-\\vec{e_2}|+|\\vec{b}+\\vec{e_2}|=2\\sqrt{2}$，则 $\\vec{b}$ 在 $\\vec{a}$ 方向上的数量投影的最大值为______\n\n17. 已知 $F_1,F_2$ 是双曲线 $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1(a>0,b>0)$ 的左、右焦点，以 $F_1F_2$ 为直径的圆与双曲线在第一象限交于点 $Q$、在第三象限交于点 $P$，若 $|F_1Q|\\ge3|PF_1|$，则该双曲线的离心率的取值范围是______\n",
+ "stats": {
+  "mathCount": 62,
+  "questionCount": 6,
+  "duplicatesRemoved": 0,
+  "duplicatesMerged": 0,
+  "figureCount": 2,
+  "failedFigures": 0,
+  "skippedFigures": 0,
+  "originalCropFigures": 0,
+  "commanderRedrawFigures": 2,
+  "tightVisualFigures": 0,
+  "standardRedrawFigures": 0,
+  "unverifiedSchematicFigures": 0,
+  "dirtyForcedRedraw": 2,
+  "redrawnFigures": 0,
+  "expertRedrawFigures": 0,
+  "redrawFallbacks": 0
+ },
+ "warnings": [
+  "第 1 页图形「p1_f1」检测到手写/噪点（残留彩色笔迹 4.90%），已强制矢量重绘，不使用原卷裁切。",
+  "第 1 页图形「p1_f2」检测到手写/噪点（残留彩色笔迹 3.66%），已强制矢量重绘，不使用原卷裁切。"
+ ],
+ "figures": [
+  {
+   "id": "p1_f1",
+   "source": "redrawn-commander",
+   "hasImg": true,
+   "note": "主控自愈重绘（QA 认证，印刷级矢量图）",
+   "redraw": {
+    "engine": "master-commander",
+    "taskId": "cmd_mx8nqd7j_c162d220",
+    "shape": "none",
+    "qa": "PASS",
+    "attempt": "首版通过"
+   },
+   "caption": "平面直角坐标系中关于原点对称的双纽线，形似数字“8”，中心在原点",
+   "srcW": 342,
+   "srcH": 182
+  },
+  {
+   "id": "p1_f2",
+   "source": "redrawn-commander",
+   "hasImg": true,
+   "note": "主控自愈重绘（QA 认证，印刷级矢量图）",
+   "redraw": {
+    "engine": "master-commander",
+    "taskId": "cmd_mx8nqy36_0a7943e4",
+    "shape": "prism4",
+    "qa": "PASS",
+    "attempt": "重试后通过"
+   },
+   "caption": "直四棱柱$ABCD-A_1B_1C_1D_1$，标注顶点$A,B,C,D,A_1,B_1,C_1,D_1$，点$P$在棱",
+   "srcW": 342,
+   "srcH": 250
+  }
+ ],
+ "parseMs": 74340,
+ "pdfHttp": 200,
+ "pdfBytes": 421446,
+ "batch": {
+  "id": "real10",
+  "file": "real10.jpg",
+  "source": "浦江中学高二数学周练",
+  "page": 2,
+  "content": "8等腰直角三角形反射、9-11、填空12-17",
+  "notes": "含光线反射图、抛物线",
+  "elapsedMs": 77719
+ }
+}

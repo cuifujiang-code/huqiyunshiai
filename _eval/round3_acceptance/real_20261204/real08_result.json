@@ -1,0 +1,58 @@
+{
+ "parseHttp": 200,
+ "success": true,
+ "title": "数学解答题训练",
+ "markdown": "# 数学解答题训练\n\n## 17. 解答题\n已知椭圆 $C$：$\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1\\ (a>b>0)$ 的离心率为 $\\dfrac{\\sqrt{3}}{2}$，上顶点为 $D(0,1)$。\n(1) 求椭圆 $C$ 的标准方程；\n(2) 直线 $l$ 过点 $P(2,1)$ 且与椭圆 $C$ 交于 $A$，$B$ 两点，直线 $AD$，$BD$ 与 $x$ 轴交于点 $M$，$N$。\n（i）若直线 $l$ 过点 $(-1,0)$，求 $\\triangle DAB$ 的面积；\n（ii）求证：$M$，$N$ 两点横坐标之和为定值。\n\n[[FIG:p1_f1]]\n",
+ "stats": {
+  "mathCount": 20,
+  "questionCount": 0,
+  "duplicatesRemoved": 0,
+  "duplicatesMerged": 0,
+  "figureCount": 1,
+  "failedFigures": 0,
+  "skippedFigures": 0,
+  "originalCropFigures": 0,
+  "commanderRedrawFigures": 1,
+  "tightVisualFigures": 0,
+  "standardRedrawFigures": 0,
+  "unverifiedSchematicFigures": 0,
+  "dirtyForcedRedraw": 1,
+  "redrawnFigures": 0,
+  "expertRedrawFigures": 0,
+  "redrawFallbacks": 0
+ },
+ "warnings": [
+  "第 1 页图形「p1_f1」检测到手写/噪点（墨迹密度 18.1%（疑似涂鸦/阴影）），已强制矢量重绘，不使用原卷裁切。",
+  "未识别到标准题号，请检查上传图片是否为试卷正文。"
+ ],
+ "figures": [
+  {
+   "id": "p1_f1",
+   "source": "redrawn-commander",
+   "hasImg": true,
+   "note": "主控自愈重绘（QA 认证，印刷级矢量图）",
+   "redraw": {
+    "engine": "master-commander",
+    "taskId": "cmd_mx8noc87_e1c07a79",
+    "shape": "none",
+    "qa": "PASS",
+    "attempt": "首版通过"
+   },
+   "caption": "中心在原点的椭圆，标注上顶点D、左右焦点F₁/F₂、点A/B/M",
+   "srcW": 329,
+   "srcH": 182
+  }
+ ],
+ "parseMs": 30521,
+ "pdfHttp": 200,
+ "pdfBytes": 188003,
+ "batch": {
+  "id": "real08",
+  "file": "real08.jpg",
+  "source": "浦江中学高二数学限时练",
+  "page": 4,
+  "content": "17椭圆",
+  "notes": "含椭圆坐标图",
+  "elapsedMs": 33729
+ }
+}
