@@ -7,10 +7,10 @@
  * 定稿原则（本轮重构）：
  *   · AI 只认字母位置与少量辅助连线；**拓扑最终由 CV 墨迹采样裁决**——
  *     顶点对之间的 inkRatio / 断口数决定「实线 / 虚线 / 没有这条线」，AI 幻觉直接被物证否掉；
- *   · 渲染后做**两次裁判**：
- *       A. 确定性比对：无标签渲染 vs 原图几何区域 → F1 / SSIM / 宽高比；
- *       B. 多模态终审：带标签渲染 vs 原卷裁切图；
- *     两关都过才 PASS，任何一关不过 → REJECT（调用方留白，绝不放行）。
+ *   · 渲染后做**两次校准**（D-002）：
+ *       A. 确定性比对：无标签渲染 vs 原图几何区域 → F1 / SSIM / 宽高比 / 顶点级偏差；
+ *       B. 多模态终审：带标签渲染 vs 原卷裁切图，**只记录进 quality，不参与放行**；
+ *     放行只认 A（确定性比对唯一放行）；不通过 → REJECT（调用方留白，绝不放行）。
  *
  * 入口：export async function tightVisualRedraw({ stem, caption, imageBase64, mimeType, signal })
  */
@@ -31,10 +31,10 @@ const SOLID_INK_MIN = 0.78
 const SOLID_GAPS_MAX = 1
 const DASHED_INK_MIN = 0.08
 const DASHED_GAPS_MIN = 3
-// 最终裁判门槛（1:1）
+// 最终裁判门槛（1:1 · A1 收紧：SSIM 0.80→0.85、chamfer 2.5→2.0）
 const SCORE_F1_MIN = 0.75
-const SCORE_SSIM_MIN = 0.80
-const SCORE_CHAMFER_MAX = 2.5
+const SCORE_SSIM_MIN = 0.85
+const SCORE_CHAMFER_MAX = 2.0
 const SCORE_ASPECT_MAX = 0.06
 const THICKNESS = Number(process.env.TIGHT_VISUAL_THICKNESS) || 4
 

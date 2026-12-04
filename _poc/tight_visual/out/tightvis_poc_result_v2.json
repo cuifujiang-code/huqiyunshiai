@@ -1,0 +1,219 @@
+{
+ "name": "poc",
+ "verdict": "PASS",
+ "accepted": true,
+ "metrics": {
+  "f1": 0.8609,
+  "ssim": 0.8613,
+  "precision": 0.9246,
+  "recall": 0.8055,
+  "chamferPx": 0.805,
+  "aspectDelta": 0.0001
+ },
+ "judge": {
+  "verdict": "REJECT",
+  "reason": "复刻图漏画EF虚线，多画A₁C虚线，连线与原图不符",
+  "score": 60
+ },
+ "spec": {
+  "source": "tight-visual",
+  "labels": {
+   "A1": {
+    "x": 262.15,
+    "y": 82.16,
+    "snapped": "vertex"
+   },
+   "C1": {
+    "x": 852.23,
+    "y": 82.47,
+    "snapped": "vertex"
+   },
+   "B1": {
+    "x": 670.18,
+    "y": 223.68,
+    "snapped": "vertex"
+   },
+   "A": {
+    "x": 83.06,
+    "y": 713.35,
+    "snapped": "vertex"
+   },
+   "C": {
+    "x": 666.97,
+    "y": 712.77,
+    "snapped": "vertex"
+   },
+   "B": {
+    "x": 496.1,
+    "y": 856.36,
+    "snapped": "vertex"
+   },
+   "F": {
+    "x": 489.07,
+    "y": 160.86,
+    "snapped": "line"
+   },
+   "E": {
+    "x": 339.62,
+    "y": 713.1,
+    "snapped": "line"
+   }
+  },
+  "solid": [
+   [
+    "A1",
+    "C1"
+   ],
+   [
+    "A1",
+    "B1"
+   ],
+   [
+    "A",
+    "A1"
+   ],
+   [
+    "A1",
+    "B"
+   ],
+   [
+    "B1",
+    "C1"
+   ],
+   [
+    "C",
+    "C1"
+   ],
+   [
+    "B",
+    "B1"
+   ],
+   [
+    "A",
+    "B"
+   ],
+   [
+    "B",
+    "C"
+   ]
+  ],
+  "dashed": [
+   [
+    "A1",
+    "C"
+   ],
+   [
+    "A",
+    "C"
+   ]
+  ],
+  "evidence": {
+   "A1|C1": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "A1|B1": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "A|A1": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "A1|C": {
+    "ink": 0.11,
+    "gaps": 3,
+    "runRatio": 0.03
+   },
+   "A1|B": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "B1|C1": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "A|C1": {
+    "ink": 0.27,
+    "gaps": 2,
+    "runRatio": 0.22
+   },
+   "C|C1": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "B|C1": {
+    "ink": 0.08,
+    "gaps": 1,
+    "runRatio": 0.04
+   },
+   "A|B1": {
+    "ink": 0.04,
+    "gaps": 2,
+    "runRatio": 0.02
+   },
+   "B1|C": {
+    "ink": 0.07,
+    "gaps": 1,
+    "runRatio": 0.05
+   },
+   "B|B1": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "A|C": {
+    "ink": 0.18,
+    "gaps": 4,
+    "runRatio": 0.05
+   },
+   "A|B": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "B|C": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "E|F": {
+    "ink": 0.07,
+    "gaps": 5,
+    "runRatio": 0.03
+   }
+  },
+  "imageSize": [
+   918,
+   885
+  ],
+  "bindNote": "斜三棱柱ABC-A1B1C1，E在AC上，F在A1B1上，EF为虚线辅助线",
+  "dropped": [
+   {
+    "edge": [
+     "C1",
+     "A"
+    ],
+    "ink": 0.268,
+    "gaps": 2
+   }
+  ]
+ },
+ "warnings": [
+  "1 条疑似连线未过墨迹裁决，已剔除",
+  "画布 482×818，已按实际比例校正视口以防图形拉伸",
+  "已裁白边：691×691（原画布 ）"
+ ],
+ "thresholds": {
+  "f1": 0.75,
+  "ssim": 0.85,
+  "chamfer": 2,
+  "aspect": 0.06
+ }
+}
