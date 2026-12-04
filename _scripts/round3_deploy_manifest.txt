@@ -4,3 +4,7 @@ teacher-api/server/paperTools/structuredPaper.js
 teacher-api/server/paperTools/figureNoiseGate.js
 teacher-api/server/paperTools/standardRedraw.js
 teacher-api/server/paperTools/examLayoutEngine.js
+teacher-api/server/paperTools/figureGeometryAssert.js
+teacher-api/server/paperTools/figureSpecRedraw.js
+teacher-api/server/paperTools/geometryOcclusion.js
+teacher-api/server/paperTools/ggbTextbookFigure.js

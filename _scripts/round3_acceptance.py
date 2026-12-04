@@ -52,6 +52,10 @@ EXPECT = {
         "desc": "高清脏图样张：必须触发主控重绘（commanderRedrawFigures>=1），且不得有未验证示意图",
         "checks": [("commanderRedrawFigures", ">=", 1), ("unverifiedSchematicFigures", "==", 0)],
     },
+    "18_real": {
+        "desc": "真题实拍样张（894x284，低清）：必须出图（标准重绘/1:1 均可），不得有未验证示意图",
+        "checks": [("figureCount", ">=", 1), ("unverifiedSchematicFigures", "==", 0)],
+    },
     "low_res": {
         "desc": "低清样张：必须走标准重绘（standardRedrawFigures>=1）并带『标准重绘』提示；不得有未验证示意图",
         "checks": [("standardRedrawFigures", ">=", 1), ("unverifiedSchematicFigures", "==", 0),
