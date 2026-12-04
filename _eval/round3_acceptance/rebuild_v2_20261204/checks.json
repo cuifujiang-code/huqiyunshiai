@@ -1,0 +1,33 @@
+{
+ "checks": {
+  "pages_4": true,
+  "numbers_1_19": true,
+  "header_school_subject_学号": true,
+  "title": true,
+  "figure_2": true,
+  "has_missing_figure_note": true
+ },
+ "numbers": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  49
+ ],
+ "pages": 4
+}
