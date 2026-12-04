@@ -58,10 +58,31 @@ if i >= 0:
     j = pages[0].find("\n\nA.", i)
     if j > 0:
         pages[0] = pages[0][:j] + "\n\n[[FIG:q9_fig]]" + pages[0][j:]
-# Q15：在“(1) 将表 1 补充完整”前插入表图占位
+# Q15：两张表结构化重建（表1 由裁表检测+VLM+行列合计补齐；表2 一次 OCR 已有 markdown 表）
+TABLE1_MD = ("**表1（列联表）**\n\n"
+             "| 性别 | 喜欢盲拧 | 不喜欢盲拧 | 合计 |\n"
+             "|---|---|---|---|\n"
+             "| 男 | 22 | 8 | 30 |\n"
+             "| 女 | 8 | 12 | 20 |\n"
+             "| 合计 | 30 | 20 | 50 |\n\n")
+# 去掉一次 OCR 里不完整的表1占位（行/列有空格），保留完整表2/附表
+def _remove_table_block(text, marker):
+    lines = text.split("\n")
+    out, i = [], 0
+    while i < len(lines):
+        if lines[i].strip().startswith(marker):
+            i += 1
+            while i < len(lines) and (lines[i].strip().startswith("|") or lines[i].strip() == ""):
+                i += 1
+            continue
+        out.append(lines[i])
+        i += 1
+    return "\n".join(out)
+
+pages[1] = _remove_table_block(pages[1], "| 性别 | 拧魔方习惯")
 k = pages[1].find("(1) 将表 1 补充完整")
 if k >= 0:
-    pages[1] = pages[1][:k] + "[[FIG:q15_tbl]]\n\n" + pages[1][k:]
+    pages[1] = pages[1][:k] + TABLE1_MD + pages[1][k:]
 
 
 def load_fig(path, fid, caption, note):
@@ -74,7 +95,7 @@ def load_fig(path, fid, caption, note):
 fig_q9 = load_fig(os.path.join(OUT, "q9_fig_clean.png"), "q9_fig", "第9题图", "已过脏图门禁；印刷散点图（OCR 未标图），人工按原照片裁切")
 fig_q10 = load_fig(os.path.join(OUT, "q10_fig_clean.png"), "q10_fig", "第10题图", "已过脏图门禁；OCR bbox 裁切 + figure_clean 清洗")
 fig_q15 = load_fig(os.path.join(OUT, "q15_table_clean.png"), "q15_tbl", "表1 列联表（原照片裁表）", "已过脏图门禁；原照片裁表（含少量手写覆盖，需校对）")
-FIGURES = {f["id"]: f for f in (fig_q9, fig_q10, fig_q15) if f}
+FIGURES = {f["id"]: f for f in (fig_q9, fig_q10) if f}  # Q15 改为结构化表（图片仅作核对证据）
 
 
 def dedupe_heads(bodies):
@@ -157,7 +178,7 @@ MARKERS = {9: "Q9 图 OCR 未标注/统计数值风险", 15: "Q15 表1 OCR 未�
 NUMBER_RE = re.compile(r'^\s*(\d{1,2})\s*[.．、]')
 
 
-def add_rich(par, text, size=10.5):
+def add_rich(par, text, size=10.0):
     pos = 0
     for m in MATH_RE.finditer(text or ""):
         if m.start() > pos:
@@ -186,9 +207,29 @@ def build_docx(path, hardbreak=False, clear_marks=False):
     marks = []
     source_bodies = bodies if hardbreak else ["\n\n".join(bodies)]
     for bi, body in enumerate(source_bodies):
-        for ln in body.split("\n"):
-            t = ln.strip()
+        lines = body.split("\n")
+        li = 0
+        while li < len(lines):
+            t = lines[li].strip()
             if not t:
+                li += 1
+                continue
+            # markdown 表格块 → docx 真表格（Q15 表1/表2/附表结构化）
+            if t.startswith("|"):
+                block = []
+                while li < len(lines) and lines[li].strip().startswith("|"):
+                    block.append(lines[li].strip())
+                    li += 1
+                rows = [[c.strip() for c in r.strip("|").split("|")] for r in block
+                        if not re.match(r'^\|[\s:|-]+\|$', r)]
+                if rows:
+                    table = doc.add_table(rows=len(rows), cols=max(len(r) for r in rows))
+                    table.style = "Table Grid"
+                    for ri, row in enumerate(rows):
+                        for ci, val in enumerate(row):
+                            cell = table.cell(ri, ci)
+                            cell.text = ""
+                            add_rich(cell.paragraphs[0], val, size=8.5)
                 continue
             fm = re.search(r'\[\[FIG:([\w-]+)\]\]', t)
             if fm:
@@ -203,18 +244,28 @@ def build_docx(path, hardbreak=False, clear_marks=False):
                         pp.add_run(f'【图插入失败：{fm.group(1)}】')
                 else:
                     pp.add_run("【图缺失占位】")
+                li += 1
                 continue
             p = doc.add_paragraph()
-            p.paragraph_format.line_spacing = 1.5 if False else 1.2
+            p.paragraph_format.line_spacing = 1.0
             if t.startswith("## "):
                 r = p.add_run(t[3:]); r.font.bold = True; r.font.size = Pt(10.5)
+            elif t.startswith("**") and t.endswith("**"):
+                r = p.add_run(t.strip("*")); r.font.bold = True; r.font.size = Pt(10)
             else:
-                add_rich(p, t)
-            m = NUMBER_RE.match(t)
-            if m and int(m.group(1)) in MARKERS and not clear_marks:
-                run = p.add_run("【待校对】")
-                run.font.size = Pt(10.5); run.font.color.rgb = RGBColor(0xC0, 0x39, 0x2B)
-                marks.append({"no": int(m.group(1)), "paragraph": len(doc.paragraphs) - 1, "reason": MARKERS[int(m.group(1))]})
+                m = NUMBER_RE.match(t)
+                if m and int(m.group(1)) in MARKERS and not clear_marks:
+                    # 【待校对】紧跟题号，而不是段尾
+                    prefix = t[:m.end()]
+                    rest = t[m.end():]
+                    add_rich(p, prefix)
+                    run = p.add_run("【待校对】")
+                    run.font.size = Pt(10.0); run.font.color.rgb = RGBColor(0xC0, 0x39, 0x2B)
+                    add_rich(p, rest)
+                    marks.append({"no": int(m.group(1)), "paragraph": len(doc.paragraphs) - 1, "reason": MARKERS[int(m.group(1))]})
+                else:
+                    add_rich(p, t)
+            li += 1
         if hardbreak and bi < len(source_bodies) - 1:
             doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
     doc.save(path)
@@ -224,6 +275,20 @@ marks = build_docx(os.path.join(OUT, "rebuild_v3.docx"), hardbreak=False)
 json.dump({"marks": marks, "note": "【待校对】标记可用 --clear-marks 一键清除"},
           open(os.path.join(OUT, "PROOF_MARKS.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 marks_hb = build_docx(os.path.join(OUT, "rebuild_v3_hardbreak.docx"), hardbreak=True)
+
+# PDF = docx 转制（同源；表格为真表格、公式为 OMML）
+SOFFICE = r"C:\Program Files\LibreOffice\program\soffice.exe"
+if os.path.isfile(SOFFICE):
+    for docx_name, pdf_name in (("rebuild_v3.docx", "rebuild_v3.pdf"),
+                                ("rebuild_v3_hardbreak.docx", "rebuild_v3_hardbreak.pdf")):
+        r = subprocess.run([SOFFICE, "--headless", "--convert-to", "pdf", "--outdir", OUT,
+                            os.path.join(OUT, docx_name)], capture_output=True, text=True, timeout=300)
+        produced = os.path.join(OUT, docx_name.replace(".docx", ".pdf"))
+        if os.path.isfile(produced):
+            os.replace(produced, os.path.join(OUT, pdf_name))
+            print("[pdf-from-docx]", pdf_name)
+        else:
+            print("[warn] soffice convert failed", docx_name, r.stderr[-200:])
 
 # ---------- 4) 图核对：原图裁切 vs 重建内嵌 ----------
 def extract_pdf_images(pdf_path, out_dir, prefix):
@@ -250,7 +315,8 @@ def compose_verify(key, raw_path, clean_path, embedded_path, title, residue, out
     def fit(im):
         s = H / im.height
         return im.resize((max(1, int(im.width * s)), H), Image.LANCZOS)
-    panels = [("原图裁切", raw_path), ("清洗后", clean_path), ("重建卷内嵌", embedded_path)]
+    panels = ([("原图裁切", raw_path), ("清洗后", clean_path)] if key == "q15"
+              else [("原图裁切", raw_path), ("清洗后", clean_path), ("重建卷内嵌", embedded_path)])
     imgs = []
     for label, path in panels:
         try:
@@ -285,7 +351,7 @@ print("[verify] embedded images in PDF:", embedded_all)
 fig_specs = [
     ("q9", os.path.join(OUT, "q9_fig_raw.png"), os.path.join(OUT, "q9_fig_clean.png"), "第9题图", "印刷散点图；OCR 未标图，人工按原照片裁切；清洗后无明显手写残留（需校对）"),
     ("q10", os.path.join(OUT, "q10_fig_raw.png"), os.path.join(OUT, "q10_fig_clean.png"), "第10题图", "OCR bbox 裁切+figure_clean；边缘可能有少量笔迹/阴影残留，需校对"),
-    ("q15", os.path.join(OUT, "q15_table_raw.png"), os.path.join(OUT, "q15_table_clean.png"), "Q15 表1（列联表）", "原照片裁表；表格结构完整，单元格内 8/20/30 等有手写覆盖残留，需校对"),
+    ("q15", os.path.join(OUT, "q15_table_raw.png"), os.path.join(OUT, "q15_table_clean.png"), "Q15 表1（列联表）", "已结构化重建为 markdown 表嵌入（表1 含补齐值，经行列合计校验）；裁剪原图仅作证据，单元格 8/20/30 有手写覆盖，需校对"),
 ]
 # 从 PDF 提取的内嵌图顺序与插入顺序一致
 for idx, (key, raw_path, clean_path, title, residue) in enumerate(fig_specs):
