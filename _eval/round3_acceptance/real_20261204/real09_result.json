@@ -40,7 +40,7 @@
    "srcH": 306
   }
  ],
- "parseMs": 62662,
+ "parseMs": 61583,
  "pdfHttp": 200,
  "pdfBytes": 321723,
  "batch": {
@@ -50,6 +50,6 @@
   "page": 1,
   "content": "单选1-7",
   "notes": "含三棱锥P-ABC、双曲线草图",
-  "elapsedMs": 65855
+  "elapsedMs": 64849
  }
 }
