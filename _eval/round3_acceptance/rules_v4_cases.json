@@ -1,0 +1,56 @@
+[
+ {
+  "id": "R1_no_final_answer",
+  "rule": "无最终答案→undetermined",
+  "stem": "已知等差数列 $\\{a_n\\}$ 中 $a_1=2$，公差 $d=3$，求 $a_5$。",
+  "standardAnswer": "$a_5=a_1+4d=2+12=14$。",
+  "studentProcess": "由等差数列通项公式 $a_n=a_1+(n-1)d$，所以 $a_5=a_1+4d=2+4\\times3$。",
+  "expect": "undetermined",
+  "fullScore": 5
+ },
+ {
+  "id": "R3_A1_omission",
+  "rule": "移项/化简遗漏项→A1",
+  "stem": "解方程 $2x+3=7$。",
+  "standardAnswer": "$x=2$。",
+  "studentProcess": "$2x=7+3=10$，所以 $x=5$。",
+  "expect": "mainCause A1",
+  "fullScore": 5
+ },
+ {
+  "id": "R4a_K1_definition",
+  "rule": "定义理解错→K1",
+  "stem": "求函数 $f(x)=\\frac1x$ 的定义域。",
+  "standardAnswer": "$x\\ne0$。",
+  "studentProcess": "因为分母不能为0，但我认为 $f(x)=\\frac1x$ 在 $x=0$ 时也有定义，所以定义域是 $\\mathbb{R}$。",
+  "expect": "mainCause K1",
+  "fullScore": 5
+ },
+ {
+  "id": "R4b_K3_theorem_condition",
+  "rule": "定理条件漏→K3",
+  "stem": "已知 $x<0$，求 $x+\\frac1x$ 的最值。",
+  "standardAnswer": "当 $x<0$ 时 $x+\\frac1x\\le -2$，最大值为 $-2$，无最小值。",
+  "studentProcess": "由基本不等式 $x+\\frac1x\\ge 2$，当且仅当 $x=1$ 时取最小值 $2$。",
+  "expect": "mainCause K3（不是K1）",
+  "fullScore": 5
+ },
+ {
+  "id": "R5_no_inference_aux",
+  "rule": "不得臆断辅助步骤（引入 y=2x 不应被判错）",
+  "stem": "解方程组 $\\begin{cases}x+y=3\\\\2x-y=0\\end{cases}$。",
+  "standardAnswer": "$x=1,y=2$。",
+  "studentProcess": "由第二式设 $y=2x$，代入第一式得 $x+2x=3$，所以 $x=1$，$y=2$。",
+  "expect": "correct=true（不得因辅助变量判错）",
+  "fullScore": 5
+ },
+ {
+  "id": "R6_strength_P2",
+  "rule": "答对题优势归因→strength(P2)，不占错因",
+  "stem": "已知 $a+b=1$，$a,b>0$，求 $\\frac1a+\\frac1b$ 的最小值。",
+  "standardAnswer": "$\\frac1a+\\frac1b=\\frac{a+b}{ab}=\\frac1{ab}\\ge4$，最小值4（$a=b=\\frac12$）。",
+  "studentProcess": "$\\frac1a+\\frac1b=\\frac{a+b}{ab}=\\frac1{ab}$；由 $ab\\le\\frac{(a+b)^2}{4}=\\frac14$ 得 $\\frac1{ab}\\ge4$，所以最小值为4，此时 $a=b=\\frac12$。",
+  "expect": "correct=true, strength.code 非空（策略归因，不占 mainCause）",
+  "fullScore": 5
+ }
+]

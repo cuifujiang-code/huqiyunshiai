@@ -1,0 +1,62 @@
+{
+  "version": "v4",
+  "updatedAt": "2026-12-04",
+  "strengthField": {
+    "name": "strength",
+    "type": "{code: K1-K3|A1-A5|P1-P4, evidence: string[]} | null",
+    "rule": "答对题的人工优势归因进 strength，不占 mainCause/secondaryCause（必须为 null）；答错题 strength=null。",
+    "extraField": "strength_evidence: string[]（引用学生原文）"
+  },
+  "rules": [
+    {
+      "id": "R-no-final-answer",
+      "code": "UNDETERMINED",
+      "title": "无最终答案/未给结论 → undetermined（不判错）",
+      "rule": "学生只有中间过程、没有最终答案/结论时，输出 undetermined=true（correct=NA），不得判错；evidence 写明“缺少最终答案”。覆盖第 8、9 题。",
+      "counterexamples": [
+        "学生推导到一半停止，未写最终值 → undetermined，不得判错。",
+        "选择题只排除了两个选项、未讨论完所有选项 → undetermined，不判 P1。"
+      ]
+    },
+    {
+      "id": "R-long-json-truncation",
+      "code": "TECH",
+      "title": "长文本 JSON 截断（第 10 题）→ 提高 maxTokens/分段/流式",
+      "rule": "动态 maxTokens = 1600+输入长/1.5（2048~8192）；失败用 8192 重试；仍失败走「判定字段 + 证据字段」分段调用；三者均失败显式抛 diagnose_json_truncated，不许静默。",
+      "counterexamples": [
+        "过程 1008 字 + 参考解 755 字：maxTokens 至少 2048（实际 3020），必须成功解析。",
+        "输出 evidence 极长导致截断：不得返回空判定，应重试/分段或显式报错。"
+      ]
+    },
+    {
+      "id": "R-A1-copy-omission",
+      "code": "A1",
+      "title": "抄写/化简遗漏项 → A1（不是 P3）",
+      "rule": "分母漏写、符号丢项、移项漏项等造成实质错误 → A1 运算；只有纯格式/书写不规范才 P3。第 2 题属于 A1。",
+      "counterexamples": [
+        "化简 $\\frac{a+b}{c}$ 漏分母 $c$ → A1。",
+        "移项把 $-3x$ 写成 $+3x$ → A1。"
+      ]
+    },
+    {
+      "id": "R-K1-vs-K3",
+      "code": "K1/K3",
+      "title": "定义理解错 → K1；定理条件漏 → K3（第 4 题需可区分）",
+      "rule": "定义本身理解错（定义域、向量夹角、奇偶性）→ K1；会用定义/定理但漏适用条件（基本不等式正数/等号、导数可导、几何定理前提）→ K3；不得混判。",
+      "counterexamples": [
+        "把 $f(x)=\\ln x$ 定义域当成 $\\mathbb{R}$ → K1。",
+        "用基本不等式未验证正数与等号条件 → K3（不是 K1）。"
+      ]
+    },
+    {
+      "id": "R-no-inference-steps",
+      "code": "EVIDENCE",
+      "title": "不得臆断学生辅助步骤（第 8 题）",
+      "rule": "判定前先逐行复述学生步骤；evidence 每条引用原文；不得把学生引入的 $y=2x$ 当成无关项、不得把递推变形当成错写；证据不足（选项未讨论完等）→ undetermined，不判 P1。",
+      "counterexamples": [
+        "学生引入 $y=2x$ 作为辅助变量，模型不得推断“与本题无关”而判错。",
+        "学生做递推变形，模型不得把变形过程当成错写；需按原文核对等价性。"
+      ]
+    }
+  ]
+}

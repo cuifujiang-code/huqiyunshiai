@@ -26,11 +26,13 @@ test('长 JSON 输出可解析（evidence/cause 均很长）', () => {
     dimensions: { knowledge: 'K1', ability: 'A1', process: null },
     mainCause: 'A1', secondaryCause: 'K1', evidence: longEvidence,
     confidence: 0.8, undetermined: false, _long: longCause,
+    strength: 'P2', strength_evidence: ['学生用整体代换简化运算'],
   }
   const raw = JSON.stringify(obj)
   assert.ok(raw.length > 2500)
   const parsed = parseDiagnoseResponse(raw, 4096)
   assert.equal(parsed.mainCause, 'A1')
+  assert.equal(parsed.strength, 'P2')
   assert.equal(parsed.evidence.length, 6)
 })
 

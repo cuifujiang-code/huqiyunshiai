@@ -42,9 +42,10 @@ test('isUnreadable 判定', () => {
 
 test('naResult 字段齐全', () => {
   const r = naResult(12, '空答案')
-  for (const k of ['correct', 'score', 'fullScore', 'firstFailStep', 'dimensions', 'mainCause', 'secondaryCause', 'evidence', 'confidence', 'undetermined', 'answer_unreadable']) {
+  for (const k of ['correct', 'score', 'fullScore', 'firstFailStep', 'dimensions', 'mainCause', 'secondaryCause', 'evidence', 'confidence', 'undetermined', 'answer_unreadable', 'strength', 'strength_evidence']) {
     assert.ok(k in r, `缺字段 ${k}`)
   }
   assert.equal(r.correct, 'NA')
   assert.equal(r.mainCause, 'NA')
+  assert.equal(r.strength, null)
 })

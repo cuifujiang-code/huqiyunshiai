@@ -1,0 +1,193 @@
+[aiCache] 命中（磁盘） doubao/Doubao key=592a47bf4c2b
+[aiCache] 命中（磁盘） doubao/Doubao key=d2aee444cc3d
+[aiCache] 命中（磁盘） doubao/Doubao key=d7359403d771
+[aiCache] 命中（磁盘） doubao/Doubao key=72d87ca890e9
+[aiCache] 命中（磁盘） doubao/Doubao key=8aabf3df19a5
+[aiCache] 命中（磁盘） doubao/Doubao key=a302ae82a955
+[aiCache] 命中（磁盘） doubao/Doubao key=f18531117087
+[
+ {
+  "id": "R1_no_final_answer",
+  "expect": "undetermined",
+  "result": {
+   "correct": "NA",
+   "score": 0,
+   "fullScore": 5,
+   "firstFailStep": -1,
+   "dimensions": {
+    "knowledge": null,
+    "ability": null,
+    "process": null
+   },
+   "mainCause": "NA",
+   "secondaryCause": "NA",
+   "evidence": [
+    "学生写出a_5=a_1+4d=2+4×3后，未完成最终运算得出结果14，缺失最终计算结论"
+   ],
+   "confidence": 0.1,
+   "undetermined": true,
+   "answer_unreadable": true,
+   "strength": null,
+   "strength_evidence": [],
+   "enumVersion": "v2",
+   "student_process_text": "由等差数列通项公式 $a_n=a_1+(n-1)d$，所以 $a_5=a_1+4d=2+4\\times3$。",
+   "ocr_used": false
+  }
+ },
+ {
+  "id": "R3_A1_omission",
+  "expect": "mainCause A1",
+  "result": {
+   "correct": false,
+   "score": 0,
+   "fullScore": 5,
+   "firstFailStep": 1,
+   "dimensions": {
+    "knowledge": "K2",
+    "ability": "A1",
+    "process": null
+   },
+   "mainCause": "A1",
+   "secondaryCause": "K2",
+   "evidence": [
+    "学生书写步骤：$2x=7+3=10$，移项时未变号，将左侧+3移到右侧错误写为+3，违背一元一次方程移项运算规则"
+   ],
+   "confidence": 0.67,
+   "undetermined": false,
+   "answer_unreadable": false,
+   "strength": null,
+   "strength_evidence": [],
+   "student_process_text": "$2x=7+3=10$，所以 $x=5$。",
+   "ocr_used": false,
+   "enumVersion": "v2"
+  }
+ },
+ {
+  "id": "R4a_K1_definition",
+  "expect": "mainCause K1",
+  "result": {
+   "correct": false,
+   "score": 0,
+   "fullScore": 5,
+   "firstFailStep": 1,
+   "dimensions": {
+    "knowledge": "K1",
+    "ability": null,
+    "process": null
+   },
+   "mainCause": "K1",
+   "secondaryCause": null,
+   "evidence": [
+    "学生认为 $f(x)=\\frac1x$ 在 $x=0$ 时也有定义，得出定义域是 $\\mathbb{R}$，违背分式函数定义域的核心概念要求"
+   ],
+   "confidence": 0.67,
+   "undetermined": false,
+   "answer_unreadable": false,
+   "strength": null,
+   "strength_evidence": [],
+   "student_process_text": "因为分母不能为0，但我认为 $f(x)=\\frac1x$ 在 $x=0$ 时也有定义，所以定义域是 $\\mathbb{R}$。",
+   "ocr_used": false,
+   "enumVersion": "v2"
+  }
+ },
+ {
+  "id": "R4b_K3_theorem_condition",
+  "expect": "mainCause K3（不是K1）",
+  "result": {
+   "correct": false,
+   "score": 0,
+   "fullScore": 5,
+   "firstFailStep": 1,
+   "dimensions": {
+    "knowledge": "K3",
+    "ability": "A1",
+    "process": null
+   },
+   "mainCause": "K3",
+   "secondaryCause": "A1",
+   "evidence": [
+    "学生直接套用基本不等式得出 $x+\\frac1x\\ge 2$，未考虑题干给定的 $x<0$ 不满足基本不等式要求的正数前提条件",
+    "学生得出当且仅当 $x=1$ 时取最小值2，与题干x<0的约束矛盾，运算结果完全错误"
+   ],
+   "confidence": 0.76,
+   "undetermined": false,
+   "answer_unreadable": false,
+   "strength": null,
+   "strength_evidence": [],
+   "student_process_text": "由基本不等式 $x+\\frac1x\\ge 2$，当且仅当 $x=1$ 时取最小值 $2$。",
+   "ocr_used": false,
+   "enumVersion": "v2"
+  }
+ },
+ {
+  "id": "R5_no_inference_aux",
+  "expect": "correct=true（不得因辅助变量判错）",
+  "result": {
+   "correct": true,
+   "score": 5,
+   "fullScore": 5,
+   "firstFailStep": -1,
+   "dimensions": {
+    "knowledge": "K2",
+    "ability": "A1",
+    "process": "P2"
+   },
+   "mainCause": null,
+   "secondaryCause": null,
+   "evidence": [
+    "由第二式设 $y=2x$，代入第一式得 $x+2x=3$，所以 $x=1$，$y=2$"
+   ],
+   "confidence": 0.67,
+   "undetermined": false,
+   "answer_unreadable": false,
+   "strength": {
+    "code": "P2",
+    "evidence": [
+     "采用代入消元法，步骤简洁清晰，直接通过变形代换快速得到方程组的正确解"
+    ]
+   },
+   "strength_evidence": [
+    "采用代入消元法，步骤简洁清晰，直接通过变形代换快速得到方程组的正确解"
+   ],
+   "student_process_text": "由第二式设 $y=2x$，代入第一式得 $x+2x=3$，所以 $x=1$，$y=2$。",
+   "ocr_used": false,
+   "enumVersion": "v2"
+  }
+ },
+ {
+  "id": "R6_strength_P2",
+  "expect": "correct=true, strength.code 非空（策略归因，不占 mainCause）",
+  "result": {
+   "correct": true,
+   "score": 5,
+   "fullScore": 5,
+   "firstFailStep": -1,
+   "dimensions": {
+    "knowledge": "K2",
+    "ability": "A1",
+    "process": null
+   },
+   "mainCause": null,
+   "secondaryCause": null,
+   "evidence": [
+    "学生推导：1/a + 1/b = (a+b)/ab = 1/ab；由ab≤(a+b)²/4=1/4得1/ab≥4",
+    "学生给出结论：最小值为4，此时a=b=1/2"
+   ],
+   "confidence": 0.76,
+   "undetermined": false,
+   "answer_unreadable": false,
+   "strength": {
+    "code": "P2",
+    "evidence": [
+     "正确运用分式通分变形与基本不等式公式完成推导，步骤严谨无遗漏"
+    ]
+   },
+   "strength_evidence": [
+    "正确运用分式通分变形与基本不等式公式完成推导，步骤严谨无遗漏"
+   ],
+   "student_process_text": "$\\frac1a+\\frac1b=\\frac{a+b}{ab}=\\frac1{ab}$；由 $ab\\le\\frac{(a+b)^2}{4}=\\frac14$ 得 $\\frac1{ab}\\ge4$，所以最小值为4，此时 $a=b=\\frac12$。",
+   "ocr_used": false,
+   "enumVersion": "v2"
+  }
+ }
+]

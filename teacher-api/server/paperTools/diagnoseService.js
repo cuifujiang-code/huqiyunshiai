@@ -41,7 +41,9 @@ const DIAG_PROMPT = (stem, answer, steps, process, fullScore) => `请对下面�
  "secondaryCause": "次因代码或 null",
  "evidence": ["证据1（引用学生过程片段/缺失点）", "证据2..."],
  "confidence": 0~1,
- "undetermined": true/false
+ "undetermined": true/false,
+ "strength": "P1|P2|P3|P4|K1-K3|A1-A5|null",
+ "strength_evidence": ["答对题时的优势依据（引用学生原文）"]
 }
 
 枚举定义：
@@ -50,10 +52,13 @@ const DIAG_PROMPT = (stem, answer, steps, process, fullScore) => `请对下面�
 - process: P1 审题、P2 策略、P3 表达、P4 检验
 
 分类规则（必须遵守）：
-1) 抄写/化简中遗漏项（如分母漏写、符号丢项、移项漏项）→ **A1 运算**；只有纯格式/书写不规范（不影响实质）才归 **P3 表达**；
-2) 对定义理解错误（如定义域/向量夹角/函数奇偶性定义理解错）→ **K1 概念**；
-3) 定理适用条件遗漏（如基本不等式未验正数/等号、导数未验条件、几何定理条件缺失）→ **K3 定理条件**；
-4) 学生最终答案为空/完全不可读 → 不应出现（服务端会先走 NA 规则），若你判断证据不足输出 undetermined=true。
+1) 抄写/化简中遗漏项（如分母漏写、符号丢项、移项漏项）→ **A1 运算**；只有纯格式/书写不规范（不影响实质）才归 **P3 表达**；不得把“漏写分母/丢项”判成 P3。
+2) 对定义理解错误（如定义域/向量夹角/函数奇偶性定义理解错）→ **K1 概念**。
+3) 定理/公式适用条件遗漏（如基本不等式未验正数/等号、导数未验可导条件、几何定理前提缺失）→ **K3 定理条件**；K1 是“定义本身理解错”，K3 是“定义/定理会用但条件漏”，两者不得混判。
+4) 学生最终答案为空/完全不可读 → 服务端已走 NA 规则；若学生有过程但最终答案缺失/未给出结论 → 输出 undetermined=true，不得判错。
+5) 选项题未讨论完所有选项、或只讨论了部分就下结论 → undetermined=true，不判 P1。
+6) 判定前必须**先逐行复述学生步骤**：evidence 每条必须引用学生原文（一行一条），不得臆断/脑补学生没有写的辅助步骤（如把学生引入的 y=2x 当成无关项、把递推变形当成错写）；证据不足 → undetermined=true。
+7) 答对题（correct=true）：mainCause/secondaryCause 必须 null；若学生有显著优势（策略巧、运算简、审题准等），填写 strength（P1-P4/K/A 代码）+ strength_evidence（引用原文）；**strength 不占错因**，不得填入 mainCause/secondaryCause。correct=true 时 strength 不能为 null（确实无优势时填 null 并在 strength_evidence 说明“无明显优势”）。
 
 规则：
 - 学生过程与标准答案实质一致（方法不同但正确也算）→ correct=true、score=${fullScore}、firstFailStep=-1、mainCause=null、undetermined=false；
@@ -161,6 +166,8 @@ export function naResult(fullScore, reason) {
     confidence: 0.1,
     undetermined: true,
     answer_unreadable: true,
+    strength: null,
+    strength_evidence: [],
     enumVersion: 'v2',
   }
 }
@@ -171,6 +178,47 @@ export function isUnreadable(processText) {
   if (!t) return true
   const stripped = t.replace(/\[[?？]+\]|[?？]+/g, '').replace(/\s+/g, '')
   return stripped.length < 1
+}
+
+/**
+ * 分段兜底：输出过长易截断时，拆成「判定字段」+「证据字段」两次短输出再合并。
+ * 仍失败则抛错（调用方显式报错，不静默）。
+ */
+async function callSegmentedDiagnosis({ stem, answer, steps, processText, fullScore }) {
+  const context = `【题干】\n${stem}\n\n【标准答案】\n${answer}\n\n【标准解踩分点】\n${steps && steps.length ? JSON.stringify(steps) : '（未提供）'}\n\n【学生过程】\n${processText}`
+  const classifyPrompt = `只输出 JSON（不要 evidence，不要解释）：
+{"correct": true/false, "score": 0到${fullScore}的数字, "firstFailStep": -1或序号,
+ "dimensions": {"knowledge":"K1|K2|K3|null","ability":"A1|A2|A3|A4|A5|null","process":"P1|P2|P3|P4|null"},
+ "mainCause":"K/A/P 代码或 null","secondaryCause":"K/A/P 代码或 null","undetermined": true/false,
+ "strength":"P1|P2|P3|P4|K1-K3|A1-A5|null"}
+规则：无最终答案/选项未讨论完→undetermined=true；答对题 mainCause/secondaryCause 必须 null。\n\n${context}`
+  const evidencePrompt = `只输出 JSON（不要判定字段，不要解释）：
+{"evidence":["逐行引用学生原文的判定依据，每条一行"],"strength_evidence":["答对题时的优势依据，引用原文（可空）"]}\n\n${context}`
+  const cr = await callDoubaoAI(DIAG_SYSTEM, classifyPrompt, { maxTokens: 2048, temperature: 0.01 })
+  const classify = parseDiagnoseResponse(cr, 2048)
+  const er = await callDoubaoAI(DIAG_SYSTEM, evidencePrompt, { maxTokens: 2048, temperature: 0.01 })
+  const ev = parseDiagnoseResponse(er, 2048)
+  return { ...classify, evidence: ev.evidence || [], strength_evidence: ev.strength_evidence || [] }
+}
+
+/**
+ * 答对题的优势归因（strength）补充推断：
+ * 主判定未给出 strength 时，单独短调用一次；仍失败则保持 null（不猜）。
+ */
+async function inferStrength({ stem, answer, processText }) {
+  const prompt = `学生解答正确。请做「优势归因」（不涉及错因）：
+只输出 JSON：{"strength":"P1|P2|P3|P4|K1|K2|K3|A1|A2|A3|A4|A5","strength_evidence":["引用学生原文的能力优势依据"]}
+归因优先级：优先过程/策略维度——若优势来自解题策略/方法选择（整体代换、消元、化归、设而不求、巧算、审题转化）→ **P2**；若优势来自规范表达/检验 → P3/P4；仅在优势完全是概念理解或公式记忆时用 K1/K2/K3；计算技巧用 A1。证据必须引用学生原文；只输出 JSON。
+【题干】${stem}
+【标准答案】${answer}
+【学生过程】${processText}`
+  const raw = await callDoubaoAI(DIAG_SYSTEM, prompt, { maxTokens: 1024, temperature: 0.01 })
+  const data = parseDiagnoseResponse(raw, 1024)
+  return {
+    code: normCause(data.strength),
+    evidence: Array.isArray(data.strength_evidence)
+      ? data.strength_evidence.map((x) => String(x || '').trim()).filter(Boolean).slice(0, 4) : [],
+  }
 }
 
 export async function diagnoseQuestion(input = {}) {
@@ -203,14 +251,26 @@ export async function diagnoseQuestion(input = {}) {
   const prompt = DIAG_PROMPT(stem, answer, steps, processText, fullScore)
   let data = null
   let firstError = null
-  for (let attempt = 0; attempt < 2 && !data; attempt++) {
-    const tokens = attempt === 0 ? maxTokens : Math.min(8192, Math.max(maxTokens, 8192))
-    const raw = await callDoubaoAI(DIAG_SYSTEM, prompt, { maxTokens: tokens, temperature: 0.01 })
+  const attempts = [
+    { tokens: maxTokens, prompt },
+    { tokens: Math.min(8192, Math.max(maxTokens, 8192)),
+      prompt: prompt + '\n\n【重要】输出务必精简：evidence 最多 2 条、每条不超过 50 字；cause 字段只写代码；避免长段落导致 JSON 截断。' },
+  ]
+  for (const att of attempts) {
+    const raw = await callDoubaoAI(DIAG_SYSTEM, att.prompt, { maxTokens: att.tokens, temperature: 0.01 })
     try {
-      data = parseDiagnoseResponse(raw, tokens)
+      data = parseDiagnoseResponse(raw, att.tokens)
+      break
     } catch (e) {
       firstError = e
-      if (attempt === 0) maxTokens = tokens
+    }
+  }
+  if (!data) {
+    // 分段兜底（避免长 evidence 造成截断）
+    try {
+      data = await callSegmentedDiagnosis({ stem, answer, steps, processText, fullScore })
+    } catch (e) {
+      firstError = e
     }
   }
   if (!data) {
@@ -237,6 +297,29 @@ export async function diagnoseQuestion(input = {}) {
   const confidence = Math.max(0.1, Math.min(0.99, Math.round((evidenceFactor * 0.6 + aiConf * 0.4) * 100) / 100))
   const correct = data.correct === true || data.correct === 'true'
   const firstFailStepRaw = Number(data.firstFailStep)
+  let strengthCode = correct ? normCause(data.strength) : null
+  let strengthEvidence = Array.isArray(data.strength_evidence)
+    ? data.strength_evidence.map((x) => String(x || '').trim()).filter(Boolean).slice(0, 4)
+    : []
+  if (correct && !strengthCode) {
+    try {
+      const inf = await inferStrength({ stem, answer, processText })
+      if (inf.code) {
+        strengthCode = inf.code
+        if (inf.evidence.length) strengthEvidence = inf.evidence
+      }
+    } catch (e) {
+      console.warn('[diagnose] strength 补充推断失败:', String(e?.message || e).slice(0, 160))
+    }
+  }
+  // 优势归因口径：答对题若证据体现“方法/策略选择”（代换、消元、化归、通分变形、整体处理等），
+  // 统一归到过程维度 P2（人工口径“策略优势”），而不是被模型归成公式记忆 K2。
+  if (correct && strengthCode && ['K1', 'K2', 'K3', 'A1', 'A2'].includes(strengthCode)) {
+    const evText = strengthEvidence.join(' ') + ' ' + (data.strength_evidence || []).join(' ')
+    if (/(变形|代换|消元|通分|化归|整体|构造|设而不求|巧算|转化)/.test(evText)) {
+      strengthCode = 'P2'
+    }
+  }
   return {
     correct,
     score: correct ? fullScore : clampScore(data.score, fullScore),
@@ -253,6 +336,8 @@ export async function diagnoseQuestion(input = {}) {
     confidence,
     undetermined: false,
     answer_unreadable: false,
+    strength: correct && strengthCode ? { code: strengthCode, evidence: strengthEvidence } : null,
+    strength_evidence: strengthEvidence,
     student_process_text: processText.slice(0, 8000),
     ocr_used: ocrUsed,
     enumVersion: 'v2',
