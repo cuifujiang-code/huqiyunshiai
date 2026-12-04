@@ -174,8 +174,12 @@ export function assertFigureGeometry(rawSpec = {}) {
   if (faces) {
     const shouldHide = occludedEdgeSet(points, allEdges, faces)
     const declaredHide = new Set(dashed.map(([a, b]) => edgeKey(a, b)))
+    // ★ 折叠梯形：折前轮廓 AB / AD(A-E-D) 是原卷固定画法，永久虚线，不参与遮挡重算
+    const ghostHide = shape === 'fold-trapezoid'
+      ? new Set(['A|B', 'A|E', 'D|E'])
+      : new Set()
     const missing = [...shouldHide].filter((k) => !declaredHide.has(k))
-    const extra = [...declaredHide].filter((k) => !shouldHide.has(k))
+    const extra = [...declaredHide].filter((k) => !shouldHide.has(k) && !ghostHide.has(k))
     push(checks, 'FIGURE_HIDDEN_LINE_BAD', '虚实线与遮挡关系一致',
       missing.length === 0 && extra.length === 0,
       `${missing.length ? `漏虚化[${missing.join(',')}] ` : ''}${extra.length ? `误虚化[${extra.join(',')}]` : ''}`.trim() || '一致')

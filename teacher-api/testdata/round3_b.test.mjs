@@ -124,11 +124,17 @@ await test('NEW-3 低清不读图：standardRedraw 语义上不接受 imageBase6
   return '0 次读图'
 })
 
-await test('NEW-4 fold 虚实线一致（B2 前占位）：geometryOcclusion 可用且 fold 模板未误命中', async () => {
+await test('NEW-4 fold 模板与虚实线（B2 合并后）：fold 已注册且不变量成立', async () => {
   const geo = await import(P('geometryOcclusion.js'))
+  const ggb = await import(P('ggbTextbookFigure.js'))
   assert(typeof geo.occludedEdgeSet === 'function', 'geometryOcclusion.occludedEdgeSet 缺失')
-  assert(!SHAPE_TEMPLATES['fold-trapezoid'], 'B1 阶段不应注册 fold-trapezoid（B2 再做）')
-  return 'occlusion 可用，fold 未注册'
+  assert(!!SHAPE_TEMPLATES['fold-trapezoid'], 'B2 合并后 fold-trapezoid 必须已注册')
+  assert(typeof ggb.foldTrapezoidGeometry === 'function', 'foldTrapezoidGeometry 缺失')
+  const g = ggb.foldTrapezoidGeometry({ s: 2.4, t: 0.5, angleDeg: 60 })
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
+  assert(Math.abs(dist(g.points.A1, g.B) - 2.4) < 1e-6, '|A1B|≠|AB|')
+  assert(Math.abs(dist(g.points.A1, g.E) - dist(g.E, g.A)) < 1e-6, '|A1E|≠|AE|')
+  return 'fold 已注册，折叠不变量通过'
 })
 
 // ===== 守护断言 12-14 =====

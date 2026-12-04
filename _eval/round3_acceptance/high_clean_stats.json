@@ -23,32 +23,29 @@
    "questionCount": 1,
    "duplicatesRemoved": 0,
    "duplicatesMerged": 0,
-   "figureCount": 0,
-   "failedFigures": 1,
+   "figureCount": 1,
+   "failedFigures": 0,
    "skippedFigures": 0,
    "originalCropFigures": 0,
    "commanderRedrawFigures": 0,
-   "tightVisualFigures": 0,
+   "tightVisualFigures": 1,
+   "standardRedrawFigures": 0,
    "unverifiedSchematicFigures": 0,
    "dirtyForcedRedraw": 0,
    "redrawnFigures": 0,
    "expertRedrawFigures": 0,
-   "redrawFallbacks": 1
+   "redrawFallbacks": 0
   },
-  "warnings": [
-   "第 1 页图形「p1_f1」检测到手写/噪点（孤立噪点 1435 个），已强制矢量重绘，不使用原卷裁切。",
-   "第 1 页图形「p1_f1」脏图重绘全部失败，已留白（拒绝未验证示意图）。",
-   "第 1 页图形「p1_f1」未能精确裁切，原位置已留白，请核对原图。"
-  ],
+  "warnings": [],
   "figures": [
    {
     "id": "p1_f1",
-    "source": "figure-missing",
-    "hasImg": false
+    "source": "tight-visual",
+    "hasImg": true
    }
   ],
-  "parseMs": 51445,
+  "parseMs": 17526,
   "pdfHttp": 200,
-  "pdfBytes": 227883
+  "pdfBytes": 219670
  }
 }

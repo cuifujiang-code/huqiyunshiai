@@ -5,7 +5,11 @@
       "t": 0.3,
       "angleDeg": 30,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -13,7 +17,11 @@
       "t": 0.3,
       "angleDeg": 45,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -21,7 +29,11 @@
       "t": 0.3,
       "angleDeg": 60,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -29,7 +41,11 @@
       "t": 0.3,
       "angleDeg": 75,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -37,7 +53,11 @@
       "t": 0.3,
       "angleDeg": 90,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -45,7 +65,11 @@
       "t": 0.3,
       "angleDeg": 120,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -53,7 +77,11 @@
       "t": 0.5,
       "angleDeg": 30,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -61,7 +89,11 @@
       "t": 0.5,
       "angleDeg": 45,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -69,7 +101,11 @@
       "t": 0.5,
       "angleDeg": 60,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -77,7 +113,11 @@
       "t": 0.5,
       "angleDeg": 75,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -85,7 +125,11 @@
       "t": 0.5,
       "angleDeg": 90,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -93,7 +137,11 @@
       "t": 0.5,
       "angleDeg": 120,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -101,7 +149,11 @@
       "t": 0.7,
       "angleDeg": 30,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -109,7 +161,11 @@
       "t": 0.7,
       "angleDeg": 45,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -117,7 +173,11 @@
       "t": 0.7,
       "angleDeg": 60,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -128,7 +188,10 @@
         "B|C"
       ],
       "declared": [
-        "B|C"
+        "A|B",
+        "A|E",
+        "B|C",
+        "D|E"
       ],
       "match": true
     },
@@ -140,7 +203,10 @@
         "B|C"
       ],
       "declared": [
-        "B|C"
+        "A|B",
+        "A|E",
+        "B|C",
+        "D|E"
       ],
       "match": true
     },
@@ -152,7 +218,10 @@
         "B|C"
       ],
       "declared": [
-        "B|C"
+        "A|B",
+        "A|E",
+        "B|C",
+        "D|E"
       ],
       "match": true
     },
@@ -161,7 +230,11 @@
       "t": 0.3,
       "angleDeg": 30,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -169,7 +242,11 @@
       "t": 0.3,
       "angleDeg": 45,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -177,7 +254,11 @@
       "t": 0.3,
       "angleDeg": 60,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -185,7 +266,11 @@
       "t": 0.3,
       "angleDeg": 75,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -193,7 +278,11 @@
       "t": 0.3,
       "angleDeg": 90,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -201,7 +290,11 @@
       "t": 0.3,
       "angleDeg": 120,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -209,7 +302,11 @@
       "t": 0.5,
       "angleDeg": 30,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -217,7 +314,11 @@
       "t": 0.5,
       "angleDeg": 45,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -225,7 +326,11 @@
       "t": 0.5,
       "angleDeg": 60,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -233,7 +338,11 @@
       "t": 0.5,
       "angleDeg": 75,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -241,7 +350,11 @@
       "t": 0.5,
       "angleDeg": 90,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -249,7 +362,11 @@
       "t": 0.5,
       "angleDeg": 120,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -257,7 +374,11 @@
       "t": 0.7,
       "angleDeg": 30,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -265,7 +386,11 @@
       "t": 0.7,
       "angleDeg": 45,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -273,7 +398,11 @@
       "t": 0.7,
       "angleDeg": 60,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -281,7 +410,11 @@
       "t": 0.7,
       "angleDeg": 75,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -289,7 +422,11 @@
       "t": 0.7,
       "angleDeg": 90,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     },
     {
@@ -297,7 +434,11 @@
       "t": 0.7,
       "angleDeg": 120,
       "hidden": [],
-      "declared": [],
+      "declared": [
+        "A|B",
+        "A|E",
+        "D|E"
+      ],
       "match": true
     }
   ]

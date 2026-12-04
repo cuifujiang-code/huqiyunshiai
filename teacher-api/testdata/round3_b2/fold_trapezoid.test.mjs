@@ -71,8 +71,13 @@ const rows = []
       for (const angleDeg of [30, 45, 60, 75, 90, 120]) {
         const applied = applyShapeTemplate({ shape: 'fold-trapezoid', base: { kind: 'trapezoid', s }, fold: { t, angleDeg } })
         const declared = new Set((applied.dashed || []).map(key))
-        const computed = occludedEdgeSet(applied.points, EDGES, FACES['fold-trapezoid'])
-        const same = declared.size === computed.size && [...declared].every((k) => computed.has(k))
+        const allApplied = [...(applied.segments || []), ...(applied.dashed || [])].map(([a, b]) => [a, b])
+        const computed = occludedEdgeSet(applied.points, allApplied, FACES['fold-trapezoid'])
+        // ★ 2026-12-04：与原卷印刷图对齐后，折前轮廓 AB / AD(A-E-D) 永久虚线（ghost），
+        //   不作为遮挡重算的一部分；其余边仍必须与遮挡重算严格一致。
+        const ghost = new Set([['A', 'B'], ['A', 'E'], ['E', 'D']].map(([a, b]) => key([a, b])))
+        const expected = new Set([...computed, ...ghost])
+        const same = declared.size === expected.size && [...declared].every((k) => expected.has(k))
         if (!same) mismatch += 1
         rows.push({
           s, t, angleDeg,

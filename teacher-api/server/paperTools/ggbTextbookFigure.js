@@ -151,10 +151,15 @@ export const SHAPE_TEMPLATES = {
     dashed: [['A', 'D'], ['D', 'C'], ['D', 'D1']],
   },
   // 折叠梯形（Q18 类）：AD∥BC，AB=BC=s，AD=2s；折痕 BE，E 为 AD 中点，A→A1
+  // ★ 与原卷印刷图对齐（2026-12-04）：图中 A 是折前参考点（保留标注），
+  //   实线 = A1A/A1B/A1C/A1D/A1E/BE/BC/CD；虚线 = 折前轮廓 AB、AD（A-E-D）。
   'fold-trapezoid': {
-    points: FOLD_DEFAULT.points,
-    segments: FOLD_DEFAULT.segments,
-    dashed: [],
+    points: { A: FOLD_DEFAULT.A, ...FOLD_DEFAULT.points },
+    segments: [
+      ['A1', 'A'], ['A1', 'B'], ['A1', 'C'], ['A1', 'D'], ['A1', 'E'],
+      ['B', 'E'], ['B', 'C'], ['C', 'D'],
+    ],
+    dashed: [['A', 'B'], ['A', 'E'], ['E', 'D']],
   },
 }
 
@@ -178,9 +183,11 @@ export function applyShapeTemplate(spec) {
       t: Number(spec.fold?.t ?? 0.5),
       angleDeg: Number(spec.fold?.angleDeg ?? 60),
     })
-    const points = { ...geo.points, ...(spec.points || {}) }
-    const segments = [...geo.segments]
-    const dashed = []
+    const points = { A: geo.A, ...geo.points, ...(spec.points || {}) }
+    // 边集必须取「模板声明」的与原卷一致集合（之前用 geo.segments 会漏 A1A/A1C/A1D 与折前轮廓虚线）
+    const foldTpl = SHAPE_TEMPLATES['fold-trapezoid']
+    const segments = [...foldTpl.segments]
+    const dashed = [...foldTpl.dashed]
     for (const [name, def] of Object.entries(spec.extraPoints || {})) {
       if (Array.isArray(def?.at)) { points[name] = def.at.map(Number); continue }
       const edge = def?.edge
@@ -192,13 +199,19 @@ export function applyShapeTemplate(spec) {
     }
     for (const e of (spec.extraSegments || [])) if (points[e[0]] && points[e[1]]) segments.push(e)
     for (const e of (spec.extraDashed || [])) if (points[e[0]] && points[e[1]]) dashed.push(e)
-    // 虚实线：投影 + 射线面求交，绝不用手写 dashed
+    // 虚实线：投影 + 射线面求交，绝不用手写 dashed；
+    // 例外：折前轮廓 AB / AD(A-E-D) 是原卷印刷图固定画法，永远虚线（不做遮挡重算）。
     const faces = FACES['fold-trapezoid']
     const all = [...segments, ...dashed]
     const shouldHide = occludedEdgeSet(points, all, faces)
+    const ghostKey = new Set([['A', 'B'], ['A', 'E'], ['E', 'D']].map(([a, b]) => edgeKey(a, b)))
     const solid = []
     const hiddenEdges = []
-    for (const e of all) (shouldHide.has(edgeKey(e[0], e[1])) ? hiddenEdges : solid).push(e)
+    for (const e of all) {
+      const k = edgeKey(e[0], e[1])
+      if (ghostKey.has(k) || shouldHide.has(k)) hiddenEdges.push(e)
+      else solid.push(e)
+    }
     return { ...spec, mode: 'solid', points, segments: solid, dashed: hiddenEdges, foldMeta: geo }
   }
 

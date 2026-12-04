@@ -34,6 +34,7 @@
    "originalCropFigures": 0,
    "commanderRedrawFigures": 0,
    "tightVisualFigures": 0,
+   "standardRedrawFigures": 0,
    "unverifiedSchematicFigures": 0,
    "dirtyForcedRedraw": 0,
    "redrawnFigures": 0,
@@ -41,9 +42,8 @@
    "redrawFallbacks": 1
   },
   "warnings": [
-   "第 1 页图形「p1_f1」检测到手写/噪点（顶点字母标签被裁切，图形标签残缺），已强制矢量重绘，不使用原卷裁切。",
-   "第 1 页图形「p1_f1」原图分辨率过低（约 168×146px），无法精准复刻；请用手机重拍该题（让图形在画面中尽量大、光线均匀），再重新上传。",
-   "第 1 页图形「p1_f1」脏图重绘全部失败，已留白（拒绝未验证示意图）。",
+   "第 1 页图形「p1_f1」检测到手写/噪点（顶点字母标签被裁切缺失），已强制矢量重绘，不使用原卷裁切。",
+   "第 1 页图形「p1_f1」原图仅约 174×156px 且无法确定标准几何体（specRedraw 失败：E 挂在未声明的顶点 A 上），已留白；请上传清晰原图（让图形占画面更大、光线均匀）。",
    "第 1 页图形「p1_f1」未能精确裁切，原位置已留白，请核对原图。"
   ],
   "figures": [
@@ -53,7 +53,7 @@
     "hasImg": false
    }
   ],
-  "parseMs": 62624,
+  "parseMs": 43279,
   "pdfHttp": 200,
   "pdfBytes": 228714
  }
