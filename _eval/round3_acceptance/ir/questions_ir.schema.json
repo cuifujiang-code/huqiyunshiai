@@ -95,7 +95,7 @@
           "page": { "type": ["integer", "null"] },
           "question_no": { "type": "integer" },
           "paper_id": { "type": "string" },
-          "source_type": { "enum": ["photo", "pdf", "dataset"] },
+          "source_type": { "enum": ["photo", "pdf", "dataset", "docx"] },
           "note": { "type": "string" }
         }
       },

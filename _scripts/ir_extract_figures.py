@@ -73,7 +73,12 @@ def extract(docx_path, out_dir, report_only=False):
             n = len(per_q.setdefault(cur_no, {'stem': [], 'option': [], 'analysis': [], 'imgs': []})[role])
             qid = f"q{cur_no:03d}"
             if not report_only:
-                path = os.path.join(out_dir, f"{qid}_fig_{role}_{n + 1}.png")
+                try:
+                    fmt = (Image.open(BytesIO(blob)).format or 'PNG').lower()
+                except Exception:
+                    fmt = 'png'
+                ext = 'jpg' if fmt in ('jpeg', 'jpg') else ('webp' if fmt == 'webp' else 'png')
+                path = os.path.join(out_dir, f"{qid}_fig_{role}_{n + 1}.{ext}")
                 open(path, 'wb').write(blob)
                 per_q[cur_no][role].append(path)
             else:
@@ -102,8 +107,10 @@ def fill_ir(ir_path, per_q):
                     w, h = Image.open(path).size
                 except Exception:
                     w = h = None
+                ext = os.path.splitext(path)[1].lower()
+                mime = 'image/jpeg' if ext in ('.jpg', '.jpeg') else ('image/webp' if ext == '.webp' else 'image/png')
                 fid = f"{q['id']}_fig_{role}_{i}"
-                figs.append({'id': fid, 'role': role, 'src': rel, 'mime': 'image/png', 'alt': '题图',
+                figs.append({'id': fid, 'role': role, 'src': rel, 'mime': mime, 'alt': '题图',
                              'width': w, 'height': h, 'origin': 'original', 'verified': True})
                 assets.append({'id': f"{fid}_asset", 'kind': 'image', 'url': rel, 'path': rel,
                                'sha256': hashlib.sha256(open(path, 'rb').read()).hexdigest(),

@@ -27,18 +27,19 @@
   "figures": [],
   "assets": [],
   "source": {
-   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "file": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
    "page": null,
    "question_no": 1,
-   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
-   "source_type": "dataset",
+   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题",
+   "source_type": "docx",
    "note": "sort_order=1"
   },
   "meta": {
    "has_figure": false,
    "force_missing_figure": false,
    "migrated_from": "questions.json|paper18.json",
-   "ir_version": "1.0"
+   "ir_version": "1.0",
+   "canonical_source": "ir/source_18q.docx"
   }
  },
  {
@@ -53,7 +54,7 @@
    "text_md": "2．已知一圆锥的主视图和俯视图如图所示,则该圆锥的侧面积和侧面展开图的圆心角分别为 .\n[图片:1]",
    "html": "2．已知一圆锥的主视图和俯视图如图所示,则该圆锥的侧面积和侧面展开图的圆心角分别为 .\n[图片:1]",
    "figures": [
-    "zj_002_fig_stem_placeholder"
+    "zj_002_fig_stem_1"
    ]
   },
   "options": [],
@@ -70,31 +71,41 @@
   },
   "figures": [
    {
-    "id": "zj_002_fig_stem_placeholder",
+    "id": "zj_002_fig_stem_1",
     "role": "stem",
-    "src": "",
-    "mime": "",
+    "src": "assets18/q002_fig_stem_1.jpg",
+    "mime": "image/jpeg",
     "alt": "题图",
+    "width": 309,
+    "height": 200,
     "origin": "original",
-    "verified": false,
-    "placeholder": true,
-    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+    "verified": true
    }
   ],
-  "assets": [],
+  "assets": [
+   {
+    "id": "zj_002_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q002_fig_stem_1.jpg",
+    "path": "assets18/q002_fig_stem_1.jpg",
+    "sha256": "cf9987af4011908cfb2764cce4e7a74cb7bfd00866c3c9d92b74a7b22934dd50",
+    "note": "从源 docx 按题抽取"
+   }
+  ],
   "source": {
-   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "file": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
    "page": null,
    "question_no": 2,
-   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
-   "source_type": "dataset",
+   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题",
+   "source_type": "docx",
    "note": "sort_order=2"
   },
   "meta": {
    "has_figure": true,
    "force_missing_figure": false,
    "migrated_from": "questions.json|paper18.json",
-   "ir_version": "1.0"
+   "ir_version": "1.0",
+   "canonical_source": "ir/source_18q.docx"
   }
  },
  {
@@ -109,7 +120,7 @@
    "text_md": "3．如图中,$\\odot O$ 的半径为20,则阴影部分的面积为 .\n[图片:2]",
    "html": "3．如图中,$\\odot O$ 的半径为20,则阴影部分的面积为 .\n[图片:2]",
    "figures": [
-    "zj_003_fig_stem_placeholder"
+    "zj_003_fig_stem_1"
    ]
   },
   "options": [],
@@ -126,31 +137,41 @@
   },
   "figures": [
    {
-    "id": "zj_003_fig_stem_placeholder",
+    "id": "zj_003_fig_stem_1",
     "role": "stem",
-    "src": "",
-    "mime": "",
+    "src": "assets18/q003_fig_stem_1.jpg",
+    "mime": "image/jpeg",
     "alt": "题图",
+    "width": 192,
+    "height": 197,
     "origin": "original",
-    "verified": false,
-    "placeholder": true,
-    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+    "verified": true
    }
   ],
-  "assets": [],
+  "assets": [
+   {
+    "id": "zj_003_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q003_fig_stem_1.jpg",
+    "path": "assets18/q003_fig_stem_1.jpg",
+    "sha256": "2bb2654a5662d4bfae0ebc3d5dcce5244e395926425961f2045df78da0145d43",
+    "note": "从源 docx 按题抽取"
+   }
+  ],
   "source": {
-   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "file": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
    "page": null,
    "question_no": 3,
-   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
-   "source_type": "dataset",
+   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题",
+   "source_type": "docx",
    "note": "sort_order=3"
   },
   "meta": {
    "has_figure": true,
    "force_missing_figure": false,
    "migrated_from": "questions.json|paper18.json",
-   "ir_version": "1.0"
+   "ir_version": "1.0",
+   "canonical_source": "ir/source_18q.docx"
   }
  },
  {
@@ -181,18 +202,19 @@
   "figures": [],
   "assets": [],
   "source": {
-   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "file": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
    "page": null,
    "question_no": 4,
-   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
-   "source_type": "dataset",
+   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题",
+   "source_type": "docx",
    "note": "sort_order=4"
   },
   "meta": {
    "has_figure": false,
    "force_missing_figure": false,
    "migrated_from": "questions.json|paper18.json",
-   "ir_version": "1.0"
+   "ir_version": "1.0",
+   "canonical_source": "ir/source_18q.docx"
   }
  },
  {
@@ -207,7 +229,7 @@
    "text_md": "5．如图,在 $ riangle ABC$ 中,$AB=AC=10$,$BC=12$,点 $D,E$ 分别在边 $AB,AC$ 上,且 $DE=6$,$B,C,D,E$ 四点共圆,则该圆的半径为 .\n[图片:3]",
    "html": "5．如图,在 $ riangle ABC$ 中,$AB=AC=10$,$BC=12$,点 $D,E$ 分别在边 $AB,AC$ 上,且 $DE=6$,$B,C,D,E$ 四点共圆,则该圆的半径为 .\n[图片:3]",
    "figures": [
-    "zj_005_fig_stem_placeholder"
+    "zj_005_fig_stem_1"
    ]
   },
   "options": [],
@@ -224,31 +246,41 @@
   },
   "figures": [
    {
-    "id": "zj_005_fig_stem_placeholder",
+    "id": "zj_005_fig_stem_1",
     "role": "stem",
-    "src": "",
-    "mime": "",
+    "src": "assets18/q005_fig_stem_1.jpg",
+    "mime": "image/jpeg",
     "alt": "题图",
+    "width": 172,
+    "height": 213,
     "origin": "original",
-    "verified": false,
-    "placeholder": true,
-    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+    "verified": true
    }
   ],
-  "assets": [],
+  "assets": [
+   {
+    "id": "zj_005_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q005_fig_stem_1.jpg",
+    "path": "assets18/q005_fig_stem_1.jpg",
+    "sha256": "51466d45e1062e6077275250ef3c14bcce069a83fcd0b2bc4e1fe5eb70ceb698",
+    "note": "从源 docx 按题抽取"
+   }
+  ],
   "source": {
-   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "file": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
    "page": null,
    "question_no": 5,
-   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
-   "source_type": "dataset",
+   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题",
+   "source_type": "docx",
    "note": "sort_order=5"
   },
   "meta": {
    "has_figure": true,
    "force_missing_figure": false,
    "migrated_from": "questions.json|paper18.json",
-   "ir_version": "1.0"
+   "ir_version": "1.0",
+   "canonical_source": "ir/source_18q.docx"
   }
  },
  {
@@ -263,7 +295,7 @@
    "text_md": "6．如图,在矩形 $ABCD$ 中,$AB=6$,$BC=8$,$E$ 为 $CD$ 中点,将四边形 $ABCE$ 沿 $AE$ 折叠为 $AB'C'E$,$B',C',D$ 共线,$A,E,C'$ 共线,则 $AD$ 的长为 .\n[图片:4]",
    "html": "6．如图,在矩形 $ABCD$ 中,$AB=6$,$BC=8$,$E$ 为 $CD$ 中点,将四边形 $ABCE$ 沿 $AE$ 折叠为 $AB'C'E$,$B',C',D$ 共线,$A,E,C'$ 共线,则 $AD$ 的长为 .\n[图片:4]",
    "figures": [
-    "zj_006_fig_stem_placeholder"
+    "zj_006_fig_stem_1"
    ]
   },
   "options": [],
@@ -280,31 +312,41 @@
   },
   "figures": [
    {
-    "id": "zj_006_fig_stem_placeholder",
+    "id": "zj_006_fig_stem_1",
     "role": "stem",
-    "src": "",
-    "mime": "",
+    "src": "assets18/q006_fig_stem_1.jpg",
+    "mime": "image/jpeg",
     "alt": "题图",
+    "width": 253,
+    "height": 208,
     "origin": "original",
-    "verified": false,
-    "placeholder": true,
-    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+    "verified": true
    }
   ],
-  "assets": [],
+  "assets": [
+   {
+    "id": "zj_006_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q006_fig_stem_1.jpg",
+    "path": "assets18/q006_fig_stem_1.jpg",
+    "sha256": "62f824de2dde2590ef882cd40b1e98d276205f1065209c7b50eb683dfc921710",
+    "note": "从源 docx 按题抽取"
+   }
+  ],
   "source": {
-   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "file": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
    "page": null,
    "question_no": 6,
-   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
-   "source_type": "dataset",
+   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题",
+   "source_type": "docx",
    "note": "sort_order=6"
   },
   "meta": {
    "has_figure": true,
    "force_missing_figure": false,
    "migrated_from": "questions.json|paper18.json",
-   "ir_version": "1.0"
+   "ir_version": "1.0",
+   "canonical_source": "ir/source_18q.docx"
   }
  },
  {
@@ -319,7 +361,7 @@
    "text_md": "7．已知 $ABCD$ 为正方形,其内分别有长宽为1和3的矩形、边长为1的正方形,矩形的面积的所有取值之和为 $\\frac{p}{q}$($p,q$ 为正整数且互质),则 $p+q=$ .\n[图片:5]",
    "html": "7．已知 $ABCD$ 为正方形,其内分别有长宽为1和3的矩形、边长为1的正方形,矩形的面积的所有取值之和为 $\\frac{p}{q}$($p,q$ 为正整数且互质),则 $p+q=$ .\n[图片:5]",
    "figures": [
-    "zj_007_fig_stem_placeholder"
+    "zj_007_fig_stem_1"
    ]
   },
   "options": [],
@@ -336,31 +378,41 @@
   },
   "figures": [
    {
-    "id": "zj_007_fig_stem_placeholder",
+    "id": "zj_007_fig_stem_1",
     "role": "stem",
-    "src": "",
-    "mime": "",
+    "src": "assets18/q007_fig_stem_1.jpg",
+    "mime": "image/jpeg",
     "alt": "题图",
+    "width": 221,
+    "height": 220,
     "origin": "original",
-    "verified": false,
-    "placeholder": true,
-    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+    "verified": true
    }
   ],
-  "assets": [],
+  "assets": [
+   {
+    "id": "zj_007_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q007_fig_stem_1.jpg",
+    "path": "assets18/q007_fig_stem_1.jpg",
+    "sha256": "f102368a364f2f04e5d7ee043e963c380fc9328a0dc9c845c96bb6597d7a30b4",
+    "note": "从源 docx 按题抽取"
+   }
+  ],
   "source": {
-   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "file": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
    "page": null,
    "question_no": 7,
-   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
-   "source_type": "dataset",
+   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题",
+   "source_type": "docx",
    "note": "sort_order=7"
   },
   "meta": {
    "has_figure": true,
    "force_missing_figure": false,
    "migrated_from": "questions.json|paper18.json",
-   "ir_version": "1.0"
+   "ir_version": "1.0",
+   "canonical_source": "ir/source_18q.docx"
   }
  },
  {
@@ -391,18 +443,19 @@
   "figures": [],
   "assets": [],
   "source": {
-   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "file": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
    "page": null,
    "question_no": 8,
-   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
-   "source_type": "dataset",
+   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题",
+   "source_type": "docx",
    "note": "sort_order=8"
   },
   "meta": {
    "has_figure": false,
    "force_missing_figure": false,
    "migrated_from": "questions.json|paper18.json",
-   "ir_version": "1.0"
+   "ir_version": "1.0",
+   "canonical_source": "ir/source_18q.docx"
   }
  },
  {
@@ -433,18 +486,19 @@
   "figures": [],
   "assets": [],
   "source": {
-   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "file": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
    "page": null,
    "question_no": 9,
-   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
-   "source_type": "dataset",
+   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题",
+   "source_type": "docx",
    "note": "sort_order=9"
   },
   "meta": {
    "has_figure": false,
    "force_missing_figure": false,
    "migrated_from": "questions.json|paper18.json",
-   "ir_version": "1.0"
+   "ir_version": "1.0",
+   "canonical_source": "ir/source_18q.docx"
   }
  },
  {
@@ -459,7 +513,7 @@
    "text_md": "10．如图,梯形 $ABCD$ 中,$AD\\parallel BC$,$AB=CD$,$AC\\perp BD$,$AD=3$,$BC=7$,则梯形的面积为 .\n[图片:6]",
    "html": "10．如图,梯形 $ABCD$ 中,$AD\\parallel BC$,$AB=CD$,$AC\\perp BD$,$AD=3$,$BC=7$,则梯形的面积为 .\n[图片:6]",
    "figures": [
-    "zj_010_fig_stem_placeholder"
+    "zj_010_fig_stem_1"
    ]
   },
   "options": [],
@@ -476,31 +530,41 @@
   },
   "figures": [
    {
-    "id": "zj_010_fig_stem_placeholder",
+    "id": "zj_010_fig_stem_1",
     "role": "stem",
-    "src": "",
-    "mime": "",
+    "src": "assets18/q010_fig_stem_1.jpg",
+    "mime": "image/jpeg",
     "alt": "题图",
+    "width": 327,
+    "height": 147,
     "origin": "original",
-    "verified": false,
-    "placeholder": true,
-    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+    "verified": true
    }
   ],
-  "assets": [],
+  "assets": [
+   {
+    "id": "zj_010_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q010_fig_stem_1.jpg",
+    "path": "assets18/q010_fig_stem_1.jpg",
+    "sha256": "29a050c21d6756ef004a57c1bd6470eea9646e3596438aa05e5e4fa9d14dfdfa",
+    "note": "从源 docx 按题抽取"
+   }
+  ],
   "source": {
-   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "file": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
    "page": null,
    "question_no": 10,
-   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
-   "source_type": "dataset",
+   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题",
+   "source_type": "docx",
    "note": "sort_order=10"
   },
   "meta": {
    "has_figure": true,
    "force_missing_figure": false,
    "migrated_from": "questions.json|paper18.json",
-   "ir_version": "1.0"
+   "ir_version": "1.0",
+   "canonical_source": "ir/source_18q.docx"
   }
  },
  {
@@ -515,7 +579,7 @@
    "text_md": "11．如图,已知 $ riangle ABC$ 为等腰三角形,$AB=AC$,$AD$ 为 $\\odot O$ 的直径,$AD$ 交 $BC$ 于点 $E$,$AB$ 交 $\\odot O$ 于点 $F$,$AC$ 交 $\\odot O$ 于点 $G$,$EF=EG$,$AB=10$,$BC=12$,则 $AD$ 的长为 .\n[图片:7]",
    "html": "11．如图,已知 $ riangle ABC$ 为等腰三角形,$AB=AC$,$AD$ 为 $\\odot O$ 的直径,$AD$ 交 $BC$ 于点 $E$,$AB$ 交 $\\odot O$ 于点 $F$,$AC$ 交 $\\odot O$ 于点 $G$,$EF=EG$,$AB=10$,$BC=12$,则 $AD$ 的长为 .\n[图片:7]",
    "figures": [
-    "zj_011_fig_stem_placeholder"
+    "zj_011_fig_stem_1"
    ]
   },
   "options": [],
@@ -532,31 +596,41 @@
   },
   "figures": [
    {
-    "id": "zj_011_fig_stem_placeholder",
+    "id": "zj_011_fig_stem_1",
     "role": "stem",
-    "src": "",
-    "mime": "",
+    "src": "assets18/q011_fig_stem_1.jpg",
+    "mime": "image/jpeg",
     "alt": "题图",
+    "width": 226,
+    "height": 217,
     "origin": "original",
-    "verified": false,
-    "placeholder": true,
-    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+    "verified": true
    }
   ],
-  "assets": [],
+  "assets": [
+   {
+    "id": "zj_011_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q011_fig_stem_1.jpg",
+    "path": "assets18/q011_fig_stem_1.jpg",
+    "sha256": "d0e09b1f374e1eddfbdccea5fbe77e43f5c505672565c3b80ca1fc74b0dc224c",
+    "note": "从源 docx 按题抽取"
+   }
+  ],
   "source": {
-   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "file": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
    "page": null,
    "question_no": 11,
-   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
-   "source_type": "dataset",
+   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题",
+   "source_type": "docx",
    "note": "sort_order=11"
   },
   "meta": {
    "has_figure": true,
    "force_missing_figure": false,
    "migrated_from": "questions.json|paper18.json",
-   "ir_version": "1.0"
+   "ir_version": "1.0",
+   "canonical_source": "ir/source_18q.docx"
   }
  },
  {
@@ -571,7 +645,7 @@
    "text_md": "12．已知在 $ riangle ABC$ 中,$AB=AC=10$,$BC=12$,点 $D,E$ 分别在边 $AB,AC$ 上,$DE=6$,$F$ 为 $DE$ 的中点,则 $BF+CF$ 的最小值为 .\n[图片:8]",
    "html": "12．已知在 $ riangle ABC$ 中,$AB=AC=10$,$BC=12$,点 $D,E$ 分别在边 $AB,AC$ 上,$DE=6$,$F$ 为 $DE$ 的中点,则 $BF+CF$ 的最小值为 .\n[图片:8]",
    "figures": [
-    "zj_012_fig_stem_placeholder"
+    "zj_012_fig_stem_1"
    ]
   },
   "options": [],
@@ -588,31 +662,41 @@
   },
   "figures": [
    {
-    "id": "zj_012_fig_stem_placeholder",
+    "id": "zj_012_fig_stem_1",
     "role": "stem",
-    "src": "",
-    "mime": "",
+    "src": "assets18/q012_fig_stem_1.jpg",
+    "mime": "image/jpeg",
     "alt": "题图",
+    "width": 226,
+    "height": 165,
     "origin": "original",
-    "verified": false,
-    "placeholder": true,
-    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+    "verified": true
    }
   ],
-  "assets": [],
+  "assets": [
+   {
+    "id": "zj_012_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q012_fig_stem_1.jpg",
+    "path": "assets18/q012_fig_stem_1.jpg",
+    "sha256": "ffba51d4508de516defe7625e3bd8959065d9996bfab1d3a70eac6bc40bf0967",
+    "note": "从源 docx 按题抽取"
+   }
+  ],
   "source": {
-   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "file": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
    "page": null,
    "question_no": 12,
-   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
-   "source_type": "dataset",
+   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题",
+   "source_type": "docx",
    "note": "sort_order=12"
   },
   "meta": {
    "has_figure": true,
    "force_missing_figure": false,
    "migrated_from": "questions.json|paper18.json",
-   "ir_version": "1.0"
+   "ir_version": "1.0",
+   "canonical_source": "ir/source_18q.docx"
   }
  },
  {
@@ -627,7 +711,7 @@
    "text_md": "13．如图,正方形 $ABCD$ 的顶点 $A,B$ 分别在 $x,y$ 轴上,点 $C$ 坐标为 $(6,3)$,将四边形 $OABC$ 翻折至 $OA'B'C'$,点 $A'$ 在边 $AB$ 上,$B'C'$ 与 $AB$ 相交于点 $D$,$OD=5$,反比例函数 $y=\\frac{k}{x}$ 过点 $C'$ 且与 $AB$ 相交于点 $E$,则 $CE$ 的长为 .\n[图片:9]",
    "html": "13．如图,正方形 $ABCD$ 的顶点 $A,B$ 分别在 $x,y$ 轴上,点 $C$ 坐标为 $(6,3)$,将四边形 $OABC$ 翻折至 $OA'B'C'$,点 $A'$ 在边 $AB$ 上,$B'C'$ 与 $AB$ 相交于点 $D$,$OD=5$,反比例函数 $y=\\frac{k}{x}$ 过点 $C'$ 且与 $AB$ 相交于点 $E$,则 $CE$ 的长为 .\n[图片:9]",
    "figures": [
-    "zj_013_fig_stem_placeholder"
+    "zj_013_fig_stem_1"
    ]
   },
   "options": [],
@@ -644,31 +728,41 @@
   },
   "figures": [
    {
-    "id": "zj_013_fig_stem_placeholder",
+    "id": "zj_013_fig_stem_1",
     "role": "stem",
-    "src": "",
-    "mime": "",
+    "src": "assets18/q013_fig_stem_1.jpg",
+    "mime": "image/jpeg",
     "alt": "题图",
+    "width": 253,
+    "height": 268,
     "origin": "original",
-    "verified": false,
-    "placeholder": true,
-    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+    "verified": true
    }
   ],
-  "assets": [],
+  "assets": [
+   {
+    "id": "zj_013_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q013_fig_stem_1.jpg",
+    "path": "assets18/q013_fig_stem_1.jpg",
+    "sha256": "e34399ef4b781823c8e678a252b316ee30eb608d5f0a9428c1a8e0afc8da3931",
+    "note": "从源 docx 按题抽取"
+   }
+  ],
   "source": {
-   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "file": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
    "page": null,
    "question_no": 13,
-   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
-   "source_type": "dataset",
+   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题",
+   "source_type": "docx",
    "note": "sort_order=13"
   },
   "meta": {
    "has_figure": true,
    "force_missing_figure": false,
    "migrated_from": "questions.json|paper18.json",
-   "ir_version": "1.0"
+   "ir_version": "1.0",
+   "canonical_source": "ir/source_18q.docx"
   }
  },
  {
@@ -699,18 +793,19 @@
   "figures": [],
   "assets": [],
   "source": {
-   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "file": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
    "page": null,
    "question_no": 14,
-   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
-   "source_type": "dataset",
+   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题",
+   "source_type": "docx",
    "note": "sort_order=14"
   },
   "meta": {
    "has_figure": false,
    "force_missing_figure": false,
    "migrated_from": "questions.json|paper18.json",
-   "ir_version": "1.0"
+   "ir_version": "1.0",
+   "canonical_source": "ir/source_18q.docx"
   }
  },
  {
@@ -755,18 +850,19 @@
   ],
   "assets": [],
   "source": {
-   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "file": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
    "page": null,
    "question_no": 15,
-   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
-   "source_type": "dataset",
+   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题",
+   "source_type": "docx",
    "note": "sort_order=15"
   },
   "meta": {
    "has_figure": true,
    "force_missing_figure": false,
    "migrated_from": "questions.json|paper18.json",
-   "ir_version": "1.0"
+   "ir_version": "1.0",
+   "canonical_source": "ir/source_18q.docx"
   }
  },
  {
@@ -781,7 +877,7 @@
    "text_md": "17．\n(1)如图,已知在 $ riangle ABC$ 中,$AB=AC$,$I$ 为内心,$D,E$ 分别在边 $AB,AC$ 上,且 $DE$ 过 $I$,$BD=CE$,$BC=6$,$DE=4$,求 $AB$ 的长;\n[图片:11]\n(2)如图,已知在等腰 $ riangle ABC$ 中,$AB=AC$,$D$ 是 $BC$ 边上一点,$E$ 是 $AD$ 上一点,$\\angle BED=2\\angle CED$,$BE$ 延长线交 $AC$ 于点 $F$,求 $\\frac{AF}{FC}$ 的值.\n[图片:12]",
    "html": "17．\n(1)如图,已知在 $ riangle ABC$ 中,$AB=AC$,$I$ 为内心,$D,E$ 分别在边 $AB,AC$ 上,且 $DE$ 过 $I$,$BD=CE$,$BC=6$,$DE=4$,求 $AB$ 的长;\n[图片:11]\n(2)如图,已知在等腰 $ riangle ABC$ 中,$AB=AC$,$D$ 是 $BC$ 边上一点,$E$ 是 $AD$ 上一点,$\\angle BED=2\\angle CED$,$BE$ 延长线交 $AC$ 于点 $F$,求 $\\frac{AF}{FC}$ 的值.\n[图片:12]",
    "figures": [
-    "zj_016_fig_stem_placeholder"
+    "zj_016_fig_stem_1"
    ]
   },
   "options": [],
@@ -798,31 +894,41 @@
   },
   "figures": [
    {
-    "id": "zj_016_fig_stem_placeholder",
+    "id": "zj_016_fig_stem_1",
     "role": "stem",
-    "src": "",
-    "mime": "",
+    "src": "assets18/q016_fig_stem_1.jpg",
+    "mime": "image/jpeg",
     "alt": "题图",
+    "width": 299,
+    "height": 264,
     "origin": "original",
-    "verified": false,
-    "placeholder": true,
-    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+    "verified": true
    }
   ],
-  "assets": [],
+  "assets": [
+   {
+    "id": "zj_016_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q016_fig_stem_1.jpg",
+    "path": "assets18/q016_fig_stem_1.jpg",
+    "sha256": "44f0ba77b02c13e11c79c132259ae720f35188044436f6a5ccc5d3a5eb726855",
+    "note": "从源 docx 按题抽取"
+   }
+  ],
   "source": {
-   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "file": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
    "page": null,
    "question_no": 16,
-   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
-   "source_type": "dataset",
+   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题",
+   "source_type": "docx",
    "note": "sort_order=16"
   },
   "meta": {
    "has_figure": true,
    "force_missing_figure": false,
    "migrated_from": "questions.json|paper18.json",
-   "ir_version": "1.0"
+   "ir_version": "1.0",
+   "canonical_source": "ir/source_18q.docx"
   }
  },
  {
@@ -837,7 +943,8 @@
    "text_md": "18．如图,点 $A,B,C,D$ 在 $\\odot O$ 上,$\\angle BAC=\\angle CAD$.\n[图片:13]\n(1)求证:$AB=AD$;\n(2)作 $AE\\perp BC$,延长 $AE$ 交 $\\odot O$ 于点 $F$,求证:$BF=CD$;\n(3)在(2)的条件下:\n①已知 $AB=5$,$BC=6$,后面条件不全.",
    "html": "18．如图,点 $A,B,C,D$ 在 $\\odot O$ 上,$\\angle BAC=\\angle CAD$.\n[图片:13]\n(1)求证:$AB=AD$;\n(2)作 $AE\\perp BC$,延长 $AE$ 交 $\\odot O$ 于点 $F$,求证:$BF=CD$;\n(3)在(2)的条件下:\n①已知 $AB=5$,$BC=6$,后面条件不全.",
    "figures": [
-    "zj_017_fig_stem_placeholder"
+    "zj_017_fig_stem_1",
+    "zj_017_fig_stem_2"
    ]
   },
   "options": [],
@@ -854,31 +961,60 @@
   },
   "figures": [
    {
-    "id": "zj_017_fig_stem_placeholder",
+    "id": "zj_017_fig_stem_1",
     "role": "stem",
-    "src": "",
-    "mime": "",
+    "src": "assets18/q017_fig_stem_1.jpg",
+    "mime": "image/jpeg",
     "alt": "题图",
+    "width": 225,
+    "height": 181,
     "origin": "original",
-    "verified": false,
-    "placeholder": true,
-    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+    "verified": true
+   },
+   {
+    "id": "zj_017_fig_stem_2",
+    "role": "stem",
+    "src": "assets18/q017_fig_stem_2.jpg",
+    "mime": "image/jpeg",
+    "alt": "题图",
+    "width": 290,
+    "height": 170,
+    "origin": "original",
+    "verified": true
    }
   ],
-  "assets": [],
+  "assets": [
+   {
+    "id": "zj_017_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q017_fig_stem_1.jpg",
+    "path": "assets18/q017_fig_stem_1.jpg",
+    "sha256": "da1183107317aada20925c1587c6385549fa93baeb338a90fb075d4705918d62",
+    "note": "从源 docx 按题抽取"
+   },
+   {
+    "id": "zj_017_fig_stem_2_asset",
+    "kind": "image",
+    "url": "assets18/q017_fig_stem_2.jpg",
+    "path": "assets18/q017_fig_stem_2.jpg",
+    "sha256": "af2ddc1d919c021142d36f36dbc13629fb744613077037cb199f1ca8d1315a15",
+    "note": "从源 docx 按题抽取"
+   }
+  ],
   "source": {
-   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "file": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
    "page": null,
    "question_no": 17,
-   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
-   "source_type": "dataset",
+   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题",
+   "source_type": "docx",
    "note": "sort_order=17"
   },
   "meta": {
    "has_figure": true,
    "force_missing_figure": false,
    "migrated_from": "questions.json|paper18.json",
-   "ir_version": "1.0"
+   "ir_version": "1.0",
+   "canonical_source": "ir/source_18q.docx"
   }
  },
  {
@@ -893,7 +1029,7 @@
    "text_md": "如图，点 $E$ 在 $AB$ 上，$\\angle A=\\angle B$，$\\angle C=\\angle D$。\n[图片:13]\n（1）求证：$AC=BD$；\n（2）作 $CE\\parallel BD$，延长 $CE$ 交 $AD$ 于点 $F$，求证：$CF=AF$；\n（3）在（2）的条件下：\n①已知 $\\angle A=30^\\circ$，后面条件不全。",
    "html": "如图，点 $E$ 在 $AB$ 上，$\\angle A=\\angle B$，$\\angle C=\\angle D$。\n[图片:13]\n（1）求证：$AC=BD$；\n（2）作 $CE\\parallel BD$，延长 $CE$ 交 $AD$ 于点 $F$，求证：$CF=AF$；\n（3）在（2）的条件下：\n①已知 $\\angle A=30^\\circ$，后面条件不全。",
    "figures": [
-    "zj_018_fig_stem_placeholder"
+    "zj_018_fig_stem_1"
    ]
   },
   "options": [],
@@ -910,31 +1046,41 @@
   },
   "figures": [
    {
-    "id": "zj_018_fig_stem_placeholder",
+    "id": "zj_018_fig_stem_1",
     "role": "stem",
-    "src": "",
-    "mime": "",
+    "src": "assets18/q018_fig_stem_1.jpg",
+    "mime": "image/jpeg",
     "alt": "题图",
+    "width": 240,
+    "height": 239,
     "origin": "original",
-    "verified": false,
-    "placeholder": true,
-    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+    "verified": true
    }
   ],
-  "assets": [],
+  "assets": [
+   {
+    "id": "zj_018_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q018_fig_stem_1.jpg",
+    "path": "assets18/q018_fig_stem_1.jpg",
+    "sha256": "1c195f094b17b88aed24a83ccc3f51e6cf5c06a94f6376b81b3555ceeae622bc",
+    "note": "从源 docx 按题抽取"
+   }
+  ],
   "source": {
-   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "file": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
    "page": null,
    "question_no": 18,
-   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
-   "source_type": "dataset",
+   "paper_id": "浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题",
+   "source_type": "docx",
    "note": "sort_order=18"
   },
   "meta": {
    "has_figure": true,
    "force_missing_figure": false,
    "migrated_from": "questions.json|paper18.json",
-   "ir_version": "1.0"
+   "ir_version": "1.0",
+   "canonical_source": "ir/source_18q.docx"
   }
  }
 ]

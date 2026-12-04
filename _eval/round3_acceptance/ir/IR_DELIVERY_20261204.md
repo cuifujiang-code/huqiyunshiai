@@ -117,3 +117,14 @@ python _scripts\build_paper_ir.py --input _eval\round3_acceptance\ir\questions_i
 
 - 默认执行即提示「docx 输出已停用（交 W 渲染器）」，仅显式 `--allow-docx` 才输出历史对照；
 - IR 产线脚本保留：`ir_migrate.py` / `ir_extract_figures.py` / `ir_fetch_assets.py` / `latex_omml.py`（公式转换供 W 参考）/ `docx_fields_pdf.py`（PDF 页码验收工具）。
+---
+
+# P0 图资产结果（2026-12-04 19:15，用统一源 docx 重跑）
+
+- 统一源（冻结）：`ir/source_18q.docx`（浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题，17 个 word/media）。
+- 抽取结果：**12 题 / 13 张真实图资产**（目标 ≥10/13 **达成**）；无图题：1、4、8、9、14、15（保持占位，不阻塞）。
+- 逐题登记：`ir/IR_FIGURE_ASSETS_18Q.md`（含 role、文件名、宽×高；sha256 在 IR `assets[]`）。
+- 清洗后卷名（已写入 IR `source.paper_id`）：**浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题**。
+- 注意：源 docx 题号缺 15（1-14、16-18）；JSON 18 题按题号映射，Q15 无图属源缺号。**Q18 在 docx 中有图（240×239）已抽取**；若你手头版本 Q18 无图，以该 docx 为准可复核。
+- 资产格式按真实编码保存：13 张均为 JPEG（`.jpg`，mime=image/jpeg），未伪装扩展名；均保留原图，不重画。
+- 今后 18 题源统一用 `ir/source_18q.docx`（脚本参数 `--docx`），不再另找源文件。
