@@ -3,112 +3,167 @@
  "verdict": "PASS",
  "accepted": true,
  "metrics": {
-  "f1": 0.8609,
-  "ssim": 0.8613,
-  "precision": 0.9246,
-  "recall": 0.8055,
-  "chamferPx": 0.805,
-  "aspectDelta": 0.0001
+  "f1": 0.8511,
+  "ssim": 0.8658,
+  "precision": 0.9223,
+  "recall": 0.7901,
+  "chamferPx": 0.813,
+  "aspectDelta": 0.0018
  },
  "judge": {
   "verdict": "REJECT",
-  "reason": "复刻图漏画EF虚线，多画A₁C虚线，连线与原图不符",
+  "reason": "复刻图漏画EF虚线，A₁C虚线错连，B₁C₁连线缺失",
   "score": 60
  },
  "spec": {
   "source": "tight-visual",
   "labels": {
-   "A1": {
-    "x": 262.15,
-    "y": 82.16,
-    "snapped": "vertex"
-   },
-   "C1": {
-    "x": 852.23,
-    "y": 82.47,
-    "snapped": "vertex"
-   },
-   "B1": {
-    "x": 670.18,
-    "y": 223.68,
-    "snapped": "vertex"
-   },
    "A": {
-    "x": 83.06,
-    "y": 713.35,
-    "snapped": "vertex"
-   },
-   "C": {
-    "x": 666.97,
-    "y": 712.77,
+    "x": 83.76,
+    "y": 709.66,
     "snapped": "vertex"
    },
    "B": {
-    "x": 496.1,
-    "y": 856.36,
+    "x": 497.19,
+    "y": 857.17,
     "snapped": "vertex"
    },
-   "F": {
-    "x": 489.07,
-    "y": 160.86,
-    "snapped": "line"
+   "C": {
+    "x": 672.02,
+    "y": 704.34,
+    "snapped": "vertex"
+   },
+   "A1": {
+    "x": 262.04,
+    "y": 81.75,
+    "snapped": "vertex"
+   },
+   "B1": {
+    "x": 669.09,
+    "y": 225.81,
+    "snapped": "vertex"
+   },
+   "C1": {
+    "x": 853.44,
+    "y": 81.97,
+    "snapped": "vertex"
    },
    "E": {
-    "x": 339.62,
-    "y": 713.1,
+    "x": 324.4,
+    "y": 795.52,
+    "snapped": "line"
+   },
+   "F": {
+    "x": 496.8,
+    "y": 164.83,
     "snapped": "line"
    }
   },
   "solid": [
    [
-    "A1",
-    "C1"
-   ],
-   [
-    "A1",
-    "B1"
+    "A",
+    "B"
    ],
    [
     "A",
     "A1"
    ],
    [
+    "B",
+    "C"
+   ],
+   [
     "A1",
     "B"
-   ],
-   [
-    "B1",
-    "C1"
-   ],
-   [
-    "C",
-    "C1"
    ],
    [
     "B",
     "B1"
    ],
    [
-    "A",
-    "B"
+    "C",
+    "C1"
    ],
    [
-    "B",
-    "C"
+    "A1",
+    "B1"
+   ],
+   [
+    "A1",
+    "C1"
+   ],
+   [
+    "B1",
+    "C1"
    ]
   ],
   "dashed": [
    [
-    "A1",
+    "A",
     "C"
    ],
    [
-    "A",
+    "A1",
     "C"
    ]
   ],
   "evidence": {
-   "A1|C1": {
+   "A|B": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "A|C": {
+    "ink": 0.16,
+    "gaps": 4,
+    "runRatio": 0.05
+   },
+   "A|A1": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "A|B1": {
+    "ink": 0.04,
+    "gaps": 2,
+    "runRatio": 0.02
+   },
+   "A|C1": {
+    "ink": 0.27,
+    "gaps": 2,
+    "runRatio": 0.25
+   },
+   "B|C": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "A1|B": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "B|B1": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "B|C1": {
+    "ink": 0.08,
+    "gaps": 1,
+    "runRatio": 0.05
+   },
+   "A1|C": {
+    "ink": 0.1,
+    "gaps": 3,
+    "runRatio": 0.03
+   },
+   "B1|C": {
+    "ink": 0.09,
+    "gaps": 1,
+    "runRatio": 0.05
+   },
+   "C|C1": {
     "ink": 1,
     "gaps": 0,
     "runRatio": 1
@@ -118,17 +173,7 @@
     "gaps": 0,
     "runRatio": 1
    },
-   "A|A1": {
-    "ink": 1,
-    "gaps": 0,
-    "runRatio": 1
-   },
-   "A1|C": {
-    "ink": 0.11,
-    "gaps": 3,
-    "runRatio": 0.03
-   },
-   "A1|B": {
+   "A1|C1": {
     "ink": 1,
     "gaps": 0,
     "runRatio": 1
@@ -138,54 +183,9 @@
     "gaps": 0,
     "runRatio": 1
    },
-   "A|C1": {
-    "ink": 0.27,
-    "gaps": 2,
-    "runRatio": 0.22
-   },
-   "C|C1": {
-    "ink": 1,
-    "gaps": 0,
-    "runRatio": 1
-   },
-   "B|C1": {
-    "ink": 0.08,
-    "gaps": 1,
-    "runRatio": 0.04
-   },
-   "A|B1": {
-    "ink": 0.04,
-    "gaps": 2,
-    "runRatio": 0.02
-   },
-   "B1|C": {
-    "ink": 0.07,
-    "gaps": 1,
-    "runRatio": 0.05
-   },
-   "B|B1": {
-    "ink": 1,
-    "gaps": 0,
-    "runRatio": 1
-   },
-   "A|C": {
-    "ink": 0.18,
-    "gaps": 4,
-    "runRatio": 0.05
-   },
-   "A|B": {
-    "ink": 1,
-    "gaps": 0,
-    "runRatio": 1
-   },
-   "B|C": {
-    "ink": 1,
-    "gaps": 0,
-    "runRatio": 1
-   },
    "E|F": {
     "ink": 0.07,
-    "gaps": 5,
+    "gaps": 4,
     "runRatio": 0.03
    }
   },
@@ -197,8 +197,8 @@
   "dropped": [
    {
     "edge": [
-     "C1",
-     "A"
+     "A",
+     "C1"
     ],
     "ink": 0.268,
     "gaps": 2

@@ -1,0 +1,202 @@
+{
+ "name": "fig18",
+ "verdict": "PASS",
+ "accepted": true,
+ "metrics": {
+  "f1": 0.9074,
+  "ssim": 0.8982,
+  "precision": 0.8985,
+  "recall": 0.9165,
+  "chamferPx": 1.068,
+  "aspectDelta": 0.0011
+ },
+ "judge": {
+  "verdict": "PASS",
+  "reason": "复刻图顶点、连线、虚实线、字母标注均与原卷一致",
+  "score": 100
+ },
+ "spec": {
+  "source": "tight-visual",
+  "labels": {
+   "A1": {
+    "x": 285.21,
+    "y": 26.94,
+    "snapped": "vertex"
+   },
+   "A": {
+    "x": 64.71,
+    "y": 261.2,
+    "snapped": "vertex"
+   },
+   "B": {
+    "x": 237.11,
+    "y": 591.58,
+    "snapped": "vertex"
+   },
+   "C": {
+    "x": 642.79,
+    "y": 703.17,
+    "snapped": "vertex"
+   },
+   "D": {
+    "x": 842.66,
+    "y": 261.88,
+    "snapped": "vertex"
+   },
+   "E": {
+    "x": 417.59,
+    "y": 274.83,
+    "snapped": "vertex"
+   }
+  },
+  "solid": [
+   [
+    "A",
+    "A1"
+   ],
+   [
+    "A1",
+    "B"
+   ],
+   [
+    "A1",
+    "C"
+   ],
+   [
+    "A1",
+    "D"
+   ],
+   [
+    "A1",
+    "E"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "B",
+    "E"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "C",
+    "E"
+   ]
+  ],
+  "dashed": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "A",
+    "D"
+   ],
+   [
+    "A",
+    "E"
+   ],
+   [
+    "D",
+    "E"
+   ]
+  ],
+  "evidence": {
+   "A|A1": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "A1|B": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "A1|C": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "A1|D": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "A1|E": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "A|B": {
+    "ink": 0.89,
+    "gaps": 8,
+    "runRatio": 0.08
+   },
+   "A|C": {
+    "ink": 0.07,
+    "gaps": 3,
+    "runRatio": 0.02
+   },
+   "A|D": {
+    "ink": 0.35,
+    "gaps": 5,
+    "runRatio": 0.04
+   },
+   "A|E": {
+    "ink": 0.88,
+    "gaps": 10,
+    "runRatio": 0.08
+   },
+   "B|C": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "B|D": {
+    "ink": 0.05,
+    "gaps": 2,
+    "runRatio": 0.02
+   },
+   "B|E": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "C|D": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "C|E": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "D|E": {
+    "ink": 0.88,
+    "gaps": 12,
+    "runRatio": 0.08
+   }
+  },
+  "imageSize": [
+   900,
+   734
+  ],
+  "bindNote": "翻折后的空间几何图形，AD为虚线，其余可见棱为实线",
+  "dropped": []
+ },
+ "warnings": [
+  "画布 482×818，已按实际比例校正视口以防图形拉伸",
+  "已裁白边：692×609（原画布 ）"
+ ],
+ "thresholds": {
+  "f1": 0.75,
+  "ssim": 0.85,
+  "chamfer": 2,
+  "aspect": 0.06
+ }
+}

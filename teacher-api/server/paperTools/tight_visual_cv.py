@@ -48,12 +48,17 @@ def encode_png(img):
 # ---------------------------------------------------------------------------
 # 1) 预处理：灰度 → 自适应二值化 → 开运算去字母/残片 → 连通域长边过滤
 # ---------------------------------------------------------------------------
-def preprocess(bgr):
+def preprocess(bgr, close_kernel=0):
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
     bw = cv2.adaptiveThreshold(
         gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV,
         blockSize=31, C=11,
     )
+    # ★ 拍图/低清裁切的印刷线常被 threshold 打成 1~3px 碎段；闭运算把细线接回。
+    #   close_kernel=0 时保持旧行为（干净印刷图路径不受影响）。
+    if close_kernel and close_kernel >= 3:
+        ck = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (close_kernel, close_kernel))
+        bw = cv2.morphologyEx(bw, cv2.MORPH_CLOSE, ck, iterations=1)
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
     opened = cv2.morphologyEx(bw, cv2.MORPH_OPEN, kernel, iterations=1)
     n, labels, stats, _ = cv2.connectedComponentsWithStats(opened, 8)
@@ -70,10 +75,10 @@ def preprocess(bgr):
 # ---------------------------------------------------------------------------
 # 2) Hough 线段 → 共线合并（虚线会碎成多段，必须并回一条边）
 # ---------------------------------------------------------------------------
-def hough_segments(cleaned):
+def hough_segments(cleaned, min_len=26, min_gap=10):
     lines = cv2.HoughLinesP(
-        cleaned, rho=1, theta=np.pi / 1800, threshold=18,
-        minLineLength=26, maxLineGap=10,
+        cleaned, rho=1, theta=np.pi / 1800, threshold=16,
+        minLineLength=min_len, maxLineGap=min_gap,
     )
     segs = []
     if lines is not None:
@@ -81,7 +86,7 @@ def hough_segments(cleaned):
         for x1, y1, x2, y2 in arr:
             x1, y1, x2, y2 = map(float, (x1, y1, x2, y2))
             L = float(np.hypot(x2 - x1, y2 - y1))
-            if L >= 26:
+            if L >= min_len:
                 segs.append([x1, y1, x2, y2, L])
     return segs
 
@@ -97,7 +102,7 @@ def _line_key(seg, angle_tol_deg=2.2, rho_tol=4.5):
     return theta, rho, d
 
 
-def merge_collinear(segs):
+def merge_collinear(segs, gap=26, min_len=26):
     """按方向角 + 法向距离聚类，再把同一直线上的碎段按投影区间合并。"""
     groups = []
     for s in segs:
@@ -130,13 +135,13 @@ def merge_collinear(segs):
         intervals.sort()
         runs = []
         for a, b in intervals:
-            if runs and a - runs[-1][1] <= 26:   # 虚线断口 + Hough 抖动
+            if runs and a - runs[-1][1] <= gap:   # 虚线断口 + Hough 抖动
                 runs[-1][1] = max(runs[-1][1], b)
             else:
                 runs.append([a, b])
         for a, b in runs:
             length = b - a
-            if length < 26:
+            if length < min_len:
                 continue
             # 直线上的点：法向偏移 rho，沿方向 t
             px = nx * rho + d[0] * a
@@ -215,12 +220,12 @@ def cluster_points(pts, tol=6.0):
     return clusters
 
 
-def find_vertices(segs, shape, long_len=None):
+def find_vertices(segs, shape, long_len=None, long_ratio=0.10):
     """只用「长边」求交：字母笔画、短碎线、标注残片不参与顶点发现，避免把字母
     笔画当顶点（AI 绑定字母时会被这些假点带偏）。"""
     H, W = shape[:2]
     if long_len is None:
-        long_len = max(34, 0.10 * max(H, W))
+        long_len = max(34, long_ratio * max(H, W))
     long_segs = [s for s in segs if s["len"] >= long_len]
     if len(long_segs) < 2:
         long_segs = segs[:12]
@@ -265,26 +270,18 @@ def find_vertices(segs, shape, long_len=None):
 # ---------------------------------------------------------------------------
 # 4) 主分析
 # ---------------------------------------------------------------------------
-def analyze(b64, max_side=1600):
-    bgr = decode_image(b64)
-    h, w = bgr.shape[:2]
-    scale = 1.0
-    if max(h, w) > max_side:
-        scale = max_side / float(max(h, w))
-        bgr = cv2.resize(bgr, (int(round(w * scale)), int(round(h * scale))),
-                         interpolation=cv2.INTER_AREA)
-    gray, cleaned = preprocess(bgr)
-    segs = hough_segments(cleaned)
-    merged = merge_collinear(segs)
+def _extract(bgr, opts):
+    """单趟 CV 抽取（参数化：预处理闭运算核 / Hough 阈值 / 共线合并参数）。"""
+    gray, cleaned = preprocess(bgr, close_kernel=opts["close"])
+    segs = hough_segments(cleaned, min_len=opts["min_line"], min_gap=opts["hough_gap"])
+    merged = merge_collinear(segs, gap=opts["merge_gap"], min_len=opts["merge_min"])
     for m in merged:
         m["ink"] = round(segment_ink_ratio(cleaned, m), 3)
         # 虚线判据：① 同一直线被断成多段（runs≥2）② 沿线墨迹覆盖明显不足（<55%）
-        # 只认这两条硬证据，避免把细实线误判成虚线。
         m["dashedHint"] = bool(
             (m["runs"] >= 2 and m["ink"] >= 0.30) or (0.30 <= m["ink"] < 0.55)
         )
-    # 过滤几乎无墨水的伪线段 + 页面边框线（贴边且横贯）
-    merged = [m for m in merged if m["ink"] >= 0.30]
+    merged = [m for m in merged if m["ink"] >= opts["ink_min"]]
     side = max(bgr.shape[:2])
     margin = 0.022 * side
 
@@ -298,9 +295,8 @@ def analyze(b64, max_side=1600):
 
     merged = [m for m in merged if not _is_border(m)]
     merged.sort(key=lambda m: -m["len"])
-    verts = find_vertices(merged, bgr.shape)
+    verts = find_vertices(merged, bgr.shape, long_ratio=opts["long_ratio"])
 
-    # 线段端点吸附到顶点
     snap_tol = max(9.0, 0.014 * side)
 
     def snap(pt, tol=snap_tol):
@@ -324,25 +320,63 @@ def analyze(b64, max_side=1600):
     for i, s in enumerate(segs_out):
         s["id"] = i
 
-    # 编号叠加图：供视觉模型做字母绑定
     overlay = bgr.copy()
     for v in verts:
         cv2.circle(overlay, (int(v["x"]), int(v["y"])), 11, (255, 120, 0), 1)
         cv2.putText(overlay, str(v["id"]), (int(v["x"]) + 13, int(v["y"]) - 9),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 90, 0), 1, cv2.LINE_AA)
 
-    out_w, out_h = bgr.shape[1], bgr.shape[0]
     return {
-        "ok": True, "width": out_w, "height": out_h, "scale": scale,
+        "ok": True, "width": bgr.shape[1], "height": bgr.shape[0],
         "vertices": verts, "segments": segs_out,
         # 归一化后的图（缩放过的话），供 Node 侧与顶点坐标保持同一像素空间
         "image": encode_png(bgr),
         "overlay": encode_png(overlay),
         "stats": {
             "houghSegments": len(segs), "mergedSegments": len(merged),
-            "vertices": len(verts),
+            "vertices": len(verts), "pass": opts["name"],
         },
     }
+
+
+# 三档抽取：干净印刷图走 default；拍图/低清碎线图自动升级到碎线修复档
+CV_PASSES = [
+    {"name": "default", "close": 0, "min_line": 26, "hough_gap": 10,
+     "merge_gap": 26, "merge_min": 26, "ink_min": 0.30, "long_ratio": 0.10},
+    {"name": "fragmented-5", "close": 5, "min_line": 14, "hough_gap": 16,
+     "merge_gap": 20, "merge_min": 14, "ink_min": 0.18, "long_ratio": 0.06},
+    {"name": "fragmented-7", "close": 7, "min_line": 10, "hough_gap": 20,
+     "merge_gap": 24, "merge_min": 10, "ink_min": 0.15, "long_ratio": 0.05},
+]
+
+
+def analyze(b64, max_side=1600):
+    bgr = decode_image(b64)
+    h, w = bgr.shape[:2]
+    scale = 1.0
+    if max(h, w) > max_side:
+        scale = max_side / float(max(h, w))
+        bgr = cv2.resize(bgr, (int(round(w * scale)), int(round(h * scale))),
+                         interpolation=cv2.INTER_AREA)
+    best = None
+    tried = []
+    for opts in CV_PASSES:
+        try:
+            r = _extract(bgr, opts)
+        except Exception as e:  # noqa: BLE001
+            tried.append({opts["name"]: f"error:{e}"})
+            continue
+        tried.append({opts["name"]: len(r["vertices"])})
+        if best is None or len(r["vertices"]) > len(best["vertices"]):
+            best = r
+        # 默认档已经能找到 >=4 个顶点（干净印刷图）→ 不必再跑修复档
+        if len(r["vertices"]) >= 4:
+            break
+    if best is None:
+        return {"ok": False, "error": "CV 无结果", "tried": tried}
+    best["scale"] = scale
+    best["stats"]["tried"] = tried
+    return best
 
 
 # ---------------------------------------------------------------------------
@@ -383,11 +417,13 @@ def _line_stats(cleaned, x1, y1, x2, y2):
 
 
 def verify_edges(b64, edges):
-    """沿边采样墨迹：返回原始统计 + 「±4px 内小幅贴合」统计。
-    小幅贴合只用于把「因顶点 5~10px 偏差把实线误判成虚线」的边救回来（dashed→solid 单向），
-    不会把虚线判成实线（虚线在 ±4px 内不可能变连续），也不会移动顶点。"""
+    """沿边采样墨迹：原始图 + 「闭运算补碎线」双通道。
+    · 原始通道保证虚线/细线不被误连；
+    · 碎线通道（close=5）把拍图/低清被打断的细实线接回，避免把「碎片实线」误判成没有这条线。
+    每个端点还会做 ±4px / ±1.5° 的小幅贴合，纠正顶点 5~10px 偏差。"""
     bgr = decode_image(b64)
     _gray, cleaned = preprocess(bgr)
+    _g2, cleaned_closed = preprocess(bgr, close_kernel=5)
     out = []
     for e in edges or []:
         try:
@@ -418,11 +454,22 @@ def verify_edges(b64, edges):
                 st = _line_stats(cleaned, ax2, ay2, bx2, by2)
                 if best is None or st["inkRatio"] > best["inkRatio"]:
                     best = st
+        fragmented = False
+        ink = raw["inkRatio"]
+        gaps = raw["gaps"]
+        longest = raw["longestRun"]
+        # 原始通道墨迹过少（<0.15）→ 视为碎线候选：用闭运算通道再验一次
+        if ink < 0.15:
+            cs = _line_stats(cleaned_closed, x1, y1, x2, y2)
+            if cs["inkRatio"] > ink + 0.15:
+                fragmented = True
+                ink, gaps, longest = cs["inkRatio"], cs["gaps"], cs["longestRun"]
         out.append({
-            "inkRatio": round(raw["inkRatio"], 3),
-            "gaps": raw["gaps"],
-            "longestRun": round(raw["longestRun"], 1),
+            "inkRatio": round(ink, 3),
+            "gaps": gaps,
+            "longestRun": round(longest, 1),
             "len": round(raw["len"], 1),
+            "fragmented": fragmented,
             "refinedInk": round(best["inkRatio"], 3) if best else round(raw["inkRatio"], 3),
             "refinedGaps": best["gaps"] if best else raw["gaps"],
         })
