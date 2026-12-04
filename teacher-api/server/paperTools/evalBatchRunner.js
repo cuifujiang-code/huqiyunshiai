@@ -1,7 +1,7 @@
 /**
  * server/paperTools/evalBatchRunner.js —— 评测批量入口（并发≤3、单题超时 30s）
  */
-import { diagnoseQuestion } from './diagnoseService.js'
+import { diagnoseQuestion, naResult } from './diagnoseService.js'
 
 const MAX_CONCURRENCY = 3
 const ITEM_TIMEOUT_MS = 30000
@@ -44,6 +44,7 @@ function normalizeItem(it, idx) {
     bbox: it?.bbox || null,
     steps: it?.steps,
     fullScore: it?.fullScore,
+    maxTokens: it?.maxTokens,
   }
 }
 
@@ -68,22 +69,14 @@ export async function runEvalBatch(items = [], opts = {}) {
         continue
       }
       if (!it.studentProcess && !it.imageBase64) {
-        results[i] = {
-          id: it.id, ok: true, result: {
-            correct: false, score: 0, fullScore: Number(it.fullScore) || 10, firstFailStep: -1,
-            dimensions: { knowledge: null, ability: null, process: null },
-            mainCause: null, secondaryCause: null,
-            evidence: ['未提供可识别的学生作答证据（过程为空或不可识别）'],
-            confidence: 0.1, undetermined: true, enumVersion: 'v2',
-          },
-        }
+        results[i] = { id: it.id, ok: true, result: { ...naResult(Number(it.fullScore) || 10, '未提供可识别的学生作答证据（过程为空或不可识别）') } }
         continue
       }
       results[i] = await withTimeout(
         diagnoseQuestion({
           stem: it.stem, standardAnswer: it.standardAnswer, studentProcess: it.studentProcess,
           imageBase64: it.imageBase64, mimeType: it.mimeType, bbox: it.bbox,
-          steps: it.steps, fullScore: it.fullScore,
+          steps: it.steps, fullScore: it.fullScore, maxTokens: it.maxTokens,
         }), ITEM_TIMEOUT_MS, it.id)
     }
   }

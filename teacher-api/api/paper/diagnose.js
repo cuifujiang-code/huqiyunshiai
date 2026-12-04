@@ -29,6 +29,7 @@ export default async function paperDiagnoseHandler(req, res) {
       bbox: body.bbox,
       steps: body.steps,
       fullScore: body.fullScore,
+      maxTokens: body.maxTokens,
     })
     return res.status(200).json({ success: true, ...result })
   } catch (e) {
