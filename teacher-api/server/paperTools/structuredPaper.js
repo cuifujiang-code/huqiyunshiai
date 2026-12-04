@@ -763,7 +763,10 @@ export async function parseStructuredPaper(images, options = {}) {
         //   绝不让低清脏图进主控（主控会读图，违反「低清不读图」硬约束）。
         const srcW = Number(crop.srcWidth) || 0
         const srcH = Number(crop.srcHeight) || 0
-        if (srcW > 0 && srcW < 260) {
+        // ★ 低清判定：裁切宽 <260px，或整张源图高度 <400px（手机远拍/截图类低清原图，
+        //   如 18_real 894×284）→ 一律走标准重绘（0 次读图），不允许进会读图的主控。
+        const lowResByImage = Number(meta.height) > 0 && Number(meta.height) < 400
+        if ((srcW > 0 && srcW < 260) || lowResByImage) {
 
               // ★ B1（2026-12-04）低清「标准重绘」通道：0 次读图，只用题干做标准几何体重绘。
               //   档 A：模板命中 + 几何断言通过 → source='standard-redraw' + 脚注（非原卷复刻）

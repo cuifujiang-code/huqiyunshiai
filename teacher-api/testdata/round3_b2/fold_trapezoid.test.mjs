@@ -43,6 +43,27 @@ const key = (e) => edgeKey(e[0], e[1])
   rec('默认参数几何不变量', bad.length === 0, bad.length ? bad.join('、') : '8/8 通过')
 }
 
+// ── 1b. 不同面积：参数化 h（不写死 3√3） ──
+{
+  const s = 2.4
+  const cases = [{ area: 6 }, { area: 8 }]
+  let ok = true
+  const details = []
+  for (const c of cases) {
+    const spec = { shape: 'fold-trapezoid', base: { kind: 'trapezoid', s, ...c }, fold: { t: 0.5, angleDeg: 60 } }
+    const applied = applyShapeTemplate(spec)
+    const g = assertFigureGeometry(spec)
+    const expectH = c.area / (1.5 * s)
+    const hOk = Math.abs((applied.foldMeta?.h || 0) - expectH) < 1e-6
+      && Math.abs((applied.points.B[1] - applied.points.A[1]) - expectH) < 1e-6
+    ok = ok && hOk && g.ok
+    details.push(`area=${c.area}:h=${(applied.foldMeta?.h || 0).toFixed(4)}/期望${expectH.toFixed(4)},assert=${g.ok}`)
+  }
+  // 面积过大导致 h>s 时必须被 validateSpec 拒绝
+  const bad = validateSpec({ shape: 'fold-trapezoid', base: { kind: 'trapezoid', s: 2, area: 100 }, fold: { t: 0.5, angleDeg: 60 } })
+  rec('不同面积参数化（h=area/(1.5s)，过大拒绝）', ok && bad.length > 0, `${details.join('；')}；area=100 拒绝=${bad.length > 0}`)
+}
+
 // ── 2. 断言通过 ──
 {
   const spec = { shape: 'fold-trapezoid', base: { kind: 'trapezoid', s: 2.4 }, fold: { t: 0.5, angleDeg: 60 } }

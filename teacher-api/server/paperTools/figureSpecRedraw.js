@@ -11,7 +11,7 @@
  * 棱上分点一定真落在棱上（t 插值），不会出现"点浮在空中"的失真。
  */
 import { callDoubaoVisionAI, callDoubaoAI, isDoubaoConfigured } from '../doubaoClient.js'
-import { renderTextbookFigure, SHAPE_TEMPLATES, FOLD_TRAPEZOID_S_MIN } from './ggbTextbookFigure.js'
+import { renderTextbookFigure, SHAPE_TEMPLATES, FOLD_TRAPEZOID_S_MIN, foldTrapezoidSMin } from './ggbTextbookFigure.js'
 
 const SHAPE_LIST = Object.keys(SHAPE_TEMPLATES).join('|')
 
@@ -44,7 +44,7 @@ const SPEC_SYSTEM = `你是高中数学图形「结构解析器」。任务：�
   · kind="rhombus" 菱形：给 side（AB 边长）与 angleDeg（∠BAD 度数）。例「底面为菱形，AB=2，∠BAD=π/3」→ {"kind":"rhombus","side":2,"angleDeg":60}
   · kind="rect" 矩形：给 w（AB）与 h（BC）。例「AB=2，BC=3」→ {"kind":"rect","w":2,"h":3}
   · kind="square" 正方形：给 side。题干只说正方体/正方形底时可省略不写。
-  · kind="trapezoid" 梯形（折叠梯形专用）：给 s（AB=BC=s，AD=2s）。面积 3√3 ⇒ 高 h=2√3/s，要求 s≥√(2√3)≈1.8612。
+  · kind="trapezoid" 梯形（折叠梯形专用）：给 s（AB=BC=s，AD=2s）与 area（题干给的梯形面积；未给则省略）。高 h=area/(1.5s)，要求 s≥√(area/1.5)。
   · 底面还有高度差（棱柱）时加 "height"。
 - apexAt：顶点在哪个底顶点正上方。**题干说某条侧棱垂直底面时必须填**：
   · 「PA⊥平面ABCD」→ "A"；「PD⊥底面」→ "D"；没说垂直也无特殊要求则不填（顶点默认在底面中心上方）。
@@ -65,7 +65,7 @@ const SPEC_SYSTEM = `你是高中数学图形「结构解析器」。任务：�
 4. 底面对角线（AC、BD）属于辅助线，不是棱，放 extraSegments/extraDashed。
 5. 图中被前面遮挡的棱/线画虚线；能看见的画实线。
 6. 学生用笔手画的辅助线若与题意无关，不要收录。
-7. **折叠梯形**：折痕是 BE，E 在 AD 上（默认中点 t=0.5），绝不写成 E 在 DC 上；base.kind 必须是 trapezoid，s 必须 ≥1.8612。`
+7. **折叠梯形**：折痕是 BE，E 在 AD 上（默认中点 t=0.5），绝不写成 E 在 DC 上；base.kind 必须是 trapezoid，面积按题干填 area，s 必须 ≥√(area/1.5)。`
 
 /** 字母标签归一化：A_1 / A₁ / a1 → A1（AI 三种写法都出现过，会让拓扑计数/遮挡键错位） */
 function normalizeLabels(spec) {
@@ -138,8 +138,12 @@ export function validateSpec(spec) {
     if (k === 'trapezoid') {
       const ss = Number(spec.base.s)
       if (!(ss > 0)) problems.push('梯形底缺少 s')
-      else if (ss < FOLD_TRAPEZOID_S_MIN - 1e-9) {
-        problems.push(`梯形 s=${ss} 小于下界 √(2√3)≈${FOLD_TRAPEZOID_S_MIN.toFixed(4)}`)
+      // ★ 面积参数化（2026-12-04）：下界由 area 决定（h≤s ⇒ s≥√(area/1.5)），不写死 3√3
+      const area = Number(spec.base.area ?? spec.area ?? 0)
+      if (Number(spec.base.area) < 0) problems.push('梯形面积 area 非法')
+      const smin = foldTrapezoidSMin(area > 0 ? area : 3 * Math.sqrt(3))
+      if (ss > 0 && ss < smin - 1e-9) {
+        problems.push(`梯形 s=${ss} 小于下界 √(area/1.5)≈${smin.toFixed(4)}（area=${area > 0 ? area : '默认3√3'}）`)
       }
     }
   }

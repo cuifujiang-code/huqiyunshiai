@@ -46,6 +46,11 @@ import { FACES, occludedEdgeSet, edgeKey, sub, add, cross, dot, len } from './ge
  * 折叠梯形下界：s ≥ √(2√3)。低于此值，AB=s 与高 h=2√3/s 无法构成实梯形。
  */
 export const FOLD_TRAPEZOID_S_MIN = Math.sqrt(2 * Math.sqrt(3))
+/** 通用下界：h≤s ⇒ s ≥ sqrt(area/1.5)；area 缺省为 3√3（兼容旧样张） */
+export function foldTrapezoidSMin(area = 3 * Math.sqrt(3)) {
+  const a = Number(area) > 0 ? Number(area) : 3 * Math.sqrt(3)
+  return Math.sqrt(a / 1.5)
+}
 
 /**
  * 折叠梯形几何（Q18 类）
@@ -53,11 +58,14 @@ export const FOLD_TRAPEZOID_S_MIN = Math.sqrt(2 * Math.sqrt(3))
  * 折痕 BE，E 在 AD 上（默认中点 t=0.5）；A 绕 BE 做 Rodrigues 旋转到 A1。
  * 返回绘制点（A1/B/C/D/E）、参考点 A 与参数，A 不进入绘制 points。
  */
-export function foldTrapezoidGeometry({ s = 2.4, t = 0.5, angleDeg = 60 } = {}) {
+export function foldTrapezoidGeometry({ s = 2.4, t = 0.5, angleDeg = 60, area = null, h: hIn = null } = {}) {
   const S = Number(s) > 0 ? Number(s) : 2.4
   const T = Math.min(0.999, Math.max(0.001, Number.isFinite(Number(t)) ? Number(t) : 0.5))
   const deg = Math.min(179.9, Math.max(0.1, Number.isFinite(Number(angleDeg)) ? Number(angleDeg) : 60))
-  const h = (2 * Math.sqrt(3)) / S
+  // ★ 面积参数化（2026-12-04）：梯形面积 = ((AD+BC)/2)·h = 1.5·s·h。
+  //   题干给面积时 h = area/(1.5s)；不允许写死第 18 题的 3√3。
+  const areaNum = Number(area) > 0 ? Number(area) : (Number(hIn) > 0 ? Number(hIn) * 1.5 * S : 3 * Math.sqrt(3))
+  const h = areaNum / (1.5 * S)
   const offset = Math.sqrt(Math.max(0, S * S - h * h))
   const A = [0, 0, 0]
   const D = [2 * S, 0, 0]
@@ -81,7 +89,7 @@ export function foldTrapezoidGeometry({ s = 2.4, t = 0.5, angleDeg = 60 } = {}) 
   if (A1[2] < -1e-9) { r = rotate(-1); A1 = add(B, r) }
   const points = { A1, B, C, D, E }
   const segments = [['B', 'C'], ['C', 'D'], ['D', 'E'], ['E', 'B'], ['A1', 'B'], ['A1', 'E']]
-  return { points, segments, A, B, C, D, E, s: S, t: T, angleDeg: deg, h, offset }
+  return { points, segments, A, B, C, D, E, s: S, t: T, angleDeg: deg, h, offset, area: areaNum }
 }
 
 const FOLD_DEFAULT = foldTrapezoidGeometry({})
@@ -182,6 +190,8 @@ export function applyShapeTemplate(spec) {
       s: Number(spec.base?.s ?? spec.s),
       t: Number(spec.fold?.t ?? 0.5),
       angleDeg: Number(spec.fold?.angleDeg ?? 60),
+      area: spec.base?.area ?? spec.area ?? null,
+      h: spec.base?.h ?? null,
     })
     const points = { A: geo.A, ...geo.points, ...(spec.points || {}) }
     // 边集必须取「模板声明」的与原卷一致集合（之前用 geo.segments 会漏 A1A/A1C/A1D 与折前轮廓虚线）
