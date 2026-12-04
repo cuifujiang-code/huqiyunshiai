@@ -192,20 +192,28 @@ export function assertFigureGeometry(rawSpec = {}) {
   }
 
   // ⑥ 标注压线 / 标签互相重叠（投影后 2D）
+  //   ★ 2026-12-04：判的是「标签真实位置」——渲染器支持 labelPlacement 偏移，
+  //   引擎会自动把挤在线上的字母挪到空白处。若仍按顶点坐标判，就会误杀已经摆好的图。
   const diag = Math.hypot(bb.w, bb.h) || 1
   const r = LABEL_RADIUS_RATIO * diag
+  const labelPos = { ...projected }
+  const lp = spec.labelPlacement && typeof spec.labelPlacement === 'object' ? spec.labelPlacement : {}
+  for (const [n, off] of Object.entries(lp)) {
+    if (!labelPos[n] || !Array.isArray(off) || off.length < 2) continue
+    labelPos[n] = [labelPos[n][0] + Number(off[0]), labelPos[n][1] + Number(off[1])]
+  }
   const names = Object.keys(projected)
   const overlaps = []
   for (let i = 0; i < names.length; i++) {
     for (let j = i + 1; j < names.length; j++) {
-      const p = projected[names[i]]
-      const q = projected[names[j]]
+      const p = labelPos[names[i]]
+      const q = labelPos[names[j]]
       if (Math.abs(p[0] - q[0]) < 2 * r && Math.abs(p[1] - q[1]) < 2 * r) overlaps.push(`${names[i]}×${names[j]}`)
     }
   }
   const crossings = []
   for (const n of names) {
-    const p = projected[n]
+    const p = labelPos[n]
     for (const [a, b] of allEdges) {
       if (a === n || b === n) continue
       const A = projected[a]

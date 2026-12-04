@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-04T06:56:55.802Z",
-  "pass": 11,
-  "total": 11,
+  "at": "2026-12-04T07:03:34.119Z",
+  "pass": 13,
+  "total": 13,
   "rows": [
     {
       "name": "底面是对边相等的平行四边形",
@@ -19,9 +19,9 @@
       "detail": "侧棱水平分量=0.600"
     },
     {
-      "name": "确定性断言放行 6 种形态",
+      "name": "确定性断言放行 8 种形态（含密集辅助线）",
       "ok": true,
-      "detail": "6/6"
+      "detail": "8/8"
     },
     {
       "name": "虚实线 = 遮挡独立重算（4 组）",
@@ -32,6 +32,11 @@
       "name": "autoHidden 复算能补回被清空的虚线",
       "ok": true,
       "detail": "dashed=AD,DC,DD1"
+    },
+    {
+      "name": "密集图标签自动挪离线段",
+      "ok": true,
+      "detail": "挪动 3 个标签（D,B1,E），断言 PASS"
     },
     {
       "name": "非法参数全部拒绝（3 例）",
@@ -54,9 +59,14 @@
       "detail": "13387 bytes"
     },
     {
+      "name": "渲染 para_dense.png",
+      "ok": true,
+      "detail": "15501 bytes"
+    },
+    {
       "name": "渲染 para_extra.png",
       "ok": true,
-      "detail": "13831 bytes"
+      "detail": "13751 bytes"
     }
   ]
 }

@@ -58,13 +58,24 @@ const close = (a, b, eps = 1e-9) => Math.abs(a - b) < eps
     ['大剪切 [1.6,0.3]', { shape: 'parallelepiped', shear: [1.6, 0.3] }],
     ['反向剪切 [-0.8,0.4]', { shape: 'parallelepiped', shear: [-0.8, 0.4] }],
     ['斜四棱柱 prism4+shear', { shape: 'prism4', shear: [0.7, 0] }],
+    ['密集辅助线 BE+CD1', {
+      shape: 'parallelepiped',
+      extraPoints: { E: { edge: ['A', 'A1'], t: 0.5 } },
+      extraSegments: [['B', 'E'], ['C', 'D1']],
+    }],
+    ['密集辅助线 + 菱形底 60°', {
+      shape: 'parallelepiped',
+      base: { kind: 'rhombus', side: 2, angleDeg: 60, height: 2.4 },
+      extraPoints: { E: { edge: ['A', 'A1'], t: 0.5 } },
+      extraSegments: [['B', 'E'], ['C', 'D1']],
+    }],
   ]
   let bad = []
   for (const [n, sp] of cases) {
     const r = assertFigureGeometry(sp)
     if (!r.ok) bad.push(n + ':' + r.checks.filter((c) => !c.ok).map((c) => c.name).join(','))
   }
-  rec('确定性断言放行 6 种形态', bad.length === 0, bad.join(' | ') || '6/6')
+  rec('确定性断言放行 8 种形态（含密集辅助线）', bad.length === 0, bad.join(' | ') || '8/8')
 }
 
 // ── 3. 虚实线：与独立重算完全一致（防硬编码）──
@@ -99,6 +110,25 @@ const close = (a, b, eps = 1e-9) => Math.abs(a - b) < eps
     `dashed=${out.dashed.map((e) => e.join('')).join(',') || '空'}`)
 }
 
+// ── 4b. 标签自动摆放：密集辅助线时字母必须被挪离线段 ──
+{
+  const out = applyShapeTemplate({
+    shape: 'parallelepiped',
+    base: { kind: 'rhombus', side: 2, angleDeg: 60, height: 2.4 },
+    extraPoints: { E: { edge: ['A', 'A1'], t: 0.5 } },
+    extraSegments: [['B', 'E'], ['C', 'D1']],
+  })
+  const lp = out.labelPlacement || {}
+  const moved = Object.keys(lp).length
+  const r = assertFigureGeometry({
+    shape: 'parallelepiped',
+    base: { kind: 'rhombus', side: 2, angleDeg: 60, height: 2.4 },
+    extraPoints: { E: { edge: ['A', 'A1'], t: 0.5 } },
+    extraSegments: [['B', 'E'], ['C', 'D1']],
+  })
+  rec('密集图标签自动挪离线段', r.ok && moved > 0, `挪动 ${moved} 个标签（${Object.keys(lp).join(',') || '无'}），断言 ${r.ok ? 'PASS' : 'FAIL'}`)
+}
+
 // ── 5. 参数校验：非法的必须拒绝 ──
 {
   const bad = [
@@ -131,6 +161,12 @@ if (process.env.SKIP_RENDER !== '1') {
   try {
     const specs = [
       ['para_default.png', { shape: 'parallelepiped' }],
+      ['para_dense.png', {
+        shape: 'parallelepiped',
+        base: { kind: 'rhombus', side: 2, angleDeg: 60, height: 2.4 },
+        extraPoints: { E: { edge: ['A', 'A1'], t: 0.5 } },
+        extraSegments: [['B', 'E'], ['C', 'D1']],
+      }],
       ['para_extra.png', {
         shape: 'parallelepiped',
         base: { kind: 'rhombus', side: 2, angleDeg: 60, height: 2.4 },

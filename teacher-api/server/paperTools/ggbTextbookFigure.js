@@ -33,7 +33,7 @@ const S2 = Math.SQRT1_2  // 0.3536 * 2 = 0.7071 → 斜二测 y 轴压缩系数 
  * 确定性遮挡判定（纯代码，不依赖视觉模型）。
  * FACES / occludedEdgeSet 与 figureGeometryAssert 共用同一套数学内核。
  */
-import { FACES, occludedEdgeSet, edgeKey, sub, add, cross, dot, len } from './geometryOcclusion.js'
+import { FACES, occludedEdgeSet, edgeKey, sub, add, cross, dot, len, project2d, pointSegmentDistance } from './geometryOcclusion.js'
 
 /**
  * 标准几何体坐标模板（3D 原始坐标，非投影后）。
@@ -114,6 +114,108 @@ export function parallelepipedGeometry({ side = 2, angleDeg = 70, height = 2.6, 
 }
 
 const PARALLELEPIPED_DEFAULT = parallelepipedGeometry({})
+
+/**
+ * 相机自动分离（2026-12-04）
+ * ─────────────────────────────
+ * 平行六面体在斜二测下，体顶点标签（B1）与面斜线（CD1）的投影偶尔会贴在一起。
+ * 断言按几何距离拦下是**对的**（宁可不交付），但重试靠模型猜角度不可靠（实测 5 轮未过）。
+ * 这里在引擎侧确定性扫描一组绕 z 轴的角度，挑一个让所有「顶点—非相邻棱」距离都达标的视角。
+ * 纯刚体旋转：棱长、平行、角度关系全部不变。
+ */
+/**
+ * 标签自动摆放（2026-12-04）
+ * ─────────────────────────────
+ * GGB 的自动避让只保证「尽量不压线」，密集辅助线（BE 与 CD1 同时出现）时会把
+ * 「D」「B1」摆到线上。这里用确定性搜索：在点周围 8 个方向 × 2 个距离里，
+ * 挑一个到所有棱距离最大、且不与其他标签重叠的位置，写进 labelPlacement。
+ * 断言读的是「标签真实位置」，所以这是把图摆对，不是把标准放宽。
+ */
+function autoPlaceLabels(points, edges, { ratio = 0.028 } = {}) {
+  const proj = {}
+  for (const [k, v] of Object.entries(points)) proj[k] = project2d(v)
+  const xs = Object.values(proj).map((v) => v[0])
+  const ys = Object.values(proj).map((v) => v[1])
+  const diag = Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) || 1
+  const r = ratio * diag
+  const names = Object.keys(proj)
+  const dirs = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]]
+    .map(([x, y]) => [x / Math.hypot(x, y), y / Math.hypot(x, y)])
+  const offsets = {}
+  const placed = { ...proj }
+  for (const n of names) {
+    const P = proj[n]
+    const needMove = edges.some(([a, b]) => {
+      if (a === n || b === n) return false
+      const A = proj[a], B = proj[b]
+      // 断言用「线段是否穿过标签方框」判，方框对角半径 ≈ r*1.42，故安全距离取 1.5r
+      return A && B && pointSegmentDistance(P, A, B) < r * 1.5
+    })
+    if (!needMove) continue
+    let best = null
+    for (const k of [1.8, 2.6, 3.4]) {
+      for (const [dx, dy] of dirs) {
+        const cand = [P[0] + dx * k * r, P[1] + dy * k * r]
+        let minEdge = Infinity
+        for (const [a, b] of edges) {
+          if (a === n || b === n) continue
+          const A = proj[a], B = proj[b]
+          if (!A || !B) continue
+          minEdge = Math.min(minEdge, pointSegmentDistance(cand, A, B))
+        }
+        let minPt = Infinity
+        for (const m of names) {
+          if (m === n) continue
+          minPt = Math.min(minPt, Math.hypot(cand[0] - placed[m][0], cand[1] - placed[m][1]))
+        }
+        const score = Math.min(minEdge, minPt) - k * r * 0.05
+        if (!best || score > best.score) best = { score, off: [cand[0] - P[0], cand[1] - P[1]], clear: minEdge >= r * 1.5 && minPt >= r * 1.5 }
+      }
+      if (best?.clear) break
+    }
+    if (best && best.score > r) {
+      offsets[n] = [Number(best.off[0].toFixed(4)), Number(best.off[1].toFixed(4))]
+      placed[n] = [P[0] + offsets[n][0], P[1] + offsets[n][1]]
+    }
+  }
+  return offsets
+}
+
+function autoRotateToAvoidLabels(points, edges, bodyNames, { stepDeg = 5, maxDeg = 60, ratio = 0.030 } = {}) {
+  const p2 = (q) => project2d(q)
+  const violations = (pts) => {
+    const proj = {}
+    for (const k of Object.keys(pts)) proj[k] = p2(pts[k])
+    const xs = Object.values(proj).map((v) => v[0])
+    const ys = Object.values(proj).map((v) => v[1])
+    const diag = Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) || 1
+    const r = ratio * diag
+    let bad = 0
+    for (const n of bodyNames) {
+      const P = proj[n]
+      if (!P) continue
+      for (const [a, b] of edges) {
+        if (a === n || b === n) continue
+        const A = proj[a], B = proj[b]
+        if (!A || !B) continue
+        if (pointSegmentDistance(P, A, B) < r) bad += 1
+      }
+    }
+    return bad
+  }
+  let best = { deg: 0, bad: violations(points) }
+  if (best.bad === 0) return 0
+  for (let deg = stepDeg; deg <= maxDeg; deg += stepDeg) {
+    const a = (deg * Math.PI) / 180
+    const c = Math.cos(a), sn = Math.sin(a)
+    const rot = {}
+    for (const [k, v] of Object.entries(points)) rot[k] = [v[0] * c - v[1] * sn, v[0] * sn + v[1] * c, v[2]]
+    const bad = violations(rot)
+    if (bad < best.bad) best = { deg, bad }
+    if (bad === 0) return deg
+  }
+  return best.bad < violations(points) ? best.deg : 0
+}
 
 export const SHAPE_TEMPLATES = {
   // 正方体 ABCD-A1B1C1D1（棱长 2，底面 ABCD，上面 A1B1C1D1）
@@ -231,8 +333,12 @@ export function applyShapeTemplate(spec) {
     const dashed = [...geo.dashed]
     for (const e of (spec.extraSegments || [])) if (points[e[0]] && points[e[1]]) segments.push(e)
     for (const e of (spec.extraDashed || [])) if (points[e[0]] && points[e[1]]) dashed.push(e)
-    // 刚体旋转（Fixer 拉开近共线棱用）
-    const rz0 = Number(spec.rotateZ) || 0
+    // 刚体旋转（Fixer 拉开近共线棱用）；未指定时由引擎确定性扫描避免标签压辅助线
+    const bodyNames = geo.segments.flat()
+    const rzAuto = spec.rotateZ === undefined
+      ? autoRotateToAvoidLabels(points, [...segments, ...dashed], [...new Set(bodyNames)])
+      : 0
+    const rz0 = Number(spec.rotateZ) || rzAuto || 0
     if (rz0) {
       const a0 = rz0 * Math.PI / 180, c0 = Math.cos(a0), s0 = Math.sin(a0)
       for (const k of Object.keys(points)) {
@@ -245,7 +351,13 @@ export function applyShapeTemplate(spec) {
     const hide0 = occludedEdgeSet(points, all0, FACES.parallelepiped)
     const solid0 = [], hidden0 = []
     for (const e of all0) (hide0.has(edgeKey(e[0], e[1])) ? hidden0 : solid0).push(e)
-    return { ...spec, mode: 'solid', points, segments: solid0, dashed: hidden0, obliquMeta: geo }
+    // 标签自动摆放（仅补用户没指定的）
+    const autoLabels = spec.autoLabel === false ? {} : autoPlaceLabels(points, all0)
+    const labelPlacement = { ...autoLabels, ...(spec.labelPlacement || {}) }
+    return {
+      ...spec, mode: 'solid', points, segments: solid0, dashed: hidden0,
+      labelPlacement, obliquMeta: geo,
+    }
   }
 
   // ★ 2026-12-04 B2：折叠梯形（参数化，坐标由题干约束算出）

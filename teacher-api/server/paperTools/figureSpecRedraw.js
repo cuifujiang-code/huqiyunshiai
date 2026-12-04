@@ -95,7 +95,28 @@ function extractJson(text) {
  * 【题干 + 刚生成的图】同时送多模态模型，不符即打回 Fixer 重写结构参数。
  * 这里只做结构自洽体检，绝不用"看到四棱锥就强改"的作坊逻辑冒充质检。
  */
-export function validateSpec(spec) {
+/**
+ * 题干点名的「直线」必须真的画出来。
+ * ─────────────────────────────────────────────
+ * 2026-12-04 实证：题干「异面直线 BE 与 CD1 所成角」，AI 只画了 BE，
+ * CD1 整条缺失，而粗粒度视觉终审只会说「这是平行六面体，符合」——查不出漏线。
+ * 这不是阈值问题，是「完整性」问题：题干点了名却没画，必须打回重画。
+ */
+function namedLinesOf(stem) {
+  const text = String(stem || '')
+  const out = new Set()
+  // 只认「直线/异面直线/棱/边」后面紧跟的两个大写点名（A、A1、B1 等）
+  const push = (a, b) => { if (a && b && a !== b) out.add([a, b].sort().join('-')) }
+  // ① 关键词直接带点名：「直线 BE」「棱 AA1」
+  const re1 = /(?:异面直线|直线|棱|边)\s*([A-Z][0-9]?)\s*([A-Z][0-9]?)(?![A-Za-z0-9])/g
+  for (const m of text.matchAll(re1)) push(m[1], m[2])
+  // ② 并列结构：「BE 与 CD1」「AB 和 CD」——后半段往往不再重复「直线」二字
+  const re2 = /([A-Z][0-9]?)\s*([A-Z][0-9]?)\s*(?:与|和|、)\s*([A-Z][0-9]?)\s*([A-Z][0-9]?)(?![A-Za-z0-9])/g
+  for (const m of text.matchAll(re2)) { push(m[1], m[2]); push(m[3], m[4]) }
+  return out
+}
+
+export function validateSpec(spec, stem = '') {
   const problems = []
   if (!spec || typeof spec !== 'object') return ['非对象']
   if (spec.shape && spec.shape !== 'none' && !SHAPE_TEMPLATES[spec.shape]) {
@@ -159,6 +180,28 @@ export function validateSpec(spec) {
     const t = Number(def.t)
     if (Number.isFinite(t) && (t < 0 || t > 1)) problems.push(`${name} 的 t=${t} 越界（应在 0~1）`)
   }
+  // ★ 完整性：题干点名的直线必须出现在 segments / dashed / extraSegments / extraDashed 中
+  if (stem && spec && typeof spec === 'object') {
+    const want = namedLinesOf(stem)
+    if (want.size) {
+      const have = new Set()
+      const collect = (list) => {
+        for (const e of Array.isArray(list) ? list : []) {
+          if (Array.isArray(e) && e.length === 2) have.add([String(e[0]), String(e[1])].sort().join('-'))
+        }
+      }
+      collect(spec.segments); collect(spec.dashed)
+      collect(spec.extraSegments); collect(spec.extraDashed)
+      // 模板自带棱也算（含底面/侧棱）
+      const tpl2 = SHAPE_TEMPLATES[spec.shape]
+      if (tpl2) { collect(tpl2.segments); collect(tpl2.dashed) }
+      const missing = [...want].filter((k) => !have.has(k))
+      if (missing.length) {
+        problems.push(`题干点名的直线未画出：${missing.map((k) => k.replace('-', '')).join('、')}（必须补进 extraSegments 或 extraDashed）`)
+      }
+    }
+  }
+
   return problems
 }
 
@@ -208,7 +251,7 @@ export async function specRedraw({ stem = '', caption = '', imageBase64 = '', mi
     // Fixer 可按 QA 断言确定性覆写几何参数（比例 / 顶点高度），覆写后再做结构体检
     if (overrides && typeof overrides === 'object') spec = { ...spec, ...overrides }
     // 形实一致性不在这里用关键词篡改；交给 Commander → Vision QA → Fixer 闭环。
-    const problems = validateSpec(spec)
+    const problems = validateSpec(spec, stem)
     if (problems.length) {
       lastErr = problems.join('；')
       retryFeedback = `${lastErr}。请修正后重新输出，extraPoints 必须用 edge+t 参数化。`
