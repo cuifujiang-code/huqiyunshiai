@@ -28,33 +28,31 @@
    "questionCount": 1,
    "duplicatesRemoved": 0,
    "duplicatesMerged": 0,
-   "figureCount": 0,
-   "failedFigures": 1,
+   "figureCount": 1,
+   "failedFigures": 0,
    "skippedFigures": 0,
    "originalCropFigures": 0,
    "commanderRedrawFigures": 0,
    "tightVisualFigures": 0,
-   "standardRedrawFigures": 0,
+   "standardRedrawFigures": 1,
    "unverifiedSchematicFigures": 0,
    "dirtyForcedRedraw": 0,
    "redrawnFigures": 0,
    "expertRedrawFigures": 0,
-   "redrawFallbacks": 1
+   "redrawFallbacks": 0
   },
   "warnings": [
-   "第 1 页图形「p1_f1」检测到手写/噪点（顶点字母标签被裁切缺失），已强制矢量重绘，不使用原卷裁切。",
-   "第 1 页图形「p1_f1」原图仅约 174×156px 且无法确定标准几何体（几何断言失败：未通过），已留白；请上传清晰原图（让图形占画面更大、光线均匀）。",
-   "第 1 页图形「p1_f1」未能精确裁切，原位置已留白，请核对原图。"
+   "第 1 页图形「p1_f1」检测到手写/噪点（顶点字母标签被裁切缺失），已强制矢量重绘，不使用原卷裁切。"
   ],
   "figures": [
    {
     "id": "p1_f1",
-    "source": "figure-missing",
-    "hasImg": false
+    "source": "standard-redraw",
+    "hasImg": true
    }
   ],
-  "parseMs": 15720,
+  "parseMs": 16651,
   "pdfHttp": 200,
-  "pdfBytes": 228714
+  "pdfBytes": 238405
  }
 }

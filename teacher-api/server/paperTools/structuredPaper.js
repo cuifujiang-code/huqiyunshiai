@@ -781,6 +781,7 @@ export async function parseStructuredPaper(images, options = {}) {
                 }
               }
               if (std?.ok && std.dataUrl) {
+                warnings.push(`第 ${i + 1} 页图形「${fig.id}」已使用「标准重绘（非原卷复刻）」，请核对图形与题干是否一致。`)
                 console.log('[structuredPaper] 低清标准重绘通过', {
                   id: fig.id, srcW, srcH, shape: std.spec?.shape || null, elapsedMs: std.elapsedMs,
                 })
