@@ -1,0 +1,12 @@
+# A5 部署清单（repo 相对路径 → /var/teacher-api 同名路径）
+# 交付 B 包后，把其真实改动文件补进本清单；当前包含 A 包已确认的文件。
+server/paperTools/tightVisual.js
+server/paperTools/tight_visual_cv.py
+server/agent/MasterCommander.js
+api/paper-tools/index.js
+# —— B 包（Workbuddy round3/workbuddy）预计改动，交付后确认勾选 ——
+# server/paperTools/structuredPaper.js
+# server/paperTools/figureNoiseGate.js
+# server/paperTools/figureVisionQA.js
+# server/agent/QAAgent.js
+# server/agent/FixerAgent.js
