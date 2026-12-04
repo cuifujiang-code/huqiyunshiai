@@ -27,6 +27,8 @@ export default async function paperDiagnoseHandler(req, res) {
       imageBase64: body.imageBase64,
       mimeType: body.mimeType,
       bbox: body.bbox,
+      steps: body.steps,
+      fullScore: body.fullScore,
     })
     return res.status(200).json({ success: true, ...result })
   } catch (e) {

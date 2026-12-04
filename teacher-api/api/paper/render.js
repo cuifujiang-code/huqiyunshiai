@@ -12,7 +12,24 @@ import { renderIrDocx } from '../../server/office/renderIrDocx.js'
 
 export default async function paperRenderHandler(req, res) {
   try {
-    if ((req.method || 'GET').toUpperCase() !== 'POST') {
+    const method = (req.method || 'GET').toUpperCase()
+    if (method === 'GET') {
+      // 渲染器健康检查（含 report-docx 服务状态）
+      const url = process.env.REPORT_DOCX_URL || 'http://127.0.0.1:8803'
+      let health = null
+      try {
+        const r = await fetch(`${url.replace(/\/$/, '')}/health`, { signal: AbortSignal.timeout(8000) })
+        health = await r.json()
+      } catch (e) {
+        health = { ok: false, error: String(e?.message || e).slice(0, 200) }
+      }
+      const ok = !!(health && health.ok)
+      return res.status(ok ? 200 : 503).json({
+        ok, service: 'paper-render', upstream: url, pandoc: health?.pandoc || null,
+        upstream_health: health, nodeUptimeSec: Math.round(process.uptime()), generatedAt: new Date().toISOString(),
+      })
+    }
+    if (method !== 'POST') {
       return res.status(405).json({ success: false, message: 'Method not allowed' })
     }
     const body = req.body && typeof req.body === 'object' ? req.body : {}

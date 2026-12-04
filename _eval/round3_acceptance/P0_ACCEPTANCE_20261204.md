@@ -40,3 +40,29 @@
 - **唯一生产入口**：见 `_eval/round3_acceptance/DECISIONS.md`。
 - **迁移 064 重编号**：`064_question_figures.sql` → `068_question_figures.sql`。
 - **CI**：`.github/workflows/ci.yml`（Python compileall + Node 入口 `--check`）。
+
+
+## P0-A 诊断接口 v2（已实现并实测）
+
+- 输出：`{correct, score, fullScore, firstFailStep, dimensions{knowledge,ability,process}, mainCause, secondaryCause, evidence[], confidence, undetermined}`。
+- 枚举 v2：K1 概念/K2 公式/K3 定理条件；A1 运算/A2 推理/A3 空间/A4 数据/A5 建模；P1 审题/P2 策略/P3 表达/P4 检验。
+- 规则：无学生作答证据 → `undetermined=true`（不调用 AI 猜判）；confidence 由 evidence 条数 + AI 明确度合成。
+- 实测（`diagnose_v2_test_result.json`）：
+  - 正确：`correct=true, score=12/12, firstFailStep=-1, mainCause=null, confidence=0.67`；
+  - 错误：`correct=false, score=4/12, firstFailStep=2, dimensions {K1,A2}, mainCause=K1, secondaryCause=A2, confidence=0.67`；
+  - 无证据：`undetermined=true, confidence=0.1, evidence=[未提供可识别证据]`。
+
+## P0-B 图资产对账（常驻脚本）
+
+- `_scripts/reconcile_question_figures.py`：IR 12 题 ↔ DB approved ↔ 文件；缺文件上传、缺记录 INSERT，自动复核。
+- 本次补齐差的两题：**Q17（2 图，seq 1/2）、Q18（1 图）**；最终 **12/12 题 approved、13/13 文件 sha256 一致**（`question_figures_backfill/RECONCILE_REPORT.json`）。
+- 常驻：已接入夜间批处理 step3（`nightly_rebuild_diagnose.py`）。
+
+## P0-C 渲染器运维
+
+- `/api/paper/render/health` 实测 `{"ok":true,"pandoc":"pandoc 3.1.3",...}`；
+- 备份/日志轮转/重启策略见 `DECISIONS.md §6`，cron 与备份已落服务器并试跑。
+
+## P1 CI
+
+- `.github/workflows/ci.yml` 受 PAT scope 限制无法推送；可推送副本 `ci/ci.yml` 已入库，附带启用说明。

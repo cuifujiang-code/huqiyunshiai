@@ -1,0 +1,88 @@
+{
+ "expected_assets": 13,
+ "expected_questions": 12,
+ "db_approved_questions": 12,
+ "files_consistent": 13,
+ "all_ok": true,
+ "actions": [],
+ "details": [
+  {
+   "no": 2,
+   "file": "41d28962-afe3-9b6f-177d-0755839d964a_seq1_q002_fig_stem_1.jpeg",
+   "db_ok": true,
+   "file_ok": true
+  },
+  {
+   "no": 3,
+   "file": "df26df7b-1887-856d-5675-4f936ccf42f2_seq1_q003_fig_stem_1.jpeg",
+   "db_ok": true,
+   "file_ok": true
+  },
+  {
+   "no": 5,
+   "file": "81002629-5de2-1619-0e4e-b1d5a7c2709b_seq1_q005_fig_stem_1.jpeg",
+   "db_ok": true,
+   "file_ok": true
+  },
+  {
+   "no": 6,
+   "file": "94883f60-4b95-f9e7-5785-4eb5e1c8fa85_seq1_q006_fig_stem_1.jpeg",
+   "db_ok": true,
+   "file_ok": true
+  },
+  {
+   "no": 7,
+   "file": "8a460870-e00e-e5ca-bb4d-14b24b207d30_seq1_q007_fig_stem_1.jpeg",
+   "db_ok": true,
+   "file_ok": true
+  },
+  {
+   "no": 10,
+   "file": "d9de6a15-df7e-cd77-80d6-09debebf364a_seq1_q010_fig_stem_1.jpeg",
+   "db_ok": true,
+   "file_ok": true
+  },
+  {
+   "no": 11,
+   "file": "14560600-2a49-af8b-5411-904058ba0a01_seq1_q011_fig_stem_1.jpeg",
+   "db_ok": true,
+   "file_ok": true
+  },
+  {
+   "no": 12,
+   "file": "50e279e5-75b3-5d04-63ff-19854bb09e4a_seq1_q012_fig_stem_1.jpeg",
+   "db_ok": true,
+   "file_ok": true
+  },
+  {
+   "no": 13,
+   "file": "9adc5de5-ba3b-1dd5-948a-7fed96ff498b_seq1_q013_fig_stem_1.jpeg",
+   "db_ok": true,
+   "file_ok": true
+  },
+  {
+   "no": 16,
+   "file": "1b4440c9-f7ff-8f82-3c40-bf08b29a42d0_seq1_q016_fig_stem_1.jpeg",
+   "db_ok": true,
+   "file_ok": true
+  },
+  {
+   "no": 17,
+   "file": "1e225719-c3ce-ab03-f05a-b0a67ae08d3e_seq1_q017_fig_stem_1.jpeg",
+   "db_ok": true,
+   "file_ok": true
+  },
+  {
+   "no": 17,
+   "file": "1e225719-c3ce-ab03-f05a-b0a67ae08d3e_seq2_q017_fig_stem_2.jpeg",
+   "db_ok": true,
+   "file_ok": true
+  },
+  {
+   "no": 18,
+   "file": "b926fe42-d4e6-fbfb-13ef-e57a42890347_seq1_q018_fig_stem_1.jpeg",
+   "db_ok": true,
+   "file_ok": true
+  }
+ ]
+}

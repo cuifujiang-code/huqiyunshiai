@@ -33,3 +33,12 @@
 ## 5. CI
 
 - `.github/workflows/ci.yml`：Python compileall + Node 入口语法检查（paper/render、paper/diagnose、diagnoseService、questionFiguresStore、agentBoard）。
+
+
+## 6. 渲染器运维（P0-C）
+
+- **健康检查**：`GET /api/paper/render/health`（无需登录）→ 返回 `{ok, upstream, pandoc, upstream_health, nodeUptimeSec}`；同时 report-docx 自身 `GET :8803/health`。
+- **每日备份**：`/var/teacher-api/ops/render_docx_backup.sh`，cron `17 3 * * *`，产物 `/var/backups/teacher-api/render-docx/render-docx-YYYYMMDD.tar.gz`，保留 14 天（已试跑 59K）。
+- **日志轮转**：pm2-logrotate 3.0.1，`max_size=10M`、`retain=14`、`compress=true`、`rotateInterval=0 0 * * *`。
+- **pm2 restart 策略**：cron `*/10` 健康检查失败自动 `pm2 restart report-docx`；`30 4` 每日低峰静默重启；`pm2 save` 已固化。
+- **crontab**：`/etc/cron.d/render-docx-ops`（备份/健康检查/每日重启）。

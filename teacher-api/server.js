@@ -171,7 +171,7 @@ const UUID_RE = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0
 app.all(/^\/api\/diagnosis(\/.*)?$/, diagnosisHandler)
 app.all(/^\/api\/paper-tools(\/.*)?$/, paperToolsHandler)
 // P0-1 IR → DOCX（复用 W 的 pandoc 渲染器 report-docx 服务；无本地路径依赖）
-app.all('/api/paper/render', paperRenderHandler)
+app.all(/^\/api\/paper\/render(\/health)?$/, paperRenderHandler)
 // P0-3 逐题诊断（题干+标准答案+学生过程 → correct/error_cause/basis/confidence）
 app.all('/api/paper/diagnose', paperDiagnoseHandler)
 

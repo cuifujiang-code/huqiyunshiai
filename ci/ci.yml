@@ -1,0 +1,27 @@
+﻿name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python 语法检查
+        run: |
+          python -m compileall -q _scripts teacher-api/server/office
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Node 入口语法检查
+        run: |
+          node --check teacher-api/api/paper/render.js
+          node --check teacher-api/api/paper/diagnose.js
+          node --check teacher-api/server/office/renderIrDocx.js
+          node --check teacher-api/server/paperTools/diagnoseService.js
+          node --check teacher-api/server/paperTools/questionFiguresStore.js
+          node --check teacher-api/server/agent/agentBoard.js

@@ -1,0 +1,67 @@
+[aiCache] 写入 doubao/Doubao key=e6a829993ea4
+[aiCache] 写入 doubao/Doubao key=2df378328f09
+{
+ "ok": {
+  "correct": true,
+  "score": 12,
+  "fullScore": 12,
+  "firstFailStep": -1,
+  "dimensions": {
+   "knowledge": null,
+   "ability": null,
+   "process": null
+  },
+  "mainCause": null,
+  "secondaryCause": null,
+  "evidence": [
+   "学生给出的配方结果为$f(x)=(x-1)^2+2$，且得出当$x=1$时最小值为2，与标准答案实质一致"
+  ],
+  "confidence": 0.67,
+  "undetermined": false,
+  "student_process_text": "$f(x)=(x-1)^2+2$，当 $x=1$ 时最小值为 2。",
+  "ocr_used": false,
+  "enumVersion": "v2"
+ },
+ "bad": {
+  "correct": false,
+  "score": 4,
+  "fullScore": 12,
+  "firstFailStep": 2,
+  "dimensions": {
+   "knowledge": "K1",
+   "ability": "A2",
+   "process": null
+  },
+  "mainCause": "K1",
+  "secondaryCause": "A2",
+  "evidence": [
+   "学生正确完成配方得到$f(x)=(x-1)^2+2$，但错误认定当$x=0$时取得最小值3，未正确判断顶点$x=1$在区间$[0,3]$内，未取顶点处的最小值2"
+  ],
+  "confidence": 0.67,
+  "undetermined": false,
+  "student_process_text": "$f(x)=(x-1)^2+2$，当 $x=0$ 时最小值为 3。",
+  "ocr_used": false,
+  "enumVersion": "v2"
+ },
+ "none": {
+  "correct": false,
+  "score": 0,
+  "fullScore": 12,
+  "firstFailStep": -1,
+  "dimensions": {
+   "knowledge": null,
+   "ability": null,
+   "process": null
+  },
+  "mainCause": null,
+  "secondaryCause": null,
+  "evidence": [
+   "未提供可识别的学生作答证据（过程为空或不可识别）"
+  ],
+  "confidence": 0.1,
+  "undetermined": true,
+  "enumVersion": "v2",
+  "student_process_text": "",
+  "ocr_used": false
+ }
+}

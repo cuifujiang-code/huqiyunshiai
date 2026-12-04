@@ -4,7 +4,7 @@
 流程：
  1) rebuild_v3.py（重建卷 PDF/docx + 图核对 + 校对标记）
  2) diff_ocr_vlm.py（一次 OCR vs VLM 二次识别 diff/诊断）
- 3) 结果落盘：_eval/round3_acceptance/nightly/YYYYMMDD/{rebuild_v3.pdf,docx,DIFF_LIST.md,DIFF_LOG.json,V3_SELFCHECK.json,verify_fig_*.png,run.json,run.log}
+ 3) 结果落盘：_eval/round3_acceptance/nightly/YYYYMMDD/{rebuild_v3.pdf,docx,DIFF_LIST.md,DIFF_LOG.json,V3_SELFCHECK.json,verify_fig_*.png,reconcile 报告,run.json,run.log}
 失败不影响另一阶段；最终 run.json 标记 ok。
 """
 import json
@@ -60,6 +60,16 @@ try:
 except Exception as e:  # noqa: BLE001
     run["steps"]["diagnose"] = {"ok": False, "error": str(e)[:300]}
     log(f"diagnose FAIL {e}")
+
+try:
+    log("step3 reconcile question_figures")
+    r = subprocess.run([sys.executable, "-X", "utf8", os.path.join(REPO, r"_scripts\reconcile_question_figures.py")],
+                       cwd=REPO, env=env, capture_output=True, text=True, encoding="utf-8", timeout=1800)
+    run["steps"]["figure_reconcile"] = {"ok": r.returncode == 0, "code": r.returncode, "tail": (r.stdout or "")[-800:]}
+    log(f"reconcile rc={r.returncode}")
+except Exception as e:  # noqa: BLE001
+    run["steps"]["figure_reconcile"] = {"ok": False, "error": str(e)[:300]}
+    log(f"reconcile FAIL {e}")
 
 # 落盘产物
 for name in ("rebuild_v3.pdf", "rebuild_v3.docx", "DIFF_LIST.md", "DIFF_LOG.json",
