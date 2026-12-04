@@ -1,0 +1,3 @@
+[aiCache] 写入 doubao/Doubao key=3be887917cec
+[aiCache] 写入 doubao/Doubao key=5e59c880509b
+{"correct_case":{"correct":true,"error_cause":"","basis":"学生将函数配方为$f(x)=(x-1)^2+2$，得出$x=1$时取最小值2，与标准答案实质一致，结果正确","confidence":1,"student_process_text":"$f(x)=(x-1)^2+2$，所以当 $x=1$ 时取最小值 2。","ocr_used":false},"wrong_case":{"correct":false,"error_cause":"概念错误，学生虽正确将函数配方为顶点式，但错误认为x=0时函数取得最小值，未掌握二次函数顶点式的最值性质，开口向上的二次函数在顶点处取得全局最小值，在区间[0,3]内顶点x=1属于定义域，最小值应在x=1处取得而非x=0处。","basis":"二次函数顶点式$f(x)=(x-1)^2+2$的性质：开口向上，顶点横坐标x=1在区间[0,3]内，函数在顶点处取得最小值$f(1)=2$。","confidence":1,"student_process_text":"$f(x)=(x-1)^2+2$，所以当 $x=0$ 时取最小值 3。","ocr_used":false}}

@@ -111,6 +111,8 @@ const aiOrchestrate = await safeImport('./api/ai/orchestrate.js', 'ai/orchestrat
 const photoSearch = await safeImport('./api/student/photo-search.js', 'student/photo-search')
 const diagnosisHandler = await safeImport('./api/diagnosis/index.js', 'diagnosis')
 const paperToolsHandler = await safeImport('./api/paper-tools/index.js', 'paper-tools')
+const paperRenderHandler = await safeImport('./api/paper/render.js', 'paper/render')
+const paperDiagnoseHandler = await safeImport('./api/paper/diagnose.js', 'paper/diagnose')
 const volunteerApi = await safeImport('./server/batch/volunteerApi.js', 'volunteer')
 // 教育规划 / 家长绑定（原只在 apiRouter 注册，Express 直注册模式缺失 → 线上 404）
 const educationPlanningHandler = await safeImport('./server/batch/educationPlanningApi.js', 'education-planning')
@@ -168,6 +170,10 @@ const UUID_RE = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0
 // 表现为接口返回"缺少题目 id"。
 app.all(/^\/api\/diagnosis(\/.*)?$/, diagnosisHandler)
 app.all(/^\/api\/paper-tools(\/.*)?$/, paperToolsHandler)
+// P0-1 IR → DOCX（复用 W 的 pandoc 渲染器 report-docx 服务；无本地路径依赖）
+app.all('/api/paper/render', paperRenderHandler)
+// P0-3 逐题诊断（题干+标准答案+学生过程 → correct/error_cause/basis/confidence）
+app.all('/api/paper/diagnose', paperDiagnoseHandler)
 
 // ─── 教辅排版工作台：Tiptap HTML → 高保真 A4 PDF ───
 app.all('/api/teacher/handout-studio/pdf', async (req, res) => {

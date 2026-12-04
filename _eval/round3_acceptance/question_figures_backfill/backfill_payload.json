@@ -1,0 +1,114 @@
+{
+ "rows": [
+  {
+   "no": 2,
+   "ir_id": "zj_002",
+   "fig_id": "q002_fig_stem_1",
+   "path": "E:\\华祺云师AI\\_eval\\round3_acceptance\\ir\\assets18/q002_fig_stem_1.jpeg",
+   "file": "q002_fig_stem_1.jpeg",
+   "sha256": "cf9987af4011908cfb2764cce4e7a74cb7bfd00866c3c9d92b74a7b22934dd50",
+   "width": 309,
+   "height": 200,
+   "mime": "image/jpeg"
+  },
+  {
+   "no": 3,
+   "ir_id": "zj_003",
+   "fig_id": "q003_fig_stem_1",
+   "path": "E:\\华祺云师AI\\_eval\\round3_acceptance\\ir\\assets18/q003_fig_stem_1.jpeg",
+   "file": "q003_fig_stem_1.jpeg",
+   "sha256": "2bb2654a5662d4bfae0ebc3d5dcce5244e395926425961f2045df78da0145d43",
+   "width": 192,
+   "height": 197,
+   "mime": "image/jpeg"
+  },
+  {
+   "no": 5,
+   "ir_id": "zj_005",
+   "fig_id": "q005_fig_stem_1",
+   "path": "E:\\华祺云师AI\\_eval\\round3_acceptance\\ir\\assets18/q005_fig_stem_1.jpeg",
+   "file": "q005_fig_stem_1.jpeg",
+   "sha256": "51466d45e1062e6077275250ef3c14bcce069a83fcd0b2bc4e1fe5eb70ceb698",
+   "width": 172,
+   "height": 213,
+   "mime": "image/jpeg"
+  },
+  {
+   "no": 6,
+   "ir_id": "zj_006",
+   "fig_id": "q006_fig_stem_1",
+   "path": "E:\\华祺云师AI\\_eval\\round3_acceptance\\ir\\assets18/q006_fig_stem_1.jpeg",
+   "file": "q006_fig_stem_1.jpeg",
+   "sha256": "62f824de2dde2590ef882cd40b1e98d276205f1065209c7b50eb683dfc921710",
+   "width": 253,
+   "height": 208,
+   "mime": "image/jpeg"
+  },
+  {
+   "no": 7,
+   "ir_id": "zj_007",
+   "fig_id": "q007_fig_stem_1",
+   "path": "E:\\华祺云师AI\\_eval\\round3_acceptance\\ir\\assets18/q007_fig_stem_1.jpeg",
+   "file": "q007_fig_stem_1.jpeg",
+   "sha256": "f102368a364f2f04e5d7ee043e963c380fc9328a0dc9c845c96bb6597d7a30b4",
+   "width": 221,
+   "height": 220,
+   "mime": "image/jpeg"
+  },
+  {
+   "no": 10,
+   "ir_id": "zj_010",
+   "fig_id": "q010_fig_stem_1",
+   "path": "E:\\华祺云师AI\\_eval\\round3_acceptance\\ir\\assets18/q010_fig_stem_1.jpeg",
+   "file": "q010_fig_stem_1.jpeg",
+   "sha256": "29a050c21d6756ef004a57c1bd6470eea9646e3596438aa05e5e4fa9d14dfdfa",
+   "width": 327,
+   "height": 147,
+   "mime": "image/jpeg"
+  },
+  {
+   "no": 11,
+   "ir_id": "zj_011",
+   "fig_id": "q011_fig_stem_1",
+   "path": "E:\\华祺云师AI\\_eval\\round3_acceptance\\ir\\assets18/q011_fig_stem_1.jpeg",
+   "file": "q011_fig_stem_1.jpeg",
+   "sha256": "d0e09b1f374e1eddfbdccea5fbe77e43f5c505672565c3b80ca1fc74b0dc224c",
+   "width": 226,
+   "height": 217,
+   "mime": "image/jpeg"
+  },
+  {
+   "no": 12,
+   "ir_id": "zj_012",
+   "fig_id": "q012_fig_stem_1",
+   "path": "E:\\华祺云师AI\\_eval\\round3_acceptance\\ir\\assets18/q012_fig_stem_1.jpeg",
+   "file": "q012_fig_stem_1.jpeg",
+   "sha256": "ffba51d4508de516defe7625e3bd8959065d9996bfab1d3a70eac6bc40bf0967",
+   "width": 226,
+   "height": 165,
+   "mime": "image/jpeg"
+  },
+  {
+   "no": 13,
+   "ir_id": "zj_013",
+   "fig_id": "q013_fig_stem_1",
+   "path": "E:\\华祺云师AI\\_eval\\round3_acceptance\\ir\\assets18/q013_fig_stem_1.jpeg",
+   "file": "q013_fig_stem_1.jpeg",
+   "sha256": "e34399ef4b781823c8e678a252b316ee30eb608d5f0a9428c1a8e0afc8da3931",
+   "width": 253,
+   "height": 268,
+   "mime": "image/jpeg"
+  },
+  {
+   "no": 16,
+   "ir_id": "zj_016",
+   "fig_id": "q016_fig_stem_1",
+   "path": "E:\\华祺云师AI\\_eval\\round3_acceptance\\ir\\assets18/q016_fig_stem_1.jpeg",
+   "file": "q016_fig_stem_1.jpeg",
+   "sha256": "44f0ba77b02c13e11c79c132259ae720f35188044436f6a5ccc5d3a5eb726855",
+   "width": 299,
+   "height": 264,
+   "mime": "image/jpeg"
+  }
+ ]
+}

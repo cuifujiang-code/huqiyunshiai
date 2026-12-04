@@ -160,66 +160,7 @@
    "manual": 1,
    "skip": 0
   },
-  "residuals": [
-   {
-    "no": 8,
-    "page": 1,
-    "has_first": true,
-    "has_second": true,
-    "first_len": 140,
-    "second_len": 138,
-    "diffs": [
-     {
-      "type": "delete",
-      "first": "且",
-      "second": ""
-     },
-     {
-      "type": "delete",
-      "first": "()",
-      "second": ""
-     },
-     {
-      "type": "insert",
-      "first": "",
-      "second": "0"
-     }
-    ],
-    "formula_errors": {
-     "first": [],
-     "second": []
-    },
-    "nums_only_first": [
-     "10000"
-    ],
-    "nums_only_second": [
-     "100000"
-    ],
-    "missing_parts": [
-     {
-      "type": "delete",
-      "first": "且",
-      "second": ""
-     },
-     {
-      "type": "delete",
-      "first": "()",
-      "second": ""
-     }
-    ],
-    "extra_parts": [
-     {
-      "type": "insert",
-      "first": "",
-      "second": "0"
-     }
-    ],
-    "status": "待人工(公式/数值)",
-    "detail": "3 处差异；公式错误 0/0；数值差异 ['10000']/['100000']",
-    "default": "保留一次结果",
-    "page_vlm_status": "不同"
-   }
-  ],
+  "residuals": [],
   "system_corrections": [
    {
     "item": "Q15 表1",
@@ -245,6 +186,12 @@
     "item": "Q8",
     "action": "按主脑指令补条件 f(30)>f(10)（原 OCR 缺失该条件），已重渲 docx/PDF",
     "logged": true
+   }
+  ],
+  "closed": [
+   {
+    "no": 8,
+    "reason": "已补条件 f(30)>f(10)；VLM 10000→100000 误识，保留一次结果，主脑确认关闭"
    }
   ]
  },

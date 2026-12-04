@@ -23,6 +23,7 @@ const PUBLIC_EXACT = new Set([
   '/api/payment/notify',
   '/api/batch/worker', '/api/decompose-process', '/api/ai/orchestrate',
   '/api/debug-tasks', '/api/auth/ensure-mock-user',
+  '/api/paper/render',
 ])
 
 /** 前缀放行（注意：只放行明确无身份或自带凭证的通道） */

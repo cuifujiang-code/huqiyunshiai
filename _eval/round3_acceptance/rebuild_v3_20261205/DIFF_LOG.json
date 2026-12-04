@@ -3,8 +3,9 @@
   "page_vlm_pass": 0,
   "total": 19,
   "pass": 18,
-  "manual": 1,
-  "skip": 0
+  "manual": 0,
+  "skip": 0,
+  "closed": 1
  },
  "questions": [
   {
@@ -554,10 +555,11 @@
      "second": "0"
     }
    ],
-   "status": "待人工(公式/数值)",
+   "status": "已关闭（主脑确认）",
    "detail": "3 处差异；公式错误 0/0；数值差异 ['10000']/['100000']",
    "default": "保留一次结果",
-   "page_vlm_status": "不同"
+   "page_vlm_status": "不同",
+   "closed_by": "主脑指令 2026-12-04：Q8 补条件 f(30)>f(10)，VLM 10000→100000 误识，保留一次结果"
   },
   {
    "no": 9,

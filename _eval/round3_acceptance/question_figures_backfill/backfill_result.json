@@ -1,0 +1,115 @@
+{
+ "inserted": 10,
+ "rows": [
+  {
+   "no": 2,
+   "ir_id": "zj_002",
+   "fig_id": "q002_fig_stem_1",
+   "sha256": "cf9987af4011908cfb2764cce4e7a74cb7bfd00866c3c9d92b74a7b22934dd50",
+   "file": "41d28962-afe3-9b6f-177d-0755839d964a_seq1_q002_fig_stem_1.jpeg",
+   "id": "b3ebabd3-383c-4def-ad34-b28abfda2e1a",
+   "question_id": "41d28962-afe3-9b6f-177d-0755839d964a",
+   "status": "approved",
+   "image_url": "https://huqiyunshiai.online/storage/question_figures/41d28962-afe3-9b6f-177d-0755839d964a_seq1_q002_fig_stem_1.jpeg"
+  },
+  {
+   "no": 3,
+   "ir_id": "zj_003",
+   "fig_id": "q003_fig_stem_1",
+   "sha256": "2bb2654a5662d4bfae0ebc3d5dcce5244e395926425961f2045df78da0145d43",
+   "file": "df26df7b-1887-856d-5675-4f936ccf42f2_seq1_q003_fig_stem_1.jpeg",
+   "id": "0fdfb063-bfc7-4327-9144-c37ce8e1f589",
+   "question_id": "df26df7b-1887-856d-5675-4f936ccf42f2",
+   "status": "approved",
+   "image_url": "https://huqiyunshiai.online/storage/question_figures/df26df7b-1887-856d-5675-4f936ccf42f2_seq1_q003_fig_stem_1.jpeg"
+  },
+  {
+   "no": 5,
+   "ir_id": "zj_005",
+   "fig_id": "q005_fig_stem_1",
+   "sha256": "51466d45e1062e6077275250ef3c14bcce069a83fcd0b2bc4e1fe5eb70ceb698",
+   "file": "81002629-5de2-1619-0e4e-b1d5a7c2709b_seq1_q005_fig_stem_1.jpeg",
+   "id": "feb44cec-5e05-4a14-94bf-a5a6c162c859",
+   "question_id": "81002629-5de2-1619-0e4e-b1d5a7c2709b",
+   "status": "approved",
+   "image_url": "https://huqiyunshiai.online/storage/question_figures/81002629-5de2-1619-0e4e-b1d5a7c2709b_seq1_q005_fig_stem_1.jpeg"
+  },
+  {
+   "no": 6,
+   "ir_id": "zj_006",
+   "fig_id": "q006_fig_stem_1",
+   "sha256": "62f824de2dde2590ef882cd40b1e98d276205f1065209c7b50eb683dfc921710",
+   "file": "94883f60-4b95-f9e7-5785-4eb5e1c8fa85_seq1_q006_fig_stem_1.jpeg",
+   "id": "56a44009-092c-416f-9872-2bf3749c8fd1",
+   "question_id": "94883f60-4b95-f9e7-5785-4eb5e1c8fa85",
+   "status": "approved",
+   "image_url": "https://huqiyunshiai.online/storage/question_figures/94883f60-4b95-f9e7-5785-4eb5e1c8fa85_seq1_q006_fig_stem_1.jpeg"
+  },
+  {
+   "no": 7,
+   "ir_id": "zj_007",
+   "fig_id": "q007_fig_stem_1",
+   "sha256": "f102368a364f2f04e5d7ee043e963c380fc9328a0dc9c845c96bb6597d7a30b4",
+   "file": "8a460870-e00e-e5ca-bb4d-14b24b207d30_seq1_q007_fig_stem_1.jpeg",
+   "id": "2716062a-9843-4df4-a645-f1cf2b64f831",
+   "question_id": "8a460870-e00e-e5ca-bb4d-14b24b207d30",
+   "status": "approved",
+   "image_url": "https://huqiyunshiai.online/storage/question_figures/8a460870-e00e-e5ca-bb4d-14b24b207d30_seq1_q007_fig_stem_1.jpeg"
+  },
+  {
+   "no": 10,
+   "ir_id": "zj_010",
+   "fig_id": "q010_fig_stem_1",
+   "sha256": "29a050c21d6756ef004a57c1bd6470eea9646e3596438aa05e5e4fa9d14dfdfa",
+   "file": "d9de6a15-df7e-cd77-80d6-09debebf364a_seq1_q010_fig_stem_1.jpeg",
+   "id": "0d4d6468-0f49-421f-b7f1-b0fe9d3efa6e",
+   "question_id": "d9de6a15-df7e-cd77-80d6-09debebf364a",
+   "status": "approved",
+   "image_url": "https://huqiyunshiai.online/storage/question_figures/d9de6a15-df7e-cd77-80d6-09debebf364a_seq1_q010_fig_stem_1.jpeg"
+  },
+  {
+   "no": 11,
+   "ir_id": "zj_011",
+   "fig_id": "q011_fig_stem_1",
+   "sha256": "d0e09b1f374e1eddfbdccea5fbe77e43f5c505672565c3b80ca1fc74b0dc224c",
+   "file": "14560600-2a49-af8b-5411-904058ba0a01_seq1_q011_fig_stem_1.jpeg",
+   "id": "f7b3952d-64c5-4bac-9b9f-eb582f6250b4",
+   "question_id": "14560600-2a49-af8b-5411-904058ba0a01",
+   "status": "approved",
+   "image_url": "https://huqiyunshiai.online/storage/question_figures/14560600-2a49-af8b-5411-904058ba0a01_seq1_q011_fig_stem_1.jpeg"
+  },
+  {
+   "no": 12,
+   "ir_id": "zj_012",
+   "fig_id": "q012_fig_stem_1",
+   "sha256": "ffba51d4508de516defe7625e3bd8959065d9996bfab1d3a70eac6bc40bf0967",
+   "file": "50e279e5-75b3-5d04-63ff-19854bb09e4a_seq1_q012_fig_stem_1.jpeg",
+   "id": "44fb7825-d8a5-4754-a78d-11991e3965a0",
+   "question_id": "50e279e5-75b3-5d04-63ff-19854bb09e4a",
+   "status": "approved",
+   "image_url": "https://huqiyunshiai.online/storage/question_figures/50e279e5-75b3-5d04-63ff-19854bb09e4a_seq1_q012_fig_stem_1.jpeg"
+  },
+  {
+   "no": 13,
+   "ir_id": "zj_013",
+   "fig_id": "q013_fig_stem_1",
+   "sha256": "e34399ef4b781823c8e678a252b316ee30eb608d5f0a9428c1a8e0afc8da3931",
+   "file": "9adc5de5-ba3b-1dd5-948a-7fed96ff498b_seq1_q013_fig_stem_1.jpeg",
+   "id": "4e7b19b0-0ef7-439f-b073-7e9c1080b141",
+   "question_id": "9adc5de5-ba3b-1dd5-948a-7fed96ff498b",
+   "status": "approved",
+   "image_url": "https://huqiyunshiai.online/storage/question_figures/9adc5de5-ba3b-1dd5-948a-7fed96ff498b_seq1_q013_fig_stem_1.jpeg"
+  },
+  {
+   "no": 16,
+   "ir_id": "zj_016",
+   "fig_id": "q016_fig_stem_1",
+   "sha256": "44f0ba77b02c13e11c79c132259ae720f35188044436f6a5ccc5d3a5eb726855",
+   "file": "1b4440c9-f7ff-8f82-3c40-bf08b29a42d0_seq1_q016_fig_stem_1.jpeg",
+   "id": "1a525a65-b339-488a-9a6b-5299710bb27c",
+   "question_id": "1b4440c9-f7ff-8f82-3c40-bf08b29a42d0",
+   "status": "approved",
+   "image_url": "https://huqiyunshiai.online/storage/question_figures/1b4440c9-f7ff-8f82-3c40-bf08b29a42d0_seq1_q016_fig_stem_1.jpeg"
+  }
+ ]
+}

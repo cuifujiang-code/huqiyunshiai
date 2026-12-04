@@ -1,0 +1,80 @@
+{
+ "records": 10,
+ "db_approved": 10,
+ "files_consistent": 10,
+ "all_consistent": true,
+ "source": "18题 IR assets18 → question_figures（approved, docx_extract, confidence 0.95）",
+ "gate": "server/paperTools/questionFiguresStore.js::listApprovedFigures",
+ "details": [
+  {
+   "no": 2,
+   "file": "41d28962-afe3-9b6f-177d-0755839d964a_seq1_q002_fig_stem_1.jpeg",
+   "sha_db": "cf9987af4011908c",
+   "sha_file": "cf9987af4011908c",
+   "ok": true
+  },
+  {
+   "no": 3,
+   "file": "df26df7b-1887-856d-5675-4f936ccf42f2_seq1_q003_fig_stem_1.jpeg",
+   "sha_db": "2bb2654a5662d4bf",
+   "sha_file": "2bb2654a5662d4bf",
+   "ok": true
+  },
+  {
+   "no": 5,
+   "file": "81002629-5de2-1619-0e4e-b1d5a7c2709b_seq1_q005_fig_stem_1.jpeg",
+   "sha_db": "51466d45e1062e60",
+   "sha_file": "51466d45e1062e60",
+   "ok": true
+  },
+  {
+   "no": 6,
+   "file": "94883f60-4b95-f9e7-5785-4eb5e1c8fa85_seq1_q006_fig_stem_1.jpeg",
+   "sha_db": "62f824de2dde2590",
+   "sha_file": "62f824de2dde2590",
+   "ok": true
+  },
+  {
+   "no": 7,
+   "file": "8a460870-e00e-e5ca-bb4d-14b24b207d30_seq1_q007_fig_stem_1.jpeg",
+   "sha_db": "f102368a364f2f04",
+   "sha_file": "f102368a364f2f04",
+   "ok": true
+  },
+  {
+   "no": 10,
+   "file": "d9de6a15-df7e-cd77-80d6-09debebf364a_seq1_q010_fig_stem_1.jpeg",
+   "sha_db": "29a050c21d6756ef",
+   "sha_file": "29a050c21d6756ef",
+   "ok": true
+  },
+  {
+   "no": 11,
+   "file": "14560600-2a49-af8b-5411-904058ba0a01_seq1_q011_fig_stem_1.jpeg",
+   "sha_db": "d0e09b1f374e1edd",
+   "sha_file": "d0e09b1f374e1edd",
+   "ok": true
+  },
+  {
+   "no": 12,
+   "file": "50e279e5-75b3-5d04-63ff-19854bb09e4a_seq1_q012_fig_stem_1.jpeg",
+   "sha_db": "ffba51d4508de516",
+   "sha_file": "ffba51d4508de516",
+   "ok": true
+  },
+  {
+   "no": 13,
+   "file": "9adc5de5-ba3b-1dd5-948a-7fed96ff498b_seq1_q013_fig_stem_1.jpeg",
+   "sha_db": "e34399ef4b781823",
+   "sha_file": "e34399ef4b781823",
+   "ok": true
+  },
+  {
+   "no": 16,
+   "file": "1b4440c9-f7ff-8f82-3c40-bf08b29a42d0_seq1_q016_fig_stem_1.jpeg",
+   "sha_db": "44f0ba77b02c13e1",
+   "sha_file": "44f0ba77b02c13e1",
+   "ok": true
+  }
+ ]
+}
