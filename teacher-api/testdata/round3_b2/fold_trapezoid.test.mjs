@@ -137,6 +137,39 @@ const rows = []
   }
 }
 
+// ── 9. square-trapezoid（正方形与梯形垂直组合体）几何不变量 + 渲染 ──
+{
+  const { applyShapeTemplate: applyTpl, renderTextbookFigure: renderFig, closeGgb: closeG } = await mod('server/paperTools/ggbTextbookFigure.js')
+  const { assertFigureGeometry: assertGeo } = await mod('server/paperTools/figureGeometryAssert.js')
+  const side = 2, cdRatio = 2
+  const spec = { shape: 'square-trapezoid', base: { kind: 'square-trapezoid', side, cdRatio } }
+  const applied = applyTpl(spec)
+  const p = applied.points
+  const d = (a, b) => Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2])
+  const crossZ = (u, v) => u[0]*v[1] - u[1]*v[0]
+  const AB = [p.B[0]-p.A[0], p.B[1]-p.A[1]]
+  const DC = [p.C[0]-p.D[0], p.C[1]-p.D[1]]
+  const AD = [p.D[0]-p.A[0], p.D[1]-p.A[1]]
+  const checks = [
+    ['AB∥CD', Math.abs(crossZ(AB, DC)) < 1e-9],
+    ['AB=AD=side', Math.abs(d(p.A,p.B)-side) < 1e-6 && Math.abs(d(p.A,p.D)-side) < 1e-6],
+    ['CD=cdRatio·AB', Math.abs(d(p.C,p.D)-cdRatio*side) < 1e-6],
+    ['AD⊥CD', Math.abs(AD[0]*DC[0]+AD[1]*DC[1]) < 1e-9],
+    ['ADEF 为正方形', Math.abs(d(p.A,p.D)-d(p.D,p.E)) < 1e-6 && Math.abs(d(p.D,p.E)-d(p.E,p.F)) < 1e-6 && Math.abs(d(p.E,p.F)-d(p.F,p.A)) < 1e-6],
+    ['正方形平面 ⊥ 底面', Math.abs(p.E[2]-side) < 1e-6 && Math.abs(p.F[2]-side) < 1e-6 && Math.abs(p.A[2]) < 1e-9],
+  ]
+  const geo = assertGeo(spec)
+  let renderOk = false, bytes = 0
+  try {
+    const { png } = await renderFig(spec)
+    bytes = png.length; renderOk = png.length > 3000
+  } catch { renderOk = false }
+  try { await closeG() } catch {}
+  const allOk = checks.every(([, ok]) => ok) && geo.ok && renderOk
+  rec('square-trapezoid 组合体（不变量+断言+渲染）', allOk,
+    `${checks.filter(([,ok])=>!ok).map(([n])=>n).join(',') || '不变量全过'}；assert=${geo.ok}；render=${bytes}B`)
+}
+
 // ── 输出对照表 ──
 const md = [
   '# fold-trapezoid t×θ 虚实线对照表',

@@ -66,6 +66,11 @@ export const FACES = {
     ['A', 'B', 'C'],
     ['P', 'A', 'B'], ['P', 'B', 'C'], ['P', 'C', 'A'],
   ],
+  // 正方形+梯形垂直组合体：底面梯形 ABCD + 竖起的正方形 ADEF
+  'square-trapezoid': [
+    ['A', 'B', 'C', 'D'],
+    ['A', 'D', 'E', 'F'],
+  ],
   // 翻折梯形：底面 B-C-D-E（E 在 AD 上）+ 折起的面 A1-B-E
   'fold-trapezoid': [
     ['B', 'C', 'D', 'E'],

@@ -39,13 +39,14 @@ const SPEC_SYSTEM = `你是高中数学图形「结构解析器」。任务：�
 
 【字段说明】
 - shape：几何体类型。cube=正方体(ABCD-A1B1C1D1)、pyramid4=四棱锥(P-ABCD)、pyramid3=三棱锥(P-ABC)、
-  prism3=三棱柱(ABC-A1B1C1)、prism4=四棱柱、cuboid=长方体、fold-trapezoid=折叠梯形。
+  prism3=三棱柱(ABC-A1B1C1)、prism4=四棱柱、cuboid=长方体、fold-trapezoid=折叠梯形、square-trapezoid=梯形与正方形所在平面垂直（如「正方形ADEF与梯形ABCD所在平面互相垂直」）。
   平面/圆锥曲线用 "none" 并填 curves。
 - base：**底面形状，必须按题干如实填写**，这是图形正确与否的关键。
   · kind="rhombus" 菱形：给 side（AB 边长）与 angleDeg（∠BAD 度数）。例「底面为菱形，AB=2，∠BAD=π/3」→ {"kind":"rhombus","side":2,"angleDeg":60}
   · kind="rect" 矩形：给 w（AB）与 h（BC）。例「AB=2，BC=3」→ {"kind":"rect","w":2,"h":3}
   · kind="square" 正方形：给 side。题干只说正方体/正方形底时可省略不写。
   · kind="trapezoid" 梯形（折叠梯形专用）：给 s（AB=BC=s，AD=2s）与 area（题干给的梯形面积；未给则省略）。高 h=area/(1.5s)，要求 s≥√(area/1.5)。
+  · kind="square-trapezoid" 垂直组合体：给 side（AB=AD 长度）与 cdRatio（CD/AB，通常 2）；配合 shape="square-trapezoid"。
   · 底面还有高度差（棱柱）时加 "height"。
 - apexAt：顶点在哪个底顶点正上方。**题干说某条侧棱垂直底面时必须填**：
   · 「PA⊥平面ABCD」→ "A"；「PD⊥底面」→ "D"；没说垂直也无特殊要求则不填（顶点默认在底面中心上方）。
@@ -148,13 +149,18 @@ export function validateSpec(spec) {
   const tpl = SHAPE_TEMPLATES[spec.shape]
   if (spec.base) {
     const k = String(spec.base.kind || '').toLowerCase()
-    if (!['rhombus', 'rect', 'square', 'trapezoid'].includes(k)) problems.push(`base.kind="${spec.base.kind}" 非法`)
+    if (!['rhombus', 'rect', 'square', 'trapezoid', 'square-trapezoid'].includes(k)) problems.push(`base.kind="${spec.base.kind}" 非法`)
     if (k === 'rhombus' && !(Number(spec.base.side) > 0)) problems.push('菱形底缺少 side')
     if (k === 'rhombus') {
       const a = Number(spec.base.angleDeg)
       if (!(a > 0 && a < 180)) problems.push('菱形底 angleDeg 应为 (0,180) 之间')
     }
     if (k === 'rect' && !(Number(spec.base.w) > 0)) problems.push('矩形底缺少 w')
+    if (k === 'square-trapezoid') {
+      if (!(Number(spec.base.side) > 0)) problems.push('垂直组合体缺少 side（AB=AD）')
+      const ratio = Number(spec.base.cdRatio)
+      if (!(ratio > 1 && ratio < 4)) problems.push('cdRatio 应在 (1,4)（CD>AB）')
+    }
     if (k === 'trapezoid') {
       const ss = Number(spec.base.s)
       if (!(ss > 0)) problems.push('梯形底缺少 s')
