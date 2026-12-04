@@ -86,6 +86,35 @@ export function foldTrapezoidGeometry({ s = 2.4, t = 0.5, angleDeg = 60 } = {}) 
 
 const FOLD_DEFAULT = foldTrapezoidGeometry({})
 
+/**
+ * 平行六面体默认几何（斜棱柱）：
+ * 底面是边长 2、∠BAD=60° 的平行四边形；侧棱向量统一为 (0.9, 0, 2)，
+ * 即「侧棱平行且相等、但不垂直底面」——这正是平行六面体的定义，
+ * 也是高考立体几何里出现频率最高的斜棱柱形态。
+ */
+export const PARALLELEPIPED_SHEAR = [0.6, 0]
+
+export function parallelepipedGeometry({ side = 2, angleDeg = 70, height = 2.6, shear = PARALLELEPIPED_SHEAR } = {}) {
+  const a = (Number(angleDeg) || 60) * Math.PI / 180
+  const S = Number(side) > 0 ? Number(side) : 2
+  const H = Number(height) > 0 ? Number(height) : 2
+  const [sx, sy] = Array.isArray(shear) ? shear.map(Number) : [Number(shear?.dx) || 0, Number(shear?.dy) || 0]
+  const A = [0, 0, 0]
+  const B = [S, 0, 0]
+  const D = [S * Math.cos(a), S * Math.sin(a), 0]
+  const C = [B[0] + D[0], B[1] + D[1], 0]
+  const lift = (P) => [P[0] + sx, P[1] + sy, H]
+  const points = { A, B, C, D, A1: lift(A), B1: lift(B), C1: lift(C), D1: lift(D) }
+  const segments = [
+    ['A', 'B'], ['B', 'C'], ['A', 'A1'], ['B', 'B1'], ['C', 'C1'],
+    ['A1', 'B1'], ['B1', 'C1'], ['C1', 'D1'], ['D1', 'A1'],
+  ]
+  const dashed = [['A', 'D'], ['D', 'C'], ['D', 'D1']]
+  return { points, segments, dashed, side: S, angleDeg: Number(angleDeg) || 60, height: H, shear: [sx, sy] }
+}
+
+const PARALLELEPIPED_DEFAULT = parallelepipedGeometry({})
+
 export const SHAPE_TEMPLATES = {
   // 正方体 ABCD-A1B1C1D1（棱长 2，底面 ABCD，上面 A1B1C1D1）
   cube: {
@@ -150,6 +179,15 @@ export const SHAPE_TEMPLATES = {
     ],
     dashed: [['A', 'D'], ['D', 'C'], ['D', 'D1']],
   },
+  // 平行六面体 ABCD-A1B1C1D1（底面为平行四边形，侧棱平行且相等但不垂直底面）
+  // 坐标由 PARALLELEPIPED_DEFAULT 算出；dashed 留空，最终由遮挡复算决定（绝不手写）。
+  parallelepiped: {
+    points: PARALLELEPIPED_DEFAULT.points,
+    segments: PARALLELEPIPED_DEFAULT.segments,
+    // 模板这里只是「拓扑占位」（供点数/棱数断言），真实虚实线在 applyShapeTemplate
+    // 里由遮挡复算覆盖，任何情况下都不允许沿用这里的声明。
+    dashed: PARALLELEPIPED_DEFAULT.dashed,
+  },
   // 折叠梯形（Q18 类）：AD∥BC，AB=BC=s，AD=2s；折痕 BE，E 为 AD 中点，A→A1
   'fold-trapezoid': {
     points: FOLD_DEFAULT.points,
@@ -169,6 +207,46 @@ export const SHAPE_TEMPLATES = {
 export function applyShapeTemplate(spec) {
   const tpl = SHAPE_TEMPLATES[spec?.shape]
   if (!tpl) return spec
+
+  // ★ 2026-12-04 图型覆盖：平行六面体 / 斜四棱柱
+  //   底面平行四边形 + 侧棱平行且相等（不垂直底面）。虚实线一律遮挡复算，绝不手写。
+  if (spec.shape === 'parallelepiped') {
+    const geo = parallelepipedGeometry({
+      side: Number(spec.base?.side) || 2,
+      angleDeg: Number(spec.base?.angleDeg) || 70,
+      height: Number(spec.base?.height) || 2.6,
+      shear: spec.shear || PARALLELEPIPED_SHEAR,
+    })
+    const points = { ...geo.points, ...(spec.points || {}) }
+    for (const [name, def] of Object.entries(spec.extraPoints || {})) {
+      if (Array.isArray(def?.at)) { points[name] = def.at.map(Number); continue }
+      const edge = def?.edge
+      if (!Array.isArray(edge) || edge.length !== 2) continue
+      const pa = points[edge[0]], pb = points[edge[1]]
+      if (!pa || !pb) continue
+      const tt = Number.isFinite(Number(def.t)) ? Number(def.t) : 0.5
+      points[name] = [0, 1, 2].map((i) => pa[i] + (pb[i] - pa[i]) * tt)
+    }
+    const segments = [...geo.segments]
+    const dashed = [...geo.dashed]
+    for (const e of (spec.extraSegments || [])) if (points[e[0]] && points[e[1]]) segments.push(e)
+    for (const e of (spec.extraDashed || [])) if (points[e[0]] && points[e[1]]) dashed.push(e)
+    // 刚体旋转（Fixer 拉开近共线棱用）
+    const rz0 = Number(spec.rotateZ) || 0
+    if (rz0) {
+      const a0 = rz0 * Math.PI / 180, c0 = Math.cos(a0), s0 = Math.sin(a0)
+      for (const k of Object.keys(points)) {
+        const [x, y, z] = points[k]
+        points[k] = [x * c0 - y * s0, x * s0 + y * c0, z]
+      }
+    }
+    // 遮挡复算：剪切/旋转后真实遮挡会变，必须重算而不是沿用模板 dashed
+    const all0 = [...segments, ...dashed]
+    const hide0 = occludedEdgeSet(points, all0, FACES.parallelepiped)
+    const solid0 = [], hidden0 = []
+    for (const e of all0) (hide0.has(edgeKey(e[0], e[1])) ? hidden0 : solid0).push(e)
+    return { ...spec, mode: 'solid', points, segments: solid0, dashed: hidden0, obliquMeta: geo }
+  }
 
   // ★ 2026-12-04 B2：折叠梯形（参数化，坐标由题干约束算出）
   //   AD∥BC，AB=BC=s，AD=2s，h=2√3/s；折痕 BE，E 在 AD 上；A→A1。
@@ -314,6 +392,17 @@ export function applyShapeTemplate(spec) {
     }
   }
 
+  // ★ 斜四棱柱：平行六面体的等价形态（底面矩形/菱形 + 侧棱倾斜）。
+  //   只平移顶面四点，底面与棱的连接关系完全不变。
+  if (spec.shear && (spec.shape === 'prism4' || spec.shape === 'cuboid')) {
+    const [dx0, dy0] = Array.isArray(spec.shear)
+      ? spec.shear.map(Number)
+      : [Number(spec.shear?.dx) || 0, Number(spec.shear?.dy) || 0]
+    for (const k of ['A1', 'B1', 'C1', 'D1']) {
+      if (tplPoints[k]) tplPoints[k] = [tplPoints[k][0] + dx0, tplPoints[k][1] + dy0, tplPoints[k][2]]
+    }
+  }
+
   const points = { ...tplPoints, ...(spec.points || {}) }
   const segments = [...tpl.segments]
   const dashed = [...tpl.dashed]
@@ -396,7 +485,7 @@ export function applyShapeTemplate(spec) {
   //   手写 dashed 在「顶点锚在角上 / 参数化底面」时会与真实遮挡不符（实测曾把 CC1、
   //   AD 等背面棱画成实线）。autoHidden 打开时用射线-面求交重算：
   //   几何上该虚的才虚，该实的才实，不再让视觉模型猜。
-  const autoHidden = spec.autoHidden === true || Boolean(spec.apexAt && spec.autoHidden !== false)
+  const autoHidden = spec.autoHidden === true || Boolean(spec.shear) || Boolean(spec.apexAt && spec.autoHidden !== false)
   const faces = FACES[spec.shape]
   if (autoHidden && faces) {
     const all = [...segments, ...dashed]

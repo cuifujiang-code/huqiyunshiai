@@ -38,13 +38,15 @@ const SPEC_SYSTEM = `你是高中数学图形「结构解析器」。任务：�
 
 【字段说明】
 - shape：几何体类型。cube=正方体(ABCD-A1B1C1D1)、pyramid4=四棱锥(P-ABCD)、pyramid3=三棱锥(P-ABC)、
-  prism3=三棱柱(ABC-A1B1C1)、prism4=四棱柱、cuboid=长方体、fold-trapezoid=折叠梯形。
+  prism3=三棱柱(ABC-A1B1C1)、prism4=四棱柱、cuboid=长方体、fold-trapezoid=折叠梯形、
+  parallelepiped=平行六面体/斜四棱柱（侧棱平行且相等、不垂直底面）。
   平面/圆锥曲线用 "none" 并填 curves。
 - base：**底面形状，必须按题干如实填写**，这是图形正确与否的关键。
   · kind="rhombus" 菱形：给 side（AB 边长）与 angleDeg（∠BAD 度数）。例「底面为菱形，AB=2，∠BAD=π/3」→ {"kind":"rhombus","side":2,"angleDeg":60}
   · kind="rect" 矩形：给 w（AB）与 h（BC）。例「AB=2，BC=3」→ {"kind":"rect","w":2,"h":3}
   · kind="square" 正方形：给 side。题干只说正方体/正方形底时可省略不写。
   · kind="trapezoid" 梯形（折叠梯形专用）：给 s（AB=BC=s，AD=2s）。面积 3√3 ⇒ 高 h=2√3/s，要求 s≥√(2√3)≈1.8612。
+  · kind="parallelogram" 平行四边形（平行六面体专用）：给 side 与 angleDeg（∠BAD）。
   · 底面还有高度差（棱柱）时加 "height"。
 - apexAt：顶点在哪个底顶点正上方。**题干说某条侧棱垂直底面时必须填**：
   · 「PA⊥平面ABCD」→ "A"；「PD⊥底面」→ "D"；没说垂直也无特殊要求则不填（顶点默认在底面中心上方）。
@@ -52,6 +54,9 @@ const SPEC_SYSTEM = `你是高中数学图形「结构解析器」。任务：�
 - extraPoints：附加点的**参数化定位**。edge 是它所在的棱（两个端点名），t 是从起点到终点的比例
   （中点 t=0.5，靠近起点三等分点 t=0.333，靠近终点 t=0.667）。**绝不给绝对坐标**。
 - extraSegments / extraDashed：题目图上画出来的辅助线（对角线、中线、垂线、连线）。被几何体遮挡看不见的画成虚线。
+- shear（平行六面体 / 斜四棱柱）：[dx, dy] 顶面相对底面的平移量，默认 [0.9, 0]。
+  题干说「斜棱柱」「平行六面体」「侧棱与底面不垂直」时必须体现倾斜；
+  题干说「直棱柱/正棱柱」则 shear 必须是 [0,0]。
 - fold（仅 fold-trapezoid）：{"t":0.5,"angleDeg":60}
   · t：折痕端点 E 在 AD 上的位置，0=A，1=D；**E 是 AD 中点时为 0.5**。
   · angleDeg：A 绕折痕 BE 折起的角度，(0,180)。
@@ -99,7 +104,7 @@ export function validateSpec(spec) {
   const tpl = SHAPE_TEMPLATES[spec.shape]
   if (spec.base) {
     const k = String(spec.base.kind || '').toLowerCase()
-    if (!['rhombus', 'rect', 'square', 'trapezoid'].includes(k)) problems.push(`base.kind="${spec.base.kind}" 非法`)
+    if (!['rhombus', 'rect', 'square', 'trapezoid', 'parallelogram'].includes(k)) problems.push(`base.kind="${spec.base.kind}" 非法`)
     if (k === 'rhombus' && !(Number(spec.base.side) > 0)) problems.push('菱形底缺少 side')
     if (k === 'rhombus') {
       const a = Number(spec.base.angleDeg)
@@ -114,6 +119,22 @@ export function validateSpec(spec) {
       }
     }
   }
+  if (spec.shape === 'parallelepiped' || spec.shear) {
+    const sh = Array.isArray(spec.shear) ? spec.shear : [spec.shear?.dx, spec.shear?.dy]
+    if (spec.shape === 'parallelepiped' && !spec.shear) {
+      // 缺省 shear 由模板给，合法
+    } else if (!Array.isArray(sh) || sh.some((v) => !Number.isFinite(Number(v)))) {
+      problems.push('shear 必须是 [dx, dy] 两个有限数')
+    } else {
+      const side = Number(spec.base?.side || spec.base?.w || 2)
+      const mag = Math.hypot(Number(sh[0]), Number(sh[1]))
+      if (mag > side * 1.6) problems.push(`shear 模长 ${mag.toFixed(2)} 过大（>1.6×底边 ${side}），会画出倾倒的多面体`)
+    }
+    if (spec.shape === 'parallelepiped' && spec.base && String(spec.base.kind || '').toLowerCase() === 'square') {
+      problems.push('平行六面体底面不能声明 square（必须是平行四边形/菱形），否则与侧棱倾斜矛盾')
+    }
+  }
+
   if (spec.shape === 'fold-trapezoid') {
     if (!spec.base || String(spec.base.kind || '').toLowerCase() !== 'trapezoid') {
       problems.push('fold-trapezoid 必须声明 base.kind="trapezoid" 并给 s')

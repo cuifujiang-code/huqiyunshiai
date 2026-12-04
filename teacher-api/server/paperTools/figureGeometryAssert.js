@@ -16,9 +16,9 @@ import {
   pointSegmentDistance, segmentIntersectsRect, sub, cross, len,
 } from './geometryOcclusion.js'
 
-const QUAD_SHAPES = new Set(['cube', 'cuboid', 'prism4', 'pyramid4'])
+const QUAD_SHAPES = new Set(['cube', 'cuboid', 'prism4', 'pyramid4', 'parallelepiped'])
 const CONE_SHAPES = new Set(['pyramid4', 'pyramid3'])
-const PRISM_SHAPES = new Set(['cube', 'cuboid', 'prism4', 'prism3'])
+const PRISM_SHAPES = new Set(['cube', 'cuboid', 'prism4', 'prism3', 'parallelepiped'])
 
 /** 投影宽高比允许区间（超出即视为“瘦长/压扁”畸形） */
 const ASPECT_MIN = 0.75
@@ -91,7 +91,8 @@ export function assertFigureGeometry(rawSpec = {}) {
     const BC = len(sub(points.C, points.B))
     const CD = len(sub(points.D, points.C))
     const DA = len(sub(points.A, points.D))
-    const kind = String(rawSpec?.base?.kind || (shape === 'cuboid' ? 'rect' : 'square')).toLowerCase()
+    const kind = String(rawSpec?.base?.kind
+      || (shape === 'cuboid' ? 'rect' : shape === 'parallelepiped' ? 'parallelogram' : 'square')).toLowerCase()
     const opposite = Math.abs(AB - CD) < 1e-6 && Math.abs(BC - DA) < 1e-6
     push(checks, 'FIGURE_EDGE_RATIO_BAD', '底面四边形对边等长', opposite,
       `AB=${AB.toFixed(4)} BC=${BC.toFixed(4)} CD=${CD.toFixed(4)} DA=${DA.toFixed(4)}`)
@@ -108,11 +109,20 @@ export function assertFigureGeometry(rawSpec = {}) {
     }
   }
   if (PRISM_SHAPES.has(shape)) {
-    const vs = [['A', 'A1'], ['B', 'B1'], ['C', 'C1'], ['D', 'D1']]
+    const vecs = [['A', 'A1'], ['B', 'B1'], ['C', 'C1'], ['D', 'D1']]
       .filter(([a, b]) => points[a] && points[b])
-      .map(([a, b]) => len(sub(points[b], points[a])))
-    const ok = vs.length >= 3 && vs.every((v) => Math.abs(v - vs[0]) < 1e-6)
-    push(checks, 'FIGURE_EDGE_RATIO_BAD', '侧棱等长且垂直底面', ok, vs.map((v) => v.toFixed(4)).join('/'))
+      .map(([a, b]) => sub(points[b], points[a]))
+    const lens = vecs.map((v) => len(v))
+    // 平行六面体 / 显式剪切：判据是「侧棱向量完全相同」（平行且相等），而非垂直
+    const sheared = shape === 'parallelepiped' || Boolean(rawSpec?.shear)
+    if (sheared) {
+      const same = vecs.length >= 3 && vecs.every((v) => len(sub(v, vecs[0])) < 1e-6)
+      push(checks, 'FIGURE_EDGE_RATIO_BAD', '侧棱平行且相等（斜棱柱定义）', same,
+        vecs.map((v) => `(${v.map((x) => x.toFixed(3)).join(',')})`).join('/'))
+    } else {
+      const ok = lens.length >= 3 && lens.every((v) => Math.abs(v - lens[0]) < 1e-6)
+      push(checks, 'FIGURE_EDGE_RATIO_BAD', '侧棱等长且垂直底面', ok, lens.map((v) => v.toFixed(4)).join('/'))
+    }
   }
 
   // ③.5 折叠梯形不变量（Q18 类：AD∥BC，AB=BC=s，AD=2s，折痕 BE，A→A1）
