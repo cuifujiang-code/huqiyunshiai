@@ -1,0 +1,45 @@
+{
+ "at": "2026-12-04T09:50:27.344Z",
+ "tag": "v2_live",
+ "mode": "parse-render",
+ "cases": [
+  {
+   "case": "18_real",
+   "tag": "v2_live",
+   "parseHttp": 200,
+   "pdfHttp": 200,
+   "pdfOk": true,
+   "pdfBytes": 112954,
+   "totalMs": 18174,
+   "stats": {
+    "mathCount": 15,
+    "questionCount": 1,
+    "duplicatesRemoved": 0,
+    "duplicatesMerged": 0,
+    "figureCount": 1,
+    "failedFigures": 0,
+    "skippedFigures": 0,
+    "originalCropFigures": 0,
+    "commanderRedrawFigures": 1,
+    "tightVisualFigures": 0,
+    "standardRedrawFigures": 0,
+    "unverifiedSchematicFigures": 0,
+    "dirtyForcedRedraw": 1,
+    "redrawnFigures": 0,
+    "expertRedrawFigures": 0,
+    "redrawFallbacks": 0
+   },
+   "warnings": [
+    "第 1 页图形「p1_f1」检测到手写/噪点（存在大面积污渍噪点，背景带杂色纹理；图形线条模糊发虚，含多余红色痕迹），已强制矢量重绘，不使用原卷裁切。"
+   ],
+   "figures": [
+    {
+     "id": "p1_f1",
+     "source": "redrawn-commander",
+     "hasImg": true,
+     "footnote": "系统重绘（非原卷复刻），请核对"
+    }
+   ]
+  }
+ ]
+}

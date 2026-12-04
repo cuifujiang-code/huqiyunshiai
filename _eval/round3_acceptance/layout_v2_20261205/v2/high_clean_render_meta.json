@@ -1,0 +1,35 @@
+{
+ "case": "high_clean",
+ "tag": "v2",
+ "parseHttp": 200,
+ "pdfHttp": 200,
+ "pdfOk": true,
+ "pdfBytes": 169042,
+ "totalMs": 2160,
+ "stats": {
+  "mathCount": 15,
+  "questionCount": 1,
+  "duplicatesRemoved": 0,
+  "duplicatesMerged": 0,
+  "figureCount": 1,
+  "failedFigures": 0,
+  "skippedFigures": 0,
+  "originalCropFigures": 1,
+  "commanderRedrawFigures": 0,
+  "tightVisualFigures": 0,
+  "standardRedrawFigures": 0,
+  "unverifiedSchematicFigures": 0,
+  "dirtyForcedRedraw": 0,
+  "redrawnFigures": 0,
+  "expertRedrawFigures": 0,
+  "redrawFallbacks": 0
+ },
+ "warnings": [],
+ "figures": [
+  {
+   "id": "p1_f1",
+   "source": "original-crop",
+   "hasImg": true
+  }
+ ]
+}

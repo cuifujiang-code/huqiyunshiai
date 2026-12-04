@@ -1,0 +1,237 @@
+[
+ {
+  "pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v1_baseline_local\\probe\\probe_withhash.pdf",
+  "page": [
+   594.96,
+   841.92
+  ],
+  "body_left_ink": 53.25,
+  "body_left_19mm_pt": 53.86,
+  "h2": [
+   {
+    "text": "一、选择题：本题共8小题，每小题5分，共40分．在每小题",
+    "x0": 53.25,
+    "y0": 214.26,
+    "size": 12.49,
+    "form": "h2"
+   },
+   {
+    "text": "四、解答题：本大题共5小题，共77分．解答应写出文字说明",
+    "x0": 53.25,
+    "y0": 356.76,
+    "size": 12.49,
+    "form": "h2"
+   }
+  ],
+  "question_rows": [
+   {
+    "qno": "1.",
+    "qno_x0": 53.25,
+    "qno_y0": 270.94,
+    "stem_first": "已",
+    "stem_x0": 76.04,
+    "stem_dx_from_qno_x0": 22.79,
+    "wrapped_text": null,
+    "wrapped_x0": null
+   },
+   {
+    "qno": "15.",
+    "qno_x0": 53.25,
+    "qno_y0": 413.44,
+    "stem_first": "设",
+    "stem_x0": 76.04,
+    "stem_dx_from_qno_x0": 22.79,
+    "wrapped_text": "写出所有满足条件的数列，并说明理",
+    "wrapped_x0": 76.04
+   }
+  ]
+ },
+ {
+  "pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v1_baseline_local\\probe\\probe_nohash.pdf",
+  "page": [
+   594.96,
+   841.92
+  ],
+  "body_left_ink": 53.25,
+  "body_left_19mm_pt": 53.86,
+  "h2": [
+   {
+    "text": "一、选择题：本题共8小题，每小题5分，共40分．在每小题",
+    "x0": 76.04,
+    "y0": 206.44,
+    "size": 12.0,
+    "form": "para"
+   },
+   {
+    "text": "四、解答题：本大题共5小题，共77分．解答应写出文字说明",
+    "x0": 76.04,
+    "y0": 336.94,
+    "size": 12.0,
+    "form": "para"
+   }
+  ],
+  "question_rows": [
+   {
+    "qno": "1.",
+    "qno_x0": 53.25,
+    "qno_y0": 256.69,
+    "stem_first": "已",
+    "stem_x0": 76.04,
+    "stem_dx_from_qno_x0": 22.79,
+    "wrapped_text": null,
+    "wrapped_x0": null
+   },
+   {
+    "qno": "15.",
+    "qno_x0": 53.25,
+    "qno_y0": 365.44,
+    "stem_first": "设",
+    "stem_x0": 76.04,
+    "stem_dx_from_qno_x0": 22.79,
+    "wrapped_text": "写出所有满足条件的数列，并说明理",
+    "wrapped_x0": 76.04
+   }
+  ]
+ },
+ {
+  "pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v2\\probe\\probe_withhash.pdf",
+  "page": [
+   594.96,
+   841.92
+  ],
+  "body_left_ink": 53.25,
+  "body_left_19mm_pt": 53.86,
+  "h2": [
+   {
+    "text": "一、选择题：本题共8小题，每小题5分，共40分．在每小题",
+    "x0": 53.25,
+    "y0": 214.26,
+    "size": 12.49,
+    "form": "h2"
+   },
+   {
+    "text": "四、解答题：本大题共5小题，共77分．解答应写出文字说明",
+    "x0": 53.25,
+    "y0": 357.51,
+    "size": 12.49,
+    "form": "h2"
+   }
+  ],
+  "question_rows": [
+   {
+    "qno": "1.",
+    "qno_x0": 53.25,
+    "qno_y0": 270.56,
+    "stem_first": "已",
+    "stem_x0": 65.25,
+    "stem_dx_from_qno_x0": 12.0,
+    "wrapped_text": null,
+    "wrapped_x0": null
+   },
+   {
+    "qno": "15.",
+    "qno_x0": 53.25,
+    "qno_y0": 413.81,
+    "stem_first": "设",
+    "stem_x0": 71.25,
+    "stem_dx_from_qno_x0": 18.0,
+    "wrapped_text": "写出所有满足条件的数列，并说明理",
+    "wrapped_x0": 53.25
+   }
+  ]
+ },
+ {
+  "pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v2\\probe\\probe_nohash.pdf",
+  "page": [
+   594.96,
+   841.92
+  ],
+  "body_left_ink": 53.25,
+  "body_left_19mm_pt": 53.86,
+  "h2": [
+   {
+    "text": "一、选择题：本题共8小题，每小题5分，共40分．在每小题",
+    "x0": 53.25,
+    "y0": 214.26,
+    "size": 12.49,
+    "form": "h2"
+   },
+   {
+    "text": "四、解答题：本大题共5小题，共77分．解答应写出文字说明",
+    "x0": 53.25,
+    "y0": 357.51,
+    "size": 12.49,
+    "form": "h2"
+   }
+  ],
+  "question_rows": [
+   {
+    "qno": "1.",
+    "qno_x0": 53.25,
+    "qno_y0": 270.56,
+    "stem_first": "已",
+    "stem_x0": 65.25,
+    "stem_dx_from_qno_x0": 12.0,
+    "wrapped_text": null,
+    "wrapped_x0": null
+   },
+   {
+    "qno": "15.",
+    "qno_x0": 53.25,
+    "qno_y0": 413.81,
+    "stem_first": "设",
+    "stem_x0": 71.25,
+    "stem_dx_from_qno_x0": 18.0,
+    "wrapped_text": "写出所有满足条件的数列，并说明理",
+    "wrapped_x0": 53.25
+   }
+  ]
+ },
+ {
+  "pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v2\\probe\\probe_withhash_noseal.pdf",
+  "page": [
+   594.96,
+   841.92
+  ],
+  "body_left_ink": 53.25,
+  "body_left_19mm_pt": 53.86,
+  "h2": [
+   {
+    "text": "一、选择题：本题共8小题，每小题5分，共40分．在每小题",
+    "x0": 53.25,
+    "y0": 128.01,
+    "size": 12.49,
+    "form": "h2"
+   },
+   {
+    "text": "四、解答题：本大题共5小题，共77分．解答应写出文字说明",
+    "x0": 53.25,
+    "y0": 271.26,
+    "size": 12.49,
+    "form": "h2"
+   }
+  ],
+  "question_rows": [
+   {
+    "qno": "1.",
+    "qno_x0": 53.25,
+    "qno_y0": 185.06,
+    "stem_first": "已",
+    "stem_x0": 65.25,
+    "stem_dx_from_qno_x0": 12.0,
+    "wrapped_text": null,
+    "wrapped_x0": null
+   },
+   {
+    "qno": "15.",
+    "qno_x0": 53.25,
+    "qno_y0": 328.31,
+    "stem_first": "设",
+    "stem_x0": 71.25,
+    "stem_dx_from_qno_x0": 18.0,
+    "wrapped_text": "写出所有满足条件的数列，并说明理",
+    "wrapped_x0": 53.25
+   }
+  ]
+ }
+]

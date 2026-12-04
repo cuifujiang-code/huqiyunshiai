@@ -1,0 +1,30 @@
+{
+ "tag": "v2",
+ "at": "2026-12-04T09:49:05.387Z",
+ "items": [
+  {
+   "variant": "withhash",
+   "out": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v2\\probe\\probe_withhash.pdf",
+   "showSeal": true,
+   "html_has_seal_area": true,
+   "bytes": 114278,
+   "ms": 1909
+  },
+  {
+   "variant": "nohash",
+   "out": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v2\\probe\\probe_nohash.pdf",
+   "showSeal": true,
+   "html_has_seal_area": true,
+   "bytes": 114278,
+   "ms": 1886
+  },
+  {
+   "variant": "withhash_noseal",
+   "out": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v2\\probe\\probe_withhash_noseal.pdf",
+   "showSeal": false,
+   "html_has_seal_area": false,
+   "bytes": 110328,
+   "ms": 1928
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "case": "low_res",
+ "tag": "v1_baseline_local",
+ "parseHttp": 200,
+ "pdfHttp": 200,
+ "pdfOk": true,
+ "pdfBytes": 68281,
+ "totalMs": 15992,
+ "stats": {
+  "mathCount": 15,
+  "questionCount": 1,
+  "duplicatesRemoved": 0,
+  "duplicatesMerged": 0,
+  "figureCount": 1,
+  "failedFigures": 0,
+  "skippedFigures": 0,
+  "originalCropFigures": 0,
+  "commanderRedrawFigures": 0,
+  "tightVisualFigures": 0,
+  "standardRedrawFigures": 1,
+  "unverifiedSchematicFigures": 0,
+  "dirtyForcedRedraw": 0,
+  "redrawnFigures": 0,
+  "expertRedrawFigures": 0,
+  "redrawFallbacks": 0
+ },
+ "warnings": [
+  "第 1 页图形「p1_f1」检测到手写/噪点（图像整体模糊发虚，不符合印刷线稿要求），已强制矢量重绘，不使用原卷裁切。",
+  "第 1 页图形「p1_f1」已使用「标准重绘（非原卷复刻）」，请核对图形与题干是否一致。"
+ ],
+ "figures": [
+  {
+   "id": "p1_f1",
+   "source": "standard-redraw",
+   "hasImg": true,
+   "footnote": "标准重绘（非原卷复刻），请核对"
+  }
+ ]
+}

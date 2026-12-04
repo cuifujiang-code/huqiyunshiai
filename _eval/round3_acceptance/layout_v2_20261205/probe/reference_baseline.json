@@ -1,0 +1,45 @@
+{
+ "docx": "E:\\华祺云师AI\\_eval\\refs\\reference-paper.docx",
+ "page": {
+  "w": 210.01,
+  "h": 297.0
+ },
+ "margins_mm": {
+  "top": 45.5,
+  "bottom": 72.0,
+  "left": 54.0,
+  "right": 54.0
+ },
+ "margins_pt": {
+  "top": 45.5,
+  "bottom": 72.0,
+  "left": 54.0,
+  "right": 54.0
+ },
+ "body_left_pt": 54.0,
+ "body_top_pt": 45.5,
+ "paragraph_count": 62,
+ "paragraphs_with_ind": 0,
+ "paragraphs_with_numPr": 0,
+ "ind_paragraphs": [],
+ "line_spacing": 1.5,
+ "body_font_pt": 12.0,
+ "title_font_pt": 16.0,
+ "question_stem_origin_pt": {
+  "1.": 66.0,
+  "9.": 66.0,
+  "10.": 72.0,
+  "15.": 72.0,
+  "16.": 72.0,
+  "18.": 72.0
+ },
+ "question_stem_note": "docx 题号与题干同一 run 连排、无 w:ind；题干首字 x = 正文左边界 + 「N. 」宽度（Times New Roman 12pt）",
+ "wrapped_line_origin_pt": 54.0,
+ "h2_origin_pt": 54.0,
+ "seal": {
+  "has_textbox": false,
+  "has_pict": false,
+  "has_vml": true,
+  "conclusion": "reference-paper.docx 无任何文本框/图片框/VML 竖排元素 → 参考卷没有密封线（密封线在答题卡上）；v2 密封线为工具箱 PDF 自有设计元素"
+ }
+}

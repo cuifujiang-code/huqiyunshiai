@@ -1,0 +1,34 @@
+{
+ "title": "数学解答题训练",
+ "markdownChars": 345,
+ "pages": 1,
+ "stats": {
+  "mathCount": 15,
+  "questionCount": 1,
+  "duplicatesRemoved": 0,
+  "duplicatesMerged": 0,
+  "figureCount": 1,
+  "failedFigures": 0,
+  "skippedFigures": 0,
+  "originalCropFigures": 1,
+  "commanderRedrawFigures": 0,
+  "tightVisualFigures": 0,
+  "standardRedrawFigures": 0,
+  "unverifiedSchematicFigures": 0,
+  "dirtyForcedRedraw": 0,
+  "redrawnFigures": 0,
+  "expertRedrawFigures": 0,
+  "redrawFallbacks": 0
+ },
+ "warnings": [],
+ "figures": [
+  {
+   "id": "p1_f1",
+   "source": "original-crop",
+   "hasImg": true,
+   "width": 900,
+   "height": 807.2013093289689,
+   "note": "原卷实拍裁切（已过脏图门禁）"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+﻿# v2 证据代码状态快照（final，merged base 5dc7a02）
+
+快照时间：2026-12-04 17:51:44 +08:00
+git rev-parse HEAD：5dc7a021bb51f20b68e0cef17d7f2dfc325469fe
+git branch：main
+说明：主脑已把 round3/w-cov 合入 main（B1 12/12、B2 9/9、w-cov 13/13）；本目录四例 v2 证据在 merged base 上重新 parse→/parse→/images-to-pdf 渲染。
+
+## 合并冲突：已解决（0 个 UU）
+（无冲突）
+
+## git status --porcelain（本任务证据目录未跟踪；examLayoutEngine.js 为唯一被本任务修改的跟踪文件）
+ M teacher-api/server/paperTools/examLayoutEngine.js
+?? _eval/round3_acceptance/layout_v2_20261205/
+?? _eval/round3_acceptance/real_20261204_wrun_1740/
+
+## git diff --stat
+ teacher-api/server/paperTools/examLayoutEngine.js | 76 +++++++++++++++++------
+ 1 file changed, 58 insertions(+), 18 deletions(-)
+
+## 本任务改动：仅 teacher-api/server/paperTools/examLayoutEngine.js（未 commit / 未部署 / 未 push；主脑提交到 layout/v2）
+git diff --numstat（engine）：58 18 teacher-api/server/paperTools/examLayoutEngine.js
+examLayoutEngine.js sha256：88BD91A18FCF2ABF197C5CF5F6D7972F38D94AA5731195036568A8F7518D76BA
+examLayoutEngine.js mtime：2026-12-04 17:38:39
+examLayoutEngine.js 行数：468
+本任务 diff 存档：code_diff_examLayoutEngine.patch（相对 HEAD 全量 diff，仅 v2 三处增量，无 conic/其它工作流内容）
+
+## 单测（本机，同一工作区）
+node --check server/paperTools/examLayoutEngine.js：exit 0（unit_tests/node_check.txt）
+B1 testdata/round3_b.test.mjs：12 PASS / 0 FAIL（unit_tests/B1_round3_b.txt）
+B2 testdata/round3_b2/fold_trapezoid.test.mjs：9 PASS / 0 FAIL（unit_tests/B2_fold_trapezoid.txt）
+
+## 关键输入只读件 sha256（均未改动）
+reference-paper.docx：3C1A7580AEFE788522C388EB29C2B186AF0DA95D6DFB6EF8A9D2D29263F92DDD
+round3_fixtures/high_clean.png：BEA864E17B9A4801E4427DBEEA4D71927E8600AE1D52C2F076DDC17749D0DAF2
+round3_fixtures/high_dirty.png：0E78A65F982933A3BB6E02DD1B2D19B7B845D1ECED33F18DD200F66079FFDDE8
+round3_fixtures/low_res.png：E6BB821FABF38DEA379E9D04495E0F272A386D2A8587C34D7CA58601B3C858AB
+round3_fixtures/18_real.png：D2987B8D4D549754ACBCAF54DEB896E07DDA375BAEA7E3D612FB1FDFFD453637
+footnote_20261204/high_clean.pdf：59CBB81A43FD7B5E42C161AAFE3C588E4DE354F198126CA60D6EAE58407EF92D
+footnote_20261204/high_dirty.pdf：FCCDA273508F89EE6AA96B2D2786294B9B98A7C8EA5E87CE2D55C740F6A2F7A5
+footnote_20261204/low_res.pdf：CE9E5AA1D6FAA5103D20AE5A920AD722CB652B5C1CB91275276FF6444A316CEB
+footnote_20261204/18_real.pdf：6D10C9352659FCFB891EBFBB84ABD37F02ADBFF9827DF4DB3926C3C82AA45D01
+
+## 环境
+node：v25.2.1
+python：3.14.3
+PyMuPDF：PyMuPDF 1.27.2.2: Python bindings for the MuPDF 1.27.2 library. Python 3.14 running on win32 (64-bit).
+PUPPETEER_EXECUTABLE_PATH：C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+GGB_HOST_URL：https://huqiyunshiai.online/ggb_host.html

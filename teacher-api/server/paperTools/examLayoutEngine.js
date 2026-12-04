@@ -145,6 +145,33 @@ export function markdownToExamBodyHtml(markdown, figures = [], layout = {}) {
     return resolveAnswerSpace(L.answerSpace, 'medium')
   }
 
+  /**
+   * 大题标题识别（v2，2026-12-05）
+   * ----------------------------------------------------------------
+   * 线上 OCR 输出并非每次都带 "## " 前缀（v1 证据里「解答题（本题共…）」这一行
+   * 就是这么来的），缺少前缀时会被当成普通段落 `.para` 缩进 1.9em，导致
+   * 「大题标题比题号缩进多」，与参考卷 reference-paper.docx 的「从正文左边界起排」不符。
+   * 这里只兜底高置信的大题标题形态：中文序号「一、」或「选择题/解答题（…」，
+   * 不做自由文本猜测，避免误吞题干。
+   */
+  const looksLikeSectionHeading = (text) =>
+    /^[一二三四五六七八九十]+、/.test(text)
+    || /^(?:选择题|单选题|多选题|填空题|解答题|计算题|证明题|综合题|应用题|简答题|判断题)\s*[（(：:]/.test(text)
+
+  /** 输出大题标题（h2）：统一从正文左边界起排；进入参考答案区换页。 */
+  const emitSectionHeading = (heading) => {
+    // 换大题时，上一题若是解答题必须先补答题区，否则最后一题的作答区会凭空消失
+    if (qblock && isSolutionSection()) {
+      const hmm = answerHeightFor(curQNo)
+      if (hmm > 0) emit(`<div class="answer-space" style="height:${hmm}mm"></div>`)
+    }
+    closeBlock()
+    currentSection = heading
+    inAnswerSection = /参考答案|答案与解析|答案|解析/.test(heading)
+    const cls = inAnswerSection ? ' class="answer-section"' : ''
+    out.push(`<h2${cls}>${inline(heading, mathStore)}</h2>`)
+  }
+
   const flushParagraph = (buf) => {
     const text = buf.join(' ').trim()
     if (!text) return
@@ -240,17 +267,7 @@ export function markdownToExamBodyHtml(markdown, figures = [], layout = {}) {
     // 二级标题 = 大题
     if (line.startsWith('## ')) {
       flushParagraph(para); para = []
-      // ★ 换大题时，上一题若是解答题必须先补答题区，否则最后一题的作答区会凭空消失
-      if (qblock && isSolutionSection()) {
-        const hmm = answerHeightFor(curQNo)
-        if (hmm > 0) emit(`<div class="answer-space" style="height:${hmm}mm"></div>`)
-      }
-      closeBlock()
-      const heading = line.slice(3)
-      currentSection = heading
-      inAnswerSection = /参考答案|答案与解析|答案|解析/.test(heading)
-      const cls = inAnswerSection ? ' class="answer-section"' : ''
-      out.push(`<h2${cls}>${inline(heading, mathStore)}</h2>`)
+      emitSectionHeading(line.slice(3))
       continue
     }
     if (line.startsWith('### ')) {
@@ -279,6 +296,14 @@ export function markdownToExamBodyHtml(markdown, figures = [], layout = {}) {
       continue
     }
 
+    // ★ v2 大题标题兜底（2026-12-05）：OCR 漏掉 "## " 前缀时，标题行不能落到 .para
+    //   （.para 有缩进，会把「一、选择题…/解答题（…）」排到正文左边界右侧）。
+    if (looksLikeSectionHeading(line)) {
+      flushParagraph(para); para = []
+      emitSectionHeading(line)
+      continue
+    }
+
     para.push(line)
   }
   flushParagraph(para)
@@ -300,7 +325,7 @@ export function buildExamHtml(bodyHtml, title, layout = {}) {
   const cols = Number(L.columns) === 2 ? 2 : 1
   const seal = L.showSeal && L.sealLine
     ? `<div class="seal-area">
-  <span class="seal-vertical">姓名 · 班级 · 考号</span>
+  <span class="seal-vertical">密 封 线 内 不 要 答 题</span>
   <span class="seal-rule"></span>
   <span class="seal-blanks">姓名：____________　班级：____________　考号：____________</span>
 </div>`
@@ -331,10 +356,18 @@ h3 { font-size:11pt; margin:11pt 0 5pt; }
 p { margin:0 0 8pt; }
 /* 整题不可跨页/跨栏切断 */
 .qblock { break-inside:avoid; page-break-inside:avoid; display:block; margin-bottom:3pt; orphans:3; widows:3; }
-.question { text-indent:0; padding-left:1.9em; position:relative; margin-bottom:7pt; font-weight:600; }
-.question .qno { position:absolute; left:0; color:var(--paper-accent); font-weight:700; }
+/* ★ v2 题号/题干对齐（2026-12-05）：
+   v1 用 padding-left:1.9em + 绝对定位题号，题号在左边界、题干整块缩进 1.9em（实测题干首行 x=76.0），
+   与参考卷 reference-paper.docx 的「题号与题干首行连排、从正文左边界起排」不符（参考卷题号行无 w:ind，
+   题号在 54.0pt、题干紧随其后）。v2 改为题号行内连排 + 无缩进：题号 x=54.0，题干首行紧随题号，
+   回行与后续段落同起点，整卷左边界统一。 */
+.question { text-indent:0; margin-bottom:7pt; font-weight:600; }
+/* 题号行内连排：数字用 Times New Roman（与 reference-paper.docx 一致：数字 TNR / 汉字宋体）。
+   TNR 12pt 下「18.」宽 15pt、半角句点 3pt，加 0.25em(3pt) 间距 → 题干正文起点=54+18=72pt，
+   与参考卷「18. 」宽度 18pt 完全一致（实测题干首字墨迹 73.5pt，差值来自中文字形左侧 bearing）。 */
+.question .qno { color:var(--paper-accent); font-weight:700; font-family:"Times New Roman","Liberation Serif",serif; margin-right:.25em; }
 .subq { text-indent:0; padding-left:2.6em; margin:2pt 0 4pt; font-weight:400; }
-.para { text-indent:0; padding-left:1.9em; font-weight:400; }
+.para { text-indent:0; font-weight:400; }
 /* ★ 选项 2×2 / 4 列网格 */
 .options { display:grid; gap:4pt 14pt; margin:2pt 0 10pt 1.9em; break-inside:avoid; page-break-inside:avoid; }
 .options.cols-1 { grid-template-columns:1fr; }
@@ -351,17 +384,24 @@ figure { margin:8pt auto 12pt; text-align:center; break-inside:avoid; page-break
    用 mm 固定上限，等比缩放由 object-fit 保证，绝不拉伸。 */
 /* 参考卷版式：图形约 4cm 宽、黑白线稿（B/W 由渲染引擎保证） */
 figure img { max-width:42mm; max-height:50mm; object-fit:contain; }
-figure figcaption { margin-top:2pt; font-size:9pt; color:#555; text-align:center; }
+/* ★ v2 图注间距（2026-12-05）：v1 margin-top:2pt 与图贴得太近，上调 1pt 到 3pt；
+   保留紧凑风格（参考卷无图注，按可读性取 3pt） */
+figure figcaption { margin-top:3pt; font-size:9pt; color:#555; text-align:center; }
 figure { margin:5pt 0 6pt; text-align:center; break-inside:avoid; }
 figure { margin:6pt auto 6pt; }
-.fig-footnote{font-size:8pt;color:#888;text-align:center;margin-top:1pt;line-height:1.2}
+/* ★ v2 脚注间距（2026-12-05）：v1 margin-top:1pt 时图注底→脚注顶仅 5.4pt（实测），过挤；
+   上调到 2.5pt，使图注与脚注既不粘连、又不浪费纵向空间 */
+.fig-footnote{font-size:8pt;color:#888;text-align:center;margin-top:2.5pt;line-height:1.2}
 .figure-missing { color:#B45309; background:#FEF3C7; border:.6pt dashed #D97706; border-radius:4pt; padding:3pt 8pt; margin:6pt 1.9em 10pt; font-size:9.5pt; display:inline-block; }
 /* ★ 解答题答题空白区 */
 .answer-space { border:.5pt dashed #cbd5e1; border-radius:3pt; background:linear-gradient(#fff,#fafafa); margin:4pt 1.9em 12pt; break-inside:avoid; }
 .answer-section { margin-top:18pt; padding-top:8pt; border-top:1.2pt solid var(--paper-accent); break-before:page; }
 strong { font-weight:700; }
 .seal-area { position:relative; height:80pt; margin:0 0 6pt; break-inside:avoid; }
-.seal-vertical { position:absolute; left:0; top:0; height:80pt; writing-mode:vertical-rl; white-space:nowrap; font-size:7pt; color:#bbb; letter-spacing:1pt; }
+/* ★ v2 密封线（2026-12-05，按用户 17:45 指令）：竖排文案由「姓名 · 班级 · 考号」改为标准考试卷的
+   「密 封 线 内 不 要 答 题」，消除与右侧横排「姓名/班级/考号」填空的「重复填写」歧义。
+   6.5pt + 0.3pt 字距，使 8 个汉字 + 间隔恰好铺满 80pt 虚线带、不越界；showSeal=false 时整个 seal-area 不输出。 */
+.seal-vertical { position:absolute; left:0; top:0; height:80pt; writing-mode:vertical-rl; white-space:nowrap; font-size:6.5pt; color:#bbb; letter-spacing:.3pt; }
 .seal-rule { position:absolute; left:17pt; top:0; bottom:0; border-left:.4pt dashed #d8d8d8; }
 .seal-blanks { position:absolute; left:26pt; top:4pt; font-size:8pt; color:#9a9a9a; }
 </style></head><body>${seal}<div class="paper-body">${bodyHtml}</div></body></html>`

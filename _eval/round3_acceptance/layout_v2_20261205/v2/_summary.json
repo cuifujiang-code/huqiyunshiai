@@ -1,0 +1,157 @@
+{
+ "at": "2026-12-04T09:49:50.537Z",
+ "tag": "v2",
+ "mode": "parse-render",
+ "cases": [
+  {
+   "case": "high_clean",
+   "tag": "v2",
+   "parseHttp": 200,
+   "pdfHttp": 200,
+   "pdfOk": true,
+   "pdfBytes": 169042,
+   "totalMs": 2160,
+   "stats": {
+    "mathCount": 15,
+    "questionCount": 1,
+    "duplicatesRemoved": 0,
+    "duplicatesMerged": 0,
+    "figureCount": 1,
+    "failedFigures": 0,
+    "skippedFigures": 0,
+    "originalCropFigures": 1,
+    "commanderRedrawFigures": 0,
+    "tightVisualFigures": 0,
+    "standardRedrawFigures": 0,
+    "unverifiedSchematicFigures": 0,
+    "dirtyForcedRedraw": 0,
+    "redrawnFigures": 0,
+    "expertRedrawFigures": 0,
+    "redrawFallbacks": 0
+   },
+   "warnings": [],
+   "figures": [
+    {
+     "id": "p1_f1",
+     "source": "original-crop",
+     "hasImg": true
+    }
+   ]
+  },
+  {
+   "case": "high_dirty",
+   "tag": "v2",
+   "parseHttp": 200,
+   "pdfHttp": 200,
+   "pdfOk": true,
+   "pdfBytes": 112206,
+   "totalMs": 19088,
+   "stats": {
+    "mathCount": 15,
+    "questionCount": 1,
+    "duplicatesRemoved": 0,
+    "duplicatesMerged": 0,
+    "figureCount": 1,
+    "failedFigures": 0,
+    "skippedFigures": 0,
+    "originalCropFigures": 0,
+    "commanderRedrawFigures": 1,
+    "tightVisualFigures": 0,
+    "standardRedrawFigures": 0,
+    "unverifiedSchematicFigures": 0,
+    "dirtyForcedRedraw": 1,
+    "redrawnFigures": 0,
+    "expertRedrawFigures": 0,
+    "redrawFallbacks": 0
+   },
+   "warnings": [
+    "第 1 页图形「p1_f1」检测到手写/噪点（图形边缘线条存在残缺断裂），已强制矢量重绘，不使用原卷裁切。"
+   ],
+   "figures": [
+    {
+     "id": "p1_f1",
+     "source": "redrawn-commander",
+     "hasImg": true,
+     "footnote": "系统重绘（非原卷复刻），请核对"
+    }
+   ]
+  },
+  {
+   "case": "low_res",
+   "tag": "v2",
+   "parseHttp": 200,
+   "pdfHttp": 200,
+   "pdfOk": true,
+   "pdfBytes": 111780,
+   "totalMs": 7741,
+   "stats": {
+    "mathCount": 15,
+    "questionCount": 1,
+    "duplicatesRemoved": 0,
+    "duplicatesMerged": 0,
+    "figureCount": 1,
+    "failedFigures": 0,
+    "skippedFigures": 0,
+    "originalCropFigures": 0,
+    "commanderRedrawFigures": 0,
+    "tightVisualFigures": 0,
+    "standardRedrawFigures": 1,
+    "unverifiedSchematicFigures": 0,
+    "dirtyForcedRedraw": 0,
+    "redrawnFigures": 0,
+    "expertRedrawFigures": 0,
+    "redrawFallbacks": 0
+   },
+   "warnings": [
+    "第 1 页图形「p1_f1」检测到手写/噪点（图像整体模糊发虚，不符合印刷线稿要求），已强制矢量重绘，不使用原卷裁切。",
+    "第 1 页图形「p1_f1」已使用「标准重绘（非原卷复刻）」，请核对图形与题干是否一致。"
+   ],
+   "figures": [
+    {
+     "id": "p1_f1",
+     "source": "standard-redraw",
+     "hasImg": true,
+     "footnote": "标准重绘（非原卷复刻），请核对"
+    }
+   ]
+  },
+  {
+   "case": "18_real",
+   "tag": "v2",
+   "parseHttp": 200,
+   "pdfHttp": 200,
+   "pdfOk": true,
+   "pdfBytes": 112861,
+   "totalMs": 24113,
+   "stats": {
+    "mathCount": 15,
+    "questionCount": 1,
+    "duplicatesRemoved": 0,
+    "duplicatesMerged": 0,
+    "figureCount": 1,
+    "failedFigures": 0,
+    "skippedFigures": 0,
+    "originalCropFigures": 0,
+    "commanderRedrawFigures": 1,
+    "tightVisualFigures": 0,
+    "standardRedrawFigures": 0,
+    "unverifiedSchematicFigures": 0,
+    "dirtyForcedRedraw": 1,
+    "redrawnFigures": 0,
+    "expertRedrawFigures": 0,
+    "redrawFallbacks": 0
+   },
+   "warnings": [
+    "第 1 页图形「p1_f1」检测到手写/噪点（存在大面积污渍噪点，背景带杂色纹理；图形线条模糊发虚，含多余红色痕迹），已强制矢量重绘，不使用原卷裁切。"
+   ],
+   "figures": [
+    {
+     "id": "p1_f1",
+     "source": "redrawn-commander",
+     "hasImg": true,
+     "footnote": "系统重绘（非原卷复刻），请核对"
+    }
+   ]
+  }
+ ]
+}

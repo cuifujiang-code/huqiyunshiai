@@ -1,0 +1,182 @@
+[
+ {
+  "pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v2\\probe\\probe_withhash.pdf",
+  "page": [
+   594.96,
+   841.92
+  ],
+  "body_left_ink": 53.25,
+  "body_left_margin_pt": 54.0,
+  "h2": [
+   {
+    "text": "一、选择题：本题共8小题，每小题5分，共40分．在每",
+    "x0": 53.25,
+    "y0": 214.26,
+    "size": 0
+   },
+   {
+    "text": "四、解答题：本大题共5小题，共77分．解答应写出文字",
+    "x0": 53.25,
+    "y0": 356.76,
+    "size": 0
+   }
+  ],
+  "question_rows": [
+   {
+    "qno": "1. 已知集合",
+    "qno_x0": 53.25,
+    "qno_y0": 270.94,
+    "stem_first": "（ ）",
+    "stem_x0": 421.76,
+    "stem_dx_from_body_left": 368.51,
+    "wrapped_text": "{x ∣x ≥−1}",
+    "wrapped_x0": 94.04
+   },
+   {
+    "qno": "15. 设公比为  的等比数列",
+    "qno_x0": 53.25,
+    "qno_y0": 413.44,
+    "stem_first": "3",
+    "stem_x0": 506.54,
+    "stem_dx_from_body_left": 453.29,
+    "wrapped_text": "n",
+    "wrapped_x0": 232.44
+   }
+  ]
+ },
+ {
+  "pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v2\\probe\\probe_nohash.pdf",
+  "page": [
+   594.96,
+   841.92
+  ],
+  "body_left_ink": 53.25,
+  "body_left_margin_pt": 54.0,
+  "h2": [
+   {
+    "text": "一、选择题：本题共8小题，每小题5分，共40分．在每",
+    "x0": 53.25,
+    "y0": 214.26,
+    "size": 0
+   },
+   {
+    "text": "四、解答题：本大题共5小题，共77分．解答应写出文字",
+    "x0": 53.25,
+    "y0": 356.76,
+    "size": 0
+   }
+  ],
+  "question_rows": [
+   {
+    "qno": "1. 已知集合",
+    "qno_x0": 53.25,
+    "qno_y0": 270.94,
+    "stem_first": "（ ）",
+    "stem_x0": 421.76,
+    "stem_dx_from_body_left": 368.51,
+    "wrapped_text": "{x ∣x ≥−1}",
+    "wrapped_x0": 94.04
+   },
+   {
+    "qno": "15. 设公比为  的等比数列",
+    "qno_x0": 53.25,
+    "qno_y0": 413.44,
+    "stem_first": "3",
+    "stem_x0": 506.54,
+    "stem_dx_from_body_left": 453.29,
+    "wrapped_text": "n",
+    "wrapped_x0": 232.44
+   }
+  ]
+ },
+ {
+  "pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v1_baseline_local\\probe\\probe_withhash.pdf",
+  "page": [
+   594.96,
+   841.92
+  ],
+  "body_left_ink": 53.25,
+  "body_left_margin_pt": 54.0,
+  "h2": [
+   {
+    "text": "一、选择题：本题共8小题，每小题5分，共40分．在每",
+    "x0": 53.25,
+    "y0": 214.26,
+    "size": 0
+   },
+   {
+    "text": "四、解答题：本大题共5小题，共77分．解答应写出文字",
+    "x0": 53.25,
+    "y0": 356.76,
+    "size": 0
+   }
+  ],
+  "question_rows": [
+   {
+    "qno": "1.",
+    "qno_x0": 53.25,
+    "qno_y0": 270.94,
+    "stem_first": "（ ）",
+    "stem_x0": 428.05,
+    "stem_dx_from_body_left": 374.8,
+    "wrapped_text": "{x ∣x ≥−1}",
+    "wrapped_x0": 94.04
+   },
+   {
+    "qno": "15.",
+    "qno_x0": 53.25,
+    "qno_y0": 413.44,
+    "stem_first": "3",
+    "stem_x0": 506.09,
+    "stem_dx_from_body_left": 452.84,
+    "wrapped_text": "n",
+    "wrapped_x0": 231.98
+   }
+  ]
+ },
+ {
+  "pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v1_baseline_local\\probe\\probe_nohash.pdf",
+  "page": [
+   594.96,
+   841.92
+  ],
+  "body_left_ink": 53.25,
+  "body_left_margin_pt": 54.0,
+  "h2": [
+   {
+    "text": "一、选择题：本题共8小题，每小题5分，共40分．在每",
+    "x0": 76.04,
+    "y0": 206.44,
+    "size": 0
+   },
+   {
+    "text": "四、解答题：本大题共5小题，共77分．解答应写出文字",
+    "x0": 76.04,
+    "y0": 336.94,
+    "size": 0
+   }
+  ],
+  "question_rows": [
+   {
+    "qno": "1.",
+    "qno_x0": 53.25,
+    "qno_y0": 256.69,
+    "stem_first": "（ ）",
+    "stem_x0": 428.05,
+    "stem_dx_from_body_left": 374.8,
+    "wrapped_text": "{x ∣x ≥−1}",
+    "wrapped_x0": 94.04
+   },
+   {
+    "qno": "15.",
+    "qno_x0": 53.25,
+    "qno_y0": 365.44,
+    "stem_first": "3",
+    "stem_x0": 506.09,
+    "stem_dx_from_body_left": 452.84,
+    "wrapped_text": "n",
+    "wrapped_x0": 231.98
+   }
+  ]
+ }
+]

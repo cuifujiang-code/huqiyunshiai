@@ -1,0 +1,18 @@
+{
+ "tag": "v1",
+ "at": "2026-12-04T09:27:29.189Z",
+ "items": [
+  {
+   "variant": "withhash",
+   "out": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v1_baseline_local\\probe\\probe_withhash.pdf",
+   "bytes": 103347,
+   "ms": 1995
+  },
+  {
+   "variant": "nohash",
+   "out": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v1_baseline_local\\probe\\probe_nohash.pdf",
+   "bytes": 70802,
+   "ms": 1946
+  }
+ ]
+}

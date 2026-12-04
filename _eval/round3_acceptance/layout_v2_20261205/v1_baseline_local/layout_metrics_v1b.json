@@ -1,0 +1,487 @@
+[
+ {
+  "pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v1_baseline_local\\high_clean.pdf",
+  "page": {
+   "w": 594.96,
+   "h": 841.92,
+   "mm": [
+    209.89,
+    297.01
+   ]
+  },
+  "margins_expected_pt": {
+   "left_19mm": 53.86,
+   "left_ref_docx_19.05mm": 54.0,
+   "top": 45.5,
+   "bottom": 72.0
+  },
+  "body_left": 53.25,
+  "body_left_delta_vs_19mm": -0.61,
+  "body_top": 137.0,
+  "h2": [
+   {
+    "text": "解答题（本题共1小题，共12分）",
+    "x0": 53.25,
+    "y0": 214.26,
+    "size": 12.49,
+    "form": "h2"
+   }
+  ],
+  "h2_vs_qno_dx": 0.0,
+  "question_rows": [
+   {
+    "qno": "18.",
+    "qno_x0": 53.25,
+    "qno_y0": 249.19,
+    "stem_first": "如",
+    "stem_x0": 76.04,
+    "stem_dx_from_qno_x0": 22.79,
+    "wrapped_text": "点。将",
+    "wrapped_x0": 76.04
+   }
+  ],
+  "figure": {
+   "xref": 11,
+   "x0": 238.5,
+   "y0": 293.25,
+   "x1": 357.75,
+   "y1": 400.5,
+   "w": 119.25,
+   "h": 107.25
+  },
+  "figcaption": [],
+  "footnote": [],
+  "seal": {
+   "vertical_spans": [
+    {
+     "text": "姓",
+     "x0": 56.36,
+     "y0": 44.56,
+     "x1": 63.36,
+     "y1": 51.56
+    },
+    {
+     "text": "名",
+     "x0": 56.36,
+     "y0": 52.53,
+     "x1": 63.36,
+     "y1": 59.53
+    },
+    {
+     "text": "班",
+     "x0": 56.36,
+     "y0": 77.55,
+     "x1": 63.36,
+     "y1": 84.55
+    },
+    {
+     "text": "级",
+     "x0": 56.36,
+     "y0": 85.61,
+     "x1": 63.36,
+     "y1": 92.6
+    },
+    {
+     "text": "考",
+     "x0": 56.36,
+     "y0": 110.52,
+     "x1": 63.36,
+     "y1": 117.51
+    },
+    {
+     "text": "号",
+     "x0": 56.36,
+     "y0": 118.6,
+     "x1": 63.36,
+     "y1": 125.59
+    }
+   ],
+   "vertical_count": 6,
+   "blanks_text": "姓名：____________　班级：____________　考号：____________"
+  },
+  "gaps": {
+   "img_bottom_to_caption_char_top": null,
+   "img_bottom_to_footnote_char_top": null,
+   "caption_char_bottom_to_footnote_char_top": null
+  },
+  "footer_text": [
+   "数学试题 第 1 页（共 1 页）"
+  ],
+  "text_span_count": 93
+ },
+ {
+  "pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v1_baseline_local\\high_dirty.pdf",
+  "page": {
+   "w": 594.96,
+   "h": 841.92,
+   "mm": [
+    209.89,
+    297.01
+   ]
+  },
+  "margins_expected_pt": {
+   "left_19mm": 53.86,
+   "left_ref_docx_19.05mm": 54.0,
+   "top": 45.5,
+   "bottom": 72.0
+  },
+  "body_left": 53.25,
+  "body_left_delta_vs_19mm": -0.61,
+  "body_top": 137.0,
+  "h2": [
+   {
+    "text": "解答题（本题共1小题，共12分）",
+    "x0": 53.25,
+    "y0": 179.01,
+    "size": 12.49,
+    "form": "h2"
+   }
+  ],
+  "h2_vs_qno_dx": 0.0,
+  "question_rows": [
+   {
+    "qno": "18.",
+    "qno_x0": 53.25,
+    "qno_y0": 213.94,
+    "stem_first": "如",
+    "stem_x0": 76.04,
+    "stem_dx_from_qno_x0": 22.79,
+    "wrapped_text": "点.将",
+    "wrapped_x0": 76.04
+   }
+  ],
+  "figure": {
+   "xref": 9,
+   "x0": 238.5,
+   "y0": 258.75,
+   "x1": 357.75,
+   "y1": 318.75,
+   "w": 119.25,
+   "h": 60.0
+  },
+  "figcaption": [
+   {
+    "text": "第 18 题图",
+    "x0": 275.62,
+    "y0": 329.77,
+    "char_y0": 329.77,
+    "x1": 320.62,
+    "y1": 338.77
+   }
+  ],
+  "footnote": [
+   {
+    "text": "系统重绘（非原卷复刻），请核对",
+    "x0": 238.16,
+    "y0": 344.13,
+    "char_y0": 344.13,
+    "x1": 358.08,
+    "y1": 352.12
+   }
+  ],
+  "seal": {
+   "vertical_spans": [
+    {
+     "text": "姓",
+     "x0": 56.36,
+     "y0": 44.56,
+     "x1": 63.36,
+     "y1": 51.56
+    },
+    {
+     "text": "名",
+     "x0": 56.36,
+     "y0": 52.53,
+     "x1": 63.36,
+     "y1": 59.53
+    },
+    {
+     "text": "班",
+     "x0": 56.36,
+     "y0": 77.55,
+     "x1": 63.36,
+     "y1": 84.55
+    },
+    {
+     "text": "级",
+     "x0": 56.36,
+     "y0": 85.61,
+     "x1": 63.36,
+     "y1": 92.6
+    },
+    {
+     "text": "考",
+     "x0": 56.36,
+     "y0": 110.52,
+     "x1": 63.36,
+     "y1": 117.51
+    },
+    {
+     "text": "号",
+     "x0": 56.36,
+     "y0": 118.6,
+     "x1": 63.36,
+     "y1": 125.59
+    }
+   ],
+   "vertical_count": 6,
+   "blanks_text": "姓名：____________　班级：____________　考号：____________"
+  },
+  "gaps": {
+   "img_bottom_to_caption_char_top": 11.02,
+   "img_bottom_to_footnote_char_top": 25.38,
+   "caption_char_bottom_to_footnote_char_top": 5.36
+  },
+  "footer_text": [
+   "数学试题 第 1 页（共 1 页）"
+  ],
+  "text_span_count": 94
+ },
+ {
+  "pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v1_baseline_local\\low_res.pdf",
+  "page": {
+   "w": 594.96,
+   "h": 841.92,
+   "mm": [
+    209.89,
+    297.01
+   ]
+  },
+  "margins_expected_pt": {
+   "left_19mm": 53.86,
+   "left_ref_docx_19.05mm": 54.0,
+   "top": 45.5,
+   "bottom": 72.0
+  },
+  "body_left": 53.25,
+  "body_left_delta_vs_19mm": -0.61,
+  "body_top": 137.0,
+  "h2": [
+   {
+    "text": "解答题（本题共1小题，共12分）",
+    "x0": 76.04,
+    "y0": 177.94,
+    "size": 12.0,
+    "form": "para"
+   }
+  ],
+  "h2_vs_qno_dx": 22.79,
+  "question_rows": [
+   {
+    "qno": "18.",
+    "qno_x0": 53.25,
+    "qno_y0": 206.44,
+    "stem_first": "如",
+    "stem_x0": 76.04,
+    "stem_dx_from_qno_x0": 22.79,
+    "wrapped_text": "点。将",
+    "wrapped_x0": 76.04
+   }
+  ],
+  "figure": {
+   "xref": 6,
+   "x0": 238.5,
+   "y0": 251.25,
+   "x1": 357.75,
+   "y1": 321.0,
+   "w": 119.25,
+   "h": 69.75
+  },
+  "figcaption": [],
+  "footnote": [
+   {
+    "text": "标准重绘（非原卷复刻），请核对",
+    "x0": 238.16,
+    "y0": 328.38,
+    "char_y0": 328.38,
+    "x1": 358.08,
+    "y1": 336.37
+   }
+  ],
+  "seal": {
+   "vertical_spans": [
+    {
+     "text": "姓",
+     "x0": 56.36,
+     "y0": 44.56,
+     "x1": 63.36,
+     "y1": 51.56
+    },
+    {
+     "text": "名",
+     "x0": 56.36,
+     "y0": 52.53,
+     "x1": 63.36,
+     "y1": 59.53
+    },
+    {
+     "text": "班",
+     "x0": 56.36,
+     "y0": 77.55,
+     "x1": 63.36,
+     "y1": 84.55
+    },
+    {
+     "text": "级",
+     "x0": 56.36,
+     "y0": 85.61,
+     "x1": 63.36,
+     "y1": 92.6
+    },
+    {
+     "text": "考",
+     "x0": 56.36,
+     "y0": 110.52,
+     "x1": 63.36,
+     "y1": 117.51
+    },
+    {
+     "text": "号",
+     "x0": 56.36,
+     "y0": 118.6,
+     "x1": 63.36,
+     "y1": 125.59
+    }
+   ],
+   "vertical_count": 6,
+   "blanks_text": "姓名：____________　班级：____________　考号：____________"
+  },
+  "gaps": {
+   "img_bottom_to_caption_char_top": null,
+   "img_bottom_to_footnote_char_top": 7.38,
+   "caption_char_bottom_to_footnote_char_top": null
+  },
+  "footer_text": [
+   "数学试题 第 1 页（共 1 页）"
+  ],
+  "text_span_count": 93
+ },
+ {
+  "pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v1_baseline_local\\18_real.pdf",
+  "page": {
+   "w": 594.96,
+   "h": 841.92,
+   "mm": [
+    209.89,
+    297.01
+   ]
+  },
+  "margins_expected_pt": {
+   "left_19mm": 53.86,
+   "left_ref_docx_19.05mm": 54.0,
+   "top": 45.5,
+   "bottom": 72.0
+  },
+  "body_left": 53.25,
+  "body_left_delta_vs_19mm": -0.61,
+  "body_top": 137.0,
+  "h2": [
+   {
+    "text": "解答题（本题共1小题，共12分）",
+    "x0": 53.25,
+    "y0": 179.01,
+    "size": 12.49,
+    "form": "h2"
+   }
+  ],
+  "h2_vs_qno_dx": 0.0,
+  "question_rows": [
+   {
+    "qno": "18.",
+    "qno_x0": 53.25,
+    "qno_y0": 213.94,
+    "stem_first": "如",
+    "stem_x0": 76.04,
+    "stem_dx_from_qno_x0": 22.79,
+    "wrapped_text": "点。将",
+    "wrapped_x0": 76.04
+   }
+  ],
+  "figure": {
+   "xref": 9,
+   "x0": 238.5,
+   "y0": 258.75,
+   "x1": 357.75,
+   "y1": 318.75,
+   "w": 119.25,
+   "h": 60.0
+  },
+  "figcaption": [
+   {
+    "text": "第 18 题图",
+    "x0": 275.62,
+    "y0": 329.77,
+    "char_y0": 329.77,
+    "x1": 320.62,
+    "y1": 338.77
+   }
+  ],
+  "footnote": [
+   {
+    "text": "系统重绘（非原卷复刻），请核对",
+    "x0": 238.16,
+    "y0": 344.13,
+    "char_y0": 344.13,
+    "x1": 358.08,
+    "y1": 352.12
+   }
+  ],
+  "seal": {
+   "vertical_spans": [
+    {
+     "text": "姓",
+     "x0": 56.36,
+     "y0": 44.56,
+     "x1": 63.36,
+     "y1": 51.56
+    },
+    {
+     "text": "名",
+     "x0": 56.36,
+     "y0": 52.53,
+     "x1": 63.36,
+     "y1": 59.53
+    },
+    {
+     "text": "班",
+     "x0": 56.36,
+     "y0": 77.55,
+     "x1": 63.36,
+     "y1": 84.55
+    },
+    {
+     "text": "级",
+     "x0": 56.36,
+     "y0": 85.61,
+     "x1": 63.36,
+     "y1": 92.6
+    },
+    {
+     "text": "考",
+     "x0": 56.36,
+     "y0": 110.52,
+     "x1": 63.36,
+     "y1": 117.51
+    },
+    {
+     "text": "号",
+     "x0": 56.36,
+     "y0": 118.6,
+     "x1": 63.36,
+     "y1": 125.59
+    }
+   ],
+   "vertical_count": 6,
+   "blanks_text": "姓名：____________　班级：____________　考号：____________"
+  },
+  "gaps": {
+   "img_bottom_to_caption_char_top": 11.02,
+   "img_bottom_to_footnote_char_top": 25.38,
+   "caption_char_bottom_to_footnote_char_top": 5.36
+  },
+  "footer_text": [
+   "数学试题 第 1 页（共 1 页）"
+  ],
+  "text_span_count": 94
+ }
+]

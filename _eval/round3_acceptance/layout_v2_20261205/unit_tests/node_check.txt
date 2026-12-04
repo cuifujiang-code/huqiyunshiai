@@ -1,0 +1,4 @@
+﻿命令：cd teacher-api && node --check server/paperTools/examLayoutEngine.js
+结果：exit code = 0（0=通过，无语法错误）
+执行时间：2026-12-04 17:52:04
+基线 commit：5dc7a02

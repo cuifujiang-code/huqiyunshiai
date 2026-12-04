@@ -1,0 +1,36 @@
+{
+ "title": "高中立体几何翻折专题解答题",
+ "markdownChars": 291,
+ "pages": 1,
+ "stats": {
+  "mathCount": 15,
+  "questionCount": 1,
+  "duplicatesRemoved": 0,
+  "duplicatesMerged": 0,
+  "figureCount": 1,
+  "failedFigures": 0,
+  "skippedFigures": 0,
+  "originalCropFigures": 0,
+  "commanderRedrawFigures": 1,
+  "tightVisualFigures": 0,
+  "standardRedrawFigures": 0,
+  "unverifiedSchematicFigures": 0,
+  "dirtyForcedRedraw": 1,
+  "redrawnFigures": 0,
+  "expertRedrawFigures": 0,
+  "redrawFallbacks": 0
+ },
+ "warnings": [
+  "第 1 页图形「p1_f1」检测到手写/噪点（存在大面积污渍噪点，背景带杂色纹理；图形线条模糊发虚，含多余红色痕迹），已强制矢量重绘，不使用原卷裁切。"
+ ],
+ "figures": [
+  {
+   "id": "p1_f1",
+   "source": "redrawn-commander",
+   "hasImg": true,
+   "width": 732,
+   "height": 379,
+   "note": "主控自愈重绘（QA 认证，印刷级矢量图）"
+  }
+ ]
+}

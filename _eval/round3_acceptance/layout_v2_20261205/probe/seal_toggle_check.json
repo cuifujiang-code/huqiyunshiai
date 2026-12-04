@@ -1,0 +1,24 @@
+[
+ {
+  "variant": "showSeal=true",
+  "pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v2\\probe\\probe_withhash.pdf",
+  "seal_vertical_chars": "密封线内不要答题",
+  "seal_vertical_count": 8,
+  "seal_blanks_present": true,
+  "has_seal_area_visual": true,
+  "body_left_ink": 53.25,
+  "body_top_ink": 44.95,
+  "title_y0": 137.0
+ },
+ {
+  "variant": "showSeal=false",
+  "pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\layout_v2_20261205\\v2\\probe\\probe_withhash_noseal.pdf",
+  "seal_vertical_chars": "",
+  "seal_vertical_count": 0,
+  "seal_blanks_present": false,
+  "has_seal_area_visual": false,
+  "body_left_ink": 53.25,
+  "body_top_ink": 50.75,
+  "title_y0": 50.75
+ }
+]
