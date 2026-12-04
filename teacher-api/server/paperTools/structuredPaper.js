@@ -396,12 +396,12 @@ function extractFigures(markdown) {
   return { markdown: final, figures }
 }
 
-/** 相对坐标 → sharp.extract 区域；自动补 1.5% padding 且不越界 */
+/** 相对坐标 → sharp.extract 区域；自动补 2% padding 且不越界（B0：原 1.5% 会切掉贴边字母标注） */
 function bboxToExtract(bbox, width, height) {
   if (!Array.isArray(bbox) || bbox.length < 4 || !width || !height) return null
   const [x1, y1, x2, y2] = bbox.map((n) => Math.max(0, Math.min(1000, Number(n) || 0)))
-  const padX = Math.max(3, Math.round(Math.abs(x2 - x1) * 0.015))
-  const padY = Math.max(3, Math.round(Math.abs(y2 - y1) * 0.015))
+  const padX = Math.max(8, Math.round(Math.abs(x2 - x1) * 0.02))
+  const padY = Math.max(8, Math.round(Math.abs(y2 - y1) * 0.02))
   const left = Math.max(0, Math.floor(((Math.min(x1, x2) - padX) / 1000) * width))
   const top = Math.max(0, Math.floor(((Math.min(y1, y2) - padY) / 1000) * height))
   const right = Math.min(width, Math.ceil(((Math.max(x1, x2) + padX) / 1000) * width))
@@ -418,6 +418,30 @@ async function cropFigure(sharp, rawImage, figure, meta) {
   if (!region) {
     return { ...figure, status: 'no-bbox', dataUrl: '', error: '坐标无效或区域过大，已留白提示' }
   }
+
+  // ★ B0（2026-12-04）：清洗结果自检 —— 模糊栅格图（原 PDF 里的低清配图）在
+  //   standard/strong 下会被判成 print-only 层，输出近空白（ink<0.4%、孤立噪点上千）。
+  //   识别到退化就回退 light 模式；仍退化则外扩裁切框再试（检测框可能贴太紧）。
+  const cleanScore = (st) => (Number(st?.ink_ratio) || 0) - (Number(st?.specks_removed) || 0) / 12000
+  const degradedClean = (st) => {
+    if (!st) return true
+    const ink = Number(st.ink_ratio) || 0
+    const specks = Number(st.specks_removed) || 0
+    return String(st.inkLayer || '') === 'print-only' || ink < 0.004 || specks > 200
+  }
+  const cleanBest = async (buf) => {
+    const attempts = []
+    const std = await cleanFigureByPython(buf.toString('base64'), { mode: 'standard', scale: 900 })
+    if (std?.image) attempts.push({ res: std, mode: 'standard' })
+    if (!std?.image || degradedClean(std.stats)) {
+      const light = await cleanFigureByPython(buf.toString('base64'), { mode: 'light', scale: 900 })
+      if (light?.image) attempts.push({ res: light, mode: 'light' })
+    }
+    if (!attempts.length) return null
+    attempts.sort((a, b) => cleanScore(b.res.stats) - cleanScore(a.res.stats))
+    return attempts[0]
+  }
+
   try {
     // ① 按原分辨率精确裁切（不做任何缩放，保证几何比例零失真）
     const cropBuf = await sharp(rawImage, { failOn: 'none' })
@@ -426,14 +450,38 @@ async function cropFigure(sharp, rawImage, figure, meta) {
       .png({ compressionLevel: 6 })
       .toBuffer()
 
-    // ② 交给 Python 清洗引擎：彩色笔掩膜 + inpaint + 光照归一化 + 自适应二值化 + 等比放大
-    const py = await cleanFigureByPython(cropBuf.toString('base64'), { mode: 'standard', scale: 900 })
-    if (py?.image && py.width && py.height) {
+    // ② 交给 Python 清洗引擎（standard 失败自动回退 light；仍失败则外扩裁切框重试）
+    let best = await cleanBest(cropBuf)
+    let usedRegion = region
+    let regionExpanded = false
+    if (!best || degradedClean(best.res.stats)) {
+      const bboxOk = Array.isArray(figure.bbox) && figure.bbox.length >= 4
+      if (bboxOk) {
+        const [bx1, by1, bx2, by2] = figure.bbox.map((n) => Number(n) || 0)
+        const mx = Math.max(4, Math.abs(bx2 - bx1) * 0.06)
+        const my = Math.max(4, Math.abs(by2 - by1) * 0.06)
+        const exp = bboxToExtract([
+          Math.min(bx1, bx2) - mx, Math.min(by1, by2) - my,
+          Math.max(bx1, bx2) + mx, Math.max(by1, by2) + my,
+        ], meta.width, meta.height)
+        if (exp) {
+          const buf2 = await sharp(rawImage, { failOn: 'none' }).rotate().extract(exp).png({ compressionLevel: 6 }).toBuffer()
+          const best2 = await cleanBest(buf2)
+          if (best2 && (!best || cleanScore(best2.res.stats) > cleanScore(best.res.stats))) {
+            best = best2
+            usedRegion = exp
+            regionExpanded = true
+          }
+        }
+      }
+    }
+    if (best?.res?.image && best.res.width && best.res.height) {
+      const py = best.res
       return {
         ...figure,
         status: 'ok',
-        srcWidth: region.width,
-        srcHeight: region.height,
+        srcWidth: usedRegion.width,
+        srcHeight: usedRegion.height,
         width: py.width,
         height: py.height,
         dataUrl: py.image,
@@ -442,6 +490,9 @@ async function cropFigure(sharp, rawImage, figure, meta) {
           inkRatio: py.stats.ink_ratio,
           specksRemoved: py.stats.specks_removed,
           scale: py.stats.scale,
+          inkLayer: py.stats.inkLayer || null,
+          cleanMode: best.mode,
+          regionExpanded,
         } : undefined,
       }
     }
@@ -635,6 +686,62 @@ export async function parseStructuredPaper(images, options = {}) {
         warnings.push(`第 ${i + 1} 页图形「${fig.id}」检测到手写/噪点（${noise.reasons.join('；') || '画质不达标'}），已强制矢量重绘，不使用原卷裁切。`)
         console.log('[structuredPaper] 脏图→强制重绘', { id: fig.id, reasons: noise.reasons })
       }
+      // ★ B0：门禁明细可解释（图形笔画/文字笔画/残留噪点/清洗模式），便于复盘与复核
+      try {
+        const pm = noise.deterministic?.pixels
+        console.log('[structuredPaper] 脏图门禁明细', {
+          id: fig.id,
+          needRedraw: !!noise.needRedraw,
+          reasons: noise.reasons,
+          inkLayer: noise.deterministic?.inkLayer || null,
+          cleanMode: noise.deterministic?.cleanMode || null,
+          removedArtifacts: noise.deterministic?.removedArtifacts ?? null,
+          inkRatio: pm ? Number(pm.inkRatio.toFixed(4)) : (crop.cleanStats?.inkRatio ?? null),
+          residualSpecks: pm ? pm.residualSpecks : null,
+          textRows: pm ? pm.textRows : null,
+          textStrokes: pm ? pm.textStrokes : null,
+          figureStrokes: pm ? pm.figureStrokes : null,
+        })
+      } catch { /* 明细失败不影响主流程 */ }
+
+      // ★ B0：干净图 + auto 模式 → 先尝试 Tight Visual 1:1（印刷级矢量），
+      //    失败才回退干净裁切。这样「干净原卷」也能得到矢量图，而不是只交付位图裁切。
+      if (!noise.needRedraw && figureMode === 'auto' && redrawBudget > 0 && process.env.ENABLE_TIGHT_VISUAL !== '0') {
+        const srcW0 = Number(crop.srcWidth) || 0
+        if (srcW0 >= 260 && crop.dataUrl) {
+          try {
+            options.onProgress?.({ phase: 'redraw', page: i + 1, id: fig.id, engine: 'tight-visual' })
+            const { tightVisualRedraw } = await import('./tightVisual.js')
+            const tv = await Promise.race([
+              tightVisualRedraw({
+                stem, caption: fig.caption,
+                imageBase64: String(crop.dataUrl).replace(/^data:image\/\w+;base64,/, ''),
+                mimeType: 'image/png',
+              }),
+              new Promise((_, rej) => setTimeout(() => rej(new Error('1:1 紧复刻超时（180s）')), 180000)),
+            ])
+            if (tv?.accepted && tv.dataUrl) {
+              redrawBudget -= 1
+              console.log('[structuredPaper] 干净图 1:1 紧复刻通过原图比对', {
+                id: fig.id, f1: tv.quality?.f1, ssim: tv.quality?.ssim, chamfer: tv.quality?.chamferPx, recall: tv.quality?.recall,
+              })
+              return {
+                ...crop, dataUrl: tv.dataUrl, width: tv.width, height: tv.height,
+                source: 'tight-visual', note: 'Tight Visual 1:1 紧复刻（干净图，原图比对 PASS）',
+                redraw: {
+                  engine: 'tight-visual', verdict: tv.quality?.verdict,
+                  f1: tv.quality?.f1, ssim: tv.quality?.ssim,
+                  chamfer: tv.quality?.chamferPx, recall: tv.quality?.recall,
+                },
+              }
+            }
+            console.warn('[structuredPaper] 干净图 1:1 紧复刻未通过', { id: fig.id, quality: tv?.quality })
+            warnings.push(`第 ${i + 1} 页图形「${fig.id}」1:1 紧复刻未通过（F1 ${tv?.quality?.f1} / SSIM ${tv?.quality?.ssim} / chamfer ${tv?.quality?.chamferPx}px / recall ${tv?.quality?.recall}），已回退干净裁切。`)
+          } catch (e) {
+            console.warn('[structuredPaper] 干净图 1:1 紧复刻失败', { id: fig.id, error: String(e?.message || e).slice(0, 180) })
+          }
+        }
+      }
 
       // 轨道 A：矢量重绘优先（干净优先）
       //   ① specRedraw —— 结构级：模型只说"是什么体、点在哪条棱的几分之几"，坐标由数学模板算出（最准）
@@ -724,7 +831,7 @@ export async function parseStructuredPaper(images, options = {}) {
               console.warn('[structuredPaper] 1:1 紧复刻未过原图比对', {
                 id: fig.id, judge: tv?.quality?.judge, precision: tv?.quality?.precision,
               })
-              warnings.push(`第 ${i + 1} 页图形「${fig.id}」1:1 紧复刻未过原图比对（${String(tv?.quality?.judge?.reason || '').slice(0, 40)}），已转下一级引擎。`)
+              warnings.push(`第 ${i + 1} 页图形「${fig.id}」1:1 紧复刻未过原图比对（F1 ${tv?.quality?.f1} / SSIM ${tv?.quality?.ssim} / chamfer ${tv?.quality?.chamferPx}px / recall ${tv?.quality?.recall}；judge：${String(tv?.quality?.judge?.reason || '').slice(0, 40)}），已转下一级引擎。`)
             } catch (e) {
               console.warn('[structuredPaper] 1:1 紧复刻失败', { id: fig.id, error: String(e?.message || e).slice(0, 180) })
               // ★ 失败留证：把引擎 B 实际拿到的裁切图落盘，供审计/复现（手机拍图 bbox 漂移时尤其重要）
