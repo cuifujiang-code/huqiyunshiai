@@ -23,34 +23,31 @@
    "questionCount": 1,
    "duplicatesRemoved": 0,
    "duplicatesMerged": 0,
-   "figureCount": 0,
-   "failedFigures": 1,
+   "figureCount": 1,
+   "failedFigures": 0,
    "skippedFigures": 0,
    "originalCropFigures": 0,
-   "commanderRedrawFigures": 0,
+   "commanderRedrawFigures": 1,
    "tightVisualFigures": 0,
    "standardRedrawFigures": 0,
    "unverifiedSchematicFigures": 0,
-   "dirtyForcedRedraw": 0,
+   "dirtyForcedRedraw": 1,
    "redrawnFigures": 0,
    "expertRedrawFigures": 0,
-   "redrawFallbacks": 1
+   "redrawFallbacks": 0
   },
   "warnings": [
-   "第 1 页图形「p1_f1」检测到手写/噪点（残留彩色笔迹 11.20%；墨迹密度 16.4%（疑似涂鸦/阴影）），已强制矢量重绘，不使用原卷裁切。",
-   "第 1 页图形「p1_f1」1:1 紧复刻未过原图比对（F1 0.3018 / SSIM 0.5095 / chamfer 6.305px / recall 0.213；judge：复刻图精准还原原卷印刷图形的顶点、连线、虚实线与标注位置。），已转下一级引擎。",
-   "第 1 页图形「p1_f1」脏图重绘全部失败，已留白（拒绝未验证示意图）。",
-   "第 1 页图形「p1_f1」未能精确裁切，原位置已留白，请核对原图。"
+   "第 1 页图形「p1_f1」检测到手写/噪点（残留彩色笔迹 11.20%；墨迹密度 16.4%（疑似涂鸦/阴影）），已强制矢量重绘，不使用原卷裁切。"
   ],
   "figures": [
    {
     "id": "p1_f1",
-    "source": "figure-missing",
-    "hasImg": false
+    "source": "redrawn-commander",
+    "hasImg": true
    }
   ],
-  "parseMs": 60406,
+  "parseMs": 43195,
   "pdfHttp": 200,
-  "pdfBytes": 189476
+  "pdfBytes": 185003
  }
 }

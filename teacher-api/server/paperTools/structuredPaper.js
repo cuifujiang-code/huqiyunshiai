@@ -759,6 +759,45 @@ export async function parseStructuredPaper(images, options = {}) {
           : String(im.base64 || '')
         const refMime = crop.dataUrl ? 'image/png' : (im.mimeType || 'image/jpeg')
 
+        // ★ B1 低清通道（必须在主控之前）：srcW<260 时 0 次读图，只走标准重绘/留白，
+        //   绝不让低清脏图进主控（主控会读图，违反「低清不读图」硬约束）。
+        const srcW = Number(crop.srcWidth) || 0
+        const srcH = Number(crop.srcHeight) || 0
+        if (srcW > 0 && srcW < 260) {
+
+              // ★ B1（2026-12-04）低清「标准重绘」通道：0 次读图，只用题干做标准几何体重绘。
+              //   档 A：模板命中 + 几何断言通过 → source='standard-redraw' + 脚注（非原卷复刻）
+              //   档 B：模板不命中/断言失败 → 留白 + 提示「请上传清晰原图」，绝不返回未验证示意图
+              //   档 C：任何情况不得 unverified=true
+              let std = { ok: false, reason: '未尝试' }
+              if (redrawBudget > 0) {
+                redrawBudget -= 1
+                options.onProgress?.({ phase: 'redraw', page: i + 1, id: fig.id, engine: 'standard-redraw' })
+                try {
+                  const { standardRedraw } = await import('./standardRedraw.js')
+                  std = await standardRedraw({ stem, caption: fig.caption })
+                } catch (e) {
+                  std = { ok: false, reason: String(e?.message || e).slice(0, 160) }
+                }
+              }
+              if (std?.ok && std.dataUrl) {
+                console.log('[structuredPaper] 低清标准重绘通过', {
+                  id: fig.id, srcW, srcH, shape: std.spec?.shape || null, elapsedMs: std.elapsedMs,
+                })
+                return {
+                  ...crop, dataUrl: std.dataUrl, width: std.width, height: std.height,
+                  source: 'standard-redraw',
+                  note: '标准重绘（非原卷复刻）',
+                  footnote: '标准重绘（非原卷复刻），请核对',
+                  redraw: { engine: 'template', shape: std.spec?.shape || null, unverified: false },
+                }
+              }
+              console.warn('[structuredPaper] 低清标准重绘失败（留白）', { id: fig.id, reason: std?.reason || '模板不命中' })
+              warnings.push(`第 ${i + 1} 页图形「${fig.id}」原图仅约 ${srcW}×${srcH}px 且无法确定标准几何体（${String(std?.reason || '模板不命中').slice(0, 40)}），已留白；请上传清晰原图（让图形占画面更大、光线均匀）。`)
+              return { ...crop, dataUrl: '', source: 'figure-missing', redrawError: '低清且几何不可确定，已留白（请上传清晰原图）' }
+          return { ...crop, dataUrl: '', source: 'figure-missing', redrawError: '低清且几何不可确定，已留白（请上传清晰原图）' }
+        }
+
         // ① MasterCommander（唯一带 QA + Fixer 的重绘入口）
         //   ★ 2026-12-04 断层修复：这里以前直接调 specRedraw，绕开了全部质检。
         //   现在统一走主控：确定性几何断言 + 粗粒度语义 + 画面质量，不过 QA 绝不采用。
@@ -804,38 +843,8 @@ export async function parseStructuredPaper(images, options = {}) {
         if (process.env.ENABLE_TIGHT_VISUAL !== '0') {
           const srcW = Number(crop.srcWidth) || 0
           const srcH = Number(crop.srcHeight) || 0
-          if (srcW > 0 && srcW < 260) {
-            // ★ B1（2026-12-04）低清「标准重绘」通道：0 次读图，只用题干做标准几何体重绘。
-            //   档 A：模板命中 + 几何断言通过 → source='standard-redraw' + 脚注（非原卷复刻）
-            //   档 B：模板不命中/断言失败 → 留白 + 提示「请上传清晰原图」，绝不返回未验证示意图
-            //   档 C：任何情况不得 unverified=true
-            let std = { ok: false, reason: '未尝试' }
-            if (redrawBudget > 0) {
-              redrawBudget -= 1
-              options.onProgress?.({ phase: 'redraw', page: i + 1, id: fig.id, engine: 'standard-redraw' })
-              try {
-                const { standardRedraw } = await import('./standardRedraw.js')
-                std = await standardRedraw({ stem, caption: fig.caption })
-              } catch (e) {
-                std = { ok: false, reason: String(e?.message || e).slice(0, 160) }
-              }
-            }
-            if (std?.ok && std.dataUrl) {
-              console.log('[structuredPaper] 低清标准重绘通过', {
-                id: fig.id, srcW, srcH, shape: std.spec?.shape || null, elapsedMs: std.elapsedMs,
-              })
-              return {
-                ...crop, dataUrl: std.dataUrl, width: std.width, height: std.height,
-                source: 'standard-redraw',
-                note: '标准重绘（非原卷复刻）',
-                footnote: '标准重绘（非原卷复刻），请核对',
-                redraw: { engine: 'template', shape: std.spec?.shape || null, unverified: false },
-              }
-            }
-            console.warn('[structuredPaper] 低清标准重绘失败（留白）', { id: fig.id, reason: std?.reason || '模板不命中' })
-            warnings.push(`第 ${i + 1} 页图形「${fig.id}」原图仅约 ${srcW}×${srcH}px 且无法确定标准几何体（${String(std?.reason || '模板不命中').slice(0, 40)}），已留白；请上传清晰原图（让图形占画面更大、光线均匀）。`)
-            return { ...crop, dataUrl: '', source: 'figure-missing', redrawError: '低清且几何不可确定，已留白（请上传清晰原图）' }
-          } else {
+          {
+
             try {
               options.onProgress?.({ phase: 'redraw', page: i + 1, id: fig.id, engine: 'tight-visual' })
               const { tightVisualRedraw } = await import('./tightVisual.js')
