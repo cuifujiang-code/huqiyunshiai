@@ -19,6 +19,7 @@
  */
 import { renderIrDocx, irToMarkdown } from '../../server/office/renderIrDocx.js'
 import { generateExamPdf } from '../../server/paperTools/examLayoutEngine.js'
+import { auditPaperCompleteness } from '../../server/paperTools/structuredPaper.js'
 
 export default async function paperRenderHandler(req, res) {
   try {
@@ -53,6 +54,30 @@ export default async function paperRenderHandler(req, res) {
     filename = format === 'pdf'
       ? (/\.pdf$/i.test(filename) ? filename : `${filename}.pdf`)
       : (/\.docx$/i.test(filename) ? filename : `${filename}.docx`)
+
+    // ★ 重建卷 v2：完整性校验（选项≥4/小问/图） + 图必须为原图裁切；
+    //   缺项返回 422 + 待补清单，绝不静默出卷。
+    if (body.requireComplete === true) {
+      const markdownForAudit = irToMarkdown(input)
+      const auditFigures = Array.isArray(body.figures) ? body.figures
+        : (Array.isArray(input?.figures) ? input.figures : [])
+      const audit = auditPaperCompleteness(markdownForAudit, auditFigures)
+      const badFigSources = new Set(['redrawn-commander', 'standard-redraw', 'tight-visual', 'redrawn', 'redrawn-expert'])
+      const badFigs = auditFigures
+        .filter((f) => f && f.dataUrl && badFigSources.has(String(f.source || '')))
+        .map((f) => ({ no: 0, missing: [`图非原图裁切（${f.source}）`], detail: `图形 ${f.id || ''} 来源为 ${f.source}，重建卷要求原图裁切` }))
+      const pending = [...(audit.pending || []), ...badFigs]
+      const warnings = audit.warnings || []
+      if (pending.length) {
+        return res.status(422).json({
+          success: false,
+          code: 'PAPER_INCOMPLETE',
+          message: `试卷不完整，已阻止出卷；待补：${pending.map((p) => p.detail).slice(0, 8).join('；')}`,
+          pending,
+          warnings,
+        })
+      }
+    }
 
     let buffer
     if (format === 'pdf') {

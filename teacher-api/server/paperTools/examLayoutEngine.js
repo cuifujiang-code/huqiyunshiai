@@ -98,7 +98,8 @@ function renderMath(latex, display) {
 function figureHtml(fig, qno) {
   if (fig && fig.dataUrl) {
     const isRedraw = /^redrawn/.test(String(fig.source || ''))
-    const cap = isRedraw && qno ? `第 ${qno} 题图` : ''
+    const cap = isRedraw && qno ? `第 ${qno} 题图`
+      : (String(fig.source || '') === 'original-crop' ? '原图照录' : '')
     // ★ B1：标准重绘（低清，非原卷复刻）必须带可打印脚注；原卷裁切/1:1 复刻不加
     const foot = fig.footnote ? `<div class="fig-footnote">${escapeHtml(String(fig.footnote))}</div>` : ''
     return `<figure><img src="${fig.dataUrl}" alt="${escapeHtml(fig.caption || '题图')}" loading="lazy"/>`

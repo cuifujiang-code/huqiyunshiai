@@ -222,7 +222,7 @@ export function downloadBlob(blob: Blob, filename: string) {
 /** 视觉 OCR → 结构化干净原卷（Markdown + LaTeX + 图形坐标/裁切结果） */
 export async function parsePaperImages(
   images: PaperToolImage[],
-  options: { title?: string; figureMode?: 'crop' | 'redraw' } = {},
+  options: { title?: string; figureMode?: 'crop' | 'redraw'; cropOnly?: boolean } = {},
 ): Promise<StructuredPaper> {
   if (!images.length) throw new Error('请先上传试卷图片')
   const url = `${getTeacherApiBase().replace(/\/$/, '')}/api/paper-tools/parse`
@@ -236,6 +236,7 @@ export async function parsePaperImages(
         images: images.map((i) => ({ base64: i.base64, name: i.name })),
         title: options.title,
         figureMode: options.figureMode || 'crop',
+        cropOnly: options.cropOnly === true,
         textPages: pdfTextPagesCache,
       }),
       signal: controller.signal,
@@ -322,7 +323,7 @@ export async function renderRebuiltPdf(
 ): Promise<{ blob: Blob; filename: string; reused: boolean }> {
   return postBinary(
     '/api/paper/render',
-    { ir, format: 'pdf', filename: options.filename, figures: options.figures, layout: options.layout },
+    { ir, format: 'pdf', filename: options.filename, figures: options.figures, layout: options.layout, requireComplete: true },
     '重建卷.pdf',
     300000,
   )

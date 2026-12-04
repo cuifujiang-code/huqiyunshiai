@@ -29,6 +29,7 @@ import {
   refundPaidGeneration,
 } from '../../server/paperTools/paidGenerationCache.js'
 import { getAgentBoard } from '../../server/agent/agentBoard.js'
+import { getProofreadBundle, exportProofreadPdf } from '../../server/paperTools/proofreadRebuild.js'
 
 const MAX_IMAGES = 20
 const MAX_IMAGE_BYTES = 12 * 1024 * 1024
@@ -122,6 +123,8 @@ async function resolveStructured(body, images) {
       // 配图模式：auto=脏图必重绘（默认）｜ redraw=全部重绘 ｜ crop=仅干净图裁切
       // ★ 2026-12-04：默认从 crop 改为 auto，杜绝涂鸦裁切图进 PDF。
       figureMode: body.figureMode === 'redraw' ? 'redraw' : body.figureMode === 'crop' ? 'crop' : 'auto',
+      // ★ 重建卷 v2：只允许原图裁切，禁止任何重绘（commander/GGB/specRedraw/2D）
+      cropOnly: body.cropOnly === true,
     },
   )
   if (body.title && body.title !== parsed.title) {
@@ -667,6 +670,17 @@ export default async function paperToolsHandler(req, res) {
       res.setHeader('Content-Type', 'application/json; charset=utf-8')
       res.setHeader('Cache-Control', 'no-store')
       return res.status(200).json({ ok: board.available, ...board })
+    }
+    // 重建卷校对台：读现成 rebuild_v3.docx / DIFF_LIST，不做假数据
+    if (pathname === '/api/paper-tools/proofread' && method === 'GET') {
+      const bundle = getProofreadBundle()
+      if (!bundle.available) return fail(res, 503, bundle.message || '校对台数据源不可用', { available: false })
+      return res.status(200).json({ success: true, ...bundle })
+    }
+    if (pathname === '/api/paper-tools/proofread/export' && method === 'POST') {
+      const body = req.body && typeof req.body === 'object' ? req.body : {}
+      const out = await exportProofreadPdf(body.decisions || [])
+      return res.status(200).json({ success: true, ...out })
     }
     if (pathname === '/api/paper-tools/parse' && method === 'POST') return await handleParse(req, res)
     if (pathname === '/api/paper-tools/redraw-figure' && method === 'POST') return await handleRedrawFigure(req, res)

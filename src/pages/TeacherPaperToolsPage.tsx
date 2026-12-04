@@ -37,6 +37,9 @@ const TABS: { key: TabKey; label: string; desc: string }[] = [
 
 const BASE_PIPELINE = ['AI正在提取题干', '公式转换中', '图片匹配中', '图形裁切与去手写', '生成排版...']
 
+/** 重建卷配图来自原图裁切；在结果区与预览中明确告知，避免误当成矢量图 */
+const REBUILD_FIGURE_HINT = '图为原图裁切，如需干净矢量图请切回“专家重绘”模式。'
+
 /**
  * 同一次「上传 → 解析」会话的共享状态。
  * PDF / Word 两个 Tab 共用同一份结构化结果与 taskId：
@@ -107,23 +110,47 @@ function ImagePicker({
   images,
   onChange,
   title,
+  onError,
 }: {
   images: PaperToolImage[]
   onChange: (imgs: PaperToolImage[]) => void
   title: string
+  onError?: (message: string) => void
 }) {
   const inputRef = useRef<HTMLInputElement | null>(null)
   // ★ 连续选图时 images prop 是渲染快照；异步 preprocess 期间再次选图会读到旧快照，
   //   导致 onChange 只带最后一批图片、把前面已选的覆盖掉。用 ref 持有的实时列表追加。
   const imagesRef = useRef(images)
   useEffect(() => { imagesRef.current = images }, [images])
+  // ★ 保留用户选择顺序：批次之间按"点击选择的先后"串行处理。
+  //   否则两批图并发预处理时，后选的小图先完成会被先追加，导致页序倒置。
+  const queueRef = useRef<Promise<void>>(Promise.resolve())
+  // 「清空」后仍在预处理队列里的旧批次不得再写回
+  const epochRef = useRef(0)
 
-  const handleFiles = async (files: FileList | null) => {
+  const handleFiles = (files: FileList | null) => {
     if (!files) return
-    const picked = await pickImages(files)
-    const next = [...imagesRef.current, ...picked].slice(0, 20)
-    imagesRef.current = next
-    onChange(next)
+    // FileList 同步快照即用户本次的选择顺序（pickImages 内部也按该顺序逐个 await）
+    const batch = Array.from(files)
+    const epoch = epochRef.current
+    queueRef.current = queueRef.current.then(async () => {
+      if (epoch !== epochRef.current) return
+      try {
+        const picked = await pickImages(batch)
+        if (epoch !== epochRef.current) return
+        const next = [...imagesRef.current, ...picked].slice(0, 20)
+        imagesRef.current = next
+        onChange(next)
+      } catch (e) {
+        onError?.(e instanceof Error ? e.message : String(e))
+      }
+    })
+  }
+
+  const clearImages = () => {
+    epochRef.current += 1
+    imagesRef.current = []
+    onChange([])
   }
 
   return (
@@ -136,11 +163,13 @@ function ImagePicker({
           + 选择{title}
         </button>
         <span className="text-xs text-[#86909C]">
-          已选 {images.length} 张（支持 JPG/PNG/PDF，最多 20 张；同一页可连拍多张，系统自动择优融合）
+          已选 {images.length} 张 · <span className="font-medium text-[#0A9FCF]">按页序选择</span>
+          （P1→P2→…，系统保留你的选择顺序；成卷最终按印刷题号重排）。
+          <span className="ml-1">支持 JPG/PNG/PDF，最多 20 张；同一页可连拍多张，系统自动择优融合</span>
         </span>
         {images.length > 0 && (
           <button
-            onClick={() => onChange([])}
+            onClick={clearImages}
             className="text-xs text-[#86909C] underline hover:text-[#F53F3F]"
           >
             清空
@@ -154,7 +183,7 @@ function ImagePicker({
         multiple
         className="hidden"
         onChange={(e) => {
-          void handleFiles(e.target.files)
+          handleFiles(e.target.files)
           e.target.value = ''
         }}
       />
@@ -199,6 +228,8 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
   const [figureMode, setFigureMode] = useState<'crop' | 'redraw'>('redraw')
   /** 重建模式（重手写卷）：走 POST /api/paper/render（IR→docx→PDF），而非拼贴原图管线 */
   const [rebuildMode, setRebuildMode] = useState(false)
+  /** 最近一次重建卷产物，结果区据此提示配图来源 */
+  const [rebuiltResult, setRebuiltResult] = useState<{ filename: string; size: number } | null>(null)
   const [includeAnalysis, setIncludeAnalysis] = useState(false)
   const [includeAnimation, setIncludeAnimation] = useState(false)
   const [stage, setStage] = useState(-1)
@@ -237,6 +268,7 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
     setStructured(null)
     setGenerationId('')
     setMsg(null)
+    setRebuiltResult(null)
     stopProgress()
     if (!next.length) { setStage(-1); setBusy(false); return }
     setBusy(true)
@@ -269,24 +301,28 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
     if (!images.length && !structured) return
     setBusy(true)
     setMsg(null)
+    setRebuiltResult(null)
     startProgress(1)
     try {
       let data = structured
       if (!data) {
-        data = await parsePaperImages(images, { title, figureMode })
+        data = await parsePaperImages(images, rebuildMode
+          ? { title, figureMode: 'crop', cropOnly: true }
+          : { title, figureMode })
         Object.assign(data, { sourceImageNames: images.map((i) => i.name) })
         setStructured(data)
         if (!title) setTitle(data.title)
       }
-      // ★ 重建模式硬校验：IR 必须来自当前全部选中图片。
+      // ★ 重建模式硬校验：IR 必须来自当前全部选中图片，且图必须是原图裁切（禁止重绘）。
       //   连续选图/批次竞态可能让缓存 IR 只含最后一张；这里按文件名指纹核对并在必要时重解析。
       const fingerprint = (list: PaperToolImage[]) => list.map((i) => i.name).join('\u0001')
       const sourceNames = (data as any)?.sourceImageNames as string[] | undefined
       if (rebuildMode && images.length > 0) {
         const current = fingerprint(images)
         const parsedFrom = Array.isArray(sourceNames) ? fingerprint(sourceNames.map((name) => ({ name } as PaperToolImage))) : ''
-        if (parsedFrom !== current) {
-          data = await parsePaperImages(images, { title, figureMode })
+        const figuresAllCrop = !Array.isArray(data?.figures) || data.figures.every((f: any) => !f?.dataUrl || f?.source === 'original-crop' || f?.source === 'figure-missing')
+        if (parsedFrom !== current || !figuresAllCrop) {
+          data = await parsePaperImages(images, { title, figureMode: 'crop', cropOnly: true })
           Object.assign(data, { sourceImageNames: images.map((i) => i.name) })
           setStructured(data)
           if (!title) setTitle(data.title)
@@ -310,6 +346,9 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
               }))
         : await imagesToWord(images, { title: docTitle, subject, structured: data, includeAnalysis, taskId })
       downloadBlob(out.blob, out.filename)
+      if (format === 'pdf' && rebuildMode) {
+        setRebuiltResult({ filename: out.filename, size: out.blob.size })
+      }
       const parts = [`${out.filename}（${(out.blob.size / 1024 / 1024).toFixed(2)} MB）`]
       if (includeAnalysis) {
         parts.push(out.reused ? '逐题解析复用已购服务（未重复扣分）' : '逐题解析 -5 积分')
@@ -338,7 +377,12 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
 
   return (
     <div className="space-y-5 rounded-xl border border-[#E5E6EB] bg-white/40 p-5">
-      <ImagePicker images={images} onChange={(imgs) => void handleImages(imgs)} title="试卷图片" />
+      <ImagePicker
+        images={images}
+        onChange={(imgs) => void handleImages(imgs)}
+        title="试卷图片"
+        onError={(message) => setMsg({ kind: 'err', text: `图片预处理失败：${message}` })}
+      />
 
       <div className={`grid gap-3 ${format === 'pdf' ? 'sm:grid-cols-4' : 'sm:grid-cols-2'}`}>
         <label className="block">
@@ -426,7 +470,7 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
           <input
             type="checkbox"
             checked={rebuildMode}
-            onChange={(e) => setRebuildMode(e.target.checked)}
+            onChange={(e) => { setRebuildMode(e.target.checked); setRebuiltResult(null) }}
             className="mt-0.5 h-4 w-4 shrink-0 accent-cyan-500"
           />
           <span>
@@ -436,7 +480,7 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
             </span>
             <span className="mt-1 block text-xs text-[#4E5969]">
               上传图片 → AI 结构化 IR → <code className="rounded bg-[#F2F3F5] px-1">POST /api/paper/render</code>
-              {' '}→ 重新手写排版生成 PDF（KaTeX 矢量公式，非原图拼贴）。关闭则走原「干净原卷」管线。
+              {' '}→ 重新手写排版生成 PDF（文字与公式为 KaTeX 矢量排版；配图为原图裁切）。关闭则走原「干净原卷」管线。
             </span>
           </span>
         </label>
@@ -543,6 +587,19 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
         )}
       </div>
 
+      {/* 重建结果：明确配图来源，避免老师误把原图裁切当成矢量重绘 */}
+      {format === 'pdf' && rebuildMode && rebuiltResult && (
+        <div className="rounded-lg border border-[#FFD666] bg-[#FFFBE6] px-4 py-3 text-xs text-[#874D00]">
+          <div className="font-semibold text-[#00A870]">
+            ✓ 重建卷已生成：{rebuiltResult.filename}（{(rebuiltResult.size / 1024 / 1024).toFixed(2)} MB）
+          </div>
+          <div className="mt-1.5 flex items-start gap-1.5">
+            <span aria-hidden="true">⚠</span>
+            <span>{REBUILD_FIGURE_HINT}</span>
+          </div>
+        </div>
+      )}
+
       <p className="text-xs text-[#86909C]">
         {format === 'pdf'
           ? rebuildMode
@@ -556,6 +613,7 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
         markdown={structured?.markdown || ''}
         figures={(structured?.figures || []) as any}
         title={structured?.title || title || '试卷'}
+        figureNote={format === 'pdf' && rebuildMode ? REBUILD_FIGURE_HINT : undefined}
         onClose={() => setPreviewOpen(false)}
       />
     </div>

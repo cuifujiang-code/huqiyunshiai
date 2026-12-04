@@ -561,6 +561,74 @@ function stemForFigure(markdown, figId) {
  * @param {{onProgress?:Function, fallbackTitle?:string}} options
  * @returns {Promise<{title:string, markdown:string, figures:Array, warnings:string[], pages:number, stats:object}>}
  */
+/** 按题号切题块（返回 {no, text, index}，按出现顺序） */
+function splitQuestionBlocks(markdown) {
+  const text = String(markdown || '')
+  const re = /^\s*(\d{1,2})\s*[.．、]/gm
+  const starts = []
+  let m
+  while ((m = re.exec(text))) starts.push({ no: Number(m[1]), index: m.index })
+  if (!starts.length) return { prefix: text, blocks: [] }
+  const prefix = text.slice(0, starts[0].index)
+  const blocks = starts.map((s, i) => ({
+    no: s.no,
+    text: text.slice(s.index, i + 1 < starts.length ? starts[i + 1].index : text.length).trim(),
+    index: s.index,
+  }))
+  return { prefix, blocks }
+}
+
+/** 题序重排：按题号数值升序（1..19），禁止按上传顺序/文件名顺序 */
+export function sortQuestionBlocks(markdown) {
+  const { prefix, blocks } = splitQuestionBlocks(markdown)
+  if (blocks.length <= 1) return String(markdown || '')
+  blocks.sort((a, b) => (a.no - b.no) || (a.index - b.index))
+  return `${prefix}${blocks.map((b) => b.text).join('\n\n')}`
+}
+
+/**
+ * 完整性校验：选项数（选择题 ≥4 / A-D 齐全）、小问号连续、图占位有图。
+ * 返回 { ok, pending:[{no,missing[],detail}], warnings[], checked }
+ */
+export function auditPaperCompleteness(markdown, figures = []) {
+  const { blocks } = splitQuestionBlocks(markdown)
+  const figMap = new Map((figures || []).filter((f) => f && f.id).map((f) => [String(f.id).toLowerCase(), f]))
+  const pending = []
+  const warnings = []
+  for (const b of blocks) {
+    const t = b.text
+    const missing = []
+    // 选项：只有出现 A-H 选项才按选择题校验；要求 A-D 全部存在
+    const letters = [...new Set([...t.matchAll(/(?:^|[\s\n（(，,；;])([A-H])\s*[.．、]/g)].map((m) => m[1]))]
+    if (letters.length > 0) {
+      const need = ['A', 'B', 'C', 'D']
+      for (const L of need) if (!letters.includes(L)) missing.push(`选项 ${L}`)
+    }
+    // 小问：若出现（1）（2）式编号，要求从 1 连续
+    const subs = [...new Set([...t.matchAll(/[（(]\s*(\d{1,2})\s*[）)]/g)].map((m) => Number(m[1])))].sort((a, b) => a - b)
+    if (subs.length && subs[0] === 1) {
+      for (let i = 1; i <= subs[subs.length - 1]; i++) if (!subs.includes(i)) missing.push(`小问（${i}）`)
+    }
+    // 图：占位符必须有真实 dataUrl；"如图"但无占位只告警（不阻塞，避免 OCR 漏检测直接卡死出卷）
+    const phs = [...new Set([...t.matchAll(/\[\[FIG:([\w-]+)\]\]/g)].map((m) => m[1]))]
+    for (const id of phs) {
+      const fig = figMap.get(String(id).toLowerCase())
+      if (!fig || !fig.dataUrl) missing.push(`图 ${id} 缺失`)
+    }
+    if (!phs.length && /(如图|下图|图中|图所示)/.test(t)) {
+      warnings.push(`第 ${b.no} 题题干引用图但未定位到图形占位，已提示核对（不静默重画）`)
+    }
+    if (missing.length) pending.push({ no: b.no, missing, detail: `第 ${b.no} 题缺：${missing.join('、')}` })
+  }
+  // 题号重复
+  const seen = new Set()
+  for (const b of blocks) {
+    if (seen.has(b.no)) pending.push({ no: b.no, missing: ['题号重复'], detail: `第 ${b.no} 题号重复出现` })
+    seen.add(b.no)
+  }
+  return { ok: pending.length === 0, pending, warnings, checked: blocks.length }
+}
+
 export async function parseStructuredPaper(images, options = {}) {
   if (!isDoubaoConfigured()) {
     throw new Error('视觉 OCR 未配置（DOUBAO_API_KEY / DOUBAO_VISION_MODEL），无法生成干净原卷；请配置后重试')
@@ -665,6 +733,21 @@ export async function parseStructuredPaper(images, options = {}) {
       options.onProgress?.({ phase: 'figure', page: i + 1, id: fig.id })
       const crop = await cropFigure(sharp, rawBuf, { ...fig, page: i + 1 }, meta)
       const stem = stems.get(fig.id) || ''
+
+      // ★ 重建卷 v2 图策略（2026-12-05）：cropOnly = 只允许原图裁切（轻清洗），
+      //   禁止 specRedraw/commander/GGB/2D 任何重绘；裁切失败直接留白 + 明确提示。
+      if (options.cropOnly === true) {
+        if (crop.dataUrl) {
+          return {
+            ...crop,
+            source: 'original-crop',
+            caption: '原图照录',
+            note: '原图照录（按题号 bbox 裁切，轻清洗去背景/红笔；未重绘）',
+          }
+        }
+        warnings.push(`第 ${i + 1} 页图形「${fig.id}」原图裁切失败，已留白；按重建卷规则不重绘，请补清晰原图。`)
+        return { ...crop, dataUrl: '', source: 'figure-missing', caption: '原图照录', redrawError: '原图裁切失败，已留白（不重绘）' }
+      }
 
       // ★ 脏图门禁（2026-12-04）：彩色笔残留 / 墨迹密度 / 孤立噪点 + 视觉复核。
       //   命中即 need_redraw，绝不允许把带涂鸦的裁切图塞进 PDF。
@@ -1024,7 +1107,8 @@ export async function parseStructuredPaper(images, options = {}) {
   allFigures.push(...skipped)
   // ★ 交稿前清洗：题干查重 / 填空标点 / 选项规整，避免「第 9 题出现两次」与一行一选项
   const cleaned = normalizeExamMarkdown(stripCrossPageFiller(stitchPageParts(pageParts)).replace(/\n{4,}/g, '\n\n\n').trim())
-  const combined = cleaned.markdown
+  // ★ 重建卷 v2：合并后按印刷题号数值升序重排（禁止按上传/文件名顺序）
+  const combined = sortQuestionBlocks(cleaned.markdown)
   const removedFigIds = new Set(cleaned.removedFigureIds.map((id) => String(id).toLowerCase()))
   const finalFigures = allFigures.filter((f) => !removedFigIds.has(String(f.id).toLowerCase()))
   if (cleaned.stats.removed || cleaned.stats.merged) {
@@ -1052,11 +1136,24 @@ export async function parseStructuredPaper(images, options = {}) {
     if (optIssues.length) console.warn('[structuredPaper] 选项缺失', optIssues)
   } catch { /* 体检失败不影响主流程 */ }
 
+  // ★ 重建卷 v2 完整性校验（选项/小问/图）——缺项列入 pending，由 render 入口拦截
+  let completeness = { ok: true, pending: [], warnings: [], checked: 0 }
+  try {
+    completeness = auditPaperCompleteness(markdown, finalFigures)
+    for (const w of completeness.warnings || []) warnings.push(w)
+    for (const p of completeness.pending || []) warnings.push(`待补：${p.detail}`)
+    if (completeness.pending?.length) console.warn('[structuredPaper] 完整性待补', completeness.pending)
+  } catch (e) {
+    warnings.push(`完整性校验异常：${String(e?.message || e).slice(0, 120)}`)
+  }
+
   return {
     title,
     markdown,
     figures: finalFigures,
     warnings,
+    completeness,
+    pending: completeness.pending || [],
     pages: images.length,
     stats: {
       mathCount,
