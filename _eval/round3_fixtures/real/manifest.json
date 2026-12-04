@@ -1,0 +1,128 @@
+{
+ "generated": "2026-12-04",
+ "source_manifest": "D:\\Documents\\deepseek-harness\\default-workspace\\refs\\real-manifest.json",
+ "note": "原图不得修改；从 refs/real 复制到 repo _eval/round3_fixtures/real/，以此清单登记",
+ "photos": [
+  {
+   "id": "real01",
+   "file": "real01.jpg",
+   "source": "2027届三校联考数学（2026.10）",
+   "page": 1,
+   "content": "单选1-8、多选9-11前半",
+   "notes": "红笔批注极多，含分数89",
+   "sha256": "37414ec5148e7fd3c19984d2eed54d679f7b33f43cdc0fd5136b87d9c2d2a209",
+   "original_sha256": "37414ec5148e7fd3c19984d2eed54d679f7b33f43cdc0fd5136b87d9c2d2a209",
+   "copy_identical": true
+  },
+  {
+   "id": "real02",
+   "file": "real02.jpg",
+   "source": "2027届三校联考数学",
+   "page": 2,
+   "content": "图1/图2散点、10正方体、11函数、填空12-14、15统计",
+   "notes": "含折线图与正方体线稿",
+   "sha256": "464b503a09aaf2b3da8fde8d52dd57c8eead91ba18a28369ce545b841019c953",
+   "original_sha256": "464b503a09aaf2b3da8fde8d52dd57c8eead91ba18a28369ce545b841019c953",
+   "copy_identical": true
+  },
+  {
+   "id": "real03",
+   "file": "real03.jpg",
+   "source": "2027届三校联考数学",
+   "page": 3,
+   "content": "16三角形、17数列",
+   "notes": "题干含手写推导",
+   "sha256": "957171ace9ed6122a8549ee69dfab8885feb71c0b695081a3cd334a60c6ea56d",
+   "original_sha256": "957171ace9ed6122a8549ee69dfab8885feb71c0b695081a3cd334a60c6ea56d",
+   "copy_identical": true
+  },
+  {
+   "id": "real04",
+   "file": "real04.jpg",
+   "source": "2027届三校联考数学",
+   "page": 4,
+   "content": "18圆锥曲线、19函数",
+   "notes": "含手写坐标系草图",
+   "sha256": "41caa63c5f949046ebf881d8b4f998a753ce2973cba4c7f4846852c82e299374",
+   "original_sha256": "41caa63c5f949046ebf881d8b4f998a753ce2973cba4c7f4846852c82e299374",
+   "copy_identical": true
+  },
+  {
+   "id": "real05",
+   "file": "real05.jpg",
+   "source": "浦江中学高二数学限时练10.29",
+   "page": 1,
+   "content": "单选1-8",
+   "notes": "含第5题直四棱柱小图",
+   "sha256": "6334510a574edecf1af7335ebe613f592a78b5f24350d93eee4feaae076af56f",
+   "original_sha256": "6334510a574edecf1af7335ebe613f592a78b5f24350d93eee4feaae076af56f",
+   "copy_identical": true
+  },
+  {
+   "id": "real06",
+   "file": "real06.jpg",
+   "source": "浦江中学高二数学限时练",
+   "page": 2,
+   "content": "9平行六面体、10-11、填空12-14、15",
+   "notes": "含平行六面体线稿",
+   "sha256": "ce730e5a3e99820a94206df2c63796b86c55672bd8354dcf2e82f6fc490d7467",
+   "original_sha256": "ce730e5a3e99820a94206df2c63796b86c55672bd8354dcf2e82f6fc490d7467",
+   "copy_identical": true
+  },
+  {
+   "id": "real07",
+   "file": "real07.jpg",
+   "source": "浦江中学高二数学限时练",
+   "page": 3,
+   "content": "16正方形ADEF与梯形ABCD",
+   "notes": "含空间坐标系图",
+   "sha256": "5058ecc429cc60b8c66fb811e57d27eb3670cc46f5b278fd9de4e813905609a1",
+   "original_sha256": "5058ecc429cc60b8c66fb811e57d27eb3670cc46f5b278fd9de4e813905609a1",
+   "copy_identical": true
+  },
+  {
+   "id": "real08",
+   "file": "real08.jpg",
+   "source": "浦江中学高二数学限时练",
+   "page": 4,
+   "content": "17椭圆",
+   "notes": "含椭圆坐标图",
+   "sha256": "7251bca81bb73e5a3a96fb9fd9a5924e0eb0c01f820871dda238f6a4faeb434e",
+   "original_sha256": "7251bca81bb73e5a3a96fb9fd9a5924e0eb0c01f820871dda238f6a4faeb434e",
+   "copy_identical": true
+  },
+  {
+   "id": "real09",
+   "file": "real09.jpg",
+   "source": "浦江中学高二数学周练",
+   "page": 1,
+   "content": "单选1-7",
+   "notes": "含三棱锥P-ABC、双曲线草图",
+   "sha256": "b525af8eb849095f95bbaafaae00226fe173b4123fffc5ebfef48d0925433154",
+   "original_sha256": "b525af8eb849095f95bbaafaae00226fe173b4123fffc5ebfef48d0925433154",
+   "copy_identical": true
+  },
+  {
+   "id": "real10",
+   "file": "real10.jpg",
+   "source": "浦江中学高二数学周练",
+   "page": 2,
+   "content": "8等腰直角三角形反射、9-11、填空12-17",
+   "notes": "含光线反射图、抛物线",
+   "sha256": "6e90c2290aabdcfbed7b62c97efcf64b1f8d8962d5c1fca4dab90ff0b53bc904",
+   "original_sha256": "6e90c2290aabdcfbed7b62c97efcf64b1f8d8962d5c1fca4dab90ff0b53bc904",
+   "copy_identical": true
+  },
+  {
+   "id": "real11",
+   "file": "real11.jpg",
+   "source": "浦江中学高二数学周练",
+   "page": 3,
+   "content": "18三棱柱、19椭圆",
+   "notes": "含三棱柱与椭圆坐标图",
+   "sha256": "223ed6c974107afeac86ed88ecef93d116657bc7f1695cde2f8b13e34dded738",
+   "original_sha256": "223ed6c974107afeac86ed88ecef93d116657bc7f1695cde2f8b13e34dded738",
+   "copy_identical": true
+  }
+ ]
+}
