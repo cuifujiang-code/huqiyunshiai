@@ -1,0 +1,1306 @@
+[
+ {
+  "id": "zj_001",
+  "no": 1,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "",
+  "stem": {
+   "text_md": "1、．已知$\\frac{a - b}{a + b} = - \\frac{1}{2}$，则$\\frac{a}{b}$的值为\n______.",
+   "html": "",
+   "figures": []
+  },
+  "options": [],
+  "answer": {
+   "text_md": "",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [],
+  "assets": [],
+  "source": {
+   "file": "source_18q.docx",
+   "page": null,
+   "question_no": 1,
+   "paper_id": "source_18q",
+   "source_type": "docx",
+   "note": "printed question number from source docx"
+  },
+  "meta": {
+   "has_figure": false,
+   "force_missing_figure": false,
+   "migrated_from": "source_18q.docx (printed numbers)",
+   "ir_version": "1.1",
+   "canonical_source": "ir/source_18q.docx",
+   "printed_no": 1
+  }
+ },
+ {
+  "id": "zj_002",
+  "no": 2,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "",
+  "stem": {
+   "text_md": "2、．已知一圆锥的主视图和俯视图如图所示，则该圆锥的侧面积和侧面展开图的圆心角分别为\n______.",
+   "html": "",
+   "figures": [
+    "q002_fig_stem_1"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "q002_fig_stem_1",
+    "role": "stem",
+    "src": "assets18/q002_fig_stem_1.jpeg",
+    "mime": "image/jpeg",
+    "alt": "题图",
+    "width": 309,
+    "height": 200,
+    "origin": "original",
+    "verified": true
+   },
+   {
+    "id": "zj_002_fig_stem_1",
+    "role": "stem",
+    "src": "assets/q002_fig_stem_1.png",
+    "mime": "image/png",
+    "width": 946,
+    "height": 612,
+    "origin": "pdf-crop",
+    "verified": true,
+    "source_pdf": "解析版.pdf",
+    "source_page": 1
+   }
+  ],
+  "assets": [
+   {
+    "id": "q002_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q002_fig_stem_1.jpeg",
+    "path": "assets18/q002_fig_stem_1.jpeg",
+    "sha256": "cf9987af4011908cfb2764cce4e7a74cb7bfd00866c3c9d92b74a7b22934dd50",
+    "note": "从源 docx 按印刷题号抽取"
+   },
+   {
+    "id": "zj_002_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets/q002_fig_stem_1.png",
+    "path": "assets/q002_fig_stem_1.png",
+    "sha256": "3df41d6f47fee710cb4976e387b1b4958fd101b3970ea4bd8ceb96f04ab0067e",
+    "note": "从 PDF 按题裁图入库"
+   }
+  ],
+  "source": {
+   "file": "source_18q.docx",
+   "page": null,
+   "question_no": 2,
+   "paper_id": "source_18q",
+   "source_type": "docx",
+   "note": "printed question number from source docx"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "source_18q.docx (printed numbers)",
+   "ir_version": "1.1",
+   "canonical_source": "ir/source_18q.docx",
+   "printed_no": 2
+  }
+ },
+ {
+  "id": "zj_003",
+  "no": 3,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "",
+  "stem": {
+   "text_md": "3、．如图中，$\\odot O$的半径为20，则阴影部分的面积为 ______.",
+   "html": "",
+   "figures": [
+    "q003_fig_stem_1"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "q003_fig_stem_1",
+    "role": "stem",
+    "src": "assets18/q003_fig_stem_1.jpeg",
+    "mime": "image/jpeg",
+    "alt": "题图",
+    "width": 192,
+    "height": 197,
+    "origin": "original",
+    "verified": true
+   },
+   {
+    "id": "zj_003_fig_stem_1",
+    "role": "stem",
+    "src": "assets/q003_fig_stem_1.png",
+    "mime": "image/png",
+    "width": 946,
+    "height": 971,
+    "origin": "pdf-crop",
+    "verified": true,
+    "source_pdf": "解析版.pdf",
+    "source_page": 2
+   }
+  ],
+  "assets": [
+   {
+    "id": "q003_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q003_fig_stem_1.jpeg",
+    "path": "assets18/q003_fig_stem_1.jpeg",
+    "sha256": "2bb2654a5662d4bfae0ebc3d5dcce5244e395926425961f2045df78da0145d43",
+    "note": "从源 docx 按印刷题号抽取"
+   },
+   {
+    "id": "zj_003_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets/q003_fig_stem_1.png",
+    "path": "assets/q003_fig_stem_1.png",
+    "sha256": "42ed5373d26113226a34e734467c82cfe30ef1062477d188fdf80fe939628240",
+    "note": "从 PDF 按题裁图入库"
+   }
+  ],
+  "source": {
+   "file": "source_18q.docx",
+   "page": null,
+   "question_no": 3,
+   "paper_id": "source_18q",
+   "source_type": "docx",
+   "note": "printed question number from source docx"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "source_18q.docx (printed numbers)",
+   "ir_version": "1.1",
+   "canonical_source": "ir/source_18q.docx",
+   "printed_no": 3
+  }
+ },
+ {
+  "id": "zj_004",
+  "no": 4,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "",
+  "stem": {
+   "text_md": "4、．已知二次函数$y = ax^{2} + bx + c$恒非负，$b > a > 0$，$c \\neq 0$，则$\\frac{a + b + c}{b - a}$的最小值为\n______.",
+   "html": "",
+   "figures": []
+  },
+  "options": [],
+  "answer": {
+   "text_md": "",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [],
+  "assets": [],
+  "source": {
+   "file": "source_18q.docx",
+   "page": null,
+   "question_no": 4,
+   "paper_id": "source_18q",
+   "source_type": "docx",
+   "note": "printed question number from source docx"
+  },
+  "meta": {
+   "has_figure": false,
+   "force_missing_figure": false,
+   "migrated_from": "source_18q.docx (printed numbers)",
+   "ir_version": "1.1",
+   "canonical_source": "ir/source_18q.docx",
+   "printed_no": 4
+  }
+ },
+ {
+  "id": "zj_005",
+  "no": 5,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "",
+  "stem": {
+   "text_md": "5、．如图，在$\\bigtriangleup ABC$中，$\\angle A = 45^{\\circ}$，$BC = 3\\sqrt{2}$，点$D、E$分别在边$AC、AB$上，且$DE = 1$，$B、C、D、E$四点共圆，则该圆的半径为\n______.",
+   "html": "",
+   "figures": [
+    "q005_fig_stem_1"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "q005_fig_stem_1",
+    "role": "stem",
+    "src": "assets18/q005_fig_stem_1.jpeg",
+    "mime": "image/jpeg",
+    "alt": "题图",
+    "width": 172,
+    "height": 213,
+    "origin": "original",
+    "verified": true
+   },
+   {
+    "id": "zj_005_fig_stem_1",
+    "role": "stem",
+    "src": "assets/q005_fig_stem_1.png",
+    "mime": "image/png",
+    "width": 946,
+    "height": 1171,
+    "origin": "pdf-crop",
+    "verified": true,
+    "source_pdf": "解析版.pdf",
+    "source_page": 3
+   }
+  ],
+  "assets": [
+   {
+    "id": "q005_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q005_fig_stem_1.jpeg",
+    "path": "assets18/q005_fig_stem_1.jpeg",
+    "sha256": "51466d45e1062e6077275250ef3c14bcce069a83fcd0b2bc4e1fe5eb70ceb698",
+    "note": "从源 docx 按印刷题号抽取"
+   },
+   {
+    "id": "zj_005_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets/q005_fig_stem_1.png",
+    "path": "assets/q005_fig_stem_1.png",
+    "sha256": "b49a0ba50dc342c69e5cb86eb22a3cab5b6b048fa709b9d07b2d853106dd286c",
+    "note": "从 PDF 按题裁图入库"
+   }
+  ],
+  "source": {
+   "file": "source_18q.docx",
+   "page": null,
+   "question_no": 5,
+   "paper_id": "source_18q",
+   "source_type": "docx",
+   "note": "printed question number from source docx"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "source_18q.docx (printed numbers)",
+   "ir_version": "1.1",
+   "canonical_source": "ir/source_18q.docx",
+   "printed_no": 5
+  }
+ },
+ {
+  "id": "zj_006",
+  "no": 6,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "",
+  "stem": {
+   "text_md": "6、．如图，在矩形$ABCD$中，$AD = 6$，$AB = 4$，$G$为$CD$中点，将四边形$ABFE$沿$FE$折叠为$A'B'FE$，$D、A'、B'$共线，$A、A'、G$共线，则$BF$的长为\n______.",
+   "html": "",
+   "figures": [
+    "q006_fig_stem_1"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "q006_fig_stem_1",
+    "role": "stem",
+    "src": "assets18/q006_fig_stem_1.jpeg",
+    "mime": "image/jpeg",
+    "alt": "题图",
+    "width": 253,
+    "height": 208,
+    "origin": "original",
+    "verified": true
+   },
+   {
+    "id": "zj_006_fig_stem_1",
+    "role": "stem",
+    "src": "assets/q006_fig_stem_1.png",
+    "mime": "image/png",
+    "width": 946,
+    "height": 778,
+    "origin": "pdf-crop",
+    "verified": true,
+    "source_pdf": "解析版.pdf",
+    "source_page": 3
+   }
+  ],
+  "assets": [
+   {
+    "id": "q006_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q006_fig_stem_1.jpeg",
+    "path": "assets18/q006_fig_stem_1.jpeg",
+    "sha256": "62f824de2dde2590ef882cd40b1e98d276205f1065209c7b50eb683dfc921710",
+    "note": "从源 docx 按印刷题号抽取"
+   },
+   {
+    "id": "zj_006_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets/q006_fig_stem_1.png",
+    "path": "assets/q006_fig_stem_1.png",
+    "sha256": "4170b44ef6de49431a0fe40189a89b7e35c0c0abd3b7ea995d029da93db57bc7",
+    "note": "从 PDF 按题裁图入库"
+   }
+  ],
+  "source": {
+   "file": "source_18q.docx",
+   "page": null,
+   "question_no": 6,
+   "paper_id": "source_18q",
+   "source_type": "docx",
+   "note": "printed question number from source docx"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "source_18q.docx (printed numbers)",
+   "ir_version": "1.1",
+   "canonical_source": "ir/source_18q.docx",
+   "printed_no": 6
+  }
+ },
+ {
+  "id": "zj_007",
+  "no": 7,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "",
+  "stem": {
+   "text_md": "7、．已知$ABCD$为正方形，其内分别有长宽为1和3的矩形、边长为1的正方形，矩形$R$的面积的所有取值之和为$\\frac{m}{n}$（$m$，$n$为正整数且互质），则$m + n =$\n______.",
+   "html": "",
+   "figures": [
+    "q007_fig_stem_1"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "q007_fig_stem_1",
+    "role": "stem",
+    "src": "assets18/q007_fig_stem_1.jpeg",
+    "mime": "image/jpeg",
+    "alt": "题图",
+    "width": 221,
+    "height": 220,
+    "origin": "original",
+    "verified": true
+   },
+   {
+    "id": "zj_007_fig_stem_1",
+    "role": "stem",
+    "src": "assets/q007_fig_stem_1.png",
+    "mime": "image/png",
+    "width": 946,
+    "height": 942,
+    "origin": "pdf-crop",
+    "verified": true,
+    "source_pdf": "解析版.pdf",
+    "source_page": 4
+   }
+  ],
+  "assets": [
+   {
+    "id": "q007_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q007_fig_stem_1.jpeg",
+    "path": "assets18/q007_fig_stem_1.jpeg",
+    "sha256": "f102368a364f2f04e5d7ee043e963c380fc9328a0dc9c845c96bb6597d7a30b4",
+    "note": "从源 docx 按印刷题号抽取"
+   },
+   {
+    "id": "zj_007_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets/q007_fig_stem_1.png",
+    "path": "assets/q007_fig_stem_1.png",
+    "sha256": "8c68c177a110838e41cee9a3a4d03c1f50aa219703dec9e21e87224f7e7696fe",
+    "note": "从 PDF 按题裁图入库"
+   }
+  ],
+  "source": {
+   "file": "source_18q.docx",
+   "page": null,
+   "question_no": 7,
+   "paper_id": "source_18q",
+   "source_type": "docx",
+   "note": "printed question number from source docx"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "source_18q.docx (printed numbers)",
+   "ir_version": "1.1",
+   "canonical_source": "ir/source_18q.docx",
+   "printed_no": 7
+  }
+ },
+ {
+  "id": "zj_008",
+  "no": 8,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "",
+  "stem": {
+   "text_md": "8、．已知9个正整数的中位数和平均数均为9，众数为1，则其中最大数的最小值为\n______.",
+   "html": "",
+   "figures": []
+  },
+  "options": [],
+  "answer": {
+   "text_md": "",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [],
+  "assets": [],
+  "source": {
+   "file": "source_18q.docx",
+   "page": null,
+   "question_no": 8,
+   "paper_id": "source_18q",
+   "source_type": "docx",
+   "note": "printed question number from source docx"
+  },
+  "meta": {
+   "has_figure": false,
+   "force_missing_figure": false,
+   "migrated_from": "source_18q.docx (printed numbers)",
+   "ir_version": "1.1",
+   "canonical_source": "ir/source_18q.docx",
+   "printed_no": 8
+  }
+ },
+ {
+  "id": "zj_009",
+  "no": 9,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "",
+  "stem": {
+   "text_md": "9、．抛物线$y = x^{2} + 2kx - k^{2}$向右平移2个单位，向上平移1个单位，恰好过坐标原点，则$k$的值为\n______.",
+   "html": "",
+   "figures": []
+  },
+  "options": [],
+  "answer": {
+   "text_md": "",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [],
+  "assets": [],
+  "source": {
+   "file": "source_18q.docx",
+   "page": null,
+   "question_no": 9,
+   "paper_id": "source_18q",
+   "source_type": "docx",
+   "note": "printed question number from source docx"
+  },
+  "meta": {
+   "has_figure": false,
+   "force_missing_figure": false,
+   "migrated_from": "source_18q.docx (printed numbers)",
+   "ir_version": "1.1",
+   "canonical_source": "ir/source_18q.docx",
+   "printed_no": 9
+  }
+ },
+ {
+  "id": "zj_010",
+  "no": 10,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "",
+  "stem": {
+   "text_md": "10、．则梯形$ABDC$的面积为 ______.",
+   "html": "",
+   "figures": [
+    "q010_fig_stem_1"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "q010_fig_stem_1",
+    "role": "stem",
+    "src": "assets18/q010_fig_stem_1.jpeg",
+    "mime": "image/jpeg",
+    "alt": "题图",
+    "width": 327,
+    "height": 147,
+    "origin": "original",
+    "verified": true
+   },
+   {
+    "id": "zj_010_fig_stem_1",
+    "role": "stem",
+    "src": "assets/q010_fig_stem_1.png",
+    "mime": "image/png",
+    "width": 946,
+    "height": 425,
+    "origin": "pdf-crop",
+    "verified": true,
+    "source_pdf": "解析版.pdf",
+    "source_page": 5
+   }
+  ],
+  "assets": [
+   {
+    "id": "q010_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q010_fig_stem_1.jpeg",
+    "path": "assets18/q010_fig_stem_1.jpeg",
+    "sha256": "29a050c21d6756ef004a57c1bd6470eea9646e3596438aa05e5e4fa9d14dfdfa",
+    "note": "从源 docx 按印刷题号抽取"
+   },
+   {
+    "id": "zj_010_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets/q010_fig_stem_1.png",
+    "path": "assets/q010_fig_stem_1.png",
+    "sha256": "3528b7eb24072d91b5b707340846d3d522eef70bde384411eaab78ae0bf1bb9a",
+    "note": "从 PDF 按题裁图入库"
+   }
+  ],
+  "source": {
+   "file": "source_18q.docx",
+   "page": null,
+   "question_no": 10,
+   "paper_id": "source_18q",
+   "source_type": "docx",
+   "note": "printed question number from source docx"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "source_18q.docx (printed numbers)",
+   "ir_version": "1.1",
+   "canonical_source": "ir/source_18q.docx",
+   "printed_no": 10
+  }
+ },
+ {
+  "id": "zj_011",
+  "no": 11,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "",
+  "stem": {
+   "text_md": "11、．如图，已知$\\bigtriangleup ABC$为等腰三角形，$AB = AC$，$AB$为$\\odot O$的直径，$BC$交$\\odot O$于点$D$，$CE//AB$，$BE$交$AC、AD$于点$F、G$，$EF = 5$，$FG = 4$，则$BG$的长为\n______.",
+   "html": "",
+   "figures": [
+    "q011_fig_stem_1"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "q011_fig_stem_1",
+    "role": "stem",
+    "src": "assets18/q011_fig_stem_1.jpeg",
+    "mime": "image/jpeg",
+    "alt": "题图",
+    "width": 226,
+    "height": 217,
+    "origin": "original",
+    "verified": true
+   },
+   {
+    "id": "zj_011_fig_stem_1",
+    "role": "stem",
+    "src": "assets/q011_fig_stem_1.png",
+    "mime": "image/png",
+    "width": 946,
+    "height": 908,
+    "origin": "pdf-crop",
+    "verified": true,
+    "source_pdf": "解析版.pdf",
+    "source_page": 6
+   }
+  ],
+  "assets": [
+   {
+    "id": "q011_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q011_fig_stem_1.jpeg",
+    "path": "assets18/q011_fig_stem_1.jpeg",
+    "sha256": "d0e09b1f374e1eddfbdccea5fbe77e43f5c505672565c3b80ca1fc74b0dc224c",
+    "note": "从源 docx 按印刷题号抽取"
+   },
+   {
+    "id": "zj_011_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets/q011_fig_stem_1.png",
+    "path": "assets/q011_fig_stem_1.png",
+    "sha256": "b5f345b46c138a494be7f103567aee7991741f9c86b69ac052c72d335c64ed5b",
+    "note": "从 PDF 按题裁图入库"
+   }
+  ],
+  "source": {
+   "file": "source_18q.docx",
+   "page": null,
+   "question_no": 11,
+   "paper_id": "source_18q",
+   "source_type": "docx",
+   "note": "printed question number from source docx"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "source_18q.docx (printed numbers)",
+   "ir_version": "1.1",
+   "canonical_source": "ir/source_18q.docx",
+   "printed_no": 11
+  }
+ },
+ {
+  "id": "zj_012",
+  "no": 12,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "",
+  "stem": {
+   "text_md": "12、．已知在$Rt \\bigtriangleup ABC$中，$\\angle B = 90^{\\circ}$，$AB = 6$，$BC = 8$，点$D、E$分别在边$AB、BC$上，$F$为$DE$的中点，则$AF + FC$的最小值为\n______.",
+   "html": "",
+   "figures": [
+    "q012_fig_stem_1"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "q012_fig_stem_1",
+    "role": "stem",
+    "src": "assets18/q012_fig_stem_1.jpeg",
+    "mime": "image/jpeg",
+    "alt": "题图",
+    "width": 226,
+    "height": 165,
+    "origin": "original",
+    "verified": true
+   },
+   {
+    "id": "zj_012_fig_stem_1",
+    "role": "stem",
+    "src": "assets/q012_fig_stem_1.png",
+    "mime": "image/png",
+    "width": 946,
+    "height": 691,
+    "origin": "pdf-crop",
+    "verified": true,
+    "source_pdf": "解析版.pdf",
+    "source_page": 6
+   }
+  ],
+  "assets": [
+   {
+    "id": "q012_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q012_fig_stem_1.jpeg",
+    "path": "assets18/q012_fig_stem_1.jpeg",
+    "sha256": "ffba51d4508de516defe7625e3bd8959065d9996bfab1d3a70eac6bc40bf0967",
+    "note": "从源 docx 按印刷题号抽取"
+   },
+   {
+    "id": "zj_012_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets/q012_fig_stem_1.png",
+    "path": "assets/q012_fig_stem_1.png",
+    "sha256": "f8ecd74f3618e3e4545382add7547003e648e7ed2396be627e5868f1f1ed4b6b",
+    "note": "从 PDF 按题裁图入库"
+   }
+  ],
+  "source": {
+   "file": "source_18q.docx",
+   "page": null,
+   "question_no": 12,
+   "paper_id": "source_18q",
+   "source_type": "docx",
+   "note": "printed question number from source docx"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "source_18q.docx (printed numbers)",
+   "ir_version": "1.1",
+   "canonical_source": "ir/source_18q.docx",
+   "printed_no": 12
+  }
+ },
+ {
+  "id": "zj_013",
+  "no": 13,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "",
+  "stem": {
+   "text_md": "13、．如图，正方形$OABC$的顶点$A、C$分别在$y、x$轴上，点$B$坐标为$(6,6)$，将四边形$AEDO$翻折至$FEDO'$，点$O'$在边$BC$上，$FO'$与$AB$相交于点$G$，$\\frac{S_{四边形AEDO}}{S_{四边形EBCD}} = \\frac{3}{5}$，反比例函数$y = \\frac{k}{x}(k > 0)$过点$G$且与$BC$相交于点$H$，则$O'H$的长为\n______.",
+   "html": "",
+   "figures": [
+    "q013_fig_stem_1"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "q013_fig_stem_1",
+    "role": "stem",
+    "src": "assets18/q013_fig_stem_1.jpeg",
+    "mime": "image/jpeg",
+    "alt": "题图",
+    "width": 253,
+    "height": 268,
+    "origin": "original",
+    "verified": true
+   },
+   {
+    "id": "zj_013_fig_stem_1",
+    "role": "stem",
+    "src": "assets/q013_fig_stem_1.png",
+    "mime": "image/png",
+    "width": 946,
+    "height": 1002,
+    "origin": "pdf-crop",
+    "verified": true,
+    "source_pdf": "解析版.pdf",
+    "source_page": 7
+   }
+  ],
+  "assets": [
+   {
+    "id": "q013_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q013_fig_stem_1.jpeg",
+    "path": "assets18/q013_fig_stem_1.jpeg",
+    "sha256": "e34399ef4b781823c8e678a252b316ee30eb608d5f0a9428c1a8e0afc8da3931",
+    "note": "从源 docx 按印刷题号抽取"
+   },
+   {
+    "id": "zj_013_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets/q013_fig_stem_1.png",
+    "path": "assets/q013_fig_stem_1.png",
+    "sha256": "c583c6e1beed0da935966f3e3dca9acccefa82b89b43bd98ed9d45349ed7e9f7",
+    "note": "从 PDF 按题裁图入库"
+   }
+  ],
+  "source": {
+   "file": "source_18q.docx",
+   "page": null,
+   "question_no": 13,
+   "paper_id": "source_18q",
+   "source_type": "docx",
+   "note": "printed question number from source docx"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "source_18q.docx (printed numbers)",
+   "ir_version": "1.1",
+   "canonical_source": "ir/source_18q.docx",
+   "printed_no": 13
+  }
+ },
+ {
+  "id": "zj_014",
+  "no": 14,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "解答题",
+  "knowledge_point": "",
+  "stem": {
+   "text_md": "14、．已知二次函数$y = x^{2} + bx + c$\n（1）若$b = - 1$，且二次函数图象过点$(1, - 2)$，求二次函数的解析式及顶点坐标；\n（2）若该二次函数顶点为$(m,k)$，且过点$(k,m)$，求$m - k$；\n（3）若该二次函数过点$(x_{1},y_{1})、(x_{1} - t,y_{2})、(x_{1} - 2t,y_{3})(t \\neq 0)$，且$M = y_{2} - y_{1}$，$N = y_{3} - y_{2}$，试比较$M、N$的大小.",
+   "html": "",
+   "figures": []
+  },
+  "options": [],
+  "answer": {
+   "text_md": "",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [],
+  "assets": [],
+  "source": {
+   "file": "source_18q.docx",
+   "page": null,
+   "question_no": 14,
+   "paper_id": "source_18q",
+   "source_type": "docx",
+   "note": "printed question number from source docx"
+  },
+  "meta": {
+   "has_figure": false,
+   "force_missing_figure": false,
+   "migrated_from": "source_18q.docx (printed numbers)",
+   "ir_version": "1.1",
+   "canonical_source": "ir/source_18q.docx",
+   "printed_no": 14
+  }
+ },
+ {
+  "id": "zj_016",
+  "no": 16,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "解答题",
+  "knowledge_point": "",
+  "stem": {
+   "text_md": "16、．如图，一次函数$y = ax(a > 0)$与反比例函数$y = \\frac{k}{x}(k > 0)$相交于$A、B$两点，点$A$在第一象限，点$C$是反比例函数$y = \\frac{k}{x}$第一象限上异于点$A$的一点，$AC$与$x$轴交于点$N$，$BC$与$x$轴交于点$D$.\n（1）若$a = 2$，点$C$坐标为$(4,1)$，求证：$CD = CN$；\n（2）若$a$，$k$为任意正实数，$CD$是否等于$CN$？\n（3）已知$S_{\\bigtriangleup ABC} = 8\\sqrt{3}$，$\\angle ACB = 60^{\\circ}$，点$D$坐标为$(2\\sqrt{3},0)$，求$k$.",
+   "html": "",
+   "figures": [
+    "q016_fig_stem_1"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "q016_fig_stem_1",
+    "role": "stem",
+    "src": "assets18/q016_fig_stem_1.jpeg",
+    "mime": "image/jpeg",
+    "alt": "题图",
+    "width": 299,
+    "height": 264,
+    "origin": "original",
+    "verified": true
+   },
+   {
+    "id": "zj_016_fig_stem_1",
+    "role": "stem",
+    "src": "assets/q016_fig_stem_1.png",
+    "mime": "image/png",
+    "width": 946,
+    "height": 835,
+    "origin": "pdf-crop",
+    "verified": true,
+    "source_pdf": "解析版.pdf",
+    "source_page": 8
+   }
+  ],
+  "assets": [
+   {
+    "id": "q016_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q016_fig_stem_1.jpeg",
+    "path": "assets18/q016_fig_stem_1.jpeg",
+    "sha256": "44f0ba77b02c13e11c79c132259ae720f35188044436f6a5ccc5d3a5eb726855",
+    "note": "从源 docx 按印刷题号抽取"
+   },
+   {
+    "id": "zj_016_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets/q016_fig_stem_1.png",
+    "path": "assets/q016_fig_stem_1.png",
+    "sha256": "70435cf25eff9e48f58479f8d85acde948c4f5762366ea54c0e9218871c09de2",
+    "note": "从 PDF 按题裁图入库"
+   }
+  ],
+  "source": {
+   "file": "source_18q.docx",
+   "page": null,
+   "question_no": 16,
+   "paper_id": "source_18q",
+   "source_type": "docx",
+   "note": "printed question number from source docx"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "source_18q.docx (printed numbers)",
+   "ir_version": "1.1",
+   "canonical_source": "ir/source_18q.docx",
+   "printed_no": 16
+  }
+ },
+ {
+  "id": "zj_017",
+  "no": 17,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "解答题",
+  "knowledge_point": "",
+  "stem": {
+   "text_md": "17、．\n（1）如图，已知在$\\bigtriangleup ABC$中，$\\angle BAC = 60^{\\circ}$，$I$为内心，$D、E$分别在边$AB、AC$上，且$DE$过$I$，$AI\\bot DE$，$BD = 16$，$CE = 9$，求$BC$的长；\n（2）如图，已知在等腰$Rt \\bigtriangleup ABC$中，$D$是边$BC$上一点，$\\frac{BD}{CD} = k$，$E$是$AD$上一点，$\\angle BEC = 135^{\\circ}$，$CE$延长线交$AB$于点$F$，求$\\frac{BF}{AF}$的值.",
+   "html": "",
+   "figures": [
+    "q017_fig_stem_1",
+    "q017_fig_stem_2"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "q017_fig_stem_1",
+    "role": "stem",
+    "src": "assets18/q017_fig_stem_1.jpeg",
+    "mime": "image/jpeg",
+    "alt": "题图",
+    "width": 225,
+    "height": 181,
+    "origin": "original",
+    "verified": true
+   },
+   {
+    "id": "q017_fig_stem_2",
+    "role": "stem",
+    "src": "assets18/q017_fig_stem_2.jpeg",
+    "mime": "image/jpeg",
+    "alt": "题图",
+    "width": 290,
+    "height": 170,
+    "origin": "original",
+    "verified": true
+   },
+   {
+    "id": "zj_017_fig_stem_1",
+    "role": "stem",
+    "src": "assets/q017_fig_stem_1.png",
+    "mime": "image/png",
+    "width": 946,
+    "height": 762,
+    "origin": "pdf-crop",
+    "verified": true,
+    "source_pdf": "解析版.pdf",
+    "source_page": 9
+   },
+   {
+    "id": "zj_017_fig_stem_2",
+    "role": "stem",
+    "src": "assets/q017_fig_stem_2.png",
+    "mime": "image/png",
+    "width": 946,
+    "height": 555,
+    "origin": "pdf-crop",
+    "verified": true,
+    "source_pdf": "解析版.pdf",
+    "source_page": 9
+   }
+  ],
+  "assets": [
+   {
+    "id": "q017_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q017_fig_stem_1.jpeg",
+    "path": "assets18/q017_fig_stem_1.jpeg",
+    "sha256": "da1183107317aada20925c1587c6385549fa93baeb338a90fb075d4705918d62",
+    "note": "从源 docx 按印刷题号抽取"
+   },
+   {
+    "id": "q017_fig_stem_2_asset",
+    "kind": "image",
+    "url": "assets18/q017_fig_stem_2.jpeg",
+    "path": "assets18/q017_fig_stem_2.jpeg",
+    "sha256": "af2ddc1d919c021142d36f36dbc13629fb744613077037cb199f1ca8d1315a15",
+    "note": "从源 docx 按印刷题号抽取"
+   },
+   {
+    "id": "zj_017_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets/q017_fig_stem_1.png",
+    "path": "assets/q017_fig_stem_1.png",
+    "sha256": "e22ae3967c514918b23124c8954a52d8a8281aef3b22a8f565ce5793e1a3caca",
+    "note": "从 PDF 按题裁图入库"
+   },
+   {
+    "id": "zj_017_fig_stem_2_asset",
+    "kind": "image",
+    "url": "assets/q017_fig_stem_2.png",
+    "path": "assets/q017_fig_stem_2.png",
+    "sha256": "64c68220da5ca93027651a12982b2d301b26b81395268a498189260ac8110c57",
+    "note": "从 PDF 按题裁图入库"
+   }
+  ],
+  "source": {
+   "file": "source_18q.docx",
+   "page": null,
+   "question_no": 17,
+   "paper_id": "source_18q",
+   "source_type": "docx",
+   "note": "printed question number from source docx"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "source_18q.docx (printed numbers)",
+   "ir_version": "1.1",
+   "canonical_source": "ir/source_18q.docx",
+   "printed_no": 17
+  }
+ },
+ {
+  "id": "zj_018",
+  "no": 18,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "解答题",
+  "knowledge_point": "",
+  "stem": {
+   "text_md": "18、．如图，点$A、B、C$在$\\odot O$上，$AB = AC$.\n（1）求证：$\\angle BAO = \\angle CAO$；\n（2）作$BD\\bot AC$，延长$AO$交$BD$于点$E$，求证：$BE = CD$；\n（3）在（2）的条件下：\n①已知$\\cos\\angle BAC = \\frac{3}{5}$，后面条件不全.",
+   "html": "",
+   "figures": [
+    "q018_fig_stem_1"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "q018_fig_stem_1",
+    "role": "stem",
+    "src": "assets18/q018_fig_stem_1.jpeg",
+    "mime": "image/jpeg",
+    "alt": "题图",
+    "width": 240,
+    "height": 239,
+    "origin": "original",
+    "verified": true
+   },
+   {
+    "id": "zj_018_fig_stem_1",
+    "role": "stem",
+    "src": "assets/q018_fig_stem_1.png",
+    "mime": "image/png",
+    "width": 946,
+    "height": 942,
+    "origin": "pdf-crop",
+    "verified": true,
+    "source_pdf": "解析版.pdf",
+    "source_page": 10
+   }
+  ],
+  "assets": [
+   {
+    "id": "q018_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets18/q018_fig_stem_1.jpeg",
+    "path": "assets18/q018_fig_stem_1.jpeg",
+    "sha256": "1c195f094b17b88aed24a83ccc3f51e6cf5c06a94f6376b81b3555ceeae622bc",
+    "note": "从源 docx 按印刷题号抽取"
+   },
+   {
+    "id": "zj_018_fig_stem_1_asset",
+    "kind": "image",
+    "url": "assets/q018_fig_stem_1.png",
+    "path": "assets/q018_fig_stem_1.png",
+    "sha256": "f4cfe2f16224626d238be0f0eed70fe8089b82e4ffe22934aebbece85df48724",
+    "note": "从 PDF 按题裁图入库"
+   }
+  ],
+  "source": {
+   "file": "source_18q.docx",
+   "page": null,
+   "question_no": 18,
+   "paper_id": "source_18q",
+   "source_type": "docx",
+   "note": "printed question number from source docx"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "source_18q.docx (printed numbers)",
+   "ir_version": "1.1",
+   "canonical_source": "ir/source_18q.docx",
+   "printed_no": 18
+  }
+ }
+]

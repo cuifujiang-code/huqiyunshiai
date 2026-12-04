@@ -1,0 +1,298 @@
+{
+ "paper": {
+  "pdf": "rebuild_v3.pdf",
+  "docx": "rebuild_v3.docx",
+  "pdf_source": "docx→LibreOffice 转制（PDF/docx 同源）",
+  "pages_pdf": 5,
+  "pages_source_photos": 4,
+  "questions": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "header": [
+   "学校",
+   "科目",
+   "考试名",
+   "姓名",
+   "班级",
+   "学号"
+  ],
+  "omml_formulas": 208,
+  "figures_embedded": [
+   "q9_fig",
+   "q10_fig"
+  ],
+  "figure_missing_note": "Q18 手绘图 → 图缺失（不转）",
+  "tables_structured": [
+   "Q15 表1（4×4 列联表，含补齐值）",
+   "Q15 表2（2×5 时间分布）",
+   "Q15 附表（2×6 α/xα）",
+   "Q6 分布列（2 张）"
+  ],
+  "hardbreak": {
+   "enabled_optional": true,
+   "default": false,
+   "docx_page_breaks": 3,
+   "pdf_pages": 7,
+   "note": "源第2/3页内容超单页，硬分页 PDF 7 页；docx 分页符正确"
+  }
+ },
+ "figure_verification": [
+  {
+   "figure": "Q9",
+   "attribution": "real02 页顶图1/图2（Q9 题干“分布如下图所示”引用）",
+   "crop": "vlm_crops + q9_fig_raw.png",
+   "compare": "verify_fig_q9.png",
+   "residue": "清洗后无明显手写残留（人工补图，需校对）"
+  },
+  {
+   "figure": "Q10",
+   "attribution": "real02 Q10 正方体（OCR bbox）",
+   "crop": "q10_fig_raw.png",
+   "compare": "verify_fig_q10.png",
+   "residue": "边缘可能少量笔迹/阴影残留"
+  },
+  {
+   "figure": "Q18",
+   "attribution": "原卷手绘双曲线示意图",
+   "compare": null,
+   "residue": "按规则不转，文档标图缺失"
+  }
+ ],
+ "q15_tables": {
+  "table1": {
+   "grid": [
+    [
+     "性别",
+     "喜欢盲拧",
+     "不喜欢盲拧",
+     "合计"
+    ],
+    [
+     "男",
+     "22",
+     "8",
+     "30"
+    ],
+    [
+     "女",
+     "8",
+     "12",
+     "20"
+    ],
+    [
+     "合计",
+     "30",
+     "20",
+     "50"
+    ]
+   ],
+   "detected_rows": 5,
+   "detected_cols": 3,
+   "detection": {
+    "h_lines": 6,
+    "v_lines": 4
+   },
+   "note": "线检测得 4 列（漏检 1 条竖线）；按 VLM 表头+原照片行列合计补齐"
+  },
+  "table2": {
+   "grid": [
+    [
+     "成功完成时间/分",
+     "[0,10)",
+     "[10,20)",
+     "[20,30)",
+     "[30,40]"
+    ],
+    [
+     "人数",
+     "10",
+     "10",
+     "5",
+     "5"
+    ]
+   ],
+   "source": "一次 OCR markdown（已存在，结构化保留）"
+  }
+ },
+ "proofreading": {
+  "marks": [
+   {
+    "no": 9,
+    "paragraph": 44,
+    "reason": "Q9 图 OCR 未标注/统计数值风险"
+   },
+   {
+    "no": 15,
+    "paragraph": 66,
+    "reason": "Q15 表1 OCR 未成表（已补裁表）"
+   },
+   {
+    "no": 18,
+    "paragraph": 79,
+    "reason": "Q18 原卷为手绘图，已标图缺失"
+   }
+  ],
+  "clear_cmd": "python _scripts\\clear_proof_marks.py --docx rebuild_v3.docx"
+ },
+ "diff": {
+  "summary": {
+   "page_vlm_pass": 0,
+   "total": 19,
+   "pass": 18,
+   "manual": 1,
+   "skip": 0
+  },
+  "residuals": [
+   {
+    "no": 8,
+    "page": 1,
+    "has_first": true,
+    "has_second": true,
+    "first_len": 140,
+    "second_len": 138,
+    "diffs": [
+     {
+      "type": "delete",
+      "first": "且",
+      "second": ""
+     },
+     {
+      "type": "delete",
+      "first": "()",
+      "second": ""
+     },
+     {
+      "type": "insert",
+      "first": "",
+      "second": "0"
+     }
+    ],
+    "formula_errors": {
+     "first": [],
+     "second": []
+    },
+    "nums_only_first": [
+     "10000"
+    ],
+    "nums_only_second": [
+     "100000"
+    ],
+    "missing_parts": [
+     {
+      "type": "delete",
+      "first": "且",
+      "second": ""
+     },
+     {
+      "type": "delete",
+      "first": "()",
+      "second": ""
+     }
+    ],
+    "extra_parts": [
+     {
+      "type": "insert",
+      "first": "",
+      "second": "0"
+     }
+    ],
+    "status": "待人工(公式/数值)",
+    "detail": "3 处差异；公式错误 0/0；数值差异 ['10000']/['100000']",
+    "default": "保留一次结果",
+    "page_vlm_status": "不同"
+   }
+  ],
+  "system_corrections": [
+   {
+    "item": "Q15 表1",
+    "action": "OCR 未成表；按原照片裁表并结构化重建为 markdown 表，已入重建卷",
+    "logged": true
+   },
+   {
+    "item": "Q9 图",
+    "action": "OCR 未标图；按原照片人工裁切补入，已登记",
+    "logged": true
+   },
+   {
+    "item": "Q18 图",
+    "action": "原卷手绘示意图；按规则不转，标图缺失",
+    "logged": true
+   },
+   {
+    "item": "卷头",
+    "action": "OCR 页眉标题缺失；重建卷使用正确卷名",
+    "logged": true
+   },
+   {
+    "item": "Q8",
+    "action": "按主脑指令补条件 f(30)>f(10)（原 OCR 缺失该条件），已重渲 docx/PDF",
+    "logged": true
+   }
+  ]
+ },
+ "no_silent_changes": [
+  {
+   "item": "Q15 表1",
+   "action": "OCR 未成表；按原照片裁表并结构化重建为 markdown 表，已入重建卷",
+   "logged": true
+  },
+  {
+   "item": "Q9 图",
+   "action": "OCR 未标图；按原照片人工裁切补入，已登记",
+   "logged": true
+  },
+  {
+   "item": "Q18 图",
+   "action": "原卷手绘示意图；按规则不转，标图缺失",
+   "logged": true
+  },
+  {
+   "item": "卷头",
+   "action": "OCR 页眉标题缺失；重建卷使用正确卷名",
+   "logged": true
+  },
+  {
+   "item": "Q8",
+   "action": "按主脑指令补条件 f(30)>f(10)（原 OCR 缺失该条件），已重渲 docx/PDF",
+   "logged": true
+  }
+ ],
+ "figure_panels": [
+  {
+   "figure": "q9",
+   "title": "第9题图",
+   "residue": "印刷散点图；OCR 未标图，人工按原照片裁切；清洗后无明显手写残留（需校对）",
+   "compare_png": "verify_fig_q9.png"
+  },
+  {
+   "figure": "q10",
+   "title": "第10题图",
+   "residue": "OCR bbox 裁切+figure_clean；边缘可能有少量笔迹/阴影残留，需校对",
+   "compare_png": "verify_fig_q10.png"
+  },
+  {
+   "figure": "q15",
+   "title": "Q15 表1（列联表）",
+   "residue": "已结构化重建为 markdown 表嵌入（表1 含补齐值，经行列合计校验）；裁剪原图仅作证据，单元格 8/20/30 有手写覆盖，需校对",
+   "compare_png": "verify_fig_q15.png"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "date": "20261204",
+ "startedAt": "2026-12-04T20:02:41",
+ "steps": {
+  "rebuild": {
+   "ok": true,
+   "code": 0,
+   "tail": "eval\\\\round3_acceptance\\\\rebuild_v3_20261205\\\\_emb_3.png', 'E:\\\\华祺云师AI\\\\_eval\\\\round3_acceptance\\\\rebuild_v3_20261205\\\\_emb_4.png', 'E:\\\\华祺云师AI\\\\_eval\\\\round3_acceptance\\\\rebuild_v3_20261205\\\\_emb_5.png', 'E:\\\\华祺云师AI\\\\_eval\\\\round3_acceptance\\\\rebuild_v3_20261205\\\\_emb_6.png', 'E:\\\\华祺云师AI\\\\_eval\\\\round3_acceptance\\\\rebuild_v3_20261205\\\\_emb_7.png', 'E:\\\\华祺云师AI\\\\_eval\\\\round3_acceptance\\\\rebuild_v3_20261205\\\\_emb_8.png', 'E:\\\\华祺云师AI\\\\_eval\\\\round3_acceptance\\\\rebuild_v3_20261205\\\\_emb_9.png']\n[verify] q9 -> E:\\华祺云师AI\\_eval\\round3_acceptance\\rebuild_v3_20261205\\verify_fig_q9.png\n[verify] q10 -> E:\\华祺云师AI\\_eval\\round3_acceptance\\rebuild_v3_20261205\\verify_fig_q10.png\n[verify] q15 -> E:\\华祺云师AI\\_eval\\round3_acceptance\\rebuild_v3_20261205\\verify_fig_q15.png\ndone: PDF/docx/hardbreak/marks/verify\n"
+  },
+  "diagnose": {
+   "ok": true,
+   "code": 0,
+   "tail": "al\": 1, \"skip\": 0}\n1 PASS(表述差异) | 1 处表述差异；公式合法、数值一致；默认保留一次结果\n2 PASS(表述差异) | 3 处表述差异；公式合法、数值一致；默认保留一次结果\n3 PASS(表述差异) | 6 处表述差异；公式合法、数值一致；默认保留一次结果\n4 PASS(表述差异) | 6 处表述差异；公式合法、数值一致；默认保留一次结果\n5 PASS(二次有补充) | 二次仅多出 6 处、无缺失；公式合法；默认保留一次结果\n6 PASS(表述差异) | 6 处表述差异；公式合法、数值一致；默认保留一次结果\n7 PASS(表述差异) | 5 处表述差异；公式合法、数值一致；默认保留一次结果\n8 待人工(公式/数值) | 3 处差异；公式错误 0/0；数值差异 ['10000']/['100000']\n9 PASS(表述差异) | 6 处表述差异；公式合法、数值一致；默认保留一次结果\n10 PASS(表述差异) | 6 处表述差异；公式合法、数值一致；默认保留一次结果\n11 PASS(表述差异) | 5 处表述差异；公式合法、数值一致；默认保留一次结果\n12 PASS(表述差异) | 1 处表述差异；公式合法、数值一致；默认保留一次结果\n14 PASS(表述差异) | 1 处表述差异；公式合法、数值一致；默认保留一次结果\n15 PASS(表述差异) | 5 处表述差异；公式合法、数值一致；默认保留一次结果\n16 PASS(表述差异) | 2 处表述差异；公式合法、数值一致；默认保留一次结果\n17 PASS(表述差异) | 2 处表述差异；公式合法、数值一致；默认保留一次结果\n18 PASS(表述差异) | 3 处表述差异；公式合法、数值一致；默认保留一次结果\n19 PASS(表述差异) | 6 处表述差异；公式合法、数值一致；默认保留一次结果\n"
+  }
+ },
+ "finishedAt": "2026-12-04T20:03:03",
+ "durationSec": 22.3,
+ "ok": true
+}

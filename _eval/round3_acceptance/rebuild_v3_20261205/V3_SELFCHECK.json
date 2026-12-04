@@ -166,13 +166,13 @@
     "page": 1,
     "has_first": true,
     "has_second": true,
-    "first_len": 125,
+    "first_len": 140,
     "second_len": 138,
     "diffs": [
      {
-      "type": "insert",
-      "first": "",
-      "second": "$f(30)>f(10)$,"
+      "type": "delete",
+      "first": "且",
+      "second": ""
      },
      {
       "type": "delete",
@@ -193,11 +193,29 @@
      "10000"
     ],
     "nums_only_second": [
-     "10",
      "100000"
     ],
+    "missing_parts": [
+     {
+      "type": "delete",
+      "first": "且",
+      "second": ""
+     },
+     {
+      "type": "delete",
+      "first": "()",
+      "second": ""
+     }
+    ],
+    "extra_parts": [
+     {
+      "type": "insert",
+      "first": "",
+      "second": "0"
+     }
+    ],
     "status": "待人工(公式/数值)",
-    "detail": "3 处差异；公式错误 0/0；数值差异 ['10000']/['10', '100000']",
+    "detail": "3 处差异；公式错误 0/0；数值差异 ['10000']/['100000']",
     "default": "保留一次结果",
     "page_vlm_status": "不同"
    }
@@ -222,6 +240,11 @@
     "item": "卷头",
     "action": "OCR 页眉标题缺失；重建卷使用正确卷名",
     "logged": true
+   },
+   {
+    "item": "Q8",
+    "action": "按主脑指令补条件 f(30)>f(10)（原 OCR 缺失该条件），已重渲 docx/PDF",
+    "logged": true
    }
   ]
  },
@@ -244,6 +267,11 @@
   {
    "item": "卷头",
    "action": "OCR 页眉标题缺失；重建卷使用正确卷名",
+   "logged": true
+  },
+  {
+   "item": "Q8",
+   "action": "按主脑指令补条件 f(30)>f(10)（原 OCR 缺失该条件），已重渲 docx/PDF",
    "logged": true
   }
  ],

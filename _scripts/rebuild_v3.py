@@ -49,6 +49,9 @@ for pid in page_ids:
     lines = [ln for ln in lines if "本页未呈现" not in ln and "页眉印刷标题未完整显示" not in ln]
     pages.append("\n".join(lines).strip())
 
+# Q8 补条件 f(30)>f(10)（主脑指令，记入 DIFF_LOG 修正记录）
+pages[0] = pages[0].replace("$f(35)>f(25)$，则下列结论", "$f(35)>f(25)$，且 $f(30)>f(10)$，则下列结论", 1)
+
 # 图占位：Q9 图（real01 Q9 选项前）；Q10（real02 原占位）；Q15 表（real02）；Q18 手绘（real04 原占位）
 pages[1] = pages[1].replace("[[FIG:p1_f1]]", "[[FIG:q10_fig]]", 1)
 pages[3] = pages[3].replace("[[FIG:p1_f1]]", "（图缺失：原卷为手绘示意图，按规则不转，请核对原图）", 1)

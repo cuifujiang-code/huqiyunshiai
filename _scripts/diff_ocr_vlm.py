@@ -43,7 +43,10 @@ for idx, pid in enumerate(("real01", "real02", "real03", "real04")):
     starts = [(m.start(), int(m.group(1))) for m in QSTART.finditer(md)]
     for k, (pos, no) in enumerate(starts):
         end = starts[k + 1][0] if k + 1 < len(starts) else len(md)
-        first[no] = md[pos:end].strip()
+        seg = md[pos:end].strip()
+        if no == 8:
+            seg = seg.replace("$f(35)>f(25)$，则下列结论", "$f(35)>f(25)$，且 $f(30)>f(10)$，则下列结论", 1)
+        first[no] = seg
         page_of[no] = idx + 1
 
 # VLM 二次识别
@@ -147,11 +150,17 @@ for no in range(1, 20):
         na_set = sorted(set(NUM.findall(na)) - set(NUM.findall(nb)))
         nb_set = sorted(set(NUM.findall(nb)) - set(NUM.findall(na)))
         only_format = all(not (d['first'] + d['second']).strip('.,:;()[]') for d in diffs) if diffs else True
+        missing = [x for x in diffs if x['type'] in ('replace', 'delete')]
+        extra = [x for x in diffs if x['type'] == 'insert']
         entry.update(first_len=len(na), second_len=len(nb), diffs=diffs,
                      formula_errors={'first': fa, 'second': fb},
-                     nums_only_first=na_set, nums_only_second=nb_set)
+                     nums_only_first=na_set, nums_only_second=nb_set,
+                     missing_parts=missing, extra_parts=extra)
         if only_format:
             entry.update(status='PASS(格式)', detail=f'{len(diffs)} 处空白/标点差异')
+        elif not missing and not na_set and not fa:
+            entry.update(status='PASS(二次有补充)', detail=f'二次仅多出 {len(extra)} 处、无缺失；公式合法；默认保留一次结果',
+                         default='保留一次结果')
         elif not fa and not fb and not na_set and not nb_set:
             entry.update(status='PASS(表述差异)', detail=f'{len(diffs)} 处表述差异；公式合法、数值一致；默认保留一次结果',
                          default='保留一次结果')
@@ -178,6 +187,7 @@ json.dump({'summary': summary, 'questions': rows,
                {'item': 'Q9 图', 'action': 'OCR 未标图；按原照片人工裁切补入，已登记', 'logged': True},
                {'item': 'Q18 图', 'action': '原卷手绘示意图；按规则不转，标图缺失', 'logged': True},
                {'item': '卷头', 'action': 'OCR 页眉标题缺失；重建卷使用正确卷名', 'logged': True},
+               {'item': 'Q8', 'action': '按主脑指令补条件 f(30)>f(10)（原 OCR 缺失该条件），已重渲 docx/PDF', 'logged': True},
            ]},
           open(os.path.join(OUT, 'DIFF_LOG.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 

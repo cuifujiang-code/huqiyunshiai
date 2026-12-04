@@ -28,6 +28,7 @@ import {
   markDelivered,
   refundPaidGeneration,
 } from '../../server/paperTools/paidGenerationCache.js'
+import { getAgentBoard } from '../../server/agent/agentBoard.js'
 
 const MAX_IMAGES = 20
 const MAX_IMAGE_BYTES = 12 * 1024 * 1024
@@ -661,6 +662,12 @@ export default async function paperToolsHandler(req, res) {
 
   try {
     if (pathname === '/api/paper-tools/pdf-to-images' && method === 'POST') return await handlePdfToImages(req, res)
+    if (pathname === '/api/paper-tools/agent-board' && method === 'GET') {
+      const board = await getAgentBoard()
+      res.setHeader('Content-Type', 'application/json; charset=utf-8')
+      res.setHeader('Cache-Control', 'no-store')
+      return res.status(200).json({ ok: board.available, ...board })
+    }
     if (pathname === '/api/paper-tools/parse' && method === 'POST') return await handleParse(req, res)
     if (pathname === '/api/paper-tools/redraw-figure' && method === 'POST') return await handleRedrawFigure(req, res)
     if (pathname === '/api/paper-tools/render-html' && method === 'POST') return await handleRenderHtml(req, res)
