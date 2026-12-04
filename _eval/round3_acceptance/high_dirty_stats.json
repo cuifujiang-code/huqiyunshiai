@@ -1,0 +1,55 @@
+{
+ "case": "high_dirty",
+ "expect": {
+  "desc": "高清脏图样张：必须触发主控重绘（commanderRedrawFigures>=1），且不得有未验证示意图",
+  "checks": [
+   [
+    "commanderRedrawFigures",
+    ">=",
+    1
+   ],
+   [
+    "unverifiedSchematicFigures",
+    "==",
+    0
+   ]
+  ]
+ },
+ "result": {
+  "parseHttp": 200,
+  "success": true,
+  "stats": {
+   "mathCount": 10,
+   "questionCount": 0,
+   "duplicatesRemoved": 0,
+   "duplicatesMerged": 0,
+   "figureCount": 0,
+   "failedFigures": 1,
+   "skippedFigures": 0,
+   "originalCropFigures": 0,
+   "commanderRedrawFigures": 0,
+   "tightVisualFigures": 0,
+   "unverifiedSchematicFigures": 0,
+   "dirtyForcedRedraw": 0,
+   "redrawnFigures": 0,
+   "expertRedrawFigures": 0,
+   "redrawFallbacks": 1
+  },
+  "warnings": [
+   "第 1 页图形「p1_f1」检测到手写/噪点（残留彩色笔迹 13.72%；孤立噪点 908 个），已强制矢量重绘，不使用原卷裁切。",
+   "第 1 页图形「p1_f1」脏图重绘全部失败，已留白（拒绝未验证示意图）。",
+   "第 1 页图形「p1_f1」未能精确裁切，原位置已留白，请核对原图。",
+   "未识别到标准题号，请检查上传图片是否为试卷正文。"
+  ],
+  "figures": [
+   {
+    "id": "p1_f1",
+    "source": "figure-missing",
+    "hasImg": false
+   }
+  ],
+  "parseMs": 36988,
+  "pdfHttp": 200,
+  "pdfBytes": 193516
+ }
+}
