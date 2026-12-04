@@ -307,6 +307,27 @@ export async function imagesToWord(
   )
 }
 
+/**
+ * 重建模式（重手写卷）：把结构化 IR 送 POST /api/paper/render → 服务端 IR→docx→PDF → 下载。
+ * 与 imagesToPdf 不同：这条走 render 统一出口，是「重手写卷」能力的可见入口。
+ */
+export async function renderRebuiltPdf(
+  ir: StructuredPaper | { markdown: string } | unknown[],
+  options: {
+    filename?: string
+    title?: string
+    figures?: StructuredPaper['figures']
+    layout?: Record<string, unknown>
+  } = {},
+): Promise<{ blob: Blob; filename: string; reused: boolean }> {
+  return postBinary(
+    '/api/paper/render',
+    { ir, format: 'pdf', filename: options.filename, figures: options.figures, layout: options.layout },
+    '重建卷.pdf',
+    300000,
+  )
+}
+
 /** 增值服务：整卷 AI 动画讲解包（服务端扣 15 积分，失败自动退还） */
 export async function buildExplainPackage(
   structured: StructuredPaper,

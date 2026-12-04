@@ -1,0 +1,56 @@
+{
+ "steps": [
+  {
+   "step": "open",
+   "url": "https://huqiyunshiai.online/teacher/paper-tools"
+  },
+  {
+   "step": "uploaded"
+  },
+  {
+   "step": "idle",
+   "buttons": [
+    "✕",
+    "无",
+    "小",
+    "中",
+    "大",
+    "原图保真\n原卷图形原样裁切；照片清晰无手写时可选",
+    "生成并下载干净 PDF",
+    "预览新版式（双栏/配色/答题区）",
+    "+",
+    "任务中心"
+   ]
+  },
+  {
+   "step": "toggle",
+   "toggled": true,
+   "btnText": [
+    "无",
+    "小",
+    "中",
+    "大",
+    "重建并重写出卷 PDF",
+    "预览新版式（双栏/配色/答题区）",
+    "+",
+    "任务中心"
+   ]
+  },
+  {
+   "step": "click",
+   "clicked": true
+  },
+  {
+   "step": "render_response",
+   "status": 200,
+   "url": "https://huqiyunshiai.online/api/paper/render",
+   "ct": "application/pdf",
+   "bytes": 0,
+   "magic": ""
+  },
+  {
+   "step": "after_tail",
+   "tail": "R → POST /api/paper/render → 重新手写排版生成 PDF（KaTeX 矢量公式，非原图拼贴）。关闭则走原「干净原卷」管线。\n增值服务（勾选后服务端扣积分，生成失败自动退还）\n生成逐题解析\n（消耗 5 积分）\n生成 AI 动画讲解 （消耗 15 积分）包含前 3 道核心大题的动画，如需全卷请分批生成\n\n逐题解析排在试卷末尾（答案 + 解析，公式可编辑）；动画讲解打包为可直接打开的 HTML 播放器 + 配音稿。一次付费后，本次上传可免费切换下载 PDF 和 Word 两个版本，刷新或重新上传后失效。\n\n✓ AI正在提取题干\n✓ 公式转换中\n✓ 图片匹配中\n✓ 图形裁切与去手写\n✓ 生成排版...\n重建并重写出卷 PDF\n预览新版式（双栏/配色/答题区）\n生成成功：%E6%95%B0%E5%AD%A6%E8%AF%95%E9%A2%98_%E9%87%8D%E5%BB%BA%E5%8D%B7.pdf（0.23 MB）；生成失败已自动退费\n\n重建模式：结构化 IR 送 /api/paper/render，服务端按试卷排版引擎重新手写出卷，公式为 KaTeX 矢量、文字可选中。\n\n+\n任务中心\nICP 备案中\n|\n公安网安备案中\n用户协议\n·\n隐私政策\n·\n资源上传免责声明\n\n© 2025-2026 华祺云师 华祺云师AI · 本站资源由用户上传，仅供教学交流使用"
+  }
+ ]
+}

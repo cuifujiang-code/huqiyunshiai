@@ -7,6 +7,7 @@
  */
 const RENDER_URL = process.env.REPORT_DOCX_URL || 'http://127.0.0.1:8803/export/docx'
 const TIMEOUT_MS = Number(process.env.REPORT_DOCX_TIMEOUT_MS) || 120000
+const SOFFICE_BIN = process.env.SOFFICE_BIN || 'soffice'
 
 function stripNo(text) {
   return String(text || '').replace(/^\s*\d{1,2}\s*[.．、]\s*/, '').trim()
@@ -48,8 +49,7 @@ export function irToMarkdown(input) {
   return lines.join('\n')
 }
 
-export async function renderIrDocx(input, filename = '试卷.docx') {
-  const markdown = irToMarkdown(input)
+export async function renderIrDocx(input, filename = '试卷.docx') {  const markdown = irToMarkdown(input)
   if (!markdown || markdown.length < 10) throw new Error('IR 内容为空，无法渲染')
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
@@ -71,4 +71,32 @@ export async function renderIrDocx(input, filename = '试卷.docx') {
   const ab = await resp.arrayBuffer()
   if (!ab || ab.byteLength < 500) throw new Error('report-docx 返回内容为空')
   return { buffer: Buffer.from(ab), filename, markdown }
+}
+
+/**
+ * IR → PDF：先由 report-docx 生成 docx，再用 LibreOffice 无头转 PDF。
+ * 与 docx 同源；返回值以 %PDF 开头。
+ */
+export async function renderIrPdf(input, filename = '重建卷.pdf') {
+  const { buffer: docxBuf, markdown } = await renderIrDocx(input, filename.replace(/\.pdf$/i, '.docx'))
+  const fs = await import('node:fs')
+  const os = await import('node:os')
+  const path = await import('node:path')
+  const { execFile } = await import('node:child_process')
+  const { promisify } = await import('node:util')
+  const execFileAsync = promisify(execFile)
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ir-pdf-'))
+  const docxPath = path.join(dir, 'in.docx')
+  fs.writeFileSync(docxPath, docxBuf)
+  try {
+    await execFileAsync(SOFFICE_BIN, ['--headless', '--convert-to', 'pdf', '--outdir', dir, docxPath],
+      { timeout: 120000, maxBuffer: 10 * 1024 * 1024 })
+    const pdfPath = path.join(dir, 'in.pdf')
+    if (!fs.existsSync(pdfPath)) throw new Error('LibreOffice 未生成 PDF')
+    const pdf = fs.readFileSync(pdfPath)
+    if (pdf.slice(0, 4).toString() !== '%PDF') throw new Error('转换结果不是 PDF')
+    return { buffer: pdf, filename, markdown }
+  } finally {
+    try { fs.rmSync(dir, { recursive: true, force: true }) } catch { /* ignore */ }
+  }
 }

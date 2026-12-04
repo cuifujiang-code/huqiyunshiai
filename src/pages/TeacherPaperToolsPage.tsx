@@ -21,6 +21,7 @@ import {
   imagesToWord,
   parsePaperImages,
   pickImages,
+  renderRebuiltPdf,
   type ExplainScript,
   type PaperToolImage,
   type StructuredPaper,
@@ -190,6 +191,8 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
   const [answerMm, setAnswerMm] = useState(38)
   /** 配图模式：crop = 原图 1:1 保真（默认）；redraw = 矢量重绘（印刷级干净） */
   const [figureMode, setFigureMode] = useState<'crop' | 'redraw'>('redraw')
+  /** 重建模式（重手写卷）：走 POST /api/paper/render（IR→docx→PDF），而非拼贴原图管线 */
+  const [rebuildMode, setRebuildMode] = useState(false)
   const [includeAnalysis, setIncludeAnalysis] = useState(false)
   const [includeAnimation, setIncludeAnimation] = useState(false)
   const [stage, setStage] = useState(-1)
@@ -267,10 +270,17 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
       sharedSession = { images, structured: data, title: title || data.title, generationId: taskId }
       const docTitle = title || data.title
       const out = format === 'pdf'
-        ? await imagesToPdf(images, {
-            title: docTitle, paperSize, pageNumbers, structured: data, includeAnalysis, taskId,
-            layout: { paperSize, pageNumbers, answerSpace: answerMm },
-          })
+        ? (rebuildMode
+            ? await renderRebuiltPdf(data, {
+                filename: `${docTitle || '重建卷'}_重建卷.pdf`,
+                title: docTitle,
+                figures: data.figures,
+                layout: { paperSize, pageNumbers, answerSpace: answerMm },
+              })
+            : await imagesToPdf(images, {
+                title: docTitle, paperSize, pageNumbers, structured: data, includeAnalysis, taskId,
+                layout: { paperSize, pageNumbers, answerSpace: answerMm },
+              }))
         : await imagesToWord(images, { title: docTitle, subject, structured: data, includeAnalysis, taskId })
       downloadBlob(out.blob, out.filename)
       const parts = [`${out.filename}（${(out.blob.size / 1024 / 1024).toFixed(2)} MB）`]
@@ -379,8 +389,34 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
         )}
       </div>
 
-      {/* 配图处理方式：保真 or 干净，由老师选 */}
+      {/* 重建模式（重手写卷）：接 POST /api/paper/render，IR→docx→PDF */}
       {format === 'pdf' && (
+        <label
+          className={`flex cursor-pointer items-start gap-3 rounded-lg border px-4 py-3 transition ${
+            rebuildMode ? 'border-cyan-500 bg-cyan-50/60' : 'border-[#E5E6EB] bg-white/40 hover:border-cyan-300'
+          }`}
+        >
+          <input
+            type="checkbox"
+            checked={rebuildMode}
+            onChange={(e) => setRebuildMode(e.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-cyan-500"
+          />
+          <span>
+            <span className="flex items-center gap-2 text-sm font-medium text-[#1D2129]">
+              重建模式（重手写卷）
+              {rebuildMode && <span className="rounded bg-cyan-500 px-1.5 py-0.5 text-[10px] text-white">已启用</span>}
+            </span>
+            <span className="mt-1 block text-xs text-[#4E5969]">
+              上传图片 → AI 结构化 IR → <code className="rounded bg-[#F2F3F5] px-1">POST /api/paper/render</code>
+              {' '}→ 重新手写排版生成 PDF（KaTeX 矢量公式，非原图拼贴）。关闭则走原「干净原卷」管线。
+            </span>
+          </span>
+        </label>
+      )}
+
+      {/* 配图处理方式：保真 or 干净，由老师选 */}
+      {format === 'pdf' && !rebuildMode && (
         <div className="rounded-lg border border-[#E5E6EB] bg-[#FAFBFC] px-4 py-3">
           <div className="mb-2 text-xs font-medium text-[#4E5969]">配图处理方式</div>
           <div className="flex flex-wrap gap-2">
@@ -459,7 +495,11 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
           disabled={busy || (!images.length && !structured)}
           className="rounded-lg bg-gradient-to-r from-cyan-500 to-blue-500 px-5 py-2.5 text-sm font-medium text-white disabled:opacity-40"
         >
-          {busy ? 'AI 正在处理…' : format === 'pdf' ? '生成并下载干净 PDF' : '生成并下载干净 Word'}
+          {busy
+            ? 'AI 正在处理…'
+            : format === 'pdf'
+              ? (rebuildMode ? '重建并重写出卷 PDF' : '生成并下载干净 PDF')
+              : '生成并下载干净 Word'}
         </button>
         {format === 'pdf' && structured?.markdown && (
           <button
@@ -478,7 +518,9 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
 
       <p className="text-xs text-[#86909C]">
         {format === 'pdf'
-          ? '视觉模型重排题干 → KaTeX 矢量公式 → 几何图精准裁切 → 高精度 PDF；文字可选中，不再是整页图片。'
+          ? rebuildMode
+            ? '重建模式：结构化 IR 送 /api/paper/render，服务端按试卷排版引擎重新手写出卷，公式为 KaTeX 矢量、文字可选中。'
+            : '视觉模型重排题干 → KaTeX 矢量公式 → 几何图精准裁切 → 高精度 PDF；文字可选中，不再是整页图片。'
           : '与教辅书工坊同源的 Pandoc 管线：公式生成 Word 原生 OMML（可双击编辑），图形占位符替换为裁切图并居中。'}
       </p>
 
