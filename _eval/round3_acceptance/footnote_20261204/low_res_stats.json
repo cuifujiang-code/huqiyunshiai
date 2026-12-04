@@ -1,0 +1,64 @@
+{
+ "case": "low_res",
+ "expect": {
+  "desc": "低清样张：标准重绘（standardRedrawFigures>=1），PDF 脚注必须为『标准重绘（非原卷复刻）』",
+  "checks": [
+   [
+    "standardRedrawFigures",
+    ">=",
+    1
+   ],
+   [
+    "unverifiedSchematicFigures",
+    "==",
+    0
+   ],
+   [
+    "__pdf_note__",
+    "contains",
+    "标准重绘"
+   ],
+   [
+    "__pdf_note__",
+    "not_contains",
+    "系统重绘"
+   ]
+  ]
+ },
+ "result": {
+  "parseHttp": 200,
+  "success": true,
+  "stats": {
+   "mathCount": 15,
+   "questionCount": 1,
+   "duplicatesRemoved": 0,
+   "duplicatesMerged": 0,
+   "figureCount": 1,
+   "failedFigures": 0,
+   "skippedFigures": 0,
+   "originalCropFigures": 0,
+   "commanderRedrawFigures": 0,
+   "tightVisualFigures": 0,
+   "standardRedrawFigures": 1,
+   "unverifiedSchematicFigures": 0,
+   "dirtyForcedRedraw": 0,
+   "redrawnFigures": 0,
+   "expertRedrawFigures": 0,
+   "redrawFallbacks": 0
+  },
+  "warnings": [
+   "第 1 页图形「p1_f1」检测到手写/噪点（顶点字母标签被裁切缺失），已强制矢量重绘，不使用原卷裁切。",
+   "第 1 页图形「p1_f1」已使用「标准重绘（非原卷复刻）」，请核对图形与题干是否一致。"
+  ],
+  "figures": [
+   {
+    "id": "p1_f1",
+    "source": "standard-redraw",
+    "hasImg": true
+   }
+  ],
+  "parseMs": 14453,
+  "pdfHttp": 200,
+  "pdfBytes": 234301
+ }
+}

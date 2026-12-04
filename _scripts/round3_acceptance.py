@@ -40,27 +40,34 @@ PORT = 22
 REMOTE_ROOT = "/var/teacher-api"
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIXTURES = os.path.join(REPO_ROOT, "_eval", "round3_fixtures")
-REPORTS = os.path.join(REPO_ROOT, "_eval", "round3_acceptance")
+REPORTS = os.environ.get("ROUND3_REPORTS") or os.path.join(REPO_ROOT, "_eval", "round3_acceptance")
 MANIFEST = os.path.join(REPO_ROOT, "_scripts", "round3_deploy_manifest.txt")
 
 EXPECT = {
     "high_clean": {
-        "desc": "高清干净样张：必须走 1:1 复刻（tightVisualFigures>=1），且不得有未验证示意图",
-        "checks": [("tightVisualFigures", ">=", 1), ("unverifiedSchematicFigures", "==", 0)],
+        "desc": "高清干净样张：必须走 1:1 复刻（tightVisualFigures>=1）；1:1 不加脚注（PDF 不得出现『标准重绘』『系统重绘』）",
+        "checks": [("tightVisualFigures", ">=", 1), ("unverifiedSchematicFigures", "==", 0),
+                   ("__pdf_note__", "not_contains", "标准重绘"),
+                   ("__pdf_note__", "not_contains", "系统重绘")],
     },
     "high_dirty": {
-        "desc": "高清脏图样张：必须触发主控重绘（commanderRedrawFigures>=1），且不得有未验证示意图",
-        "checks": [("commanderRedrawFigures", ">=", 1), ("unverifiedSchematicFigures", "==", 0)],
+        "desc": "高清脏图样张：主控重绘（commanderRedrawFigures>=1），PDF 脚注必须为『系统重绘（非原卷复刻）』",
+        "checks": [("commanderRedrawFigures", ">=", 1), ("unverifiedSchematicFigures", "==", 0),
+                   ("__pdf_note__", "contains", "系统重绘"),
+                   ("__pdf_note__", "not_contains", "标准重绘")],
     },
     "18_real": {
-        "desc": "真题实拍样张（894x284 低清）：必须走标准重绘（题干→fold spec→模板渲染→PDF 脚注），不得有未验证示意图",
-        "checks": [("figureCount", ">=", 1), ("standardRedrawFigures", ">=", 1),
-                   ("unverifiedSchematicFigures", "==", 0), ("__pdf_note__", "contains", "标准重绘")],
+        "desc": "真题实拍（894x284）：走主控重绘，PDF 脚注必须为『系统重绘（非原卷复刻）』，不得有未验证示意图",
+        "checks": [("figureCount", ">=", 1), ("commanderRedrawFigures", ">=", 1),
+                   ("unverifiedSchematicFigures", "==", 0),
+                   ("__pdf_note__", "contains", "系统重绘"),
+                   ("__pdf_note__", "not_contains", "标准重绘")],
     },
     "low_res": {
-        "desc": "低清样张：必须走标准重绘（standardRedrawFigures>=1）并带『标准重绘』提示；不得有未验证示意图",
+        "desc": "低清样张：标准重绘（standardRedrawFigures>=1），PDF 脚注必须为『标准重绘（非原卷复刻）』",
         "checks": [("standardRedrawFigures", ">=", 1), ("unverifiedSchematicFigures", "==", 0),
-                   ("__pdf_note__", "contains", "标准重绘")],
+                   ("__pdf_note__", "contains", "标准重绘"),
+                   ("__pdf_note__", "not_contains", "系统重绘")],
     },
 }
 
@@ -216,12 +223,17 @@ def run_case(cli, name):
     print("[figures]", json.dumps(result["figures"], ensure_ascii=False))
 
     # 下载 PDF + 渲染首屏截图
+    pdf_text = ""
     try:
         sftp = cli.open_sftp()
         sftp.get("/tmp/a6_out.pdf", os.path.join(REPORTS, f"{name}.pdf"))
         sftp.close()
         render_pdf(os.path.join(REPORTS, f"{name}.pdf"), os.path.join(REPORTS, f"{name}_p1.png"))
-        print(f"[ok] PDF + 截图已保存：{REPORTS}/{name}.pdf / {name}_p1.png")
+        pdf_text = extract_pdf_text(os.path.join(REPORTS, f"{name}.pdf"))
+        with open(os.path.join(REPORTS, f"{name}_pdf_text.txt"), "w", encoding="utf-8") as f:
+            f.write(pdf_text)
+        result["pdf_text"] = pdf_text
+        print(f"[ok] PDF + 截图 + PDF文本已保存：{REPORTS}/{name}.pdf / {name}_p1.png / {name}_pdf_text.txt")
     except Exception as e:  # noqa: BLE001
         print("[warn] PDF 下载/渲染失败：", e)
 
@@ -229,10 +241,11 @@ def run_case(cli, name):
     ok = True
     for field, op, want in EXPECT[name]["checks"]:
         if field == "__pdf_note__":
-            blob = " ".join(result.get("warnings") or [])
+            blob = result.get("pdf_text") or ""
             got = want in blob
-            good = got if op == "contains" else not got
-            print(f"  [{'PASS' if good else 'FAIL'}] PDF 提示包含『{want}』 = {got}")
+            good = got if op == "contains" else (not got)
+            label = "包含" if op == "contains" else "不包含"
+            print(f"  [{'PASS' if good else 'FAIL'}] PDF 文本{label}『{want}』 = {got}")
             ok = ok and good
             continue
         stats = result.get("stats") or {}
@@ -246,6 +259,16 @@ def run_case(cli, name):
         ok = ok and good
     print(f"[case {name}] {'PASS' if ok else 'FAIL'}")
     return ok, result
+
+
+def extract_pdf_text(pdf_path):
+    try:
+        import fitz  # PyMuPDF
+        doc = fitz.open(pdf_path)
+        return "\n".join(page.get_text() for page in doc)
+    except Exception as e:  # noqa: BLE001
+        print("[warn] PyMuPDF 抽文本失败：", e)
+        return ""
 
 
 def render_pdf(pdf_path, png_path):

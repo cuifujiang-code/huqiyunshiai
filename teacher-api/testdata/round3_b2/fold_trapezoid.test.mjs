@@ -4,10 +4,15 @@
  * 只读依赖，不写仓库外路径；产物写在同目录。
  */
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
+// 证据冻结：默认写到系统临时目录，避免每次测试覆盖仓库内已冻结的 sweep 证据；
+// 需要刷新仓库证据时显式设置 ROUND3_SWEEP_DIR=仓库路径。
+const SWEEP_DIR = process.env.ROUND3_SWEEP_DIR || path.join(os.tmpdir(), 'round3_b2_sweep')
+fs.mkdirSync(SWEEP_DIR, { recursive: true })
 const APP = path.resolve(HERE, '..', '..')
 const mod = (rel) => import(pathToFileURL(path.join(APP, rel)).href)
 
@@ -188,13 +193,13 @@ const md = [
   '',
   `生成时间：${new Date().toISOString()}`,
 ].join('\n')
-fs.writeFileSync(path.join(HERE, 'fold_trapezoid_sweep.md'), md, 'utf8')
-fs.writeFileSync(path.join(HERE, 'fold_trapezoid_sweep.json'), JSON.stringify({ rows }, null, 2), 'utf8')
+fs.writeFileSync(path.join(SWEEP_DIR, 'fold_trapezoid_sweep.md'), md, 'utf8')
+fs.writeFileSync(path.join(SWEEP_DIR, 'fold_trapezoid_sweep.json'), JSON.stringify({ rows }, null, 2), 'utf8')
 
 const pass = results.filter((r) => r.pass).length
 console.log('\n' + '='.repeat(64))
 console.log(`B2 单测：${pass}/${results.length} 通过`)
 for (const r of results) console.log(`  ${r.pass ? '✓' : '✗'} ${r.name}`)
-console.log('对照表：', path.join(HERE, 'fold_trapezoid_sweep.md'))
+console.log('对照表：', path.join(SWEEP_DIR, 'fold_trapezoid_sweep.md'))
 console.log('='.repeat(64))
 process.exit(pass === results.length ? 0 : 1)

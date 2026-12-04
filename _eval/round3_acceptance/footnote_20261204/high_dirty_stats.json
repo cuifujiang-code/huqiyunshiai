@@ -1,0 +1,63 @@
+{
+ "case": "high_dirty",
+ "expect": {
+  "desc": "高清脏图样张：主控重绘（commanderRedrawFigures>=1），PDF 脚注必须为『系统重绘（非原卷复刻）』",
+  "checks": [
+   [
+    "commanderRedrawFigures",
+    ">=",
+    1
+   ],
+   [
+    "unverifiedSchematicFigures",
+    "==",
+    0
+   ],
+   [
+    "__pdf_note__",
+    "contains",
+    "系统重绘"
+   ],
+   [
+    "__pdf_note__",
+    "not_contains",
+    "标准重绘"
+   ]
+  ]
+ },
+ "result": {
+  "parseHttp": 200,
+  "success": true,
+  "stats": {
+   "mathCount": 15,
+   "questionCount": 1,
+   "duplicatesRemoved": 0,
+   "duplicatesMerged": 0,
+   "figureCount": 1,
+   "failedFigures": 0,
+   "skippedFigures": 0,
+   "originalCropFigures": 0,
+   "commanderRedrawFigures": 1,
+   "tightVisualFigures": 0,
+   "standardRedrawFigures": 0,
+   "unverifiedSchematicFigures": 0,
+   "dirtyForcedRedraw": 1,
+   "redrawnFigures": 0,
+   "expertRedrawFigures": 0,
+   "redrawFallbacks": 0
+  },
+  "warnings": [
+   "第 1 页图形「p1_f1」检测到手写/噪点（残留彩色笔迹 10.37%），已强制矢量重绘，不使用原卷裁切。"
+  ],
+  "figures": [
+   {
+    "id": "p1_f1",
+    "source": "redrawn-commander",
+    "hasImg": true
+   }
+  ],
+  "parseMs": 21915,
+  "pdfHttp": 200,
+  "pdfBytes": 207295
+ }
+}

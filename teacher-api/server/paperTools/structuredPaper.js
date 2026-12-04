@@ -763,10 +763,9 @@ export async function parseStructuredPaper(images, options = {}) {
         //   绝不让低清脏图进主控（主控会读图，违反「低清不读图」硬约束）。
         const srcW = Number(crop.srcWidth) || 0
         const srcH = Number(crop.srcHeight) || 0
-        // ★ 低清判定：裁切宽 <260px，或整张源图高度 <400px（手机远拍/截图类低清原图，
-        //   如 18_real 894×284）→ 一律走标准重绘（0 次读图），不允许进会读图的主控。
-        const lowResByImage = Number(meta.height) > 0 && Number(meta.height) < 400
-        if ((srcW > 0 && srcW < 260) || lowResByImage) {
+        // ★ 低清判定（2026-12-04 修订）：仅按「裁切宽 <260px」判定标准重绘通道（0 次读图）。
+        //   18_real（894×284 实拍、图形区 ≥260px）按脏图门禁走主控重绘 → 脚注为「系统重绘」。
+        if (srcW > 0 && srcW < 260) {
 
               // ★ B1（2026-12-04）低清「标准重绘」通道：0 次读图，只用题干做标准几何体重绘。
               //   档 A：模板命中 + 几何断言通过 → source='standard-redraw' + 脚注（非原卷复刻）
@@ -829,6 +828,7 @@ export async function parseStructuredPaper(images, options = {}) {
             return {
               ...crop, dataUrl: out.product.dataUrl, width: out.product.width, height: out.product.height,
               source: 'redrawn-commander', note: '主控自愈重绘（QA 认证，印刷级矢量图）',
+              footnote: '系统重绘（非原卷复刻），请核对',
               redraw: {
                 engine: 'master-commander', taskId: out.taskId,
                 shape: out.product?.spec?.shape || null, qa: out.qa?.verdict || null,
@@ -1113,8 +1113,12 @@ export function normalizeStructuredInput(input) {
           source: staleCrop ? 'rejected-dirty' : source,
           note: staleCrop ? '旧版裁切图未过脏图门禁，已废弃' : note,
           redraw: f.redraw && typeof f.redraw === 'object' ? f.redraw : undefined,
-          // 脚注只给「标准重绘」：复用结构化结果时不能丢（否则 PDF 上老师会误认成 1:1）
-          footnote: source === 'standard-redraw' ? String(f.footnote || '标准重绘（非原卷复刻），请核对') : undefined,
+          // 脚注分级（2026-12-04）：标准重绘 / 系统重绘；tight-visual 与 original-crop 不加脚注
+          footnote: source === 'standard-redraw'
+            ? String(f.footnote || '标准重绘（非原卷复刻），请核对')
+            : (source === 'redrawn-commander' || source === 'expert-redraw'
+              ? String(f.footnote || '系统重绘（非原卷复刻），请核对')
+              : undefined),
         }
       })
       .filter((f) => !!f.dataUrl)
