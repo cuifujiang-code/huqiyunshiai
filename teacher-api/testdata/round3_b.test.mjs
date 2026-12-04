@@ -132,7 +132,10 @@ await test('NEW-4 fold 虚实线一致（B2 前占位）：geometryOcclusion 可
 })
 
 // ===== 守护断言 12-14 =====
-const BASE = '20e06c2'  // B 分支同步生产代码后的起点（B 改动从它开始算）
+// B 分支的起点 = 与 main 的 merge-base（分支从 main 切出后 main 若前进，仍以分叉点为准）
+const BASE = (() => {
+  try { return execFileSync('git', ['-C', REPO, 'merge-base', 'main', 'HEAD'], { encoding: 'utf8' }).trim() } catch { return 'HEAD~1' }
+})()
 const FORBIDDEN = [
   'teacher-api/server/paperTools/tightVisual.js',
   'teacher-api/server/paperTools/tight_visual_cv.py',
