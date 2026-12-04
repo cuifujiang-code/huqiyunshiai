@@ -158,6 +158,19 @@ export const SHAPE_TEMPLATES = {
     ],
     dashed: [['A', 'D'], ['D', 'C'], ['D', 'D1']],
   },
+  // 正方形与梯形所在平面互相垂直（real07 类：正方形 ADEF ⊥ 梯形 ABCD）
+  // AB∥CD、AD⊥CD、AB=AD、CD=cdRatio·AB；正方形 ADEF 以 AD 为边竖起
+  'square-trapezoid': {
+    points: {
+      A: [0, 0, 0], B: [2, 0, 0], D: [0, 2, 0], C: [4, 2, 0],
+      E: [0, 2, 2], F: [0, 0, 2],
+    },
+    segments: [
+      ['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A'],
+      ['D', 'E'], ['E', 'F'], ['F', 'A'],
+    ],
+    dashed: [],
+  },
   // 折叠梯形（Q18 类）：AD∥BC，AB=BC=s，AD=2s；折痕 BE，E 为 AD 中点，A→A1
   // ★ 与原卷印刷图对齐（2026-12-04）：图中 A 是折前参考点（保留标注），
   //   实线 = A1A/A1B/A1C/A1D/A1E/BE/BC/CD；虚线 = 折前轮廓 AB、AD（A-E-D）。
@@ -182,6 +195,29 @@ export const SHAPE_TEMPLATES = {
 export function applyShapeTemplate(spec) {
   const tpl = SHAPE_TEMPLATES[spec?.shape]
   if (!tpl) return spec
+
+  // ★ 2026-12-04：正方形+梯形垂直组合体（real07 类），坐标全由参数算出
+  if (spec.shape === 'square-trapezoid') {
+    const side = Number(spec.base?.side) > 0 ? Number(spec.base.side) : 2
+    const cdRatio = Number(spec.base?.cdRatio) > 1 ? Number(spec.base.cdRatio) : 2
+    const A = [0, 0, 0]
+    const B = [side, 0, 0]
+    const D = [0, side, 0]
+    const C = [cdRatio * side, side, 0]
+    const E = [0, side, side]
+    const F = [0, 0, side]
+    const points = { A, B, C, D, E, F, ...(spec.points || {}) }
+    const edges = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A'], ['D', 'E'], ['E', 'F'], ['F', 'A']]
+    const extraSeg = (spec.extraSegments || []).filter((e) => points[e[0]] && points[e[1]])
+    const extraDash = (spec.extraDashed || []).filter((e) => points[e[0]] && points[e[1]])
+    const all = [...edges, ...extraSeg, ...extraDash]
+    const faces = FACES['square-trapezoid']
+    const shouldHide = occludedEdgeSet(points, all, faces)
+    const solid = []
+    const dashed = []
+    for (const e of all) (shouldHide.has(edgeKey(e[0], e[1])) ? dashed : solid).push(e)
+    return { ...spec, mode: 'solid', points, segments: solid, dashed }
+  }
 
   // ★ 2026-12-04 B2：折叠梯形（参数化，坐标由题干约束算出）
   //   AD∥BC，AB=BC=s，AD=2s，h=2√3/s；折痕 BE，E 在 AD 上；A→A1。
