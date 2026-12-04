@@ -340,8 +340,8 @@ export async function tightVisualRedraw({ stem = '', caption = '', imageBase64 =
       && unsnapped.length === 0)
   }
 
-  async function buildCandidate(useAI) {
-    const { solidSet, dashedSet, edgeEvidence, dropped } = classify(useAI)
+  async function buildCandidate(cls) {
+    const { solidSet, dashedSet, edgeEvidence, dropped } = cls
     if (solidSet.size + dashedSet.size < MIN_EDGES) throw new Error('连线不足 2 条，拒绝复刻')
     const lab = {}
     for (const n of labelNames) lab[n] = { ...labels[n] }
@@ -437,19 +437,32 @@ export async function tightVisualRedraw({ stem = '', caption = '', imageBase64 =
     const passScore = passScoreOf(score, lab, validNames)
     const value = Number(score?.f1) || 0
     return {
-      hypothesis: useAI ? 'ai-topology' : 'ink-only',
+      hypothesis: cls.name,
       solidSet, dashedSet, edgeEvidence, dropped, lab, validNames, names,
       dataUrl, bareUrl, score, passScore, value, fitNote,
       renderWarnings: rendered.warnings || [],
     }
   }
 
-  // ⑤ 双假设求解：AI 拓扑优先；不过门禁再试纯墨迹拓扑；取通过者/更优者
+  // ⑤ 三假设求解（D-004 扩展）：
+  //   ai-topology（AI 认线为主）/ ink-only（纯墨迹）/ union（两者并集，虚线优先）
+  //   各假设独立渲染 + 确定性评分，取通过门禁者；都不过取 F1 更高者。
+  //   加 union 的原因：拍图裁切上 AI 偶尔漏实线、纯墨迹偶尔漏虚线，并集能把两边漏的都补回来，
+  //   多余的幻觉边由确定性评分否决（不会降低门禁）。
+  const clsA = classify(true); clsA.name = 'ai-topology'
+  const clsI = classify(false); clsI.name = 'ink-only'
+  const solidU = new Set([...clsA.solidSet, ...clsI.solidSet])
+  const dashedU = new Set([...clsA.dashedSet, ...clsI.dashedSet])
+  for (const k of dashedU) solidU.delete(k)
+  const clsU = {
+    name: 'union', solidSet: solidU, dashedSet: dashedU,
+    edgeEvidence: { ...clsA.edgeEvidence, ...clsI.edgeEvidence }, dropped: clsA.dropped,
+  }
   let chosen = null
   let lastErr = null
-  for (const useAI of [true, false]) {
+  for (const cls of [clsA, clsI, clsU]) {
     try {
-      const c = await buildCandidate(useAI)
+      const c = await buildCandidate(cls)
       if (!chosen || (c.passScore && !chosen.passScore) || (c.passScore === chosen.passScore && c.value > chosen.value)) chosen = c
       if (c.passScore) break
     } catch (e) {
