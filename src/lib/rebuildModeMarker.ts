@@ -8,7 +8,8 @@ export const REBUILD_MODE_LABEL = '重建模式（重手写卷）'
 export const REBUILD_MODE_FLAG = 'rebuildMode'
 export const REBUILD_MODE_API = '/api/paper/render'
 export const REBUILD_MODE_ROUTE = '/teacher/paper-tools'
+export const REBUILD_MODE_BUILD_TAG = '2026-12-04T23:44+08:00'
 
 export function getRebuildModeMarker() {
-  return `${REBUILD_MODE_FLAG}|${REBUILD_MODE_LABEL}|${REBUILD_MODE_API}|${REBUILD_MODE_ROUTE}`
+  return `${REBUILD_MODE_FLAG}|${REBUILD_MODE_LABEL}|${REBUILD_MODE_API}|${REBUILD_MODE_ROUTE}|${REBUILD_MODE_BUILD_TAG}`
 }
