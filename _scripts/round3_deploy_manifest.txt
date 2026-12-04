@@ -1,13 +1,10 @@
-# A5 部署清单（repo 相对路径；部署脚本自动去掉 teacher-api/ 前缀映射到 /var/teacher-api）
-# B 包交付后，把其真实改动文件补进本清单；当前只含 A 包已确认文件。
-teacher-api/server/paperTools/tightVisual.js
-teacher-api/server/paperTools/tight_visual_cv.py
-teacher-api/server/paperTools/figure_clean.py
-teacher-api/server/agent/MasterCommander.js
-teacher-api/api/paper-tools/index.js
-# —— B 包（Workbuddy round3/workbuddy）预计改动，交付后确认勾选 ——
-# teacher-api/server/paperTools/structuredPaper.js
-# teacher-api/server/paperTools/figureNoiseGate.js
-# teacher-api/server/paperTools/figureVisionQA.js
-# teacher-api/server/agent/QAAgent.js
-# teacher-api/server/agent/FixerAgent.js
+# B 分支部署清单（只含 B 改动文件；A 侧文件禁止出现在此清单）
+# 映射：repo 相对路径 teacher-api/ 前缀 → /var/teacher-api，部署脚本自动剥离
+teacher-api/server/paperTools/structuredPaper.js
+teacher-api/server/paperTools/figureNoiseGate.js
+teacher-api/server/paperTools/standardRedraw.js
+teacher-api/server/paperTools/examLayoutEngine.js
+teacher-api/server/paperTools/figureGeometryAssert.js
+teacher-api/server/paperTools/figureSpecRedraw.js
+teacher-api/server/paperTools/geometryOcclusion.js
+teacher-api/server/paperTools/ggbTextbookFigure.js

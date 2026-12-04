@@ -99,8 +99,10 @@ function figureHtml(fig, qno) {
   if (fig && fig.dataUrl) {
     const isRedraw = /^redrawn/.test(String(fig.source || ''))
     const cap = isRedraw && qno ? `第 ${qno} 题图` : ''
+    // ★ B1：标准重绘（低清，非原卷复刻）必须带可打印脚注；原卷裁切/1:1 复刻不加
+    const foot = fig.footnote ? `<div class="fig-footnote">${escapeHtml(String(fig.footnote))}</div>` : ''
     return `<figure><img src="${fig.dataUrl}" alt="${escapeHtml(fig.caption || '题图')}" loading="lazy"/>`
-      + (cap ? `<figcaption>${escapeHtml(cap)}</figcaption>` : '') + '</figure>'
+      + (cap ? `<figcaption>${escapeHtml(cap)}</figcaption>` : '') + foot + '</figure>'
   }
   return `<p class="figure-missing">${FIGURE_MISSING_TOKEN}</p>`
 }
@@ -318,7 +320,7 @@ ${katexCssText}
 body { margin:0; font-family:"SimSun","Songti SC","Noto Serif CJK SC",serif; font-size:${bodyPt}; line-height:1.75; color:#1a1a1a; background:#fff; }
 /* 双栏：用 CSS columns；qblock 设 break-inside:avoid 保证题目不被拦腰截断 */
 .paper-body { ${cols === 2 ? 'column-count:2; column-gap:14mm; column-rule:.4pt solid #e5e5e5;' : ''} }
-.paper-title { text-align:center; font-size:${cols === 2 ? '15pt' : '18pt'}; font-weight:700; color:var(--paper-title); margin:0 0 14pt; letter-spacing:1px; }
+.paper-title { text-align:center; font-size:${cols === 2 ? '15pt' : '16pt'}; font-weight:700; color:var(--paper-title); margin:0 0 14pt; letter-spacing:1px; }
 /* ★ 大题标题绝不孤行（2026-12-03）：标题后必须紧跟至少一道题。
    之前只有双栏才加 break-after:avoid，单栏"四、解答题"会被甩在页底，
    下面空一大片，是最刺眼的排版缺陷。 */
@@ -347,10 +349,12 @@ figure { margin:8pt auto 12pt; text-align:center; break-inside:avoid; page-break
 /* 竖长几何图（高>宽）需要更大高度上限，否则会被压成小图、顶点标注看不清 */
 /* 配图尺寸：标准试卷几何图一般 50~80mm 宽，绝不能占半页（160mm 满宽会毁版面）。
    用 mm 固定上限，等比缩放由 object-fit 保证，绝不拉伸。 */
-figure img { max-width:68mm; max-height:58mm; object-fit:contain; }
+/* 参考卷版式：图形约 4cm 宽、黑白线稿（B/W 由渲染引擎保证） */
+figure img { max-width:42mm; max-height:50mm; object-fit:contain; }
 figure figcaption { margin-top:2pt; font-size:9pt; color:#555; text-align:center; }
 figure { margin:5pt 0 6pt; text-align:center; break-inside:avoid; }
 figure { margin:6pt auto 6pt; }
+.fig-footnote{font-size:8pt;color:#888;text-align:center;margin-top:1pt;line-height:1.2}
 .figure-missing { color:#B45309; background:#FEF3C7; border:.6pt dashed #D97706; border-radius:4pt; padding:3pt 8pt; margin:6pt 1.9em 10pt; font-size:9.5pt; display:inline-block; }
 /* ★ 解答题答题空白区 */
 .answer-space { border:.5pt dashed #cbd5e1; border-radius:3pt; background:linear-gradient(#fff,#fafafa); margin:4pt 1.9em 12pt; break-inside:avoid; }
@@ -412,7 +416,8 @@ export async function generateExamPdf(input = {}) {
       headerTemplate: '<div></div>',
       // 页脚对齐浙江标准卷：「数学试题 第 1 页（共 4 页）」居中
       footerTemplate: `<div style="width:100%;font-family:SimSun,serif;font-size:9pt;color:#333;text-align:center;">${String(L.footerLabel || '数学试题')} 第 <span class="pageNumber"></span> 页（共 <span class="totalPages"></span> 页）</div>`,
-      margin: { top: '18mm', bottom: '16mm', left: '15mm', right: '15mm' },
+      // ★ 版式基准 = _eval/refs/reference-paper.docx（A4 单栏、左右 0.75in=19mm、上 16mm、下 25mm）
+      margin: { top: '16mm', bottom: '25mm', left: '19mm', right: '19mm' },
     })
     return Buffer.from(buffer)
   } finally {

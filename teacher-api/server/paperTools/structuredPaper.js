@@ -396,12 +396,12 @@ function extractFigures(markdown) {
   return { markdown: final, figures }
 }
 
-/** 相对坐标 → sharp.extract 区域；自动补 1.5% padding 且不越界 */
+/** 相对坐标 → sharp.extract 区域；自动补 2% padding 且不越界（B0：原 1.5% 会切掉贴边字母标注） */
 function bboxToExtract(bbox, width, height) {
   if (!Array.isArray(bbox) || bbox.length < 4 || !width || !height) return null
   const [x1, y1, x2, y2] = bbox.map((n) => Math.max(0, Math.min(1000, Number(n) || 0)))
-  const padX = Math.max(3, Math.round(Math.abs(x2 - x1) * 0.015))
-  const padY = Math.max(3, Math.round(Math.abs(y2 - y1) * 0.015))
+  const padX = Math.max(8, Math.round(Math.abs(x2 - x1) * 0.02))
+  const padY = Math.max(8, Math.round(Math.abs(y2 - y1) * 0.02))
   const left = Math.max(0, Math.floor(((Math.min(x1, x2) - padX) / 1000) * width))
   const top = Math.max(0, Math.floor(((Math.min(y1, y2) - padY) / 1000) * height))
   const right = Math.min(width, Math.ceil(((Math.max(x1, x2) + padX) / 1000) * width))
@@ -418,6 +418,30 @@ async function cropFigure(sharp, rawImage, figure, meta) {
   if (!region) {
     return { ...figure, status: 'no-bbox', dataUrl: '', error: '坐标无效或区域过大，已留白提示' }
   }
+
+  // ★ B0（2026-12-04）：清洗结果自检 —— 模糊栅格图（原 PDF 里的低清配图）在
+  //   standard/strong 下会被判成 print-only 层，输出近空白（ink<0.4%、孤立噪点上千）。
+  //   识别到退化就回退 light 模式；仍退化则外扩裁切框再试（检测框可能贴太紧）。
+  const cleanScore = (st) => (Number(st?.ink_ratio) || 0) - (Number(st?.specks_removed) || 0) / 12000
+  const degradedClean = (st) => {
+    if (!st) return true
+    const ink = Number(st.ink_ratio) || 0
+    const specks = Number(st.specks_removed) || 0
+    return String(st.inkLayer || '') === 'print-only' || ink < 0.004 || specks > 200
+  }
+  const cleanBest = async (buf) => {
+    const attempts = []
+    const std = await cleanFigureByPython(buf.toString('base64'), { mode: 'standard', scale: 900 })
+    if (std?.image) attempts.push({ res: std, mode: 'standard' })
+    if (!std?.image || degradedClean(std.stats)) {
+      const light = await cleanFigureByPython(buf.toString('base64'), { mode: 'light', scale: 900 })
+      if (light?.image) attempts.push({ res: light, mode: 'light' })
+    }
+    if (!attempts.length) return null
+    attempts.sort((a, b) => cleanScore(b.res.stats) - cleanScore(a.res.stats))
+    return attempts[0]
+  }
+
   try {
     // ① 按原分辨率精确裁切（不做任何缩放，保证几何比例零失真）
     const cropBuf = await sharp(rawImage, { failOn: 'none' })
@@ -426,14 +450,38 @@ async function cropFigure(sharp, rawImage, figure, meta) {
       .png({ compressionLevel: 6 })
       .toBuffer()
 
-    // ② 交给 Python 清洗引擎：彩色笔掩膜 + inpaint + 光照归一化 + 自适应二值化 + 等比放大
-    const py = await cleanFigureByPython(cropBuf.toString('base64'), { mode: 'standard', scale: 900 })
-    if (py?.image && py.width && py.height) {
+    // ② 交给 Python 清洗引擎（standard 失败自动回退 light；仍失败则外扩裁切框重试）
+    let best = await cleanBest(cropBuf)
+    let usedRegion = region
+    let regionExpanded = false
+    if (!best || degradedClean(best.res.stats)) {
+      const bboxOk = Array.isArray(figure.bbox) && figure.bbox.length >= 4
+      if (bboxOk) {
+        const [bx1, by1, bx2, by2] = figure.bbox.map((n) => Number(n) || 0)
+        const mx = Math.max(4, Math.abs(bx2 - bx1) * 0.06)
+        const my = Math.max(4, Math.abs(by2 - by1) * 0.06)
+        const exp = bboxToExtract([
+          Math.min(bx1, bx2) - mx, Math.min(by1, by2) - my,
+          Math.max(bx1, bx2) + mx, Math.max(by1, by2) + my,
+        ], meta.width, meta.height)
+        if (exp) {
+          const buf2 = await sharp(rawImage, { failOn: 'none' }).rotate().extract(exp).png({ compressionLevel: 6 }).toBuffer()
+          const best2 = await cleanBest(buf2)
+          if (best2 && (!best || cleanScore(best2.res.stats) > cleanScore(best.res.stats))) {
+            best = best2
+            usedRegion = exp
+            regionExpanded = true
+          }
+        }
+      }
+    }
+    if (best?.res?.image && best.res.width && best.res.height) {
+      const py = best.res
       return {
         ...figure,
         status: 'ok',
-        srcWidth: region.width,
-        srcHeight: region.height,
+        srcWidth: usedRegion.width,
+        srcHeight: usedRegion.height,
         width: py.width,
         height: py.height,
         dataUrl: py.image,
@@ -442,6 +490,9 @@ async function cropFigure(sharp, rawImage, figure, meta) {
           inkRatio: py.stats.ink_ratio,
           specksRemoved: py.stats.specks_removed,
           scale: py.stats.scale,
+          inkLayer: py.stats.inkLayer || null,
+          cleanMode: best.mode,
+          regionExpanded,
         } : undefined,
       }
     }
@@ -635,6 +686,62 @@ export async function parseStructuredPaper(images, options = {}) {
         warnings.push(`第 ${i + 1} 页图形「${fig.id}」检测到手写/噪点（${noise.reasons.join('；') || '画质不达标'}），已强制矢量重绘，不使用原卷裁切。`)
         console.log('[structuredPaper] 脏图→强制重绘', { id: fig.id, reasons: noise.reasons })
       }
+      // ★ B0：门禁明细可解释（图形笔画/文字笔画/残留噪点/清洗模式），便于复盘与复核
+      try {
+        const pm = noise.deterministic?.pixels
+        console.log('[structuredPaper] 脏图门禁明细', {
+          id: fig.id,
+          needRedraw: !!noise.needRedraw,
+          reasons: noise.reasons,
+          inkLayer: noise.deterministic?.inkLayer || null,
+          cleanMode: noise.deterministic?.cleanMode || null,
+          removedArtifacts: noise.deterministic?.removedArtifacts ?? null,
+          inkRatio: pm ? Number(pm.inkRatio.toFixed(4)) : (crop.cleanStats?.inkRatio ?? null),
+          residualSpecks: pm ? pm.residualSpecks : null,
+          textRows: pm ? pm.textRows : null,
+          textStrokes: pm ? pm.textStrokes : null,
+          figureStrokes: pm ? pm.figureStrokes : null,
+        })
+      } catch { /* 明细失败不影响主流程 */ }
+
+      // ★ B0：干净图 + auto 模式 → 先尝试 Tight Visual 1:1（印刷级矢量），
+      //    失败才回退干净裁切。这样「干净原卷」也能得到矢量图，而不是只交付位图裁切。
+      if (!noise.needRedraw && figureMode === 'auto' && redrawBudget > 0 && process.env.ENABLE_TIGHT_VISUAL !== '0') {
+        const srcW0 = Number(crop.srcWidth) || 0
+        if (srcW0 >= 260 && crop.dataUrl) {
+          try {
+            options.onProgress?.({ phase: 'redraw', page: i + 1, id: fig.id, engine: 'tight-visual' })
+            const { tightVisualRedraw } = await import('./tightVisual.js')
+            const tv = await Promise.race([
+              tightVisualRedraw({
+                stem, caption: fig.caption,
+                imageBase64: String(crop.dataUrl).replace(/^data:image\/\w+;base64,/, ''),
+                mimeType: 'image/png',
+              }),
+              new Promise((_, rej) => setTimeout(() => rej(new Error('1:1 紧复刻超时（180s）')), 180000)),
+            ])
+            if (tv?.accepted && tv.dataUrl) {
+              redrawBudget -= 1
+              console.log('[structuredPaper] 干净图 1:1 紧复刻通过原图比对', {
+                id: fig.id, f1: tv.quality?.f1, ssim: tv.quality?.ssim, chamfer: tv.quality?.chamferPx, recall: tv.quality?.recall,
+              })
+              return {
+                ...crop, dataUrl: tv.dataUrl, width: tv.width, height: tv.height,
+                source: 'tight-visual', note: 'Tight Visual 1:1 紧复刻（干净图，原图比对 PASS）',
+                redraw: {
+                  engine: 'tight-visual', verdict: tv.quality?.verdict,
+                  f1: tv.quality?.f1, ssim: tv.quality?.ssim,
+                  chamfer: tv.quality?.chamferPx, recall: tv.quality?.recall,
+                },
+              }
+            }
+            console.warn('[structuredPaper] 干净图 1:1 紧复刻未通过', { id: fig.id, quality: tv?.quality })
+            warnings.push(`第 ${i + 1} 页图形「${fig.id}」1:1 紧复刻未通过（F1 ${tv?.quality?.f1} / SSIM ${tv?.quality?.ssim} / chamfer ${tv?.quality?.chamferPx}px / recall ${tv?.quality?.recall}），已回退干净裁切。`)
+          } catch (e) {
+            console.warn('[structuredPaper] 干净图 1:1 紧复刻失败', { id: fig.id, error: String(e?.message || e).slice(0, 180) })
+          }
+        }
+      }
 
       // 轨道 A：矢量重绘优先（干净优先）
       //   ① specRedraw —— 结构级：模型只说"是什么体、点在哪条棱的几分之几"，坐标由数学模板算出（最准）
@@ -651,6 +758,49 @@ export async function parseStructuredPaper(images, options = {}) {
           ? crop.dataUrl.replace(/^data:image\/\w+;base64,/, '')
           : String(im.base64 || '')
         const refMime = crop.dataUrl ? 'image/png' : (im.mimeType || 'image/jpeg')
+
+        // ★ B1 低清通道（必须在主控之前）：srcW<260 时 0 次读图，只走标准重绘/留白，
+        //   绝不让低清脏图进主控（主控会读图，违反「低清不读图」硬约束）。
+        const srcW = Number(crop.srcWidth) || 0
+        const srcH = Number(crop.srcHeight) || 0
+        // ★ 低清判定：裁切宽 <260px，或整张源图高度 <400px（手机远拍/截图类低清原图，
+        //   如 18_real 894×284）→ 一律走标准重绘（0 次读图），不允许进会读图的主控。
+        const lowResByImage = Number(meta.height) > 0 && Number(meta.height) < 400
+        if ((srcW > 0 && srcW < 260) || lowResByImage) {
+
+              // ★ B1（2026-12-04）低清「标准重绘」通道：0 次读图，只用题干做标准几何体重绘。
+              //   档 A：模板命中 + 几何断言通过 → source='standard-redraw' + 脚注（非原卷复刻）
+              //   档 B：模板不命中/断言失败 → 留白 + 提示「请上传清晰原图」，绝不返回未验证示意图
+              //   档 C：任何情况不得 unverified=true
+              let std = { ok: false, reason: '未尝试' }
+              if (redrawBudget > 0) {
+                redrawBudget -= 1
+                options.onProgress?.({ phase: 'redraw', page: i + 1, id: fig.id, engine: 'standard-redraw' })
+                try {
+                  const { standardRedraw } = await import('./standardRedraw.js')
+                  std = await standardRedraw({ stem, caption: fig.caption })
+                } catch (e) {
+                  std = { ok: false, reason: String(e?.message || e).slice(0, 160) }
+                }
+              }
+              if (std?.ok && std.dataUrl) {
+                warnings.push(`第 ${i + 1} 页图形「${fig.id}」已使用「标准重绘（非原卷复刻）」，请核对图形与题干是否一致。`)
+                console.log('[structuredPaper] 低清标准重绘通过', {
+                  id: fig.id, srcW, srcH, shape: std.spec?.shape || null, elapsedMs: std.elapsedMs,
+                })
+                return {
+                  ...crop, dataUrl: std.dataUrl, width: std.width, height: std.height,
+                  source: 'standard-redraw',
+                  note: '标准重绘（非原卷复刻）',
+                  footnote: '标准重绘（非原卷复刻），请核对',
+                  redraw: { engine: 'template', shape: std.spec?.shape || null, unverified: false },
+                }
+              }
+              console.warn('[structuredPaper] 低清标准重绘失败（留白）', { id: fig.id, reason: std?.reason || '模板不命中' })
+              warnings.push(`第 ${i + 1} 页图形「${fig.id}」原图仅约 ${srcW}×${srcH}px 且无法确定标准几何体（${String(std?.reason || '模板不命中').slice(0, 40)}），已留白；请上传清晰原图（让图形占画面更大、光线均匀）。`)
+              return { ...crop, dataUrl: '', source: 'figure-missing', redrawError: '低清且几何不可确定，已留白（请上传清晰原图）' }
+          return { ...crop, dataUrl: '', source: 'figure-missing', redrawError: '低清且几何不可确定，已留白（请上传清晰原图）' }
+        }
 
         // ① MasterCommander（唯一带 QA + Fixer 的重绘入口）
         //   ★ 2026-12-04 断层修复：这里以前直接调 specRedraw，绕开了全部质检。
@@ -697,9 +847,8 @@ export async function parseStructuredPaper(images, options = {}) {
         if (process.env.ENABLE_TIGHT_VISUAL !== '0') {
           const srcW = Number(crop.srcWidth) || 0
           const srcH = Number(crop.srcHeight) || 0
-          if (srcW > 0 && srcW < 260) {
-            warnings.push(`第 ${i + 1} 页图形「${fig.id}」原图分辨率过低（约 ${srcW}×${srcH}px），无法精准复刻；请用手机重拍该题（让图形在画面中尽量大、光线均匀），再重新上传。`)
-          } else {
+          {
+
             try {
               options.onProgress?.({ phase: 'redraw', page: i + 1, id: fig.id, engine: 'tight-visual' })
               const { tightVisualRedraw } = await import('./tightVisual.js')
@@ -724,7 +873,7 @@ export async function parseStructuredPaper(images, options = {}) {
               console.warn('[structuredPaper] 1:1 紧复刻未过原图比对', {
                 id: fig.id, judge: tv?.quality?.judge, precision: tv?.quality?.precision,
               })
-              warnings.push(`第 ${i + 1} 页图形「${fig.id}」1:1 紧复刻未过原图比对（${String(tv?.quality?.judge?.reason || '').slice(0, 40)}），已转下一级引擎。`)
+              warnings.push(`第 ${i + 1} 页图形「${fig.id}」1:1 紧复刻未过原图比对（F1 ${tv?.quality?.f1} / SSIM ${tv?.quality?.ssim} / chamfer ${tv?.quality?.chamferPx}px / recall ${tv?.quality?.recall}；judge：${String(tv?.quality?.judge?.reason || '').slice(0, 40)}），已转下一级引擎。`)
             } catch (e) {
               console.warn('[structuredPaper] 1:1 紧复刻失败', { id: fig.id, error: String(e?.message || e).slice(0, 180) })
               // ★ 失败留证：把引擎 B 实际拿到的裁切图落盘，供审计/复现（手机拍图 bbox 漂移时尤其重要）
@@ -922,6 +1071,8 @@ export async function parseStructuredPaper(images, options = {}) {
       commanderRedrawFigures: finalFigures.filter((f) => f.source === 'redrawn-commander').length,
       /** Tight Visual 1:1 紧复刻（原图比对 PASS）的图数 */
       tightVisualFigures: finalFigures.filter((f) => f.source === 'tight-visual').length,
+      /** 低清「标准重绘」（模板命中 + 几何断言通过，带「非原卷复刻」脚注）的图数 */
+      standardRedrawFigures: finalFigures.filter((f) => f.source === 'standard-redraw').length,
       unverifiedSchematicFigures: finalFigures.filter((f) => f.redraw?.unverified === true).length,
       dirtyForcedRedraw: finalFigures.filter((f) => f.redraw?.engine === 'master-commander').length,
       redrawnFigures: finalFigures.filter((f) => f.source === 'redrawn').length,
@@ -962,6 +1113,8 @@ export function normalizeStructuredInput(input) {
           source: staleCrop ? 'rejected-dirty' : source,
           note: staleCrop ? '旧版裁切图未过脏图门禁，已废弃' : note,
           redraw: f.redraw && typeof f.redraw === 'object' ? f.redraw : undefined,
+          // 脚注只给「标准重绘」：复用结构化结果时不能丢（否则 PDF 上老师会误认成 1:1）
+          footnote: source === 'standard-redraw' ? String(f.footnote || '标准重绘（非原卷复刻），请核对') : undefined,
         }
       })
       .filter((f) => !!f.dataUrl)

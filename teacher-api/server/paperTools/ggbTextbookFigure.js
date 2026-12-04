@@ -33,7 +33,7 @@ const S2 = Math.SQRT1_2  // 0.3536 * 2 = 0.7071 → 斜二测 y 轴压缩系数 
  * 确定性遮挡判定（纯代码，不依赖视觉模型）。
  * FACES / occludedEdgeSet 与 figureGeometryAssert 共用同一套数学内核。
  */
-import { FACES, occludedEdgeSet, edgeKey } from './geometryOcclusion.js'
+import { FACES, occludedEdgeSet, edgeKey, sub, add, cross, dot, len } from './geometryOcclusion.js'
 
 /**
  * 标准几何体坐标模板（3D 原始坐标，非投影后）。
@@ -42,6 +42,58 @@ import { FACES, occludedEdgeSet, edgeKey } from './geometryOcclusion.js'
  * 高中立体几何 90% 是固定几何体，坐标必须由代码给定，AI 只负责识别题型与遮挡关系。
  * 遮挡关系按斜二测固定视角（x 右、y 右上 45°、z 上）确定。
  */
+/**
+ * 折叠梯形下界：s ≥ √(2√3)。低于此值，AB=s 与高 h=2√3/s 无法构成实梯形。
+ */
+export const FOLD_TRAPEZOID_S_MIN = Math.sqrt(2 * Math.sqrt(3))
+/** 通用下界：h≤s ⇒ s ≥ sqrt(area/1.5)；area 缺省为 3√3（兼容旧样张） */
+export function foldTrapezoidSMin(area = 3 * Math.sqrt(3)) {
+  const a = Number(area) > 0 ? Number(area) : 3 * Math.sqrt(3)
+  return Math.sqrt(a / 1.5)
+}
+
+/**
+ * 折叠梯形几何（Q18 类）
+ * 题干：AD∥BC，AB=BC=s，AD=2s，面积 3√3 ⇒ h=2√3/s，s≥√(2√3)
+ * 折痕 BE，E 在 AD 上（默认中点 t=0.5）；A 绕 BE 做 Rodrigues 旋转到 A1。
+ * 返回绘制点（A1/B/C/D/E）、参考点 A 与参数，A 不进入绘制 points。
+ */
+export function foldTrapezoidGeometry({ s = 2.4, t = 0.5, angleDeg = 60, area = null, h: hIn = null } = {}) {
+  const S = Number(s) > 0 ? Number(s) : 2.4
+  const T = Math.min(0.999, Math.max(0.001, Number.isFinite(Number(t)) ? Number(t) : 0.5))
+  const deg = Math.min(179.9, Math.max(0.1, Number.isFinite(Number(angleDeg)) ? Number(angleDeg) : 60))
+  // ★ 面积参数化（2026-12-04）：梯形面积 = ((AD+BC)/2)·h = 1.5·s·h。
+  //   题干给面积时 h = area/(1.5s)；不允许写死第 18 题的 3√3。
+  const areaNum = Number(area) > 0 ? Number(area) : (Number(hIn) > 0 ? Number(hIn) * 1.5 * S : 3 * Math.sqrt(3))
+  const h = areaNum / (1.5 * S)
+  const offset = Math.sqrt(Math.max(0, S * S - h * h))
+  const A = [0, 0, 0]
+  const D = [2 * S, 0, 0]
+  const E = [2 * S * T, 0, 0]
+  const B = [offset, h, 0]
+  const C = [offset + S, h, 0]
+  // Rodrigues：v 绕单位轴 axis=BE 旋转 θ
+  const axisRaw = sub(E, B)
+  const n = len(axisRaw) || 1
+  const axis = [axisRaw[0] / n, axisRaw[1] / n, axisRaw[2] / n]
+  const v = sub(A, B)
+  const th = (deg * Math.PI) / 180
+  const cos = Math.cos(th)
+  const sin = Math.sin(th)
+  const cr = cross(axis, v)
+  const k = dot(axis, v) * (1 - cos)
+  const rotate = (sign) => [0, 1, 2].map((i) => v[i] * cos + sign * cr[i] * sin + axis[i] * k)
+  let r = rotate(1)
+  let A1 = add(B, r)
+  // 取折起方向（z>0）；θ→0 时 A1→A
+  if (A1[2] < -1e-9) { r = rotate(-1); A1 = add(B, r) }
+  const points = { A1, B, C, D, E }
+  const segments = [['B', 'C'], ['C', 'D'], ['D', 'E'], ['E', 'B'], ['A1', 'B'], ['A1', 'E']]
+  return { points, segments, A, B, C, D, E, s: S, t: T, angleDeg: deg, h, offset, area: areaNum }
+}
+
+const FOLD_DEFAULT = foldTrapezoidGeometry({})
+
 export const SHAPE_TEMPLATES = {
   // 正方体 ABCD-A1B1C1D1（棱长 2，底面 ABCD，上面 A1B1C1D1）
   cube: {
@@ -106,6 +158,17 @@ export const SHAPE_TEMPLATES = {
     ],
     dashed: [['A', 'D'], ['D', 'C'], ['D', 'D1']],
   },
+  // 折叠梯形（Q18 类）：AD∥BC，AB=BC=s，AD=2s；折痕 BE，E 为 AD 中点，A→A1
+  // ★ 与原卷印刷图对齐（2026-12-04）：图中 A 是折前参考点（保留标注），
+  //   实线 = A1A/A1B/A1C/A1D/A1E/BE/BC/CD；虚线 = 折前轮廓 AB、AD（A-E-D）。
+  'fold-trapezoid': {
+    points: { A: FOLD_DEFAULT.A, ...FOLD_DEFAULT.points },
+    segments: [
+      ['A1', 'A'], ['A1', 'B'], ['A1', 'C'], ['A1', 'D'], ['A1', 'E'],
+      ['B', 'E'], ['B', 'C'], ['C', 'D'],
+    ],
+    dashed: [['A', 'B'], ['A', 'E'], ['E', 'D']],
+  },
 }
 
 /**
@@ -119,6 +182,48 @@ export const SHAPE_TEMPLATES = {
 export function applyShapeTemplate(spec) {
   const tpl = SHAPE_TEMPLATES[spec?.shape]
   if (!tpl) return spec
+
+  // ★ 2026-12-04 B2：折叠梯形（参数化，坐标由题干约束算出）
+  //   AD∥BC，AB=BC=s，AD=2s，h=2√3/s；折痕 BE，E 在 AD 上；A→A1。
+  if (spec.shape === 'fold-trapezoid') {
+    const geo = foldTrapezoidGeometry({
+      s: Number(spec.base?.s ?? spec.s),
+      t: Number(spec.fold?.t ?? 0.5),
+      angleDeg: Number(spec.fold?.angleDeg ?? 60),
+      area: spec.base?.area ?? spec.area ?? null,
+      h: spec.base?.h ?? null,
+    })
+    const points = { A: geo.A, ...geo.points, ...(spec.points || {}) }
+    // 边集必须取「模板声明」的与原卷一致集合（之前用 geo.segments 会漏 A1A/A1C/A1D 与折前轮廓虚线）
+    const foldTpl = SHAPE_TEMPLATES['fold-trapezoid']
+    const segments = [...foldTpl.segments]
+    const dashed = [...foldTpl.dashed]
+    for (const [name, def] of Object.entries(spec.extraPoints || {})) {
+      if (Array.isArray(def?.at)) { points[name] = def.at.map(Number); continue }
+      const edge = def?.edge
+      if (!Array.isArray(edge) || edge.length !== 2) continue
+      const pa = points[edge[0]], pb = points[edge[1]]
+      if (!pa || !pb) continue
+      const tt = Number.isFinite(Number(def.t)) ? Number(def.t) : 0.5
+      points[name] = [0, 1, 2].map((i) => pa[i] + (pb[i] - pa[i]) * tt)
+    }
+    for (const e of (spec.extraSegments || [])) if (points[e[0]] && points[e[1]]) segments.push(e)
+    for (const e of (spec.extraDashed || [])) if (points[e[0]] && points[e[1]]) dashed.push(e)
+    // 虚实线：投影 + 射线面求交，绝不用手写 dashed；
+    // 例外：折前轮廓 AB / AD(A-E-D) 是原卷印刷图固定画法，永远虚线（不做遮挡重算）。
+    const faces = FACES['fold-trapezoid']
+    const all = [...segments, ...dashed]
+    const shouldHide = occludedEdgeSet(points, all, faces)
+    const ghostKey = new Set([['A', 'B'], ['A', 'E'], ['E', 'D']].map(([a, b]) => edgeKey(a, b)))
+    const solid = []
+    const hiddenEdges = []
+    for (const e of all) {
+      const k = edgeKey(e[0], e[1])
+      if (ghostKey.has(k) || shouldHide.has(k)) hiddenEdges.push(e)
+      else solid.push(e)
+    }
+    return { ...spec, mode: 'solid', points, segments: solid, dashed: hiddenEdges, foldMeta: geo }
+  }
 
   // ★ 底面参数化（2026-12-03）：标准模板只给了正方形底，但真题里「底面 ABCD 为菱形，
   //   ∠BAD=π/3」「底面为矩形，AB=2,BC=3」比比皆是。底面形状不参数化，

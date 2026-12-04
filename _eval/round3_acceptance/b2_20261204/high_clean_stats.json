@@ -1,0 +1,51 @@
+{
+ "case": "high_clean",
+ "expect": {
+  "desc": "高清干净样张：必须走 1:1 复刻（tightVisualFigures>=1），且不得有未验证示意图",
+  "checks": [
+   [
+    "tightVisualFigures",
+    ">=",
+    1
+   ],
+   [
+    "unverifiedSchematicFigures",
+    "==",
+    0
+   ]
+  ]
+ },
+ "result": {
+  "parseHttp": 200,
+  "success": true,
+  "stats": {
+   "mathCount": 15,
+   "questionCount": 1,
+   "duplicatesRemoved": 0,
+   "duplicatesMerged": 0,
+   "figureCount": 1,
+   "failedFigures": 0,
+   "skippedFigures": 0,
+   "originalCropFigures": 0,
+   "commanderRedrawFigures": 0,
+   "tightVisualFigures": 1,
+   "standardRedrawFigures": 0,
+   "unverifiedSchematicFigures": 0,
+   "dirtyForcedRedraw": 0,
+   "redrawnFigures": 0,
+   "expertRedrawFigures": 0,
+   "redrawFallbacks": 0
+  },
+  "warnings": [],
+  "figures": [
+   {
+    "id": "p1_f1",
+    "source": "tight-visual",
+    "hasImg": true
+   }
+  ],
+  "parseMs": 17019,
+  "pdfHttp": 200,
+  "pdfBytes": 218524
+ }
+}
