@@ -6,7 +6,7 @@
  *   2. 图片转 Word —— 上传试卷图片 → OCR 识别 + 原图嵌入 → 下载 docx
  *   3. 动画视频讲解 —— 输入题目 → AI 生成讲解脚本与动画分镜 → 浏览器录制导出视频
  */
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import DashboardHeader from '../components/layout/DashboardHeader'
 import ExplainAnimationView from '../components/paperTools/ExplainAnimationView'
 import ExplainVideoRecorder from '../components/paperTools/ExplainVideoRecorder'
@@ -113,11 +113,17 @@ function ImagePicker({
   title: string
 }) {
   const inputRef = useRef<HTMLInputElement | null>(null)
+  // ★ 连续选图时 images prop 是渲染快照；异步 preprocess 期间再次选图会读到旧快照，
+  //   导致 onChange 只带最后一批图片、把前面已选的覆盖掉。用 ref 持有的实时列表追加。
+  const imagesRef = useRef(images)
+  useEffect(() => { imagesRef.current = images }, [images])
 
   const handleFiles = async (files: FileList | null) => {
     if (!files) return
     const picked = await pickImages(files)
-    onChange([...images, ...picked])
+    const next = [...imagesRef.current, ...picked].slice(0, 20)
+    imagesRef.current = next
+    onChange(next)
   }
 
   return (
@@ -200,6 +206,8 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
   const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null)
   const [previewOpen, setPreviewOpen] = useState(false)
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  // 上传批次序号：旧批次的 OCR 返回不得覆盖新批次的 IR（否则只剩最后一批/最后一张）
+  const uploadSeqRef = useRef(0)
   // 付费选项决定进度阶段：老师能明确看到解析/动画在做什么，而不是一个笼统的「处理中」
   const PIPELINE = [
     ...BASE_PIPELINE.slice(0, -1),
@@ -222,6 +230,7 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
 
   /** 上传即解析：自动识别试卷名称 + 结构化缓存，导出时不重复调用 AI */
   const handleImages = async (next: PaperToolImage[]) => {
+    const seq = ++uploadSeqRef.current
     // 重新上传 = 新的一次生成任务，付费缓存随之失效
     sharedSession = { images: next, structured: null, title: sharedSession?.title || '', generationId: '' }
     setImages(next)
@@ -229,11 +238,14 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
     setGenerationId('')
     setMsg(null)
     stopProgress()
-    if (!next.length) { setStage(-1); return }
+    if (!next.length) { setStage(-1); setBusy(false); return }
     setBusy(true)
     startProgress(0)
     try {
       const parsed = await parsePaperImages(next)
+      // ★ 记录这次 IR 的来源图片指纹；重建模式渲染前会核对，防止拿旧 IR 出卷。
+      Object.assign(parsed, { sourceImageNames: next.map((i) => i.name) })
+      if (seq !== uploadSeqRef.current) return   // 已被更新的上传批次取代，丢弃旧结果
       const id = newGenerationId()
       sharedSession = { ...sharedSession!, structured: parsed, generationId: id }
       setStructured(parsed)
@@ -245,11 +257,11 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
         text: `已识别《${parsed.title}》：${parsed.stats?.questionCount || 0} 题、${parsed.stats?.mathCount || 0} 处公式；保留 ${parsed.stats?.figureCount || 0} 张图形（原图 1:1 精准裁切 ${(parsed.stats as any)?.originalCropFigures || 0} 张，已去手写与灰底），按题意过滤装饰性配图 ${parsed.stats?.skippedFigures || 0} 张。`,
       })
     } catch (e) {
+      if (seq !== uploadSeqRef.current) return
       setStage(-1)
       setMsg({ kind: 'err', text: e instanceof Error ? e.message : String(e) })
     } finally {
-      setBusy(false)
-      stopProgress()
+      if (seq === uploadSeqRef.current) { setBusy(false); stopProgress() }
     }
   }
 
@@ -262,8 +274,23 @@ function StructuredExportPanel({ format }: { format: 'pdf' | 'word' }) {
       let data = structured
       if (!data) {
         data = await parsePaperImages(images, { title, figureMode })
+        Object.assign(data, { sourceImageNames: images.map((i) => i.name) })
         setStructured(data)
         if (!title) setTitle(data.title)
+      }
+      // ★ 重建模式硬校验：IR 必须来自当前全部选中图片。
+      //   连续选图/批次竞态可能让缓存 IR 只含最后一张；这里按文件名指纹核对并在必要时重解析。
+      const fingerprint = (list: PaperToolImage[]) => list.map((i) => i.name).join('\u0001')
+      const sourceNames = (data as any)?.sourceImageNames as string[] | undefined
+      if (rebuildMode && images.length > 0) {
+        const current = fingerprint(images)
+        const parsedFrom = Array.isArray(sourceNames) ? fingerprint(sourceNames.map((name) => ({ name } as PaperToolImage))) : ''
+        if (parsedFrom !== current) {
+          data = await parsePaperImages(images, { title, figureMode })
+          Object.assign(data, { sourceImageNames: images.map((i) => i.name) })
+          setStructured(data)
+          if (!title) setTitle(data.title)
+        }
       }
       const taskId = generationId || newGenerationId()
       if (!generationId) setGenerationId(taskId)
