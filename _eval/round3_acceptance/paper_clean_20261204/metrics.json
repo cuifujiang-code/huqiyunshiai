@@ -1,233 +1,519 @@
 [
  {
   "size": [
-   1280,
-   1707
+   1279,
+   1706
   ],
-  "colored_ratio_before": 0.03428,
-  "black_hand_removed_ratio": 0.00311,
-  "pencil_removed_ratio": 0.05127,
-  "removed_ratio": 0.0527,
-  "figure_protect_ratio": 0.1618,
+  "colored_ratio_before": 0.03414,
+  "black_pen_ratio": 0.00521,
+  "removed_ratio": 0.00917,
+  "figure_protect_ratio": 0.3152,
   "text_protect_ratio": 0.103,
-  "ink_ratio_before": 0.1182,
-  "ink_ratio_after": 0.0998,
-  "print_ink_retention": 0.804,
-  "color_over_print_px": 24847,
-  "color_over_figure_px": 24863,
-  "figure_hand_left_ratio": 0.0703,
+  "ink_ratio_before": 0.119,
+  "ink_ratio_after": 0.1143,
+  "print_ink_retention": 0.9557,
+  "print_keep_nonoverlap": 0.9801,
+  "hand_left_outside_protect_ratio": 0.01434,
+  "color_over_print_px": 23381,
+  "color_over_figure_px": 46104,
+  "hand_left_ratio": 0.02714,
   "id": "real01",
-  "pdf": "real01_clean.pdf",
-  "compare": "real01_compare.png"
+  "deskew": {
+   "fallback": false,
+   "quad": [
+    [
+     0,
+     0
+    ],
+    [
+     1279,
+     0
+    ],
+    [
+     1279,
+     1706
+    ],
+    [
+     0,
+     1706
+    ]
+   ],
+   "out": [
+    1279,
+    1706
+   ],
+   "coverage": 0.959
+  },
+  "input": "real01.jpg"
  },
  {
   "size": [
-   1280,
-   1707
+   1279,
+   1706
   ],
-  "colored_ratio_before": 0.04985,
-  "black_hand_removed_ratio": 0.00278,
-  "pencil_removed_ratio": 0.04913,
-  "removed_ratio": 0.04765,
-  "figure_protect_ratio": 0.2938,
-  "text_protect_ratio": 0.1532,
-  "ink_ratio_before": 0.1594,
-  "ink_ratio_after": 0.1438,
-  "print_ink_retention": 0.8709,
-  "color_over_print_px": 53234,
-  "color_over_figure_px": 37610,
-  "figure_hand_left_ratio": 0.0586,
+  "colored_ratio_before": 0.04983,
+  "black_pen_ratio": 0.00493,
+  "removed_ratio": 0.01022,
+  "figure_protect_ratio": 0.4458,
+  "text_protect_ratio": 0.1524,
+  "ink_ratio_before": 0.1609,
+  "ink_ratio_after": 0.1565,
+  "print_ink_retention": 0.9703,
+  "print_keep_nonoverlap": 0.9875,
+  "hand_left_outside_protect_ratio": 0.02034,
+  "color_over_print_px": 50193,
+  "color_over_figure_px": 59296,
+  "hand_left_ratio": 0.04164,
   "id": "real02",
-  "pdf": "real02_clean.pdf",
-  "compare": "real02_compare.png"
+  "deskew": {
+   "fallback": false,
+   "quad": [
+    [
+     0,
+     0
+    ],
+    [
+     1279,
+     0
+    ],
+    [
+     1279,
+     1706
+    ],
+    [
+     0,
+     1706
+    ]
+   ],
+   "out": [
+    1279,
+    1706
+   ],
+   "coverage": 0.943
+  },
+  "input": "real02.jpg"
  },
  {
   "size": [
-   1280,
-   1707
+   1279,
+   1706
   ],
-  "colored_ratio_before": 0.04285,
-  "black_hand_removed_ratio": 0.00753,
-  "pencil_removed_ratio": 0.05297,
-  "removed_ratio": 0.06022,
-  "figure_protect_ratio": 0.1188,
-  "text_protect_ratio": 0.072,
-  "ink_ratio_before": 0.0831,
-  "ink_ratio_after": 0.0638,
-  "print_ink_retention": 0.7329,
-  "color_over_print_px": 28133,
-  "color_over_figure_px": 31326,
-  "figure_hand_left_ratio": 0.1207,
+  "colored_ratio_before": 0.04296,
+  "black_pen_ratio": 0.01539,
+  "removed_ratio": 0.02165,
+  "figure_protect_ratio": 0.1823,
+  "text_protect_ratio": 0.0725,
+  "ink_ratio_before": 0.0834,
+  "ink_ratio_after": 0.0691,
+  "print_ink_retention": 0.8247,
+  "print_keep_nonoverlap": 0.8348,
+  "hand_left_outside_protect_ratio": 0.02835,
+  "color_over_print_px": 28283,
+  "color_over_figure_px": 45898,
+  "hand_left_ratio": 0.03217,
   "id": "real03",
-  "pdf": "real03_clean.pdf",
-  "compare": "real03_compare.png"
+  "deskew": {
+   "fallback": false,
+   "quad": [
+    [
+     0,
+     0
+    ],
+    [
+     1279,
+     0
+    ],
+    [
+     1279,
+     1706
+    ],
+    [
+     0,
+     1706
+    ]
+   ],
+   "out": [
+    1279,
+    1706
+   ],
+   "coverage": 0.978
+  },
+  "input": "real03.jpg"
  },
  {
   "size": [
-   1280,
-   1707
+   1279,
+   1706
   ],
-  "colored_ratio_before": 0.04922,
-  "black_hand_removed_ratio": 0.00258,
-  "pencil_removed_ratio": 0.0504,
-  "removed_ratio": 0.05299,
-  "figure_protect_ratio": 0.0998,
-  "text_protect_ratio": 0.0716,
-  "ink_ratio_before": 0.164,
-  "ink_ratio_after": 0.1404,
-  "print_ink_retention": 0.8235,
-  "color_over_print_px": 44448,
-  "color_over_figure_px": 20518,
-  "figure_hand_left_ratio": 0.0941,
+  "colored_ratio_before": 0.04926,
+  "black_pen_ratio": 0.00848,
+  "removed_ratio": 0.01341,
+  "figure_protect_ratio": 0.3007,
+  "text_protect_ratio": 0.0701,
+  "ink_ratio_before": 0.1646,
+  "ink_ratio_after": 0.1574,
+  "print_ink_retention": 0.9518,
+  "print_keep_nonoverlap": 0.9855,
+  "hand_left_outside_protect_ratio": 0.02042,
+  "color_over_print_px": 42552,
+  "color_over_figure_px": 49903,
+  "hand_left_ratio": 0.03809,
   "id": "real04",
-  "pdf": "real04_clean.pdf",
-  "compare": "real04_compare.png"
+  "deskew": {
+   "fallback": false,
+   "quad": [
+    [
+     0,
+     0
+    ],
+    [
+     1279,
+     0
+    ],
+    [
+     1279,
+     1706
+    ],
+    [
+     0,
+     1706
+    ]
+   ],
+   "out": [
+    1279,
+    1706
+   ],
+   "coverage": 0.884
+  },
+  "input": "real04.jpg"
  },
  {
   "size": [
-   1280,
-   1707
+   1278,
+   1705
   ],
-  "colored_ratio_before": 0.00164,
-  "black_hand_removed_ratio": 0.00159,
-  "pencil_removed_ratio": 0.02909,
-  "removed_ratio": 0.0304,
-  "figure_protect_ratio": 0.157,
-  "text_protect_ratio": 0.0852,
-  "ink_ratio_before": 0.1751,
-  "ink_ratio_after": 0.16,
-  "print_ink_retention": 0.8893,
-  "color_over_print_px": 1737,
-  "color_over_figure_px": 1938,
-  "figure_hand_left_ratio": 0.0057,
+  "colored_ratio_before": 0.00161,
+  "black_pen_ratio": 0.00548,
+  "removed_ratio": 0.0055,
+  "figure_protect_ratio": 0.3253,
+  "text_protect_ratio": 0.0842,
+  "ink_ratio_before": 0.1752,
+  "ink_ratio_after": 0.1715,
+  "print_ink_retention": 0.9702,
+  "print_keep_nonoverlap": 0.9701,
+  "hand_left_outside_protect_ratio": 0.00858,
+  "color_over_print_px": 1519,
+  "color_over_figure_px": 2888,
+  "hand_left_ratio": 0.00158,
   "id": "real05",
-  "pdf": "real05_clean.pdf",
-  "compare": "real05_compare.png"
+  "deskew": {
+   "fallback": false,
+   "quad": [
+    [
+     0,
+     0
+    ],
+    [
+     1278,
+     0
+    ],
+    [
+     1278,
+     1705
+    ],
+    [
+     0,
+     1705
+    ]
+   ],
+   "out": [
+    1278,
+    1705
+   ],
+   "coverage": 0.888
+  },
+  "input": "real05.jpg"
  },
  {
   "size": [
-   1280,
-   1707
+   1279,
+   1706
   ],
-  "colored_ratio_before": 0.00469,
-  "black_hand_removed_ratio": 0.00174,
-  "pencil_removed_ratio": 0.03361,
-  "removed_ratio": 0.03545,
-  "figure_protect_ratio": 0.1546,
-  "text_protect_ratio": 0.1075,
-  "ink_ratio_before": 0.1153,
-  "ink_ratio_after": 0.1,
-  "print_ink_retention": 0.8428,
-  "color_over_print_px": 1775,
-  "color_over_figure_px": 4324,
-  "figure_hand_left_ratio": 0.0128,
+  "colored_ratio_before": 0.00464,
+  "black_pen_ratio": 0.00292,
+  "removed_ratio": 0.00392,
+  "figure_protect_ratio": 0.2488,
+  "text_protect_ratio": 0.1081,
+  "ink_ratio_before": 0.116,
+  "ink_ratio_after": 0.1135,
+  "print_ink_retention": 0.9758,
+  "print_keep_nonoverlap": 0.9825,
+  "hand_left_outside_protect_ratio": 0.00559,
+  "color_over_print_px": 1754,
+  "color_over_figure_px": 5364,
+  "hand_left_ratio": 0.00284,
   "id": "real06",
-  "pdf": "real06_clean.pdf",
-  "compare": "real06_compare.png"
+  "deskew": {
+   "fallback": false,
+   "quad": [
+    [
+     0,
+     0
+    ],
+    [
+     1279,
+     0
+    ],
+    [
+     1279,
+     1706
+    ],
+    [
+     0,
+     1706
+    ]
+   ],
+   "out": [
+    1279,
+    1706
+   ],
+   "coverage": 0.935
+  },
+  "input": "real06.jpg"
  },
  {
   "size": [
-   1280,
-   1707
+   1278,
+   1705
   ],
-  "colored_ratio_before": 0.00358,
-  "black_hand_removed_ratio": 0.00047,
-  "pencil_removed_ratio": 0.02718,
-  "removed_ratio": 0.02763,
-  "figure_protect_ratio": 0.0758,
-  "text_protect_ratio": 0.0658,
-  "ink_ratio_before": 0.1187,
-  "ink_ratio_after": 0.1068,
-  "print_ink_retention": 0.884,
-  "color_over_print_px": 357,
-  "color_over_figure_px": 3340,
-  "figure_hand_left_ratio": 0.0202,
+  "colored_ratio_before": 0.00359,
+  "black_pen_ratio": 0.0035,
+  "removed_ratio": 0.0035,
+  "figure_protect_ratio": 0.1863,
+  "text_protect_ratio": 0.0631,
+  "ink_ratio_before": 0.1188,
+  "ink_ratio_after": 0.1157,
+  "print_ink_retention": 0.9731,
+  "print_keep_nonoverlap": 0.9732,
+  "hand_left_outside_protect_ratio": 0.00451,
+  "color_over_print_px": 232,
+  "color_over_figure_px": 7576,
+  "hand_left_ratio": 0.00352,
   "id": "real07",
-  "pdf": "real07_clean.pdf",
-  "compare": "real07_compare.png"
+  "deskew": {
+   "fallback": false,
+   "quad": [
+    [
+     0,
+     0
+    ],
+    [
+     1278,
+     0
+    ],
+    [
+     1278,
+     1705
+    ],
+    [
+     0,
+     1705
+    ]
+   ],
+   "out": [
+    1278,
+    1705
+   ],
+   "coverage": 0.906
+  },
+  "input": "real07.jpg"
  },
  {
   "size": [
-   1280,
-   1707
+   1279,
+   1482
   ],
-  "colored_ratio_before": 0.00491,
-  "black_hand_removed_ratio": 0.0,
-  "pencil_removed_ratio": 0.02821,
-  "removed_ratio": 0.02834,
-  "figure_protect_ratio": 0.0565,
-  "text_protect_ratio": 0.0673,
-  "ink_ratio_before": 0.3703,
-  "ink_ratio_after": 0.3539,
-  "print_ink_retention": 0.9514,
-  "color_over_print_px": 758,
-  "color_over_figure_px": 6686,
-  "figure_hand_left_ratio": 0.0542,
+  "colored_ratio_before": 0.00566,
+  "black_pen_ratio": 0.00187,
+  "removed_ratio": 0.00193,
+  "figure_protect_ratio": 0.4707,
+  "text_protect_ratio": 0.0757,
+  "ink_ratio_before": 0.3769,
+  "ink_ratio_after": 0.3754,
+  "print_ink_retention": 0.9952,
+  "print_keep_nonoverlap": 0.9954,
+  "hand_left_outside_protect_ratio": 0.00403,
+  "color_over_print_px": 317,
+  "color_over_figure_px": 10212,
+  "hand_left_ratio": 0.0055,
   "id": "real08",
-  "pdf": "real08_clean.pdf",
-  "compare": "real08_compare.png"
+  "deskew": {
+   "fallback": false,
+   "quad": [
+    [
+     0,
+     0
+    ],
+    [
+     1279,
+     0
+    ],
+    [
+     1279,
+     1482
+    ],
+    [
+     0,
+     1482
+    ]
+   ],
+   "out": [
+    1279,
+    1482
+   ],
+   "coverage": 0.663
+  },
+  "input": "real08.jpg"
  },
  {
   "size": [
-   1280,
-   1707
+   1279,
+   1706
   ],
-  "colored_ratio_before": 0.01469,
-  "black_hand_removed_ratio": 0.00524,
-  "pencil_removed_ratio": 0.03057,
-  "removed_ratio": 0.03547,
-  "figure_protect_ratio": 0.1554,
-  "text_protect_ratio": 0.0876,
-  "ink_ratio_before": 0.0816,
-  "ink_ratio_after": 0.0672,
-  "print_ink_retention": 0.7986,
-  "color_over_print_px": 7440,
-  "color_over_figure_px": 20248,
-  "figure_hand_left_ratio": 0.0597,
+  "colored_ratio_before": 0.01474,
+  "black_pen_ratio": 0.00696,
+  "removed_ratio": 0.00757,
+  "figure_protect_ratio": 0.2086,
+  "text_protect_ratio": 0.0885,
+  "ink_ratio_before": 0.0823,
+  "ink_ratio_after": 0.0764,
+  "print_ink_retention": 0.9241,
+  "print_keep_nonoverlap": 0.9207,
+  "hand_left_outside_protect_ratio": 0.01024,
+  "color_over_print_px": 7368,
+  "color_over_figure_px": 24036,
+  "hand_left_ratio": 0.0137,
   "id": "real09",
-  "pdf": "real09_clean.pdf",
-  "compare": "real09_compare.png"
+  "deskew": {
+   "fallback": false,
+   "quad": [
+    [
+     0,
+     0
+    ],
+    [
+     1279,
+     0
+    ],
+    [
+     1279,
+     1706
+    ],
+    [
+     0,
+     1706
+    ]
+   ],
+   "out": [
+    1279,
+    1706
+   ],
+   "coverage": 0.953
+  },
+  "input": "real09.jpg"
  },
  {
   "size": [
-   1280,
-   1707
+   1279,
+   1706
   ],
-  "colored_ratio_before": 0.01405,
-  "black_hand_removed_ratio": 0.00556,
-  "pencil_removed_ratio": 0.0392,
-  "removed_ratio": 0.04446,
-  "figure_protect_ratio": 0.202,
-  "text_protect_ratio": 0.1066,
-  "ink_ratio_before": 0.1249,
-  "ink_ratio_after": 0.1039,
-  "print_ink_retention": 0.8124,
-  "color_over_print_px": 6640,
-  "color_over_figure_px": 13208,
-  "figure_hand_left_ratio": 0.0299,
+  "colored_ratio_before": 0.01399,
+  "black_pen_ratio": 0.00648,
+  "removed_ratio": 0.00724,
+  "figure_protect_ratio": 0.3302,
+  "text_protect_ratio": 0.1079,
+  "ink_ratio_before": 0.1294,
+  "ink_ratio_after": 0.1242,
+  "print_ink_retention": 0.9566,
+  "print_keep_nonoverlap": 0.962,
+  "hand_left_outside_protect_ratio": 0.01148,
+  "color_over_print_px": 6540,
+  "color_over_figure_px": 22522,
+  "hand_left_ratio": 0.01212,
   "id": "real10",
-  "pdf": "real10_clean.pdf",
-  "compare": "real10_compare.png"
+  "deskew": {
+   "fallback": false,
+   "quad": [
+    [
+     0,
+     0
+    ],
+    [
+     1279,
+     0
+    ],
+    [
+     1279,
+     1706
+    ],
+    [
+     0,
+     1706
+    ]
+   ],
+   "out": [
+    1279,
+    1706
+   ],
+   "coverage": 0.933
+  },
+  "input": "real10.jpg"
  },
  {
   "size": [
-   1280,
-   1707
+   1279,
+   1706
   ],
-  "colored_ratio_before": 3e-05,
-  "black_hand_removed_ratio": 0.00729,
-  "pencil_removed_ratio": 0.02341,
-  "removed_ratio": 0.02969,
-  "figure_protect_ratio": 0.1491,
-  "text_protect_ratio": 0.0812,
-  "ink_ratio_before": 0.1086,
-  "ink_ratio_after": 0.0946,
-  "print_ink_retention": 0.8529,
+  "colored_ratio_before": 5e-05,
+  "black_pen_ratio": 0.00776,
+  "removed_ratio": 0.00776,
+  "figure_protect_ratio": 0.2455,
+  "text_protect_ratio": 0.0814,
+  "ink_ratio_before": 0.1097,
+  "ink_ratio_after": 0.1033,
+  "print_ink_retention": 0.94,
+  "print_keep_nonoverlap": 0.9401,
+  "hand_left_outside_protect_ratio": 0.0109,
   "color_over_print_px": 54,
-  "color_over_figure_px": 0,
-  "figure_hand_left_ratio": 0.0,
+  "color_over_figure_px": 30,
+  "hand_left_ratio": 4e-05,
   "id": "real11",
-  "pdf": "real11_clean.pdf",
-  "compare": "real11_compare.png"
+  "deskew": {
+   "fallback": false,
+   "quad": [
+    [
+     0,
+     0
+    ],
+    [
+     1279,
+     0
+    ],
+    [
+     1279,
+     1706
+    ],
+    [
+     0,
+     1706
+    ]
+   ],
+   "out": [
+    1279,
+    1706
+   ],
+   "coverage": 0.946
+  },
+  "input": "real11.jpg"
  }
 ]
