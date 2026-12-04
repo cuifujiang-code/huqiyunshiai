@@ -11,7 +11,8 @@
  * 棱上分点一定真落在棱上（t 插值），不会出现"点浮在空中"的失真。
  */
 import { callDoubaoVisionAI, callDoubaoAI, isDoubaoConfigured } from '../doubaoClient.js'
-import { renderTextbookFigure, SHAPE_TEMPLATES, FOLD_TRAPEZOID_S_MIN, foldTrapezoidSMin } from './ggbTextbookFigure.js'
+import { renderTextbookFigure, SHAPE_TEMPLATES, FOLD_TRAPEZOID_S_MIN, foldTrapezoidSMin, applyShapeTemplate } from './ggbTextbookFigure.js'
+import { FACES, occludedEdgeSet, edgeKey } from './geometryOcclusion.js'
 
 const SHAPE_LIST = Object.keys(SHAPE_TEMPLATES).join('|')
 
@@ -94,6 +95,25 @@ function normalizeLabels(spec) {
   }
   if (out.apexAt) out.apexAt = fix(out.apexAt)
   return out
+}
+
+/** 确定性虚实线纠正：AI 的 extraSegments/extraDashed 按几何遮挡重算重排（保留线，不丢线）。 */
+function normalizeHiddenLines(spec) {
+  if (!spec || typeof spec !== 'object') return spec
+  const faces = FACES[spec.shape]
+  if (!faces) return spec
+  const segs = Array.isArray(spec.extraSegments) ? spec.extraSegments.filter(Array.isArray) : []
+  const dash = Array.isArray(spec.extraDashed) ? spec.extraDashed.filter(Array.isArray) : []
+  if (!segs.length && !dash.length) return spec
+  const points = applyShapeTemplate({ ...spec, extraSegments: [], extraDashed: [] })?.points || null
+  if (!points) return spec
+  const all = [...segs, ...dash].filter((e) => points[e[0]] && points[e[1]])
+  if (!all.length) return spec
+  const hide = occludedEdgeSet(points, all, faces)
+  const correctedSeg = []
+  const correctedDash = []
+  for (const e of all) (hide.has(edgeKey(e[0], e[1])) ? correctedDash : correctedSeg).push(e)
+  return { ...spec, extraSegments: correctedSeg, extraDashed: correctedDash }
 }
 
 function extractJson(text) {
@@ -227,6 +247,8 @@ export async function specRedraw({ stem = '', caption = '', imageBase64 = '', mi
       retryFeedback = `${lastErr}。请修正后重新输出，extraPoints 必须用 edge+t 参数化。`
       continue
     }
+    // ★ 确定性虚实线纠正（遮挡关系由 geometryOcclusion 射线-面求交决定，AI 只提供线）
+    spec = normalizeHiddenLines(spec)
 
     if (signal?.aborted) throw Object.assign(new Error('任务已被中止（渲染前）'), { code: 'ABORTED' })
     try {
