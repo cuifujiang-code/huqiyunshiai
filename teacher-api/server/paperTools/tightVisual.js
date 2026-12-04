@@ -271,135 +271,194 @@ export async function tightVisualRedraw({ stem = '', caption = '', imageBase64 =
   collect(bind.dashed_edges, aiDashedKeys)
   if (candidates.length < MIN_EDGES) throw new Error('候选连线不足，无法复刻')
 
-  // ④ 墨迹裁决：每条候选边采样 inkRatio/断口，由物证决定实线/虚线/不存在
+  // ④ 墨迹采样：候选边统一采一次（后续两种拓扑假设共用，不重复付费）
   const vf = await runCv({
     mode: 'verify', image: stripDataUrl(imageBase64),
     edges: candidates.map(([a, b]) => ({ x1: labels[a].x, y1: labels[a].y, x2: labels[b].x, y2: labels[b].y })),
   })
   const samples = Array.isArray(vf?.edges) ? vf.edges : []
-  const solidSet = new Set()
-  const dashedSet = new Set()
-  const edgeEvidence = {}
-  const dropped = []
-  candidates.forEach(([a, b], i) => {
-    const s = samples[i] || { inkRatio: 0, gaps: 0, longestRun: 0, len: 0 }
-    const ink = Number(s.inkRatio) || 0
-    const gaps = Number(s.gaps) || 0
-    const len = Number(s.len) || 1
-    const runRatio = (Number(s.longestRun) || 0) / len
-    const k = edgeKey(a, b)
-    edgeEvidence[k] = { ink: round2(ink), gaps, runRatio: round2(runRatio) }
-    const isAuxPair = labels[a].snapped !== 'vertex' || labels[b].snapped !== 'vertex'
-    let kind = null
-    if (isAuxPair) {
-      // 辅助线（含 E/F）：AI 声明 + 有墨迹即可；断口多即虚线
-      if (ink >= DASHED_INK_MIN && (aiSolidKeys.has(k) || aiDashedKeys.has(k))) {
-        kind = (aiDashedKeys.has(k) || gaps >= 2) ? 'dashed' : 'solid'
-      }
-    } else {
-      if (ink >= SOLID_INK_MIN && gaps <= SOLID_GAPS_MAX) kind = 'solid'
-      else if (gaps >= DASHED_GAPS_MIN && ink >= DASHED_INK_MIN && runRatio <= 0.5) kind = 'dashed'
-      else if (aiDashedKeys.has(k) && ink >= 0.10 && gaps >= 2) kind = 'dashed'
-    }
-    if (kind === 'solid') solidSet.add(k)
-    else if (kind === 'dashed') {
-      // ★ 误杀救援：若「±4px 贴合」后覆盖率 ≥0.88 且断口 ≤1，说明原采样是被顶点偏差带偏的
-      //   实线（拍图/低清裁切常见），按实线处理；虚线不可能因 4px 平移变成连续。
+  const { renderTextbookFigure } = await import('./ggbTextbookFigure.js')
+
+  /** 拓扑假设 A：AI 认线为主 + 墨迹否决（拍图/清洗断口场景）
+   *  拓扑假设 B：纯墨迹裁决（AI 认线有误/漏线时的兜底）
+   *  两个假设各自渲染 + 确定性评分，取更优者；任一假设过门禁即 PASS。
+   *  这样既不会因一次 AI 抖动而误杀，也绝不降低门禁。 */
+  function classify(useAI) {
+    const solidSet = new Set()
+    const dashedSet = new Set()
+    const edgeEvidence = {}
+    const dropped = []
+    candidates.forEach(([a, b], i) => {
+      const s = samples[i] || { inkRatio: 0, gaps: 0, longestRun: 0, len: 0 }
+      const ink = Number(s.inkRatio) || 0
+      const gaps = Number(s.gaps) || 0
+      const len = Number(s.len) || 1
+      const runRatio = (Number(s.longestRun) || 0) / len
+      const k = edgeKey(a, b)
+      edgeEvidence[k] = { ink: round2(ink), gaps, runRatio: round2(runRatio) }
       const rInk = Number(s.refinedInk)
       const rGaps = Number(s.refinedGaps)
-      if (Number.isFinite(rInk) && rInk >= 0.88 && Number.isFinite(rGaps) && rGaps <= 1) {
-        solidSet.add(k)
-        edgeEvidence[k] = { ...edgeEvidence[k], rescued: true, refinedInk: round2(rInk) }
+      const isAuxPair = labels[a].snapped !== 'vertex' || labels[b].snapped !== 'vertex'
+      let kind = null
+      if (isAuxPair) {
+        if (ink >= DASHED_INK_MIN && (aiSolidKeys.has(k) || aiDashedKeys.has(k))) {
+          kind = (aiDashedKeys.has(k) || gaps >= 2) ? 'dashed' : 'solid'
+        }
+      } else if (useAI) {
+        const aiS = aiSolidKeys.has(k) && !aiDashedKeys.has(k)
+        const aiD = aiDashedKeys.has(k)
+        if (aiS && (ink >= 0.25 || (Number.isFinite(rInk) && rInk >= 0.5))) kind = 'solid'
+        else if (aiD && ink >= 0.05) kind = 'dashed'
+        else if (ink >= 0.95 && gaps <= 0) kind = 'solid'
+        else if (ink >= 0.90 && runRatio >= 0.8) kind = 'solid'
+        else if (gaps >= DASHED_GAPS_MIN && ink >= DASHED_INK_MIN && runRatio <= 0.5) kind = 'dashed'
       } else {
-        dashedSet.add(k)
+        if (ink >= SOLID_INK_MIN && gaps <= SOLID_GAPS_MAX) kind = 'solid'
+        else if (gaps >= DASHED_GAPS_MIN && ink >= DASHED_INK_MIN && runRatio <= 0.5) kind = 'dashed'
+        else if (aiDashedKeys.has(k) && ink >= 0.10 && gaps >= 2) kind = 'dashed'
       }
+      if (kind === 'solid') solidSet.add(k)
+      else if (kind === 'dashed') {
+        if (Number.isFinite(rInk) && rInk >= 0.88 && Number.isFinite(rGaps) && rGaps <= 1) {
+          solidSet.add(k)
+          edgeEvidence[k] = { ...edgeEvidence[k], rescued: true, refinedInk: round2(rInk) }
+        } else {
+          dashedSet.add(k)
+        }
+      } else if (ink >= 0.2) dropped.push({ edge: [a, b], ink, gaps })
+    })
+    return { solidSet, dashedSet, edgeEvidence, dropped }
+  }
+
+  function passScoreOf(score, lab, validNames) {
+    const unsnapped = validNames.filter((n) => lab[n].snapped === 'raw')
+    return Boolean(score?.ok
+      && Number(score.f1) >= SCORE_F1_MIN
+      && Number(score.ssim) >= SCORE_SSIM_MIN
+      && Number(score.chamferPx) <= SCORE_CHAMFER_MAX
+      && Number(score.aspectDelta) <= SCORE_ASPECT_MAX
+      && unsnapped.length === 0)
+  }
+
+  async function buildCandidate(useAI) {
+    const { solidSet, dashedSet, edgeEvidence, dropped } = classify(useAI)
+    if (solidSet.size + dashedSet.size < MIN_EDGES) throw new Error('连线不足 2 条，拒绝复刻')
+    const lab = {}
+    for (const n of labelNames) lab[n] = { ...labels[n] }
+
+    // 辅助点吸附（E/F 投到已判定顶点连线）
+    const linePairs = [...solidSet, ...dashedSet].map((k) => k.split('|'))
+      .filter(([a, b]) => lab[a]?.snapped === 'vertex' && lab[b]?.snapped === 'vertex')
+    for (const n of labelNames) {
+      if (lab[n].snapped === 'vertex') continue
+      let best = null
+      let bestD = 0.08 * maxSide
+      for (const [a, b] of linePairs) {
+        const A = lab[a], B = lab[b]
+        const dx = B.x - A.x, dy = B.y - A.y
+        const L2 = dx * dx + dy * dy || 1e-9
+        let t = ((lab[n].x - A.x) * dx + (lab[n].y - A.y) * dy) / L2
+        t = Math.max(0.05, Math.min(0.95, t))
+        const x = A.x + dx * t, y = A.y + dy * t
+        const d = Math.hypot(x - lab[n].x, y - lab[n].y)
+        if (d < bestD) { best = { x, y }; bestD = d }
+      }
+      if (best) { lab[n].x = best.x; lab[n].y = best.y; lab[n].snapped = 'line' }
     }
-    else if (ink >= 0.2) dropped.push({ edge: [a, b], ink, gaps })
-  })
-  if (solidSet.size + dashedSet.size < MIN_EDGES) throw new Error('所有候选连线均未通过墨迹裁决，拒绝复刻')
 
-  // ⑤ 辅助点吸附：把 E/F 投到最近的一条「已判定存在的边」上（1:1 位置修正）
-  const linePairs = [...solidSet, ...dashedSet]
-    .map((k) => k.split('|'))
-    .filter(([a, b]) => labels[a]?.snapped === 'vertex' && labels[b]?.snapped === 'vertex')
-  for (const n of labelNames) {
-    if (labels[n].snapped === 'vertex') continue
-    let best = null
-    let bestD = 0.08 * maxSide
-    for (const [a, b] of linePairs) {
-      const A = labels[a], B = labels[b]
-      const dx = B.x - A.x, dy = B.y - A.y
-      const L2 = dx * dx + dy * dy || 1e-9
-      let t = ((labels[n].x - A.x) * dx + (labels[n].y - A.y) * dy) / L2
-      t = Math.max(0.05, Math.min(0.95, t))
-      const x = A.x + dx * t, y = A.y + dy * t
-      const d = Math.hypot(x - labels[n].x, y - labels[n].y)
-      if (d < bestD) { best = { x, y }; bestD = d }
+    // 顶点级 chamfer 拟合（仅当代价明显下降才采纳，单点位移 >16px 拒绝）
+    let fitNote = ''
+    try {
+      const fitEdges = [...solidSet, ...dashedSet].map((k) => k.split('|'))
+      if (fitEdges.length >= MIN_EDGES) {
+        const fitLabels = Object.fromEntries(labelNames.map((n) => [n, { x: lab[n].x, y: lab[n].y }]))
+        const fit = await runCv({ mode: 'fit', image: stripDataUrl(imageBase64), labels: fitLabels, edges: fitEdges })
+        if (fit?.ok && Number(fit.costRefined) < Number(fit.costInit) * 0.97) {
+          let moved = 0
+          for (const n of labelNames) {
+            const p = fit.labels?.[n]
+            if (!p || !Number.isFinite(Number(p.x)) || !Number.isFinite(Number(p.y))) continue
+            const d = Math.hypot(p.x - lab[n].x, p.y - lab[n].y)
+            if (d <= 16) { lab[n].x = Number(p.x); lab[n].y = Number(p.y); moved += 1 }
+          }
+          if (moved) fitNote = `顶点拟合 ${moved} 个（cost ${fit.costInit}→${fit.costRefined}）`
+        }
+      }
+    } catch { /* 拟合失败不影响该假设 */ }
+
+    // 坐标 → GGB
+    const usedNames = new Set()
+    const names = {}
+    for (const n of labelNames) names[n] = toGgbName(n, usedNames)
+    const validNames = labelNames.filter((n) => names[n])
+    if (validNames.length < MIN_LABELS) throw new Error('有效字母名不足，无法渲染')
+    const points = {}
+    for (const n of validNames) points[names[n]] = [round2(lab[n].x), round2(-lab[n].y)]
+    const rename = (k) => [names[k[0]], names[k[1]]].filter(Boolean)
+    const solidG = [...solidSet].map((k) => rename(k.split('|'))).filter((p) => p.length === 2 && p[0] !== p[1])
+    const dashedG = [...dashedSet].map((k) => rename(k.split('|'))).filter((p) => p.length === 2 && p[0] !== p[1])
+    if (solidG.length + dashedG.length < MIN_EDGES) throw new Error('有效连线不足，无法渲染')
+
+    const cx = validNames.reduce((s, n) => s + points[names[n]][0], 0) / validNames.length
+    const cy = validNames.reduce((s, n) => s + points[names[n]][1], 0) / validNames.length
+    const labelPlacement = {}
+    const captions = {}
+    for (const n of validNames) {
+      const gname = names[n]
+      const [x, y] = points[gname]
+      const dx = x - cx, dy = y - cy
+      const len = Math.hypot(dx, dy) || 1
+      const off = Math.max(22, Math.round(maxSide * 0.034))
+      labelPlacement[gname] = [round2((dx / len) * off), round2((dy / len) * off)]
+      captions[gname] = captionFor(n)
     }
-    if (best) { labels[n].x = best.x; labels[n].y = best.y; labels[n].snapped = 'line' }
+
+    const rendered = await renderTextbookFigure({
+      mode: 'plane', points, segments: solidG, dashed: dashedG,
+      captions, labelPlacement, thickness: THICKNESS, pointSize: 1,
+    })
+    if (!rendered?.png?.length) throw new Error('复刻渲染返回空图')
+    const dataUrl = `data:image/png;base64,${rendered.png.toString('base64')}`
+    const renderedBare = await renderTextbookFigure({
+      mode: 'plane', points, segments: solidG, dashed: dashedG,
+      thickness: THICKNESS, pointSize: 1, hideLabels: validNames.map((n) => names[n]),
+    })
+    const bareUrl = `data:image/png;base64,${renderedBare.png.toString('base64')}`
+    const xs = validNames.map((n) => lab[n].x)
+    const ys = validNames.map((n) => lab[n].y)
+    const refBox = [Math.floor(Math.min(...xs)), Math.floor(Math.min(...ys)), Math.ceil(Math.max(...xs)), Math.ceil(Math.max(...ys))]
+    let score = null
+    try {
+      const sc = await runCv({ mode: 'score', reference: stripDataUrl(imageBase64), rendered: stripDataUrl(bareUrl), refBox })
+      if (sc?.ok) score = sc
+    } catch (e) {
+      score = { ok: false, error: String(e?.message || e).slice(0, 160) }
+    }
+    const passScore = passScoreOf(score, lab, validNames)
+    const value = Number(score?.f1) || 0
+    return {
+      hypothesis: useAI ? 'ai-topology' : 'ink-only',
+      solidSet, dashedSet, edgeEvidence, dropped, lab, validNames, names,
+      dataUrl, bareUrl, score, passScore, value, fitNote,
+      renderWarnings: rendered.warnings || [],
+    }
   }
 
-  // ⑥ 渲染坐标（图 y 向下 → GGB y 向上，翻转 y）
-  const usedNames = new Set()
-  const names = {}
-  for (const n of labelNames) names[n] = toGgbName(n, usedNames)
-  const validNames = labelNames.filter((n) => names[n])
-  if (validNames.length < MIN_LABELS) throw new Error('有效字母名不足，无法渲染')
-  const points = {}
-  for (const n of validNames) points[names[n]] = [round2(labels[n].x), round2(-labels[n].y)]
-  const rename = (k) => [names[k[0]], names[k[1]]].filter(Boolean)
-  const solidG = [...solidSet].map((k) => rename(k.split('|'))).filter((p) => p.length === 2 && p[0] !== p[1])
-  const dashedG = [...dashedSet].map((k) => rename(k.split('|'))).filter((p) => p.length === 2 && p[0] !== p[1])
-  if (solidG.length + dashedG.length < MIN_EDGES) throw new Error('有效连线不足，无法渲染')
-
-  const cx = validNames.reduce((s, n) => s + points[names[n]][0], 0) / validNames.length
-  const cy = validNames.reduce((s, n) => s + points[names[n]][1], 0) / validNames.length
-  const labelPlacement = {}
-  const captions = {}
-  for (const n of validNames) {
-    const gname = names[n]
-    const [x, y] = points[gname]
-    const dx = x - cx, dy = y - cy
-    const len = Math.hypot(dx, dy) || 1
-    const off = Math.max(22, Math.round(maxSide * 0.034))
-    labelPlacement[gname] = [round2((dx / len) * off), round2((dy / len) * off)]
-    captions[gname] = captionFor(n)
+  // ⑤ 双假设求解：AI 拓扑优先；不过门禁再试纯墨迹拓扑；取通过者/更优者
+  let chosen = null
+  let lastErr = null
+  for (const useAI of [true, false]) {
+    try {
+      const c = await buildCandidate(useAI)
+      if (!chosen || (c.passScore && !chosen.passScore) || (c.passScore === chosen.passScore && c.value > chosen.value)) chosen = c
+      if (c.passScore) break
+    } catch (e) {
+      lastErr = lastErr || e
+    }
   }
+  if (!chosen) throw lastErr || new Error('复刻失败')
 
-  // ⑦ 渲染两版：带标签（交付/终审）+ 无标签（确定性比对，排除标签位置干扰）
-  const { renderTextbookFigure } = await import('./ggbTextbookFigure.js')
-  const rendered = await renderTextbookFigure({
-    mode: 'plane', points, segments: solidG, dashed: dashedG,
-    captions, labelPlacement, thickness: THICKNESS, pointSize: 1,
-  })
-  if (!rendered?.png?.length) throw new Error('复刻渲染返回空图')
-  const dataUrl = `data:image/png;base64,${rendered.png.toString('base64')}`
-
-  const renderedBare = await renderTextbookFigure({
-    mode: 'plane', points, segments: solidG, dashed: dashedG,
-    thickness: THICKNESS, pointSize: 1, hideLabels: validNames.map((n) => names[n]),
-  })
-  const bareUrl = `data:image/png;base64,${renderedBare.png.toString('base64')}`
-
-  // ⑧ 裁判 A：确定性比对（无标签渲染 vs 原图几何区域：F1 / SSIM / 宽高比）
-  //   refBox 用「标注顶点外接框」精确对齐（不加边距，避免与无标签渲染的墨迹外接框错位）
-  const xs = validNames.map((n) => labels[n].x)
-  const ys = validNames.map((n) => labels[n].y)
-  const refBox = [
-    Math.floor(Math.min(...xs)),
-    Math.floor(Math.min(...ys)),
-    Math.ceil(Math.max(...xs)),
-    Math.ceil(Math.max(...ys)),
-  ]
-  let score = null
-  try {
-    const sc = await runCv({ mode: 'score', reference: stripDataUrl(imageBase64), rendered: stripDataUrl(bareUrl), refBox })
-    if (sc?.ok) score = sc
-  } catch (e) {
-    score = { ok: false, error: String(e?.message || e).slice(0, 160) }
-  }
-
-  // ⑨ 裁判 B：多模态终审（原卷裁切图 vs 带标签复刻图）
+  // ⑥ 多模态终审（只记录，不参与放行，D-002）
   let judge = null
   try {
     const jraw = await callDoubaoVisionMultiAI(
@@ -407,7 +466,7 @@ export async function tightVisualRedraw({ stem = '', caption = '', imageBase64 =
       `【题干（仅供核对图形类型）】\n${String(stem || '').slice(-400)}\n\n请判断第二张（复刻图）是否精准复刻了第一张（原卷）的印刷图形本体。`,
       [
         { base64: stripDataUrl(imageBase64), mimeType: mimeType || 'image/png', label: '原卷裁切' },
-        { base64: stripDataUrl(dataUrl), mimeType: 'image/png', label: '复刻图' },
+        { base64: stripDataUrl(chosen.dataUrl), mimeType: 'image/png', label: '复刻图' },
       ],
       { temperature: 0.05, maxTokens: 400, label: 'TightVisual-Judge', signal },
     )
@@ -417,39 +476,33 @@ export async function tightVisualRedraw({ stem = '', caption = '', imageBase64 =
   }
 
   const warnings = []
-  if (dropped.length) warnings.push(`${dropped.length} 条疑似连线未过墨迹裁决，已剔除`)
-  if (rendered.warnings?.length) warnings.push(...rendered.warnings.slice(0, 2))
-  const unsnappedLabels = validNames.filter((n) => labels[n].snapped === 'raw')
+  if (chosen.dropped.length) warnings.push(`${chosen.dropped.length} 条疑似连线未过墨迹裁决，已剔除`)
+  if (chosen.fitNote) warnings.push(chosen.fitNote)
+  if (chosen.renderWarnings.length) warnings.push(...chosen.renderWarnings.slice(0, 2))
+  const unsnappedLabels = chosen.validNames.filter((n) => chosen.lab[n].snapped === 'raw')
   if (unsnappedLabels.length) warnings.push(`${unsnappedLabels.join('/')} 未能吸附到已判定边，位置不可信`)
+  warnings.push(`拓扑假设 ${chosen.hypothesis}（${chosen.solidSet.size} 实线 / ${chosen.dashedSet.size} 虚线）`)
 
-  // ★ 1:1 的权威裁判 = 确定性比对（顶点/线段级），多模态终审只作参考：
-  //   实测多模态会在「虚线交错/标签遮挡」处误报漏线（如 A1B1 明明已画），
-  //   不能让它否决像素级已对齐的结果；但 REJECT 仍记录进 quality 供看板审计。
-  const passScore = Boolean(score?.ok
-    && Number(score.f1) >= SCORE_F1_MIN
-    && Number(score.ssim) >= SCORE_SSIM_MIN
-    && Number(score.chamferPx) <= SCORE_CHAMFER_MAX
-    && Number(score.aspectDelta) <= SCORE_ASPECT_MAX
-    && unsnappedLabels.length === 0)
   const passJudge = String(judge?.verdict || '').toUpperCase() === 'PASS'
-  const verdict = passScore ? 'PASS' : 'REJECT'
+  const verdict = chosen.passScore ? 'PASS' : 'REJECT'
   const spec = {
     source: 'tight-visual',
-    labels: Object.fromEntries(validNames.map((n) => [n, { x: round2(labels[n].x), y: round2(labels[n].y), snapped: labels[n].snapped }])),
-    solid: [...solidSet].map((k) => k.split('|')),
-    dashed: [...dashedSet].map((k) => k.split('|')),
-    evidence: edgeEvidence,
+    labels: Object.fromEntries(chosen.validNames.map((n) => [n, { x: round2(chosen.lab[n].x), y: round2(chosen.lab[n].y), snapped: chosen.lab[n].snapped }])),
+    solid: [...chosen.solidSet].map((k) => k.split('|')),
+    dashed: [...chosen.dashedSet].map((k) => k.split('|')),
+    evidence: chosen.edgeEvidence,
+    hypothesis: chosen.hypothesis,
     imageSize: [imgW, imgH],
     bindNote: String(bind.note || '').slice(0, 120),
-    dropped,
+    dropped: chosen.dropped,
   }
   return {
-    dataUrl,
-    bareDataUrl: bareUrl,
+    dataUrl: chosen.dataUrl,
+    bareDataUrl: chosen.bareUrl,
     width: 900,
     height: 900,
     spec,
-    quality: { ...(score || {}), judge, passScore, passJudge, verdict },
+    quality: { ...(chosen.score || {}), judge, passScore: chosen.passScore, passJudge, verdict },
     warnings,
     accepted: verdict === 'PASS',
   }

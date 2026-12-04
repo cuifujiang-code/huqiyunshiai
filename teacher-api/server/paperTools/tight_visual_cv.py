@@ -477,6 +477,95 @@ def verify_edges(b64, edges):
 
 
 # ---------------------------------------------------------------------------
+# 5a-2) 顶点级 chamfer 拟合：把顶点坐标沿墨迹距离场做最小化
+#   拍图裁切经清洗后，顶点检测常有 4~8px 偏移 → 渲染与原图 chamfer 超门禁。
+#   这里固定拓扑，只用「所有边到最近墨迹的距离之和」作为目标函数，
+#   以 scipy Powell 做小步长优化（限制每点位移 <= max_move，防止跑飞）。
+# ---------------------------------------------------------------------------
+def fit_vertices(b64, labels, edges, max_move=14.0, samples=22):
+    try:
+        from scipy.optimize import minimize
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "error": f"scipy 不可用：{e}"}
+    if not labels or not edges:
+        return {"ok": False, "error": "labels/edges 为空"}
+    bgr = decode_image(b64)
+    _gray, cleaned = preprocess(bgr, close_kernel=3)
+    ink = (cleaned > 0).astype(np.uint8)
+    dist = cv2.distanceTransform((1 - ink) * 255, cv2.DIST_L2, 3)
+    h, w = dist.shape[:2]
+    names = list(labels.keys())
+    init = np.array([[float(labels[n]["x"]), float(labels[n]["y"])] for n in names], dtype=np.float64)
+    idx = {}
+    pairs = []
+    for a, b in edges:
+        if a not in labels or b not in labels:
+            continue
+        if a not in idx:
+            idx[a] = names.index(a)
+        if b not in idx:
+            idx[b] = names.index(b)
+        pairs.append((idx[a], idx[b]))
+    if not pairs:
+        return {"ok": False, "error": "无有效边"}
+    ts = np.linspace(0.04, 0.96, samples)
+
+    def lookup(x, y):
+        xi, yi = int(round(x)), int(round(y))
+        if 0 <= yi < h and 0 <= xi < w:
+            return float(dist[yi, xi])
+        return 8.0
+
+    LAMBDA = 0.008
+
+    def cost(v):
+        pts = v.reshape(-1, 2)
+        total = 0.0
+        cnt = 0
+        for i, j in pairs:
+            a, b = pts[i], pts[j]
+            for t in ts:
+                x = a[0] + (b[0] - a[0]) * t
+                y = a[1] + (b[1] - a[1]) * t
+                total += min(lookup(x, y), 10.0)
+                cnt += 1
+        reg = LAMBDA * float(np.sum((pts - init) ** 2))
+        return total / max(1, cnt) + reg
+
+    res = minimize(cost, init.ravel(), method="Powell",
+                   options={"maxiter": 400, "xtol": 0.05, "ftol": 0.002})
+    refined = res.x.reshape(-1, 2)
+    # 限制位移，防止个别点跑飞
+    delta = refined - init
+    norm = np.linalg.norm(delta, axis=1, keepdims=True)
+    scale = np.where(norm > max_move, max_move / np.maximum(norm, 1e-9), 1.0)
+    refined = init + delta * scale
+    out = {}
+    for n, (x, y) in zip(names, refined):
+        out[n] = {"x": round(float(x), 2), "y": round(float(y), 2)}
+    # 拟合后每条边的平均距离（供 Node 判定是否有改善/该丢边）
+    edge_stats = []
+    for a, b in edges:
+        if a not in out or b not in out:
+            continue
+        ax, ay = out[a]["x"], out[a]["y"]
+        bx, by = out[b]["x"], out[b]["y"]
+        ds = []
+        for t in ts:
+            ds.append(min(lookup(ax + (bx - ax) * t, ay + (by - ay) * t), 10.0))
+        edge_stats.append({"edge": [a, b], "meanDist": round(float(np.mean(ds)), 3),
+                           "p90": round(float(np.percentile(ds, 90)), 3)})
+    return {
+        "ok": True,
+        "labels": out,
+        "edges": edge_stats,
+        "costInit": round(float(cost(init.ravel())), 4),
+        "costRefined": round(float(cost(res.x)), 4),
+        "iters": int(getattr(res, "nit", 0)),
+    }
+
+
+# ---------------------------------------------------------------------------
 # 5) 1:1 比对打分（复刻图 vs 原卷裁切图）
 # ---------------------------------------------------------------------------
 def ink_mask(img):
@@ -577,6 +666,8 @@ def main():
             out = analyze(payload.get("image", ""), int(payload.get("maxSide") or 1600))
         elif mode == "verify":
             out = verify_edges(payload.get("image", ""), payload.get("edges") or [])
+        elif mode == "fit":
+            out = fit_vertices(payload.get("image", ""), payload.get("labels") or {}, payload.get("edges") or [])
         elif mode == "score":
             out = score(payload.get("reference", ""), payload.get("rendered", ""), payload.get("refBox"))
         else:
