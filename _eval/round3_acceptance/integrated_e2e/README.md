@@ -56,3 +56,14 @@ skeletonKeep = 0.092   ink_ratio = 0.0689   specks_removed = 0
 | `real_repro_crop.png` | 线上同源的引擎 B 输入裁切（1088×903） |
 | `real_repro_cleaned.png` | 线上 `figure_clean standard` 输出（线条被侵蚀） |
 | `real_repro_clean_altA.png` | 保线清洗原型（供 B 参考） |
+
+## 6. 2026-12-04 第二轮：正对拍摄样张（frontal）—— 新发现「粗笔画被洗成空心」
+
+样张 `high_dirty_frontal.png`（2200×1286，无旋转、红笔、轻阴影）。线上 E2E 结果：引擎 B 抛异常 → 留白（fail-closed）。
+
+证据 `frontal_engineB_input_hollowed.png`：`figure_clean` 输出把**粗印刷笔画洗成了空心轮廓**（双线描边、内部白）。
+根因：`normalize_light()` 用 `MORPH_CLOSE` 大核估计背景，会把粗于核宽度的黑色笔画填成背景，除法归一化后笔画中心变白（空心）。
+真实手机拍 A4 卷面的印刷线在裁切图上常见 6~10px —— 这个坑对真机样张是现实风险。
+
+**已做的缓解实验**：对空心图补「小孔填充」（`findContours + RETAER_CCOMP`，只填面积 ≤0.15% 图幅的孔洞，避免填掉三角形内部）→ 笔画恢复实心（ink 0.010→0.019），但引擎 B 的 AI 字母绑定在该图上给出错误拓扑（F1 0.63 / SSIM 0.96）→ 仍 REJECT。
+结论：**空心问题必须修，但修完还需 AI 绑定质量协同**；清洗侧修复建议：`normalize_light` 增加“粗笔画保护”（核宽按笔画宽度自适应 / 检测空心后回退到不归一化阈值），再做小孔填充。

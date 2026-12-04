@@ -94,21 +94,21 @@
    "name": "photo_blur",
    "pass": true,
    "metrics": {
-    "f1": 0.8973,
-    "ssim": 0.8811,
-    "chamfer": 1.013,
+    "f1": 0.905,
+    "ssim": 0.8808,
+    "chamfer": 1.02,
     "aspect": 0.0004
    },
    "judge": {
-    "verdict": "PASS",
-    "reason": "复刻图顶点、连线、虚实线、字母标注均与原卷一致",
-    "score": 100
+    "verdict": "REJECT",
+    "reason": "复刻图将原卷虚线AB错绘为实线，虚实线不一致",
+    "score": 70
    },
    "warnings": [
     "顶点拟合 6 个（cost 0.5889→0.5431）",
     "画布 482×818，已按实际比例校正视口以防图形拉伸",
     "已裁白边：694×609（原画布 ）",
-    "拓扑假设 ai-topology（10 实线 / 3 虚线）"
+    "拓扑假设 ai-topology（11 实线 / 2 虚线）"
    ]
   },
   {

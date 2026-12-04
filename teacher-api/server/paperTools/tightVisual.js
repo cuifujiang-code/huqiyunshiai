@@ -240,6 +240,32 @@ export async function tightVisualRedraw({ stem = '', caption = '', imageBase64 =
   const labelNames = Object.keys(labels)
   if (labelNames.length < MIN_LABELS) throw new Error(`AI 只完成 ${labelNames.length} 个字母定位，不足以复刻`)
 
+  // ②.5 CV 线段证据 → 字母对（AI 漏线时补全拓扑；不是所有顶点对，只认 CV 真的看到的线）
+  const ekeyEarly = (a, b) => [a, b].sort().join('|')
+  const vertexIdToLabel = new Map()
+  for (const n of labelNames) {
+    if (labels[n].snapped !== 'vertex') continue
+    let bestId = null
+    let bestD = 2.5
+    for (const v of verts) {
+      const d = Math.hypot(v.x - labels[n].x, v.y - labels[n].y)
+      if (d < bestD) { bestD = d; bestId = v.id }
+    }
+    if (bestId != null) vertexIdToLabel.set(bestId, n)
+  }
+  const cvBacked = new Map()   // edgeKey → { ink, dashedHint, len }
+  for (const sg of segsWithEnds) {
+    const a = vertexIdToLabel.get(sg.a)
+    const b = vertexIdToLabel.get(sg.b)
+    if (!a || !b || a === b) continue
+    const k = ekeyEarly(a, b)
+    const ink = Number(sg.ink) || 0
+    const prev = cvBacked.get(k)
+    if (!prev || ink > prev.ink) {
+      cvBacked.set(k, { ink, dashedHint: Boolean(sg.dashedHint), len: Number(sg.len) || 0 })
+    }
+  }
+
   // ③ 候选连线 = 所有「顶点对」+ AI 声明的边（去重）
   const edgeKey = (a, b) => [a, b].sort().join('|')
   const vertexNames = labelNames.filter((n) => labels[n].snapped === 'vertex')
@@ -304,6 +330,10 @@ export async function tightVisualRedraw({ stem = '', caption = '', imageBase64 =
         if (ink >= DASHED_INK_MIN && (aiSolidKeys.has(k) || aiDashedKeys.has(k))) {
           kind = (aiDashedKeys.has(k) || gaps >= 2) ? 'dashed' : 'solid'
         }
+      } else if (cvBacked.has(k) && cvBacked.get(k).ink >= 0.5) {
+        // ★ CV 亲眼看到的线：优先采信（AI 漏线/误标的兜底；两端都绑定了字母才会进来）
+        const cvb = cvBacked.get(k)
+        kind = (cvb.dashedHint || gaps >= 4) ? 'dashed' : 'solid'
       } else if (useAI) {
         const aiS = aiSolidKeys.has(k) && !aiDashedKeys.has(k)
         const aiD = aiDashedKeys.has(k)
