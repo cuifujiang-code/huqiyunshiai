@@ -117,13 +117,14 @@ def deploy(cli):
             local = os.path.join(REPO_ROOT, rel.replace("/", os.sep))
             if not os.path.isfile(local):
                 raise SystemExit(f"[fail] 本地缺失：{local}")
-            remote_tmp = "a5_tmp/" + rel
+            remote_rel = rel[len("teacher-api/"):] if rel.startswith("teacher-api/") else rel
+            remote_tmp = "a5_tmp/" + remote_rel
             d = posixpath.dirname(remote_tmp)
             if d:
                 run(cli, f"mkdir -p ~/{d}")
             sftp.put(local, remote_tmp)
-            target = f"{REMOTE_ROOT}/{rel}"
-            backup = f"{bk}/{rel}"
+            target = f"{REMOTE_ROOT}/{remote_rel}"
+            backup = f"{bk}/{remote_rel}"
             run(cli, (
                 f"sudo mkdir -p {posixpath.dirname(backup)} && "
                 f"sudo cp -p {target} {backup} 2>/dev/null || true; "
@@ -132,12 +133,14 @@ def deploy(cli):
             ))
     finally:
         sftp.close()
+    def _remote(f):
+        return f[len("teacher-api/"):] if f.startswith("teacher-api/") else f
     js = [f for f in files if f.endswith(".js")]
     if js:
-        run(cli, " && ".join(f"node --check {REMOTE_ROOT}/{f}" for f in js))
+        run(cli, " && ".join(f"node --check {REMOTE_ROOT}/{_remote(f)}" for f in js))
     py = [f for f in files if f.endswith(".py")]
     for f in py:
-        run(cli, f"python3 -c \"import ast;ast.parse(open('{REMOTE_ROOT}/{f}',encoding='utf-8').read());print('py OK')\"")
+        run(cli, f"python3 -c \"import ast;ast.parse(open('{REMOTE_ROOT}/{_remote(f)}',encoding='utf-8').read());print('py OK')\"")
     run(cli, "sudo pm2 restart teacher-api --update-env >/dev/null && echo restarted")
     ok = health(cli)
     run(cli, "rm -rf ~/a5_tmp")
