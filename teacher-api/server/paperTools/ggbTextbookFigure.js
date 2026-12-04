@@ -516,7 +516,9 @@ export function applyShapeTemplate(spec) {
 
   // ★ 顶点位置（2026-12-03）：「PA⊥平面ABCD」的锥，顶点必须落在 A 的正上方，
   //   而不是底面中心上方。apexAt 指定哪个顶点正上方，apexHeight 指定高度。
-  if (spec?.apexAt && tplPoints[spec.apexAt]) {
+  // ★ 2026-12-04：apexAt 只对锥体有意义。三棱柱/四棱柱曾因模型误传 apexAt 被注入一个
+  //   多余的 P 点（6点变7点），QA 判 SPEC_TOPOLOGY_BAD 直接打死（三棱柱实测 60s 全废）。
+  if (spec?.apexAt && (spec.shape === 'pyramid4' || spec.shape === 'pyramid3') && tplPoints[spec.apexAt]) {
     const anchor = tplPoints[spec.apexAt]
     const h = Number(spec.apexHeight) || 2.4
     tplPoints.P = [anchor[0], anchor[1], (anchor[2] || 0) + h]
@@ -953,6 +955,12 @@ export async function renderTextbookFigure(rawSpec = {}) {
     }
     // 坐标轴向量不显示标签
     if (axes) { try { api.setLabelVisible('AxX', false) } catch (e) {} try { api.setLabelVisible('AxY', false) } catch (e) {} }
+    // 曲线对象名（c1/l1/fit）是程序标识，不是题目符号，必须隐藏，否则图上会冒出「c1」
+    for (const cv of (spec.curves || [])) {
+      const nm = cv.name || 'c1'
+      if (cv.showLabel === true) continue
+      try { api.setLabelVisible(nm, false) } catch (e) {}
+    }
 
     // 虚线二次加固：只设线型，不再改线宽（避免 setLineThickness 重置 lineStyle）
     for (const nm of dashedSegNames) {
@@ -978,7 +986,10 @@ export async function renderTextbookFigure(rawSpec = {}) {
       try { api.setVisible(`La${nm}`, false) } catch (e) {}
       try { api.setLabelVisible(`Ta${nm}`, false) } catch (e) {}
       try { api.setColor(`Ta${nm}`, 0, 0, 0) } catch (e) {}
-      try { api.evalCommand(`SetBackgroundColor(Ta${nm},255,255,255)`); } catch (e) {}
+      // 坐标图（稀疏）不需要白底遮罩：白底会把坐标轴切成两段（椭圆 A1/A2 实测）
+      if (spec.labelBg !== false) {
+        try { api.evalCommand(`SetBackgroundColor(Ta${nm},255,255,255)`); } catch (e) {}
+      }
     }
 
     api.setAxesVisible(false, false)

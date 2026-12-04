@@ -181,7 +181,10 @@ export function validateSpec(spec, stem = '') {
     if (Number.isFinite(t) && (t < 0 || t > 1)) problems.push(`${name} 的 t=${t} 越界（应在 0~1）`)
   }
   // ★ 完整性：题干点名的直线必须出现在 segments / dashed / extraSegments / extraDashed 中
-  if (stem && spec && typeof spec === 'object') {
+  // 只对「异面直线 X 与 Y」这种必须把两条线都画出来的题强制完整性；
+  // 普通「直线 AB 与平面 α 所成角」不强制（教材图也常省略），避免误杀（三棱柱实测）。
+  const strictLines = /异面直线/.test(String(stem || ''))
+  if (strictLines && spec && typeof spec === 'object') {
     const want = namedLinesOf(stem)
     if (want.size) {
       const have = new Set()
