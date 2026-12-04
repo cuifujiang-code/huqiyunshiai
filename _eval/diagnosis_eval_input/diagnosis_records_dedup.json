@@ -1,0 +1,106 @@
+[
+ {
+  "paper_id": "diagnosis_records_dedup",
+  "no": 1,
+  "stem": "设 $i$ 是虚数单位，若 $(1+mi)^2 = -3+4i$（$m \\in \\mathbb{R}$），则 $m =$\n（    ）\nA. $2$　　B. $1$　　C. $-2$　　D. $-1$\n故 $m^2=4$；比较虚部得 $2m=4$，故 $m=2$。",
+  "standard_answer": "A",
+  "student_process": "B",
+  "process_source": "diagnosis_records"
+ },
+ {
+  "paper_id": "diagnosis_records_dedup",
+  "no": 2,
+  "stem": "已知向量 $\\vec{a} = (1, 2)$，$\\vec{b} = (x, 4)$，若 $\\vec{a} \\perp \\vec{b}$，\n则 $x =$（ ）\nA. $-2$　　B. $2$　　C. $-8$　　D. $8$",
+  "standard_answer": "C",
+  "student_process": "题. B",
+  "process_source": "diagnosis_records"
+ },
+ {
+  "paper_id": "diagnosis_records_dedup",
+  "no": 3,
+  "stem": "圆 $(x-1)^2 + (y+2)^2 = 4$ 的圆心坐标为（ ）\nA. $(1, -2)$　　B. $(-1, 2)$　　C. $(1, 2)$　　D. $(-1, -2)$",
+  "standard_answer": "A",
+  "student_process": "B",
+  "process_source": "diagnosis_records"
+ },
+ {
+  "paper_id": "diagnosis_records_dedup",
+  "no": 4,
+  "stem": "函数 $f(x) = e^x - x - 2$ 的零点个数为（ ）\nA. $0$　　B. $1$　　C. $2$　　D. $3$\n>0$，$f(-1)=e^{-1}-1<0$，$f(0)=-1<0$，$f(2)=e^2-4>0$。由连续性知有两\n个零点。",
+  "standard_answer": "C",
+  "student_process": "题. B",
+  "process_source": "diagnosis_records"
+ },
+ {
+  "paper_id": "diagnosis_records_dedup",
+  "no": 5,
+  "stem": "已知 $\\sin\\theta = \\frac{1}{2}$ 且 $\\theta$ 为锐角，则 $\\cos\\theta =$（ ）\n2026/11/6 10:05\nfile:///C:/Users/Administrator/WorkBuddy/2026-10-31-00-22-54/diag_test_paper.html1/3\nA. $\\frac{\\sqrt{3}}{2}$　　B. $\\frac{1}{2}$　　C. $-\\frac{1}{2}$　　D.\n$\\frac{\\sqrt{3}}{3}$\n}}{2}$，锐角取正。",
+  "standard_answer": "A",
+  "student_process": "D",
+  "process_source": "diagnosis_records"
+ },
+ {
+  "paper_id": "diagnosis_records_dedup",
+  "no": 6,
+  "stem": "已知函数 $f(x)$ 的定义域为 $\\mathbb{R}$，且 $f(x+y) = f(x)f(y)$，$f(1) = 2$，\n则 $\\sum_{k=1}^{10} f(k) =$（ ）\nA. $2^{10} - 1$　　B. $2^{11} - 2$　　C. $2^{11} - 1$　　D. $2^{12} - 2$\n0}2^k = 2^{11}-2$。\n二、填空题：本大题共 2 小题，每小题 5 分，共 10 分",
+  "standard_answer": "B",
+  "student_process": "{1, 2}",
+  "process_source": "diagnosis_records"
+ },
+ {
+  "paper_id": "diagnosis_records_dedup",
+  "no": 7,
+  "stem": "若集合 $A = \\{1, 2, 3\\}$，$B = \\{2, 3, 4\\}$，则 $A \\cap B =$（ ）",
+  "standard_answer": "$\\{2, 3\\}$",
+  "student_process": "题. $\\{1,\\ 2\\}$",
+  "process_source": "diagnosis_records"
+ },
+ {
+  "paper_id": "diagnosis_records_dedup",
+  "no": 8,
+  "stem": "等差数列 $\\{a_n\\}$ 中，$a_1 = 2$，公差 $d = 3$，则 $a_5 =$（ ）",
+  "standard_answer": "$14$",
+  "student_process": "$f(1) = 1 - 2 + 3 = 2$， 最小值是 2， 当 $x = 1$ 时取到",
+  "process_source": "diagnosis_records"
+ },
+ {
+  "paper_id": "diagnosis_records_dedup",
+  "no": 9,
+  "stem": "已知函数 $f(x) = x^2 - 2x + 3$，求 $f(1)$ 的值，并说明 $f(x)$ 的最小值。",
+  "standard_answer": "$f(1)=2$；$f(x)=(x-1)^2+2$，故最小值为 $2$，当且仅当",
+  "student_process": "由 $\\sin^2\\theta + \\cos^2\\theta = 1$ 得 $\\cos^2\\theta = 1 - 1/4 = 3/4$，所以 $\\cos\\theta = 1/2$",
+  "process_source": "diagnosis_records"
+ },
+ {
+  "paper_id": "diagnosis_records_dedup",
+  "no": 10,
+  "stem": "已知 $\\sin\\theta = \\frac{1}{2}$ 且 $\\theta$ 为锐角，求 $\\cos\\theta$ 的值。\n$\\frac{\\sqrt{3}}{2}$。\n2026/11/6 10:05\nfile:///C:/Users/Administrator/WorkBuddy/2026-10-31-00-22-54/diag_test_paper.html2/3",
+  "standard_answer": "$\\frac{\\sqrt{3}}{2}$",
+  "student_process": "________________",
+  "process_source": "diagnosis_records"
+ },
+ {
+  "paper_id": "diagnosis_records_dedup",
+  "no": 10,
+  "stem": "已知 $\\sin\\theta = \\frac{1}{2}$ 且 $\\theta$ 为锐角，求 $\\cos\\theta$ 的值。\n$\\frac{\\sqrt{3}}{2}$。\nfile:///C:/Users/Administrator/WorkBuddy/2026-10-31-00-22-54/diag_test_paper.html2/3",
+  "standard_answer": "$\\frac{\\sqrt{3}}{2}$",
+  "student_process": "由 $\\sin^2 \\theta\\ +\\ \\cos^2 \\theta\\ =\\ 1\\ $ 得 $\\cos^2 \\theta\\ =\\ 1\\ -\\ 1/4\\ =\\ 3/4$，所以 $\\cos \\theta\\ =\\ 1/2$",
+  "process_source": "diagnosis_records"
+ },
+ {
+  "paper_id": "diagnosis_records_dedup",
+  "no": 11,
+  "stem": "已知集合 $A=\\{x \\mid x^2-3x+2 \\le 0\\}$，求 $A$。\n:///C:/Users/Administrator/WorkBuddy/2026-10-31-00-22-54/diag_test_paper.html3/3",
+  "standard_answer": "$[1, 2]$",
+  "student_process": "（未作答）",
+  "process_source": "diagnosis_records"
+ },
+ {
+  "paper_id": "diagnosis_records_dedup",
+  "no": 11,
+  "stem": "已知集合 $A=\\{x \\mid x^2-3x+2 \\le 0\\}$，求 $A$。\ninistrator/WorkBuddy/2026-10-31-00-22-54/diag_test_paper.html3/3",
+  "standard_answer": "$[1, 2]$",
+  "student_process": "（空白横线，无作答内容）",
+  "process_source": "diagnosis_records"
+ }
+]

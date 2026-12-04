@@ -1,0 +1,56 @@
+{
+ "generatedAt": "2026-12-04T22:18:46",
+ "files": {
+  "real01_04_student_process.json": {
+   "count": 19,
+   "sha256": "4b146a50c66833349a77ca5477413fb2ac8b8f7ba020c09858de033b8af7423d",
+   "issues": []
+  },
+  "diagnosis_records_dedup.json": {
+   "count": 13,
+   "sha256": "6cd99d2fb99ff58b5078cd35e2c7619808b2a77bf1f73d3b6c503b605568a2b0",
+   "issues": []
+  }
+ },
+ "schema": {
+  "fields": [
+   "paper_id",
+   "no",
+   "stem",
+   "standard_answer",
+   "student_process",
+   "process_source"
+  ],
+  "forbidden_label_keys": [
+   "error_cause",
+   "errorcause",
+   "evidence",
+   "correct",
+   "score",
+   "dimension",
+   "maincause",
+   "main_cause",
+   "secondarycause",
+   "secondary_cause",
+   "confidence",
+   "undetermined",
+   "firstfailstep",
+   "first_fail_step",
+   "label",
+   "verdict",
+   "judgement"
+  ],
+  "notes": "供 WorkBuddy 评测；不含任何标签/判分/错因/证据字段"
+ },
+ "checks": {
+  "real01_04_student_process.json": {
+   "pass": true,
+   "issue_count": 0
+  },
+  "diagnosis_records_dedup.json": {
+   "pass": true,
+   "issue_count": 0
+  }
+ },
+ "all_pass": true
+}

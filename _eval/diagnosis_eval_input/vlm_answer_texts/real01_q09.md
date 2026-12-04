@@ -1,0 +1,1 @@
+$\overline{x}=\frac{\sum_{i=1}^{100}x_i}{100}=2000$，$\overline{y}=\frac{\sum_{i=1}^{100}y_i}{100}=9.7$，代入得$\hat{a_1}=9.7+0.02\times2000=49.7$

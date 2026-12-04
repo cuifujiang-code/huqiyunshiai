@@ -113,6 +113,7 @@ const diagnosisHandler = await safeImport('./api/diagnosis/index.js', 'diagnosis
 const paperToolsHandler = await safeImport('./api/paper-tools/index.js', 'paper-tools')
 const paperRenderHandler = await safeImport('./api/paper/render.js', 'paper/render')
 const paperDiagnoseHandler = await safeImport('./api/paper/diagnose.js', 'paper/diagnose')
+const paperDiagnoseEvalHandler = await safeImport('./api/paper/diagnoseEval.js', 'paper/diagnose/eval')
 const volunteerApi = await safeImport('./server/batch/volunteerApi.js', 'volunteer')
 // 教育规划 / 家长绑定（原只在 apiRouter 注册，Express 直注册模式缺失 → 线上 404）
 const educationPlanningHandler = await safeImport('./server/batch/educationPlanningApi.js', 'education-planning')
@@ -174,6 +175,7 @@ app.all(/^\/api\/paper-tools(\/.*)?$/, paperToolsHandler)
 app.all(/^\/api\/paper\/render(\/health)?$/, paperRenderHandler)
 // P0-3 逐题诊断（题干+标准答案+学生过程 → correct/error_cause/basis/confidence）
 app.all('/api/paper/diagnose', paperDiagnoseHandler)
+app.all('/api/paper/diagnose/eval', paperDiagnoseEvalHandler)
 
 // ─── 教辅排版工作台：Tiptap HTML → 高保真 A4 PDF ───
 app.all('/api/teacher/handout-studio/pdf', async (req, res) => {
