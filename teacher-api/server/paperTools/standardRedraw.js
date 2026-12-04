@@ -9,7 +9,32 @@
  */
 import { specRedraw } from './figureSpecRedraw.js'
 import { assertFigureGeometry, failingChecks } from './figureGeometryAssert.js'
-import { SHAPE_TEMPLATES } from './ggbTextbookFigure.js'
+import { SHAPE_TEMPLATES, applyShapeTemplate } from './ggbTextbookFigure.js'
+import { FACES, occludedEdgeSet, edgeKey } from './geometryOcclusion.js'
+
+/** 确定性虚实线纠正：AI 的 extraSegments/extraDashed 按遮挡重算重排（不读图、不丢线）。
+ *  说明：仅在模板声明了 FACES 时生效；折叠梯形的折前轮廓（AB/AD）由模板自身固定为虚线。 */
+function normalizeHiddenLines(spec) {
+  if (!spec || typeof spec !== 'object') return spec
+  const faces = FACES[spec.shape]
+  if (!faces) return spec
+  const segs = Array.isArray(spec.extraSegments) ? spec.extraSegments.filter(Array.isArray) : []
+  const dash = Array.isArray(spec.extraDashed) ? spec.extraDashed.filter(Array.isArray) : []
+  if (!segs.length && !dash.length) return spec
+  let points = null
+  try {
+    const applied = applyShapeTemplate({ ...spec, extraSegments: [], extraDashed: [] })
+    points = applied?.points || null
+  } catch { points = null }
+  if (!points) return spec
+  const all = [...segs, ...dash].filter((e) => points[e[0]] && points[e[1]])
+  const hide = occludedEdgeSet(points, all, faces)
+  const correctedSeg = []
+  const correctedDash = []
+  for (const e of all) (hide.has(edgeKey(e[0], e[1])) ? correctedDash : correctedSeg).push(e)
+  return { ...spec, extraSegments: correctedSeg, extraDashed: correctedDash }
+}
+
 
 export const NOTE_STANDARD_REDRAW = '标准重绘（非原卷复刻）'
 
@@ -40,6 +65,7 @@ export async function standardRedraw({ stem = '', caption = '', signal, budgetMs
       continue
     }
     if (!red?.dataUrl || !red.spec) { lastReason = '模板未命中（无结构级结果）'; continue }
+    red.spec = normalizeHiddenLines(red.spec)
     lastSpec = red.spec
     const shape = String(red.spec.shape || '')
     if (!shape || !SHAPE_TEMPLATES[shape]) { lastReason = `shape 未在模板库：${shape || '(空)'}`; continue }
