@@ -1,5 +1,9 @@
-# B 分支部署清单（只含 B 改动文件；A 侧文件禁止出现在此清单）
-# 映射：repo 相对路径 teacher-api/ 前缀 → /var/teacher-api，部署脚本自动剥离
+# 部署清单（A 包引擎 + B0/B1/B2 + M1；repo 相对路径，部署脚本剥离 teacher-api/ 前缀）
+teacher-api/server/paperTools/tightVisual.js
+teacher-api/server/paperTools/tight_visual_cv.py
+teacher-api/server/paperTools/figure_clean.py
+teacher-api/server/agent/MasterCommander.js
+teacher-api/api/paper-tools/index.js
 teacher-api/server/paperTools/structuredPaper.js
 teacher-api/server/paperTools/figureNoiseGate.js
 teacher-api/server/paperTools/standardRedraw.js
@@ -8,3 +12,6 @@ teacher-api/server/paperTools/figureGeometryAssert.js
 teacher-api/server/paperTools/figureSpecRedraw.js
 teacher-api/server/paperTools/geometryOcclusion.js
 teacher-api/server/paperTools/ggbTextbookFigure.js
+teacher-api/server/agent/agentTaskStore.js
+teacher-api/server/agent/agentWorker.js
+teacher-api/migrations/067_agent_task_recovery.sql
