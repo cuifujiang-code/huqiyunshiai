@@ -45,7 +45,8 @@ await test('B1-1 低清模板命中：四棱锥 → standard-redraw / engine=tem
 })
 
 await test('B1-2 低清不可确定：非标准图形 → ok=false 且无 dataUrl', async () => {
-  const r = await standardRedraw({ stem: '如图，在面积为3√3的梯形ABCD中，AD=2AB=2BC，BC∥AD，E为AD的中点。将△ABE沿BE翻折至△A1BE。' })
+  // 说明：18 题翻折梯形在 B2 合并后已是标准模板（会正确命中），这里改用真正非标准的题干
+  const r = await standardRedraw({ stem: '计算 2+3 的值，并说明计算过程与理由。' })
   assert(r.ok === false, '非标准图形竟然命中模板')
   assert(!r.dataUrl, '失败时不得返回 dataUrl')
   return String(r.reason || '').slice(0, 60)

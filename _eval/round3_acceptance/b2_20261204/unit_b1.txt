@@ -1,0 +1,18 @@
+﻿[aiCache] 写入 doubao/FigureSpec-1 key=4b21b651b08f
+[PASS] B1-1 低清模板命中：四棱锥 → standard-redraw / engine=template / unverified non-true — shape=pyramid4 9858ms
+[aiCache] 写入 doubao/FigureSpec-1 key=e617d059f6f9
+[PASS] B1-2 低清不可确定：非标准图形 → ok=false 且无 dataUrl — shape 未在模板库：none
+[PASS] B1-3 低清禁止示意图：空题干/超短题干 → ok=false、无 dataUrl — 空/超短题干均拒绝
+[aiCache] 写入 doubao/FigureSpec-1 key=9c642c68e1ff
+[PASS] B1-4 低清不读图：传入非法 imageBase64 也成功（说明完全不读图） — 非法图片不影响结果
+[PASS] B1-5 脚注：standard-redraw 的 XML/HTML 含且仅含一次「标准重绘（非原卷复刻）」 — std=1 次，crop=0
+[PASS] B1-6 统计互斥：standardRedrawFigures 与 unverifiedSchematicFigures 互斥（结构断言） — stats 断言通过
+[PASS] NEW-1 干净图不误判：干净印刷裁切 → 门禁 noisy=false — noisy=false specks=1 textRows=0
+[PASS] NEW-2 裁切不吞文字：含题干文字行的裁切 → noisy=true（文字行原因） — 裁切混入题干文字 3 行（47 笔画），裁切框需收紧
+[PASS] NEW-3 低清不读图：standardRedraw 语义上不接受 imageBase64（源码断言） — 0 次读图
+[PASS] NEW-4 fold 模板与虚实线（B2 合并后）：fold 已注册且不变量成立 — fold 已注册，折叠不变量通过
+[PASS] GUARD-12/13 禁止文件零改动（相对 B 基线 20e06c2） — 8 个禁止文件 diff 均为空
+[aiCache] 写入 doubao/FigureSpec-1 key=d831599bb095
+[PASS] GUARD-14 standard-redraw 的 redraw.unverified 必须为 false/undefined — unverified 非 true
+
+==== B1 单测汇总：12 PASS / 0 FAIL ====
