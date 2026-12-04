@@ -23,7 +23,7 @@
 | real05 | p1 | 5 | prism4 | redrawn-commander | 0 | 0 | 0 |
 | real06 | p2 | 9 | prism4 | standard-redraw | 0 | 0 | 0 |
 | real06 | p2 | ? | 缺失 | figure-missing | 0 | 1 | 0 |
-| real07 | p3 | ? | 缺失 | figure-missing | 0 | 1 | 0 |
+| real07 | p3 | 1 | square-trapezoid | redrawn-commander | 0 | 0 | 0 |
 | real08 | p4 | 17 | none | redrawn-commander | 0 | 0 | 0 |
 | real09 | p1 | 5 | pyramid3 | redrawn-commander | 0 | 0 | 0 |
 | real10 | p2 | 12 | none | redrawn-commander | 0 | 0 | 0 |
@@ -35,9 +35,9 @@
 - 内容完整：**10/11**（要求 11/11）
 - 手写混入：**0/11 张有疑似**（要求 0）
 - 错图：**0**（要求 0）
-- 缺失图：**2**（计入出图率，不属错图）
+- 缺失图：**1**（计入出图率，不属错图）
 - 未验证：**0**（要求 0）
-- 出图率：**9/11**
+- 出图率：**10/11**
 
 ## 每张明细（issues）
 
@@ -47,7 +47,7 @@
 - real04: form=[] opt=[] sub=[] hand=[] stats={'figureCount': 1, 'failedFigures': 0, 'tightVisualFigures': 0, 'standardRedrawFigures': 0, 'commanderRedrawFigures': 1, 'unverifiedSchematicFigures': 0, 'originalCropFigures': 0}
 - real05: form=[] opt=[] sub=[] hand=[] stats={'figureCount': 1, 'failedFigures': 0, 'tightVisualFigures': 0, 'standardRedrawFigures': 0, 'commanderRedrawFigures': 1, 'unverifiedSchematicFigures': 0, 'originalCropFigures': 0}
 - real06: form=[] opt=[] sub=[] hand=[] stats={'figureCount': 1, 'failedFigures': 1, 'tightVisualFigures': 0, 'standardRedrawFigures': 1, 'commanderRedrawFigures': 0, 'unverifiedSchematicFigures': 0, 'originalCropFigures': 0}
-- real07: form=[] opt=[] sub=[] hand=[] stats={'figureCount': 0, 'failedFigures': 1, 'tightVisualFigures': 0, 'standardRedrawFigures': 0, 'commanderRedrawFigures': 0, 'unverifiedSchematicFigures': 0, 'originalCropFigures': 0}
+- real07: form=[] opt=[] sub=[] hand=[] stats={'figureCount': 1, 'failedFigures': 0, 'tightVisualFigures': 0, 'standardRedrawFigures': 0, 'commanderRedrawFigures': 1, 'unverifiedSchematicFigures': 0, 'originalCropFigures': 0}
 - real08: form=[] opt=[] sub=[] hand=[] stats={'figureCount': 1, 'failedFigures': 0, 'tightVisualFigures': 0, 'standardRedrawFigures': 0, 'commanderRedrawFigures': 1, 'unverifiedSchematicFigures': 0, 'originalCropFigures': 0}
 - real09: form=['第7题:含截断/缺失标记「无法识别」', '第7题:含截断/缺失标记「被遮挡」'] opt=['第7题:选项不全（ABC）'] sub=[] hand=[] stats={'figureCount': 1, 'failedFigures': 0, 'tightVisualFigures': 0, 'standardRedrawFigures': 0, 'commanderRedrawFigures': 1, 'unverifiedSchematicFigures': 0, 'originalCropFigures': 0}
 - real10: form=[] opt=[] sub=[] hand=[] stats={'figureCount': 2, 'failedFigures': 0, 'tightVisualFigures': 0, 'standardRedrawFigures': 0, 'commanderRedrawFigures': 2, 'unverifiedSchematicFigures': 0, 'originalCropFigures': 0}

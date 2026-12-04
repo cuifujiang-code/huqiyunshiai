@@ -150,3 +150,16 @@ real04（双纽线/坐标系）因 shape 列表扩容后 AI 答案变化而回�
 - **real04 恢复出图**（双纽线/轨迹坐标系，主控重绘）；
 - 最新 11 张：**出图率 9/11**（缺失仅 real06 图2、real07），错图 0、未验证 0、内容 10/11；
 - real07 仍未出图：文本侧已能正确产出 `square-trapezoid`，但带图主控链路仍失败（疑似 QA 视觉对手写批注裁切判定不过），待后续查 QA 日志/放宽判据（仅针对模板重绘的「原图为手写草图」情形）。
+## 十二、real07 修复：square-trapezoid 棱上分点（16:40）
+
+根因定位：`square-trapezoid` 模板分支在早期 return 前**未解析 `extraPoints`**（M 在 EC 上），
+导致 ① 顶点数校验 6≠7 ② 附加点缺坐标；同时额外线未参与遮挡重算。
+修复：在该分支内先解析 `extraPoints`（edge+t / at），再统一走 `geometryOcclusion` 重算虚实线；单测新增 M@EC + 附加线用例。
+
+效果（部署 `_bak_round3_20261204_1631`，B1 12/12、B2 9/9）：
+- **real07 出图**（square-trapezoid，主控重绘，PDF 见 `real_20261204/real07_p1.png`）；
+- 最新 11 张：**出图率 10/11**，缺失仅 real06 图2（195×165px 坐标系示意图），错图 0、未验证 0、
+  内容 10/11（real09 选项 D 照片遮挡）、手写混入 0。
+
+真机 11 张图形分布：commander 重绘 9 张（cube/none/prism4/square-trapezoid/pyramid3/prism3）、
+标准重绘 1 张（real06 图1 prism4），无 tight-visual（真机均有手写/脏污，符合门禁预期）。
