@@ -240,7 +240,7 @@ export class QAAgent {
     const spec = product.spec
     if (!spec || typeof spec !== 'object') {
       issues.push({ code: 'SPEC_MISSING', label: '缺结构参数', detail: 'Fixer 无法定向重画', fatal: true, fixHint: 'figure_qa_refix' })
-    } else if (spec.shape && spec.shape !== 'none') {
+    } else if ((spec.shape && spec.shape !== 'none') || spec.conic || spec.conicMeta) {
       try {
         const { failingChecks } = await load('../paperTools/figureGeometryAssert.js')
         const r = failingChecks(spec)

@@ -68,7 +68,9 @@ export async function standardRedraw({ stem = '', caption = '', signal, budgetMs
     red.spec = normalizeHiddenLines(red.spec)
     lastSpec = red.spec
     const shape = String(red.spec.shape || '')
-    if (!shape || !SHAPE_TEMPLATES[shape]) { lastReason = `shape 未在模板库：${shape || '(空)'}`; continue }
+    // 坐标图模板是 shape:'none' + conic 参数：它有确定性断言，不能被「标准几何体」白名单误杀。
+    const isConic = !!(red.spec.conic || red.spec.conicMeta)
+    if (!isConic && (!shape || !SHAPE_TEMPLATES[shape])) { lastReason = `shape 未在模板库：${shape || '(空)'}`; continue }
     let geo = null
     try { geo = assertFigureGeometry(red.spec) } catch (e) { geo = { ok: false, error: String(e?.message || e) } }
     if (!geo?.ok) {
