@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-04T08:34:54.161Z",
+  "results": [
+    {
+      "name": "确定性几何断言（8 种标准体）",
+      "pass": true,
+      "detail": "8/8 全绿，视觉模型不参与判拓扑"
+    },
+    {
+      "name": "正常题：正四棱锥铁块",
+      "pass": true,
+      "detail": "status=success qa=PASS shape=pyramid4 重试=否 耗时=18.3s"
+    },
+    {
+      "name": "自愈：虚实线错标→遮挡复算",
+      "pass": true,
+      "detail": "修复前失败项=FIGURE_HIDDEN_LINE_BAD → 修复后 ok=true strategy=figure_qa_refix 耗时=5.0s"
+    },
+    {
+      "name": "视觉服务宕机：立即挂起不空转",
+      "pass": true,
+      "detail": "status=need_manual autoFixCount=0 attempt=0 耗时=3.6s error=NEED_HUMAN_INTERVENTION：VISUAL_SERVICE_DOWN 题干：—；图中：—；VISION_SERVICE_D"
+    },
+    {
+      "name": "记忆复核：拦截题干未出现的点 B",
+      "pass": true,
+      "detail": "ok=false reason=记忆含题干未出现的点：B"
+    },
+    {
+      "name": "记忆复核：点集一致时放行",
+      "pass": true,
+      "detail": "ok=true reason=点集一致"
+    },
+    {
+      "name": "并发闸门：峰值 ≤ 上限",
+      "pass": true,
+      "detail": "峰值=3 上限=3 当前排队=0"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-04T03:09:04.579Z",
+  "at": "2026-12-04T08:34:54.161Z",
   "results": [
     {
       "name": "确定性几何断言（8 种标准体）",
@@ -9,17 +9,17 @@
     {
       "name": "正常题：正四棱锥铁块",
       "pass": true,
-      "detail": "status=success qa=PASS shape=pyramid4 重试=否 耗时=15.4s"
+      "detail": "status=success qa=PASS shape=pyramid4 重试=否 耗时=18.3s"
     },
     {
       "name": "自愈：虚实线错标→遮挡复算",
       "pass": true,
-      "detail": "修复前失败项=FIGURE_HIDDEN_LINE_BAD → 修复后 ok=true strategy=figure_qa_refix 耗时=3.7s"
+      "detail": "修复前失败项=FIGURE_HIDDEN_LINE_BAD → 修复后 ok=true strategy=figure_qa_refix 耗时=5.0s"
     },
     {
       "name": "视觉服务宕机：立即挂起不空转",
       "pass": true,
-      "detail": "status=need_manual autoFixCount=0 attempt=0 耗时=3.5s error=NEED_HUMAN_INTERVENTION：VISUAL_SERVICE_DOWN 题干：—；图中：—；VISION_SERVICE_D"
+      "detail": "status=need_manual autoFixCount=0 attempt=0 耗时=3.6s error=NEED_HUMAN_INTERVENTION：VISUAL_SERVICE_DOWN 题干：—；图中：—；VISION_SERVICE_D"
     },
     {
       "name": "记忆复核：拦截题干未出现的点 B",
