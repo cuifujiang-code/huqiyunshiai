@@ -1,0 +1,62 @@
+{
+ "id": "35385ef7-dc6f-4ca6-bc7f-20b33c8daf0f",
+ "no": 1,
+ "case_id": "g01",
+ "subject": "数学",
+ "grade": "高三",
+ "question_type": "解答题",
+ "knowledge_point": "线面垂直、二面角",
+ "stem": {
+  "text_md": "如图,在四棱锥 $P-ABCD$ 中,$PD\\perp$ 底面 $ABCD$,$CD\\parallel AB$,$AD=DC=CB=1$,$AB=2$,直线 $PB$ 与平面 $ABCD$ 所成的角为 $45^\\circ$.\n(1)证明:$BD\\perp PA$;\n(2)求二面角 $D-PB-C$ 的余弦值.",
+  "html": "如图,在四棱锥 $P-ABCD$ 中,$PD\\perp$ 底面 $ABCD$,$CD\\parallel AB$,$AD=DC=CB=1$,$AB=2$,直线 $PB$ 与平面 $ABCD$ 所成的角为 $45^\\circ$.\n(1)证明:$BD\\perp PA$;\n(2)求二面角 $D-PB-C$ 的余弦值.<img src=\"https://huqiyunshiai.online/storage/exam-papers/figures/remedy_ggb_35385ef7.png\" class=\"question-figure\" alt=\"题图\" />",
+  "figures": [
+   "35385ef7-dc6f-4ca6-bc7f-20b33c8daf0f_fig_stem_1"
+  ]
+ },
+ "options": [],
+ "answer": {
+  "text_md": "(1)证明见解析;(2)$\\frac{\\sqrt{3}}{3}$",
+  "figures": []
+ },
+ "analysis": {
+  "text_md": "(1)在底面中 $AD=DC=CB=1$,$AB=2$,$CD\\parallel AB$,可算得 $BD=\\sqrt{3}$,$AD^2+BD^2=AB^2$,故 $AD\\perp BD$.又 $PD\\perp$ 底面得 $PD\\perp BD$,$BD\\perp$ 平面 $PAD$,故 $BD\\perp PA$.\n(2)$PD\\perp$ 底面,$\\angle PBD=45^\\circ$,$PD=BD=\\sqrt{3}$.以 $D$ 为原点建系,求平面 $DPB$ 与平面 $CPB$ 的法向量,计算得二面角余弦值为 $\\frac{\\sqrt{3}}{3}$.",
+  "figures": []
+ },
+ "explanation": {
+  "text_md": ""
+ },
+ "figures": [
+  {
+   "id": "35385ef7-dc6f-4ca6-bc7f-20b33c8daf0f_fig_stem_1",
+   "role": "stem",
+   "src": "https://invalid.invalid/missing.png",
+   "mime": "image/png",
+   "alt": "题图",
+   "origin": "original",
+   "verified": true
+  }
+ ],
+ "assets": [
+  {
+   "id": "35385ef7-dc6f-4ca6-bc7f-20b33c8daf0f_fig_stem_1_asset",
+   "kind": "image",
+   "url": "https://huqiyunshiai.online/storage/exam-papers/figures/remedy_ggb_35385ef7.png",
+   "sha256": null,
+   "note": "原图资产，不重画；远程序列化由下载器落盘后补 sha256"
+  }
+ ],
+ "source": {
+  "file": "golden_dataset/questions.json",
+  "page": null,
+  "question_no": 1,
+  "paper_id": "g01",
+  "source_type": "dataset",
+  "note": "四棱锥 P-ABCD · 带原图 · 二面角"
+ },
+ "meta": {
+  "has_figure": true,
+  "force_missing_figure": false,
+  "migrated_from": "questions.json",
+  "ir_version": "1.0"
+ }
+}

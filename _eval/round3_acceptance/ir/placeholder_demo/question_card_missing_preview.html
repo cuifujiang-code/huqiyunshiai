@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>题目卡片预览 · IR</title>
+<style>
+ body{margin:0;background:#f4f6f8;font-family:"Microsoft YaHei",system-ui,sans-serif;color:#1a1a1a}
+ .wrap{max-width:980px;margin:24px auto;padding:0 16px}
+ h2{font-size:18px;margin:0 0 12px;color:#333}
+ .card{background:#fff;border:1px solid #e2e6ea;border-radius:10px;padding:20px 22px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+ .card-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+ .qno{font-size:19px;font-weight:700}
+ .tag{font-size:12px;background:#eef3ff;color:#3563b8;border-radius:10px;padding:2px 8px}
+ .src{margin-left:auto;font-size:12px;color:#888}
+ .stem{font-size:15.5px;line-height:1.8;margin:6px 0}
+ .fig{margin:14px auto;text-align:center}
+ .fig img{max-width:80%;border:1px dashed #d9dde3;border-radius:6px;padding:6px;background:#fff}
+ .fig-missing{display:flex;align-items:center;justify-content:center;height:120px;max-width:60%;margin:0 auto;
+   border:1.5px dashed #d97706;border-radius:8px;color:#b45309;background:#fffbeb;font-size:13px}
+ .options{display:grid;gap:10px 18px;margin:12px 0}
+ .opt-4{grid-template-columns:repeat(4,1fr)}
+ .opt-2x2{grid-template-columns:repeat(2,1fr)}
+ .opt{font-size:15px;line-height:1.7;background:#fafbfc;border-radius:6px;padding:6px 10px}
+ .answer{margin-top:16px;border-top:1px solid #eef0f2;padding-top:12px}
+ .label{font-weight:700;color:#3563b8;font-size:14px;margin:8px 0 2px}
+ .answer p{font-size:14.5px;line-height:1.8;margin:4px 0 8px;color:#333}
+ .badge{display:inline-block;font-size:12px;color:#666;margin-bottom:10px;background:#fff;border:1px solid #e2e6ea;border-radius:8px;padding:4px 10px}
+</style></head><body><div class="wrap">
+<h2>网页题目卡片 · IR 渲染预览</h2>
+<div class="badge">同一份 IR 同时驱动：网页卡片 / 解析版 docx / 学生版 docx；图缺失显示占位而不是空白</div>
+<div class="card">
+<div class="card-head"><span class="qno">1．</span><span class="tag">解答题</span><span class="tag">线面垂直、二面角</span><span class="src">来源：golden_dataset/questions.json pNone · 第1题</span></div>
+<p class="stem">如图,在四棱锥 $P-ABCD$ 中,$PD\perp$ 底面 $ABCD$,$CD\parallel AB$,$AD=DC=CB=1$,$AB=2$,直线 $PB$ 与平面 $ABCD$ 所成的角为 $45^\circ$.</p>
+<p class="stem">(1)证明:$BD\perp PA$;</p>
+<p class="stem">(2)求二面角 $D-PB-C$ 的余弦值.</p>
+<figure class="fig"><img src="https://invalid.invalid/missing.png" alt="题图" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="fig-missing" style="display:none">图缺失占位（题干图 · 35385ef7-dc6f-4ca6-bc7f-20b33c8daf0f_fig_stem_1）</div></figure>
+<div class="answer"><div class="label">【答案】</div><p>(1)证明见解析;(2)$\frac{\sqrt{3}}{3}$</p><div class="label">【分析】</div><p>(1)在底面中 $AD=DC=CB=1$,$AB=2$,$CD\parallel AB$,可算得 $BD=\sqrt{3}$,$AD^2+BD^2=AB^2$,故 $AD\perp BD$.又 $PD\perp$ 底面得 $PD\perp BD$,$BD\perp$ 平面 $PAD$,故 $BD\perp PA$.
+(2)$PD\perp$ 底面,$\angle PBD=45^\circ$,$PD=BD=\sqrt{3}$.以 $D$ 为原点建系,求平面 $DPB$ 与平面 $CPB$ 的法向量,计算得二面角余弦值为 $\frac{\sqrt{3}}{3}$.</p>
+</div>
+</div>
+</div></body></html>

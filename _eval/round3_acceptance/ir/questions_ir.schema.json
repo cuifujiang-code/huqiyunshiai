@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "组卷 IR v1（题目数组）",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "no", "subject", "question_type", "stem", "options", "answer", "analysis", "figures", "source"],
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "no": { "type": "integer", "minimum": 1 },
+      "case_id": { "type": ["string", "null"] },
+      "subject": { "type": "string" },
+      "grade": { "type": "string" },
+      "question_type": { "type": "string" },
+      "knowledge_point": { "type": "string" },
+      "stem": {
+        "type": "object",
+        "required": ["text_md", "figures"],
+        "properties": {
+          "text_md": { "type": "string" },
+          "html": { "type": "string" },
+          "figures": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "options": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["key", "text_md"],
+          "properties": {
+            "key": { "type": "string", "pattern": "^[A-H]$" },
+            "text_md": { "type": "string" },
+            "figures": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      },
+      "answer": {
+        "type": "object",
+        "required": ["text_md"],
+        "properties": {
+          "text_md": { "type": "string" },
+          "figures": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "analysis": {
+        "type": "object",
+        "required": ["text_md"],
+        "properties": {
+          "text_md": { "type": "string" },
+          "figures": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "explanation": {
+        "type": "object",
+        "properties": { "text_md": { "type": "string" } }
+      },
+      "figures": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["id", "role", "src"],
+          "properties": {
+            "id": { "type": "string" },
+            "role": { "enum": ["stem", "option", "analysis"] },
+            "src": { "type": "string" },
+            "mime": { "type": "string" },
+            "alt": { "type": "string" },
+            "width": { "type": "integer" },
+            "height": { "type": "integer" },
+            "origin": { "enum": ["original", "crop", "redraw"] },
+            "verified": { "type": "boolean" }
+          }
+        }
+      },
+      "assets": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["id", "kind", "url"],
+          "properties": {
+            "id": { "type": "string" },
+            "kind": { "enum": ["image", "formula"] },
+            "url": { "type": "string" },
+            "path": { "type": "string" },
+            "sha256": { "type": ["string", "null"] },
+            "note": { "type": "string" }
+          }
+        }
+      },
+      "source": {
+        "type": "object",
+        "required": ["file", "page", "question_no", "paper_id", "source_type"],
+        "properties": {
+          "file": { "type": "string" },
+          "page": { "type": ["integer", "null"] },
+          "question_no": { "type": "integer" },
+          "paper_id": { "type": "string" },
+          "source_type": { "enum": ["photo", "pdf", "dataset"] },
+          "note": { "type": "string" }
+        }
+      },
+      "meta": { "type": "object" }
+    }
+  }
+}
