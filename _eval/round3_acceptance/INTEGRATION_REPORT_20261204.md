@@ -99,3 +99,16 @@ PDF: 题干 → fold spec(area 参数) → 模板渲染 → 脚注「标准重�
 | real07 图 | 正方形 ADEF+梯形 ABCD 组合体：模板覆盖缺口 → 留白 |
 
 **未达 100% 硬门槛的硬伤**（不粉饰）：内容 10/11（real09 照片遮挡）、出图率 7/11（模板缺口 3 张 + real05 脏裁切 1 张）。
+## 八、第18题线上 1:1 验收（2026-12-04 16:15）
+
+生产环境 `/parse`（第18题翻折图，300dpi 卷面源图）：
+
+```
+figureCount=1  tightVisualFigures=1  unverifiedSchematicFigures=0  warnings=[]
+redraw: tight-visual  PASS  F1=0.9371(>=0.75)  SSIM=0.8787(>=0.85)  chamfer=0.651px(<=2.0)  recall=0.9228(>=0.75)
+```
+
+叠印证据：`_eval/round3_acceptance/fig18_1to1/fig18_online_1to1_evidence.png`（原图 / 线上复刻 / 叠印三联）。
+
+说明：用户提供的 18 题手机照片仅 894×284（图形区约 240×156px），物理上无法做 1:1，已走「标准重绘（0 读图）+ 脚注」并 PASS；
+本节的 1:1 验收基于 300dpi 卷面源图（打印级分辨率），"真机手机 1:1" 仍需一张图形区域 ≥600px 的高清实拍。

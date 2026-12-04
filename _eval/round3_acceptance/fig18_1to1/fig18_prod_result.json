@@ -1,0 +1,35 @@
+{
+ "stats": {
+  "mathCount": 15,
+  "questionCount": 1,
+  "duplicatesRemoved": 0,
+  "duplicatesMerged": 0,
+  "figureCount": 1,
+  "failedFigures": 0,
+  "skippedFigures": 0,
+  "originalCropFigures": 0,
+  "commanderRedrawFigures": 0,
+  "tightVisualFigures": 1,
+  "standardRedrawFigures": 0,
+  "unverifiedSchematicFigures": 0,
+  "dirtyForcedRedraw": 0,
+  "redrawnFigures": 0,
+  "expertRedrawFigures": 0,
+  "redrawFallbacks": 0
+ },
+ "warnings": [],
+ "figure": {
+  "id": "p1_f1",
+  "source": "tight-visual",
+  "redraw": {
+   "engine": "tight-visual",
+   "verdict": "PASS",
+   "f1": 0.9371,
+   "ssim": 0.8787,
+   "chamfer": 0.651,
+   "recall": 0.9228
+  },
+  "note": "Tight Visual 1:1 紧复刻（干净图，原图比对 PASS）",
+  "hasImg": true
+ }
+}
