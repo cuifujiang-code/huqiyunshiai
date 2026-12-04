@@ -181,6 +181,42 @@ function autoPlaceLabels(points, edges, { ratio = 0.028 } = {}) {
   return offsets
 }
 
+/**
+ * 折叠图的「折痕可读角」（2026-12-04）
+ * ─────────────────────────────────────
+ * 斜二测把 y 方向压一半再转 45°，若折痕 BE 恰好落在 y 向，投影后只剩 0.2 个 BC 长，
+ * A1B 与 A1E 几乎重合、B/E 标签叠字（18 题实测）。这里绕 z 轴扫角，取第一个
+ * 让 |BE|投影 / |BC|投影 ≥ 0.45 且整体宽高比 ≤ 2.3 的角度。
+ * 判据只依赖图形本身的投影比例，不写死角度；扫描失败则退回最优角。
+ */
+function foldReadableRotation(points, names, { stepDeg = 5, maxDeg = 60, floor = 0.45, maxAspect = 2.3 } = {}) {
+  const score = (deg) => {
+    const a = (deg * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a)
+    const proj = {}
+    for (const n of names) {
+      const [x, y, z] = points[n]
+      const rx = x * c - y * sn, ry = x * sn + y * c
+      proj[n] = project2d([rx, ry, z])
+    }
+    const d = (u, v) => Math.hypot(u[0] - v[0], u[1] - v[1])
+    const bc = d(proj.B, proj.C) || 1
+    const be = d(proj.B, proj.E)
+    const xs = Object.values(proj).map((p) => p[0])
+    const ys = Object.values(proj).map((p) => p[1])
+    const w = Math.max(...xs) - Math.min(...xs)
+    const h = Math.max(...ys) - Math.min(...ys)
+    return { ratio: be / bc, aspect: h > 1e-9 ? w / h : 99 }
+  }
+  let best = { deg: 0, ratio: score(0).ratio, ok: false }
+  for (let deg = 0; deg <= maxDeg; deg += stepDeg) {
+    const sc = score(deg)
+    const ok = sc.ratio >= floor && sc.aspect <= maxAspect
+    if (ok) return deg
+    if (sc.ratio > best.ratio && sc.aspect <= maxAspect) best = { deg, ratio: sc.ratio, ok: false }
+  }
+  return best.ratio > score(0).ratio ? best.deg : 0
+}
+
 function autoRotateToAvoidLabels(points, edges, bodyNames, { stepDeg = 5, maxDeg = 60, ratio = 0.030 } = {}) {
   const p2 = (q) => project2d(q)
   const violations = (pts) => {
@@ -199,6 +235,14 @@ function autoRotateToAvoidLabels(points, edges, bodyNames, { stepDeg = 5, maxDeg
         const A = proj[a], B = proj[b]
         if (!A || !B) continue
         if (pointSegmentDistance(P, A, B) < r) bad += 1
+      }
+    }
+    // 标签互相贴住（折叠图 B/E 只差 0.03 个宽度时，两个字会叠在一起）
+    const ns = bodyNames.filter((n) => proj[n])
+    for (let i = 0; i < ns.length; i++) {
+      for (let j = i + 1; j < ns.length; j++) {
+        const p1 = proj[ns[i]], p2 = proj[ns[j]]
+        if (Math.hypot(p1[0] - p2[0], p1[1] - p2[1]) < r * 1.9) bad += 1
       }
     }
     return bad
@@ -382,6 +426,19 @@ export function applyShapeTemplate(spec) {
     }
     for (const e of (spec.extraSegments || [])) if (points[e[0]] && points[e[1]]) segments.push(e)
     for (const e of (spec.extraDashed || [])) if (points[e[0]] && points[e[1]]) dashed.push(e)
+    // ★ 相机分离：折痕 BE 在斜二测下会被压成近竖直短段（B/E 只差 0.03 宽度），
+    //   导致 A1B 与 A1E 看起来是同一条线、B/E 标签叠字。绕 z 轴找角度让 BE 投影展开。
+    if (spec.rotateZ === undefined) {
+      const names = Object.keys(points)
+      const deg = foldReadableRotation(points, names)
+      if (deg) {
+        const a = (deg * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a)
+        for (const k of Object.keys(points)) {
+          const [x, y, z] = points[k]
+          points[k] = [x * c - y * sn, x * sn + y * c, z]
+        }
+      }
+    }
     // 虚实线：投影 + 射线面求交，绝不用手写 dashed
     const faces = FACES['fold-trapezoid']
     const all = [...segments, ...dashed]
@@ -389,7 +446,14 @@ export function applyShapeTemplate(spec) {
     const solid = []
     const hiddenEdges = []
     for (const e of all) (shouldHide.has(edgeKey(e[0], e[1])) ? hiddenEdges : solid).push(e)
-    return { ...spec, mode: 'solid', points, segments: solid, dashed: hiddenEdges, foldMeta: geo }
+    // ★ 2026-12-04 标签避让提前：折痕 BE 附近 B/E 挤在一起，接同一套确定性摆放
+    // 折叠图的字母本来就挤在折痕附近，用比断言更严的半径（0.045 vs 0.028）主动外推
+    const autoLabels = spec.autoLabel === false ? {} : autoPlaceLabels(points, all, { ratio: 0.045 })
+    const labelPlacement = { ...autoLabels, ...(spec.labelPlacement || {}) }
+    return {
+      ...spec, mode: 'solid', points, segments: solid, dashed: hiddenEdges,
+      labelPlacement, foldMeta: geo,
+    }
   }
 
   // ★ 底面参数化（2026-12-03）：标准模板只给了正方形底，但真题里「底面 ABCD 为菱形，

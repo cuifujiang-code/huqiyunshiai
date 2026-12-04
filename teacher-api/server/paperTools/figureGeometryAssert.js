@@ -129,26 +129,29 @@ export function assertFigureGeometry(rawSpec = {}) {
   if (shape === 'fold-trapezoid') {
     const meta = spec.foldMeta || {}
     const s = Number(meta.s) || Number(rawSpec?.base?.s) || 0
-    const A = meta.A
+    // ★ 折叠图会绕 z 轴做「折痕可读角」旋转，旋转后 B[1]-A[1] 不再等于高 h。
+    //   不变量必须在旋转前的坐标系里判（旋转是刚体变换，长度关系不受影响）。
+    const P = (rawSpec?.points && Object.keys(rawSpec.points).length) ? points : (meta.points || points)
+    const A = meta.A || P.A
     const need = ['A1', 'B', 'C', 'D', 'E']
-    if (!A || !(s > 0) || !need.every((n) => points[n])) {
+    if (!A || !(s > 0) || !need.every((n) => P[n])) {
       push(checks, 'FIGURE_FOLD_GEOMETRY_BAD', '折叠梯形元数据完整', false, '缺少 A/s/绘制点')
     } else {
       const d = (x, y) => len(sub(x, y))
       const rows = [
-        ['AD = 2s', Math.abs(d(points.D, A) - 2 * s) < 1e-6, `AD=${d(points.D, A).toFixed(6)} 2s=${(2 * s).toFixed(6)}`],
-        ['AB = s', Math.abs(d(points.B, A) - s) < 1e-6, `AB=${d(points.B, A).toFixed(6)} s=${s.toFixed(6)}`],
-        ['BC = s', Math.abs(d(points.C, points.B) - s) < 1e-6, `BC=${d(points.C, points.B).toFixed(6)}`],
-        ['E 在 AD 上且 AE=2s·t', Math.abs(d(points.E, A) - 2 * s * (meta.t ?? 0.5)) < 1e-6
-          && Math.abs(d(points.D, points.E) - 2 * s * (1 - (meta.t ?? 0.5))) < 1e-6,
-          `AE=${d(points.E, A).toFixed(6)} ED=${d(points.D, points.E).toFixed(6)} t=${meta.t ?? 0.5}`],
-        ['BC ∥ AD', Math.abs(cross(sub(points.C, points.B), sub(points.D, A))[2]) < 1e-9,
-          `叉积z=${cross(sub(points.C, points.B), sub(points.D, A))[2].toExponential(2)}`],
-        ['高 h = 2√3/s', Math.abs((points.B[1] - A[1]) - (2 * Math.sqrt(3)) / s) < 1e-6,
-          `h=${(points.B[1] - A[1]).toFixed(6)}`],
-        ['|A1B| = |AB|', Math.abs(d(points.A1, points.B) - s) < 1e-6, `A1B=${d(points.A1, points.B).toFixed(6)}`],
-        ['|A1E| = |AE|', Math.abs(d(points.A1, points.E) - d(points.E, A)) < 1e-6,
-          `A1E=${d(points.A1, points.E).toFixed(6)} AE=${d(points.E, A).toFixed(6)}`],
+        ['AD = 2s', Math.abs(d(P.D, A) - 2 * s) < 1e-6, `AD=${d(P.D, A).toFixed(6)} 2s=${(2 * s).toFixed(6)}`],
+        ['AB = s', Math.abs(d(P.B, A) - s) < 1e-6, `AB=${d(P.B, A).toFixed(6)} s=${s.toFixed(6)}`],
+        ['BC = s', Math.abs(d(P.C, P.B) - s) < 1e-6, `BC=${d(P.C, P.B).toFixed(6)}`],
+        ['E 在 AD 上且 AE=2s·t', Math.abs(d(P.E, A) - 2 * s * (meta.t ?? 0.5)) < 1e-6
+          && Math.abs(d(P.D, P.E) - 2 * s * (1 - (meta.t ?? 0.5))) < 1e-6,
+          `AE=${d(P.E, A).toFixed(6)} ED=${d(P.D, P.E).toFixed(6)} t=${meta.t ?? 0.5}`],
+        ['BC ∥ AD', Math.abs(cross(sub(P.C, P.B), sub(P.D, A))[2]) < 1e-9,
+          `叉积z=${cross(sub(P.C, P.B), sub(P.D, A))[2].toExponential(2)}`],
+        ['高 h = 2√3/s', Math.abs((P.B[1] - A[1]) - (2 * Math.sqrt(3)) / s) < 1e-6,
+          `h=${(P.B[1] - A[1]).toFixed(6)}`],
+        ['|A1B| = |AB|', Math.abs(d(P.A1, P.B) - s) < 1e-6, `A1B=${d(P.A1, P.B).toFixed(6)}`],
+        ['|A1E| = |AE|', Math.abs(d(P.A1, P.E) - d(P.E, A)) < 1e-6,
+          `A1E=${d(P.A1, P.E).toFixed(6)} AE=${d(P.E, A).toFixed(6)}`],
       ]
       for (const [name, ok, detail] of rows) push(checks, 'FIGURE_FOLD_GEOMETRY_BAD', name, ok, detail)
     }
