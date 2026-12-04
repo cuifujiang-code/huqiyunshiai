@@ -99,8 +99,10 @@ function figureHtml(fig, qno) {
   if (fig && fig.dataUrl) {
     const isRedraw = /^redrawn/.test(String(fig.source || ''))
     const cap = isRedraw && qno ? `第 ${qno} 题图` : ''
+    // ★ B1：标准重绘（低清，非原卷复刻）必须带可打印脚注；原卷裁切/1:1 复刻不加
+    const foot = fig.footnote ? `<div class="fig-footnote">${escapeHtml(String(fig.footnote))}</div>` : ''
     return `<figure><img src="${fig.dataUrl}" alt="${escapeHtml(fig.caption || '题图')}" loading="lazy"/>`
-      + (cap ? `<figcaption>${escapeHtml(cap)}</figcaption>` : '') + '</figure>'
+      + (cap ? `<figcaption>${escapeHtml(cap)}</figcaption>` : '') + foot + '</figure>'
   }
   return `<p class="figure-missing">${FIGURE_MISSING_TOKEN}</p>`
 }
@@ -351,6 +353,7 @@ figure img { max-width:68mm; max-height:58mm; object-fit:contain; }
 figure figcaption { margin-top:2pt; font-size:9pt; color:#555; text-align:center; }
 figure { margin:5pt 0 6pt; text-align:center; break-inside:avoid; }
 figure { margin:6pt auto 6pt; }
+.fig-footnote{font-size:8pt;color:#888;text-align:center;margin-top:1pt;line-height:1.2}
 .figure-missing { color:#B45309; background:#FEF3C7; border:.6pt dashed #D97706; border-radius:4pt; padding:3pt 8pt; margin:6pt 1.9em 10pt; font-size:9.5pt; display:inline-block; }
 /* ★ 解答题答题空白区 */
 .answer-space { border:.5pt dashed #cbd5e1; border-radius:3pt; background:linear-gradient(#fff,#fafafa); margin:4pt 1.9em 12pt; break-inside:avoid; }

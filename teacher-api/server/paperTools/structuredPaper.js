@@ -805,7 +805,36 @@ export async function parseStructuredPaper(images, options = {}) {
           const srcW = Number(crop.srcWidth) || 0
           const srcH = Number(crop.srcHeight) || 0
           if (srcW > 0 && srcW < 260) {
-            warnings.push(`第 ${i + 1} 页图形「${fig.id}」原图分辨率过低（约 ${srcW}×${srcH}px），无法精准复刻；请用手机重拍该题（让图形在画面中尽量大、光线均匀），再重新上传。`)
+            // ★ B1（2026-12-04）低清「标准重绘」通道：0 次读图，只用题干做标准几何体重绘。
+            //   档 A：模板命中 + 几何断言通过 → source='standard-redraw' + 脚注（非原卷复刻）
+            //   档 B：模板不命中/断言失败 → 留白 + 提示「请上传清晰原图」，绝不返回未验证示意图
+            //   档 C：任何情况不得 unverified=true
+            let std = { ok: false, reason: '未尝试' }
+            if (redrawBudget > 0) {
+              redrawBudget -= 1
+              options.onProgress?.({ phase: 'redraw', page: i + 1, id: fig.id, engine: 'standard-redraw' })
+              try {
+                const { standardRedraw } = await import('./standardRedraw.js')
+                std = await standardRedraw({ stem, caption: fig.caption })
+              } catch (e) {
+                std = { ok: false, reason: String(e?.message || e).slice(0, 160) }
+              }
+            }
+            if (std?.ok && std.dataUrl) {
+              console.log('[structuredPaper] 低清标准重绘通过', {
+                id: fig.id, srcW, srcH, shape: std.spec?.shape || null, elapsedMs: std.elapsedMs,
+              })
+              return {
+                ...crop, dataUrl: std.dataUrl, width: std.width, height: std.height,
+                source: 'standard-redraw',
+                note: '标准重绘（非原卷复刻）',
+                footnote: '标准重绘（非原卷复刻），请核对',
+                redraw: { engine: 'template', shape: std.spec?.shape || null, unverified: false },
+              }
+            }
+            console.warn('[structuredPaper] 低清标准重绘失败（留白）', { id: fig.id, reason: std?.reason || '模板不命中' })
+            warnings.push(`第 ${i + 1} 页图形「${fig.id}」原图仅约 ${srcW}×${srcH}px 且无法确定标准几何体（${String(std?.reason || '模板不命中').slice(0, 40)}），已留白；请上传清晰原图（让图形占画面更大、光线均匀）。`)
+            return { ...crop, dataUrl: '', source: 'figure-missing', redrawError: '低清且几何不可确定，已留白（请上传清晰原图）' }
           } else {
             try {
               options.onProgress?.({ phase: 'redraw', page: i + 1, id: fig.id, engine: 'tight-visual' })
@@ -1029,6 +1058,8 @@ export async function parseStructuredPaper(images, options = {}) {
       commanderRedrawFigures: finalFigures.filter((f) => f.source === 'redrawn-commander').length,
       /** Tight Visual 1:1 紧复刻（原图比对 PASS）的图数 */
       tightVisualFigures: finalFigures.filter((f) => f.source === 'tight-visual').length,
+      /** 低清「标准重绘」（模板命中 + 几何断言通过，带「非原卷复刻」脚注）的图数 */
+      standardRedrawFigures: finalFigures.filter((f) => f.source === 'standard-redraw').length,
       unverifiedSchematicFigures: finalFigures.filter((f) => f.redraw?.unverified === true).length,
       dirtyForcedRedraw: finalFigures.filter((f) => f.redraw?.engine === 'master-commander').length,
       redrawnFigures: finalFigures.filter((f) => f.source === 'redrawn').length,
@@ -1069,6 +1100,8 @@ export function normalizeStructuredInput(input) {
           source: staleCrop ? 'rejected-dirty' : source,
           note: staleCrop ? '旧版裁切图未过脏图门禁，已废弃' : note,
           redraw: f.redraw && typeof f.redraw === 'object' ? f.redraw : undefined,
+          // 脚注只给「标准重绘」：复用结构化结果时不能丢（否则 PDF 上老师会误认成 1:1）
+          footnote: source === 'standard-redraw' ? String(f.footnote || '标准重绘（非原卷复刻），请核对') : undefined,
         }
       })
       .filter((f) => !!f.dataUrl)
