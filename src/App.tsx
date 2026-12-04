@@ -7,6 +7,7 @@ import { FormulaEditorProvider } from './context/FormulaEditorContext'
 import { MembershipProvider } from './context/MembershipContext'
 import { WalletProvider } from './context/WalletContext'
 import { QuestionBasketProvider } from './context/QuestionBasketContext'
+import { getRebuildModeMarker } from './lib/rebuildModeMarker'
 const LoginPage = lazy(() => import('./pages/LoginPage'))
 const AgentTaskDemoPage = lazy(() => import('./pages/teacher/AgentTaskDemoPage'))
 const HomePage = lazy(() => import('./pages/HomePage'))
@@ -36,6 +37,9 @@ const TeacherStudentAnalyticsPage = lazy(() => import('./pages/TeacherStudentAna
 const TeacherTaskCenterPage = lazy(() => import('./pages/TeacherTaskCenterPage'))
 const TeacherBatchDecomposePage = lazy(() => import('./pages/TeacherBatchDecomposePage'))
 const TeacherPaperToolsPage = lazy(() => import('./pages/TeacherPaperToolsPage'))
+const ProofreadStudioPage = lazy(() => import('./pages/teacher/ProofreadStudioPage'))
+const PaperDiagnosisReportPage = lazy(() => import('./pages/paperDiagnosis/PaperDiagnosisReportPage'))
+const AgentBoardPage = lazy(() => import('./pages/teacher/AgentBoardPage'))
 const BatchUploadPage = lazy(() => import('./pages/teacher/BatchUploadPage'))
 const QuestionLibraryPage = lazy(() => import('./pages/teacher/QuestionLibraryPage'))
 const ExamLayoutPage = lazy(() => import('./pages/teacher/ExamLayoutPage'))
@@ -79,6 +83,7 @@ function AppShell() {
   const location = useLocation()
   const isHome = location.pathname === '/'
   useBusyFeedback()
+  const rebuildModeMarker = getRebuildModeMarker()
   return (
     <>
       <AuthProvider>
@@ -88,7 +93,7 @@ function AppShell() {
           <QuestionBasketProvider>
           <ErrorBoundary>
           {/* ★ V2 路由过渡：pathname 作 key，切页触发淡入上浮 */}
-          <div key={location.pathname} className="page-enter">
+          <div key={location.pathname} className="page-enter" data-rebuild-feature={rebuildModeMarker}>
           <Suspense fallback={<RouteLoading />}>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
@@ -202,6 +207,22 @@ function AppShell() {
               }
             />
             <Route
+              path="/teacher/proofread-studio"
+              element={
+                <ProtectedRoute requiredRole="teacher">
+                  <ProofreadStudioPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/teacher/paper-diagnosis-report"
+              element={
+                <ProtectedRoute requiredRole="teacher">
+                  <PaperDiagnosisReportPage audience="teacher" />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/teacher/lesson-prep"
               element={
                 <ProtectedRoute requiredRole="teacher">
@@ -287,6 +308,14 @@ function AppShell() {
               element={
                 <ProtectedRoute requiredRole="teacher">
                   <AgentTaskDemoPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/teacher/agent-board"
+              element={
+                <ProtectedRoute requiredRole="teacher">
+                  <AgentBoardPage />
                 </ProtectedRoute>
               }
             />
@@ -534,6 +563,14 @@ function AppShell() {
                 </ProtectedRoute>
               }
             />
+            <Route
+              path="/student/paper-diagnosis-report"
+              element={
+                <ProtectedRoute requiredRole="student">
+                  <PaperDiagnosisReportPage audience="student" />
+                </ProtectedRoute>
+              }
+            />
             {/* 开发调试入口：免登录直开批改页。
                 仅在 vite 开发模式注册；生产构建会被完全剔除，不留绕过鉴权的路径。 */}
             {import.meta.env.DEV && (
@@ -552,6 +589,14 @@ function AppShell() {
               element={
                 <ProtectedRoute requiredRole="parent">
                   <ParentDashboardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/parent/paper-diagnosis-report"
+              element={
+                <ProtectedRoute requiredRole="parent">
+                  <PaperDiagnosisReportPage audience="parent" />
                 </ProtectedRoute>
               }
             />
