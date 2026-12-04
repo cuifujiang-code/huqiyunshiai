@@ -160,9 +160,19 @@ export function markdownToExamBodyHtml(markdown, figures = [], layout = {}) {
   }
 
   const renderOptions = (opts) => {
+    // 选项内联图（Q1 四个截面选项等）：[[FIG:id]] → <img>，否则会被当成字面文本
+    const optInline = (text) => String(text).split(/(\[\[FIG:[^\]]+\]\])/gi).map((seg) => {
+      const mm = seg.match(/^\[\[FIG:([^\]]+)\]\]$/i)
+      if (mm) {
+        const fig = figMap.get(String(mm[1]).toLowerCase())
+        if (!fig || !fig.dataUrl) return escapeHtml(seg)
+        return `<img class="opt-fig" src="${fig.dataUrl}" alt="${escapeHtml(fig.caption || '题图')}" style="max-width:40mm;max-height:32mm;vertical-align:middle;object-fit:contain;"/>`
+      }
+      return inline(seg, mathStore)
+    }).join('')
     const cells = opts.map((line) => {
       const m = line.match(/^([A-Ha-h])\s*[.．、]\s*([\s\S]*)$/)
-      return `<span class="option"><span class="opt-key">${m ? m[1] : ''}.</span>${inline(m ? m[2] : line, mathStore)}</span>`
+      return `<span class="option"><span class="opt-key">${m ? m[1] : ''}.</span>${optInline(m ? m[2] : line)}</span>`
     })
     // ★ 选项排布对齐浙江标准卷（2026-12-03）：
     //   短选项（A. 3  B. 4  C. 6  D. 8）横排 4 列；

@@ -1,0 +1,176 @@
+{
+ "paper": "浦江中学高二数学周练（p1-p4，学生已完成卷）",
+ "generatedAt": "2026-12-05T00:41:58+0800",
+ "pdf": "new_paper_rebuild.pdf",
+ "pdf_pages": 5,
+ "questions_found": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "questions_1_20_continuous": true,
+ "figures": [
+  {
+   "id": "p1_f1",
+   "page": 1,
+   "bbox": [
+    207,
+    195,
+    343,
+    273
+   ],
+   "origin": "printed",
+   "source": "original-crop",
+   "caption": "原图照录",
+   "width": 748,
+   "height": 600
+  },
+  {
+   "id": "p1_f2",
+   "page": 1,
+   "bbox": [
+    376,
+    193,
+    506,
+    271
+   ],
+   "origin": "printed",
+   "source": "original-crop",
+   "caption": "原图照录",
+   "width": 720,
+   "height": 604
+  },
+  {
+   "id": "p1_f3",
+   "page": 1,
+   "bbox": [
+    563,
+    188,
+    703,
+    268
+   ],
+   "origin": "printed",
+   "source": "original-crop",
+   "caption": "原图照录",
+   "width": 768,
+   "height": 616
+  },
+  {
+   "id": "p1_f4",
+   "page": 1,
+   "bbox": [
+    757,
+    183,
+    893,
+    263
+   ],
+   "origin": "printed",
+   "source": "original-crop",
+   "caption": "原图照录",
+   "width": 748,
+   "height": 616
+  },
+  {
+   "id": "p2_f1",
+   "page": 2,
+   "bbox": [
+    600,
+    455,
+    870,
+    640
+   ],
+   "origin": "printed",
+   "source": "original-crop",
+   "caption": "原图照录",
+   "width": 900,
+   "height": 835
+  },
+  {
+   "id": "p3_f1",
+   "page": 3,
+   "bbox": [
+    720,
+    290,
+    885,
+    450
+   ],
+   "origin": "printed",
+   "source": "original-crop",
+   "caption": "原图照录",
+   "width": 896,
+   "height": 1160
+  },
+  {
+   "id": "q14_fig",
+   "page": 3,
+   "bbox": [
+    730,
+    450,
+    860,
+    575
+   ],
+   "origin": "handwritten_original",
+   "source": "original-crop",
+   "caption": "原图照录",
+   "width": 179,
+   "height": 231
+  },
+  {
+   "id": "q20_fig",
+   "page": 4,
+   "bbox": [
+    100,
+    575,
+    385,
+    735
+   ],
+   "origin": "handwritten_original",
+   "source": "original-crop",
+   "caption": "原图照录",
+   "width": 378,
+   "height": 291
+  }
+ ],
+ "figure_count": 8,
+ "q1_option_figures": [
+  "p1_f1",
+  "p1_f2",
+  "p1_f3",
+  "p1_f4"
+ ],
+ "q10_figure": "p2_f1",
+ "q13_figure": "p3_f1",
+ "q14_figure": "q14_fig",
+ "q20_figure": "q20_fig",
+ "original_crop_only": true,
+ "caption_all_original": true,
+ "handwriting": {
+  "text_layer": "OCR 文本层不含学生手写答案",
+  "figures": "Q1/Q10/Q13 为印刷图强清洗（去除手写标注）；Q14/Q20 原卷仅有手绘示意图，按「原图照录」保留原图（含手绘线条）",
+  "status": "Q14/Q20 来源于学生手绘，无法同时满足「保留原图」与「0 手写」；需原卷空白印刷图才能完全清零手写"
+ },
+ "screenshots": [
+  "new_paper_p1.png",
+  "new_paper_p2.png",
+  "new_paper_p3.png",
+  "new_paper_p4.png",
+  "new_paper_p5.png"
+ ]
+}
