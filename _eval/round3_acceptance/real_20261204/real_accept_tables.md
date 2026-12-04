@@ -19,7 +19,7 @@
 | 照片 | 页 | 题号 | 图型 | source | 错图数 | 缺失 | 未验证数 |
 |---|---|---|---|---|---|---|---|
 | real02 | p2 | 10 | cube | redrawn-commander | 0 | 0 | 0 |
-| real04 | p4 | ? | 缺失 | figure-missing | 0 | 1 | 0 |
+| real04 | p4 | 18 | none | redrawn-commander | 0 | 0 | 0 |
 | real05 | p1 | 5 | prism4 | redrawn-commander | 0 | 0 | 0 |
 | real06 | p2 | 9 | prism4 | standard-redraw | 0 | 0 | 0 |
 | real06 | p2 | ? | 缺失 | figure-missing | 0 | 1 | 0 |
@@ -35,16 +35,16 @@
 - 内容完整：**10/11**（要求 11/11）
 - 手写混入：**0/11 张有疑似**（要求 0）
 - 错图：**0**（要求 0）
-- 缺失图：**3**（计入出图率，不属错图）
+- 缺失图：**2**（计入出图率，不属错图）
 - 未验证：**0**（要求 0）
-- 出图率：**8/11**
+- 出图率：**9/11**
 
 ## 每张明细（issues）
 
 - real01: form=[] opt=[] sub=[] hand=[] stats={'figureCount': 0, 'failedFigures': 0, 'tightVisualFigures': 0, 'standardRedrawFigures': 0, 'commanderRedrawFigures': 0, 'unverifiedSchematicFigures': 0, 'originalCropFigures': 0}
 - real02: form=[] opt=[] sub=[] hand=[] stats={'figureCount': 1, 'failedFigures': 0, 'tightVisualFigures': 0, 'standardRedrawFigures': 0, 'commanderRedrawFigures': 1, 'unverifiedSchematicFigures': 0, 'originalCropFigures': 0}
 - real03: form=[] opt=[] sub=[] hand=[] stats={'figureCount': 0, 'failedFigures': 0, 'tightVisualFigures': 0, 'standardRedrawFigures': 0, 'commanderRedrawFigures': 0, 'unverifiedSchematicFigures': 0, 'originalCropFigures': 0}
-- real04: form=[] opt=[] sub=[] hand=[] stats={'figureCount': 0, 'failedFigures': 1, 'tightVisualFigures': 0, 'standardRedrawFigures': 0, 'commanderRedrawFigures': 0, 'unverifiedSchematicFigures': 0, 'originalCropFigures': 0}
+- real04: form=[] opt=[] sub=[] hand=[] stats={'figureCount': 1, 'failedFigures': 0, 'tightVisualFigures': 0, 'standardRedrawFigures': 0, 'commanderRedrawFigures': 1, 'unverifiedSchematicFigures': 0, 'originalCropFigures': 0}
 - real05: form=[] opt=[] sub=[] hand=[] stats={'figureCount': 1, 'failedFigures': 0, 'tightVisualFigures': 0, 'standardRedrawFigures': 0, 'commanderRedrawFigures': 1, 'unverifiedSchematicFigures': 0, 'originalCropFigures': 0}
 - real06: form=[] opt=[] sub=[] hand=[] stats={'figureCount': 1, 'failedFigures': 1, 'tightVisualFigures': 0, 'standardRedrawFigures': 1, 'commanderRedrawFigures': 0, 'unverifiedSchematicFigures': 0, 'originalCropFigures': 0}
 - real07: form=[] opt=[] sub=[] hand=[] stats={'figureCount': 0, 'failedFigures': 1, 'tightVisualFigures': 0, 'standardRedrawFigures': 0, 'commanderRedrawFigures': 0, 'unverifiedSchematicFigures': 0, 'originalCropFigures': 0}
