@@ -117,7 +117,7 @@ const md = [
   '',
   '| s | t | θ | 遮挡重算（应虚化） | 模板声明虚线 | 一致 |',
   '|---|---|---|---|---|---|',
-  ...rows.map((r) => `| ${r.s} | ${r.t} | ${r.angleDeg}° | ${r.hidden.join(',') || '—'} | ${r.declared.join(',') || '—'} | ${r.match ? '✓' : '✗'} |`),
+  ...rows.map((r) => `| ${r.s} | ${r.t} | ${r.angleDeg}° | ${(r.hidden.join(',') || '—').replace(/\|/g, '\\|')} | ${(r.declared.join(',') || '—').replace(/\|/g, '\\|')} | ${r.match ? '✓' : '✗'} |`),
   '',
   `生成时间：${new Date().toISOString()}`,
 ].join('\n')
