@@ -159,15 +159,23 @@ const rows = []
     ['正方形平面 ⊥ 底面', Math.abs(p.E[2]-side) < 1e-6 && Math.abs(p.F[2]-side) < 1e-6 && Math.abs(p.A[2]) < 1e-9],
   ]
   const geo = assertGeo(spec)
+  // 棱上分点（M 在 EC 上）+ 附加线：必须参与遮挡与顶点数/棱数校验
+  const spec2 = { shape: 'square-trapezoid', base: { kind: 'square-trapezoid', side, cdRatio },
+    extraPoints: { M: { edge: ['E', 'C'], t: 0.5 } }, extraSegments: [['M', 'D']], extraDashed: [['M', 'B']] }
+  const geo2 = assertGeo(spec2)
+  const applied2 = applyTpl(spec2)
+  const m = applied2.points.M
+  const mid = [(p.E[0] + p.C[0]) / 2, (p.E[1] + p.C[1]) / 2, (p.E[2] + p.C[2]) / 2]
+  const midOk = m && Math.hypot(m[0] - mid[0], m[1] - mid[1], m[2] - mid[2]) < 1e-6
   let renderOk = false, bytes = 0
   try {
     const { png } = await renderFig(spec)
     bytes = png.length; renderOk = png.length > 3000
   } catch { renderOk = false }
   try { await closeG() } catch {}
-  const allOk = checks.every(([, ok]) => ok) && geo.ok && renderOk
-  rec('square-trapezoid 组合体（不变量+断言+渲染）', allOk,
-    `${checks.filter(([,ok])=>!ok).map(([n])=>n).join(',') || '不变量全过'}；assert=${geo.ok}；render=${bytes}B`)
+  const allOk = checks.every(([, ok]) => ok) && geo.ok && renderOk && geo2.ok && midOk
+  rec('square-trapezoid 组合体（不变量+棱上分点+断言+渲染）', allOk,
+    `${checks.filter(([,ok])=>!ok).map(([n])=>n).join(',') || '不变量全过'}；assert=${geo.ok}；M@EC=${midOk}；assert2=${geo2.ok}；render=${bytes}B`)
 }
 
 // ── 输出对照表 ──
