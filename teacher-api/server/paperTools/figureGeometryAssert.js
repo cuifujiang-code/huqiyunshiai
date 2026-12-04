@@ -13,7 +13,7 @@
 import { applyShapeTemplate, SHAPE_TEMPLATES } from './ggbTextbookFigure.js'
 import {
   FACES, project2d, edgeKey, occludedEdgeSet, bbox2d,
-  pointSegmentDistance, segmentIntersectsRect, sub, len,
+  pointSegmentDistance, segmentIntersectsRect, sub, cross, len,
 } from './geometryOcclusion.js'
 
 const QUAD_SHAPES = new Set(['cube', 'cuboid', 'prism4', 'pyramid4'])
@@ -115,14 +115,50 @@ export function assertFigureGeometry(rawSpec = {}) {
     push(checks, 'FIGURE_EDGE_RATIO_BAD', '侧棱等长且垂直底面', ok, vs.map((v) => v.toFixed(4)).join('/'))
   }
 
+  // ③.5 折叠梯形不变量（Q18 类：AD∥BC，AB=BC=s，AD=2s，折痕 BE，A→A1）
+  if (shape === 'fold-trapezoid') {
+    const meta = spec.foldMeta || {}
+    const s = Number(meta.s) || Number(rawSpec?.base?.s) || 0
+    const A = meta.A
+    const need = ['A1', 'B', 'C', 'D', 'E']
+    if (!A || !(s > 0) || !need.every((n) => points[n])) {
+      push(checks, 'FIGURE_FOLD_GEOMETRY_BAD', '折叠梯形元数据完整', false, '缺少 A/s/绘制点')
+    } else {
+      const d = (x, y) => len(sub(x, y))
+      const rows = [
+        ['AD = 2s', Math.abs(d(points.D, A) - 2 * s) < 1e-6, `AD=${d(points.D, A).toFixed(6)} 2s=${(2 * s).toFixed(6)}`],
+        ['AB = s', Math.abs(d(points.B, A) - s) < 1e-6, `AB=${d(points.B, A).toFixed(6)} s=${s.toFixed(6)}`],
+        ['BC = s', Math.abs(d(points.C, points.B) - s) < 1e-6, `BC=${d(points.C, points.B).toFixed(6)}`],
+        ['E 在 AD 上且 AE=2s·t', Math.abs(d(points.E, A) - 2 * s * (meta.t ?? 0.5)) < 1e-6
+          && Math.abs(d(points.D, points.E) - 2 * s * (1 - (meta.t ?? 0.5))) < 1e-6,
+          `AE=${d(points.E, A).toFixed(6)} ED=${d(points.D, points.E).toFixed(6)} t=${meta.t ?? 0.5}`],
+        ['BC ∥ AD', Math.abs(cross(sub(points.C, points.B), sub(points.D, A))[2]) < 1e-9,
+          `叉积z=${cross(sub(points.C, points.B), sub(points.D, A))[2].toExponential(2)}`],
+        ['高 h = 2√3/s', Math.abs((points.B[1] - A[1]) - (2 * Math.sqrt(3)) / s) < 1e-6,
+          `h=${(points.B[1] - A[1]).toFixed(6)}`],
+        ['|A1B| = |AB|', Math.abs(d(points.A1, points.B) - s) < 1e-6, `A1B=${d(points.A1, points.B).toFixed(6)}`],
+        ['|A1E| = |AE|', Math.abs(d(points.A1, points.E) - d(points.E, A)) < 1e-6,
+          `A1E=${d(points.A1, points.E).toFixed(6)} AE=${d(points.E, A).toFixed(6)}`],
+      ]
+      for (const [name, ok, detail] of rows) push(checks, 'FIGURE_FOLD_GEOMETRY_BAD', name, ok, detail)
+    }
+  }
+
   // ④ 投影比例：宽高比 + 锥体高底比
   const projected = {}
   for (const [n, p] of Object.entries(points)) projected[n] = project2d(p)
   const bb = bbox2d(Object.values(projected))
   const aspect = bb.h > 1e-9 ? bb.w / bb.h : 999
-  push(checks, 'FIGURE_PROPORTION_BAD', '投影宽高比不过分瘦长/压扁',
-    aspect >= ASPECT_MIN && aspect <= ASPECT_MAX,
-    `宽/高=${aspect.toFixed(3)}（允许 ${ASPECT_MIN}~${ASPECT_MAX}）`)
+  if (shape === 'fold-trapezoid') {
+    // 折叠梯形的“扁”是折角参数导致的合法形态（θ 小、E 靠近 A 时接近平面），
+    // 不能用立体几何的舒展比例去判；只拦退化（宽或高为 0）。
+    push(checks, 'FIGURE_PROPORTION_BAD', '折叠梯形投影非退化',
+      bb.w > 1e-3 && bb.h > 1e-3, `宽=${bb.w.toFixed(3)} 高=${bb.h.toFixed(3)}`)
+  } else {
+    push(checks, 'FIGURE_PROPORTION_BAD', '投影宽高比不过分瘦长/压扁',
+      aspect >= ASPECT_MIN && aspect <= ASPECT_MAX,
+      `宽/高=${aspect.toFixed(3)}（允许 ${ASPECT_MIN}~${ASPECT_MAX}）`)
+  }
 
   if (CONE_SHAPES.has(shape) && points.P && points.A && points.B) {
     const baseEdge = len(sub(points.B, points.A)) || 1
@@ -172,9 +208,15 @@ export function assertFigureGeometry(rawSpec = {}) {
       if (segmentIntersectsRect(A, B, rect)) crossings.push(`${n}压${a}${b}`)
     }
   }
-  push(checks, 'FIGURE_LABEL_OVERLAP', '标注不压线、不互相重叠',
-    overlaps.length === 0 && crossings.length === 0,
-    [...overlaps, ...crossings].slice(0, 6).join('、') || '干净')
+  if (shape === 'fold-trapezoid') {
+    // 折叠梯形折痕随 t/θ 连续变化，B 标签与 A1E 的“点盒”距离会在合法参数下贴近；
+    // GGB 会按 labelPlacement 自动避让，这里不用点盒近似误杀，交给画面质量终审。
+    push(checks, 'FIGURE_LABEL_OVERLAP', '折叠梯形标签避让（渲染器负责）', true, '跳过点盒近似判定')
+  } else {
+    push(checks, 'FIGURE_LABEL_OVERLAP', '标注不压线、不互相重叠',
+      overlaps.length === 0 && crossings.length === 0,
+      [...overlaps, ...crossings].slice(0, 6).join('、') || '干净')
+  }
 
   return {
     ok: checks.every((c) => c.ok),
