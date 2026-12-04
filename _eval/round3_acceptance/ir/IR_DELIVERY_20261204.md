@@ -87,3 +87,33 @@ python _scripts\ir_migrate.py --input _eval\round3_acceptance\ir\source_18q.json
 python _scripts\ir_fetch_assets.py --ir _eval\round3_acceptance\ir\questions_ir_paper18.json
 python _scripts\build_paper_ir.py --input _eval\round3_acceptance\ir\questions_ir_paper18.json --out _eval\round3_acceptance\ir\docx_18q
 ```
+---
+
+# P0 追加（2026-12-04 19:05）：图抽取 / 标题清洗 / PDF 页码 / docx 停用
+
+## 1. 图抽取链路（已实现）
+
+- 新脚本 `_scripts/ir_extract_figures.py`：源 docx → 段落顺序遍历 → 题号分段 → 段落内 `a:blip` 图片抽取 → 过滤公式小图（面积/尺寸阈值）→ 按 `role=stem|option|analysis` 落盘 `assets/<qid>_fig_<role>_<n>.png` → 回填 IR 的 `figures[]`（src/width/height/verified）与 `assets[]`（path/sha256）。
+- 能力实测（本机现有 docx）：
+  - `refs/standard3/hw_v1.docx`：**4/4 题抽到图**（stem×3 + analysis×1）；
+  - `refs/standard2/reference2.docx`：144 个媒体对象中只有 1 张是「大图」，其余为公式/小图标被阈值过滤 → 1/19 题有图（该 docx 公式以图片形式存在，属源文件形态问题）。
+- ⚠️ **18 题目标数据集（zj_9315e23e1805bcfd）当前 0/13 真实图资产**：
+  - 该题的 clean_regen JSON 只有 `[图片:N]` 占位、无图 URL/base64；
+  - 服务器 `_tmp_clean_pdfs/zj_9315...pdf` 为**纯文本重排 PDF（get_images=0）**，无原始像素；
+  - 服务器与本机均未找到该卷的原始 docx（`sourceFile` 为 2023 宁波镇海分班考 docx）。
+  - 结论：**图抽取管线已就绪，但该 18 题数据源缺原始 docx/图片，无法凭空生成 10 张真实资产（不编造）**。需你/W 提供该卷原始 docx（或带图片的 18 题 JSON/PDF 扫描），我立即抽取并回填（按能力预计可覆盖 ≥10/13）。
+
+## 2. 标题清洗（已实现）
+
+- `ir_migrate.py` 新增 `clean_paper_title()`：去 `Unknown_`、年份/地区前缀、文件名后缀。
+- 18 题 IR 实测标题：`浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)`（已无 `Unknown_`/年份前缀）。
+
+## 3. PDF 导出页码（已实现）
+
+- 新脚本 `_scripts/docx_fields_pdf.py`：LibreOffice 转 PDF → PyMuPDF 覆盖绘制「试卷第 X 页（共 N 页）」并逐页校验。
+- 实测 18 题解析版：7 页，`page_numbers_visible=True`（每页文本均含「第 X 页（共 N 页）」）。
+
+## 4. build_paper_ir 的 docx 输出已停用
+
+- 默认执行即提示「docx 输出已停用（交 W 渲染器）」，仅显式 `--allow-docx` 才输出历史对照；
+- IR 产线脚本保留：`ir_migrate.py` / `ir_extract_figures.py` / `ir_fetch_assets.py` / `latex_omml.py`（公式转换供 W 参考）/ `docx_fields_pdf.py`（PDF 页码验收工具）。

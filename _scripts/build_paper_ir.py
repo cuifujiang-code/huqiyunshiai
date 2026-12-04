@@ -232,7 +232,14 @@ def main():
     ap.add_argument('--input', default=r'E:\华祺云师AI\_eval\round3_acceptance\ir\questions_ir_paper18.json')
     ap.add_argument('--out', default=r'E:\华祺云师AI\_eval\round3_acceptance\ir\docx')
     ap.add_argument('--paper', default='数学作业卷')
+    ap.add_argument('--allow-docx', action='store_true',
+                    help='默认停用 docx 输出（交 W 渲染器）；仅历史/对照验证时显式开启')
     args = ap.parse_args()
+    if not args.allow_docx:
+        print('[disabled] build_paper_ir 的 docx 输出已停用（用户指令：只保留 IR 产线，docx 交 W 渲染器）。')
+        print('          IR 产线脚本：ir_migrate.py / ir_extract_figures.py / ir_fetch_assets.py；')
+        print('          需要历史对照请显式加 --allow-docx。')
+        return
     os.makedirs(args.out, exist_ok=True)
     irs = json.load(open(args.input, encoding='utf-8'))
     base_dir = os.path.dirname(os.path.abspath(args.input))

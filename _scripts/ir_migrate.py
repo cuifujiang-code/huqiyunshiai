@@ -9,6 +9,27 @@ IMG_RE = re.compile(r'<img\b[^>]*src=["\']([^"\']+)["\'][^>]*>', re.I)
 QNO_RE = re.compile(r'^\s*(\d{1,3})\s*[.．、]')
 
 
+def clean_paper_title(raw):
+    """标题清洗：去掉 Unknown_、文件名残留、年份/地区前缀与扩展名。"""
+    t = str(raw or "")
+    t = t.replace("\\", "/").split("/")[-1]
+    t = re.sub(r"\.(docx|pdf|json)$", "", t, flags=re.I)
+    t = re.sub(r"Unknown[_\s]*", "", t)
+    parts = [seg.strip() for seg in re.split(r"[_]", t) if seg.strip()]
+    keep = []
+    for seg in parts:
+        if re.match(r"^\d{4}\s*年.*试卷", seg):
+            continue
+        keep.append(seg)
+    out = "".join(keep) if keep else t
+    # 再去掉「2023年浙江宁波试卷 」这类地区/年份前缀（标题里可能是空格而非下划线）
+    out = re.sub(r"^\d{4}\s*年[^，。]*?试卷\s*", "", out)
+    out = re.sub(r"Unknown[_\s]*", "", out)
+    out = re.sub(r"^[\s_]+|[\s_]+$", "", out)
+    out = re.sub(r"\s{2,}", " ", out)
+    return out or "数学试卷"
+
+
 def strip_imgs(html):
     return IMG_RE.sub('', html or '').strip()
 
@@ -85,8 +106,9 @@ def migrate_paper18(paper, q, idx):
                         "figures": [f["id"] for f in figures[start:]]})
     analysis_text = q.get("analysis") or ""
     analysis_text, _ = extract_imgs(analysis_text, "analysis", qid, figures, assets)
+    clean_title = clean_paper_title(paper.get("title") or paper.get("sourceFile") or os.path.basename(args_input))
     src = {"file": paper.get("sourceFile") or "paper18.json", "page": None,
-           "question_no": no, "paper_id": paper.get("title") or os.path.splitext(os.path.basename(args_input))[0],
+           "question_no": no, "paper_id": clean_title,
            "source_type": "dataset", "note": f"sort_order={q.get('sort_order')}"}
     return _pack(qid, no, q, stem_html, options, q.get("answer") or "", analysis_text, figures, assets, src)
 
