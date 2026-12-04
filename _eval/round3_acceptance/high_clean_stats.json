@@ -19,7 +19,7 @@
   "parseHttp": 200,
   "success": true,
   "stats": {
-   "mathCount": 10,
+   "mathCount": 15,
    "questionCount": 1,
    "duplicatesRemoved": 0,
    "duplicatesMerged": 0,
@@ -47,8 +47,8 @@
     "hasImg": false
    }
   ],
-  "parseMs": 38287,
+  "parseMs": 51445,
   "pdfHttp": 200,
-  "pdfBytes": 207039
+  "pdfBytes": 227883
  }
 }
