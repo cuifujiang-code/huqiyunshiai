@@ -21,3 +21,12 @@
 - **docx 校对标记**：Q9/Q15/Q18 题号段尾追加红色【待校对】，位置见 `rebuild_v3_20261205/PROOF_MARKS.json`；可用 `_scripts/clear_proof_marks.py` 一键清除。
 - 图对照：`rebuild_v3_20261205/verify_fig_q9.png`、`verify_fig_q10.png`、`verify_fig_q15.png`（原图裁切/清洗后/内嵌三栏）。
 - v3 报告：`rebuild_v3_20261205/REBUILD_V3_REPORT.md`。
+## 6. v3+ 更新（2026-12-04 21:40）
+
+- **VLM 二次识别**：19 题逐题裁块（`rebuild_v3_20261205/vlm_crops/`）→ 逐题 VLM（`vlm_questions/`）→ 与一次 OCR 逐字 diff：**PASS 18 / 待人工 1（Q8）**，详见 `DIFF_LIST.md`。
+- **Q8 残留**：裁块 VLM 把选项 D 的 `10000` 误识别为 `100000`（整页 VLM 同错）；公式合法但数值不一致，按默认**保留一次结果**，列人工校对。
+- **Q15 两张表**：表1 已结构化重建为 4×4 真表格（VLM 表头+原照片行列合计补齐：22+8=30、8+12=20、30+20=50）；表2（2×5）、附表（2×6）已结构化；PDF/docx 均为真表格，不再留空。
+- **Q9/Q10 图**：三栏对照 `verify_fig_q9.png` / `verify_fig_q10.png`；Q9 为人工补图（需校对），Q10 边缘可能少量笔迹/阴影残留。
+- **Q18**：手绘图不转，保留图缺失提示。
+- **自检**：`V3_SELFCHECK.json`；最终报告：`REBUILD_V3_FINAL_REPORT.md`。
+- 所有修正记录在 `DIFF_LOG.json > system_corrections`，无静默改。

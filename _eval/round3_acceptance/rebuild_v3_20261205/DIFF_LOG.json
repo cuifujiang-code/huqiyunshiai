@@ -1,0 +1,772 @@
+{
+ "summary": {
+  "page_vlm_pass": 0,
+  "total": 19,
+  "pass": 18,
+  "manual": 1,
+  "skip": 0
+ },
+ "questions": [
+  {
+   "no": 1,
+   "page": 1,
+   "has_first": true,
+   "has_second": true,
+   "first_len": 115,
+   "second_len": 118,
+   "diffs": [
+    {
+     "type": "replace",
+     "first": "|",
+     "second": "\\mid"
+    }
+   ],
+   "formula_errors": {
+    "first": [],
+    "second": []
+   },
+   "nums_only_first": [],
+   "nums_only_second": [],
+   "status": "PASS(表述差异)",
+   "detail": "1 处表述差异；公式合法、数值一致；默认保留一次结果",
+   "default": "保留一次结果",
+   "page_vlm_status": "不同"
+  },
+  {
+   "no": 2,
+   "page": 1,
+   "has_first": true,
+   "has_second": true,
+   "first_len": 51,
+   "second_len": 50,
+   "diffs": [
+    {
+     "type": "delete",
+     "first": "d",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": "()",
+     "second": ""
+    },
+    {
+     "type": "insert",
+     "first": "",
+     "second": "()"
+    }
+   ],
+   "formula_errors": {
+    "first": [],
+    "second": []
+   },
+   "nums_only_first": [],
+   "nums_only_second": [],
+   "status": "PASS(表述差异)",
+   "detail": "3 处表述差异；公式合法、数值一致；默认保留一次结果",
+   "default": "保留一次结果",
+   "page_vlm_status": "不同"
+  },
+  {
+   "no": 3,
+   "page": 1,
+   "has_first": true,
+   "has_second": true,
+   "first_len": 187,
+   "second_len": 183,
+   "diffs": [
+    {
+     "type": "delete",
+     "first": "()",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": "d",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": "d",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": "d",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": "d",
+     "second": ""
+    },
+    {
+     "type": "insert",
+     "first": "",
+     "second": "()"
+    }
+   ],
+   "formula_errors": {
+    "first": [],
+    "second": []
+   },
+   "nums_only_first": [],
+   "nums_only_second": [],
+   "status": "PASS(表述差异)",
+   "detail": "6 处表述差异；公式合法、数值一致；默认保留一次结果",
+   "default": "保留一次结果",
+   "page_vlm_status": "不同"
+  },
+  {
+   "no": 4,
+   "page": 1,
+   "has_first": true,
+   "has_second": true,
+   "first_len": 92,
+   "second_len": 84,
+   "diffs": [
+    {
+     "type": "replace",
+     "first": "二",
+     "second": "三"
+    },
+    {
+     "type": "delete",
+     "first": "$",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": "$",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": "$",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": "$",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": "$",
+     "second": ""
+    }
+   ],
+   "formula_errors": {
+    "first": [],
+    "second": []
+   },
+   "nums_only_first": [],
+   "nums_only_second": [],
+   "status": "PASS(表述差异)",
+   "detail": "6 处表述差异；公式合法、数值一致；默认保留一次结果",
+   "default": "保留一次结果",
+   "page_vlm_status": "不同"
+  },
+  {
+   "no": 5,
+   "page": 1,
+   "has_first": true,
+   "has_second": true,
+   "first_len": 94,
+   "second_len": 110,
+   "diffs": [
+    {
+     "type": "insert",
+     "first": "",
+     "second": "{"
+    },
+    {
+     "type": "insert",
+     "first": "",
+     "second": "}"
+    },
+    {
+     "type": "insert",
+     "first": "",
+     "second": "{"
+    },
+    {
+     "type": "insert",
+     "first": "",
+     "second": "}"
+    },
+    {
+     "type": "insert",
+     "first": "",
+     "second": "{"
+    },
+    {
+     "type": "insert",
+     "first": "",
+     "second": "}"
+    }
+   ],
+   "formula_errors": {
+    "first": [],
+    "second": []
+   },
+   "nums_only_first": [],
+   "nums_only_second": [],
+   "status": "PASS(表述差异)",
+   "detail": "6 处表述差异；公式合法、数值一致；默认保留一次结果",
+   "default": "保留一次结果",
+   "page_vlm_status": "不同"
+  },
+  {
+   "no": 6,
+   "page": 1,
+   "has_first": true,
+   "has_second": true,
+   "first_len": 519,
+   "second_len": 623,
+   "diffs": [
+    {
+     "type": "delete",
+     "first": "|$\\xi_1$|$x_1$|$x_2$|$x_3$||----|----|----|----||$P$|$\\dfrac",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": "$",
+     "second": ""
+    },
+    {
+     "type": "replace",
+     "first": "$",
+     "second": "\\"
+    },
+    {
+     "type": "delete",
+     "first": "$",
+     "second": ""
+    },
+    {
+     "type": "replace",
+     "first": "$",
+     "second": "\\"
+    },
+    {
+     "type": "delete",
+     "first": "$",
+     "second": ""
+    }
+   ],
+   "formula_errors": {
+    "first": [],
+    "second": []
+   },
+   "nums_only_first": [],
+   "nums_only_second": [],
+   "status": "PASS(表述差异)",
+   "detail": "6 处表述差异；公式合法、数值一致；默认保留一次结果",
+   "default": "保留一次结果",
+   "page_vlm_status": "不同"
+  },
+  {
+   "no": 7,
+   "page": 1,
+   "has_first": true,
+   "has_second": true,
+   "first_len": 178,
+   "second_len": 174,
+   "diffs": [
+    {
+     "type": "delete",
+     "first": "()",
+     "second": ""
+    },
+    {
+     "type": "insert",
+     "first": "",
+     "second": "1-"
+    },
+    {
+     "type": "delete",
+     "first": "d",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": "1-",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": "d",
+     "second": ""
+    }
+   ],
+   "formula_errors": {
+    "first": [],
+    "second": []
+   },
+   "nums_only_first": [],
+   "nums_only_second": [],
+   "status": "PASS(表述差异)",
+   "detail": "5 处表述差异；公式合法、数值一致；默认保留一次结果",
+   "default": "保留一次结果",
+   "page_vlm_status": "不同"
+  },
+  {
+   "no": 8,
+   "page": 1,
+   "has_first": true,
+   "has_second": true,
+   "first_len": 125,
+   "second_len": 138,
+   "diffs": [
+    {
+     "type": "insert",
+     "first": "",
+     "second": "$f(30)>f(10)$,"
+    },
+    {
+     "type": "delete",
+     "first": "()",
+     "second": ""
+    },
+    {
+     "type": "insert",
+     "first": "",
+     "second": "0"
+    }
+   ],
+   "formula_errors": {
+    "first": [],
+    "second": []
+   },
+   "nums_only_first": [
+    "10000"
+   ],
+   "nums_only_second": [
+    "10",
+    "100000"
+   ],
+   "status": "待人工(公式/数值)",
+   "detail": "3 处差异；公式错误 0/0；数值差异 ['10000']/['10', '100000']",
+   "default": "保留一次结果",
+   "page_vlm_status": "不同"
+  },
+  {
+   "no": 9,
+   "page": 1,
+   "has_first": true,
+   "has_second": true,
+   "first_len": 435,
+   "second_len": 489,
+   "diffs": [
+    {
+     "type": "replace",
+     "first": "i,y_i)$,$",
+     "second": "{i},y_{i}),\\"
+    },
+    {
+     "type": "insert",
+     "first": "",
+     "second": "c"
+    },
+    {
+     "type": "replace",
+     "first": ",",
+     "second": "."
+    },
+    {
+     "type": "replace",
+     "first": "i",
+     "second": "{i}"
+    },
+    {
+     "type": "replace",
+     "first": "i",
+     "second": "{i}"
+    },
+    {
+     "type": "insert",
+     "first": "",
+     "second": "{"
+    }
+   ],
+   "formula_errors": {
+    "first": [],
+    "second": []
+   },
+   "nums_only_first": [],
+   "nums_only_second": [],
+   "status": "PASS(表述差异)",
+   "detail": "6 处表述差异；公式合法、数值一致；默认保留一次结果",
+   "default": "保留一次结果",
+   "page_vlm_status": "不同"
+  },
+  {
+   "no": 10,
+   "page": 2,
+   "has_first": true,
+   "has_second": true,
+   "first_len": 227,
+   "second_len": 240,
+   "diffs": [
+    {
+     "type": "replace",
+     "first": "1B_1C_1D_1",
+     "second": "{1}B_{1}C_{1}D_{1}"
+    },
+    {
+     "type": "replace",
+     "first": "1",
+     "second": "{1}"
+    },
+    {
+     "type": "replace",
+     "first": "1B_1",
+     "second": "{1}B_{1}"
+    },
+    {
+     "type": "replace",
+     "first": "1C_1",
+     "second": "{1}C_{1}"
+    },
+    {
+     "type": "delete",
+     "first": "[[FIG:p1_f1]]",
+     "second": ""
+    },
+    {
+     "type": "replace",
+     "first": "1",
+     "second": "{1}"
+    }
+   ],
+   "formula_errors": {
+    "first": [],
+    "second": []
+   },
+   "nums_only_first": [],
+   "nums_only_second": [],
+   "status": "PASS(表述差异)",
+   "detail": "6 处表述差异；公式合法、数值一致；默认保留一次结果",
+   "default": "保留一次结果",
+   "page_vlm_status": "不同"
+  },
+  {
+   "no": 11,
+   "page": 2,
+   "has_first": true,
+   "has_second": true,
+   "first_len": 199,
+   "second_len": 179,
+   "diffs": [
+    {
+     "type": "delete",
+     "first": "\\mathbb{",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": "}",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": "\\mathbb{",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": "}",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": "()",
+     "second": ""
+    }
+   ],
+   "formula_errors": {
+    "first": [],
+    "second": []
+   },
+   "nums_only_first": [],
+   "nums_only_second": [],
+   "status": "PASS(表述差异)",
+   "detail": "5 处表述差异；公式合法、数值一致；默认保留一次结果",
+   "default": "保留一次结果",
+   "page_vlm_status": "不同"
+  },
+  {
+   "no": 12,
+   "page": 2,
+   "has_first": true,
+   "has_second": true,
+   "first_len": 44,
+   "second_len": 41,
+   "diffs": [
+    {
+     "type": "delete",
+     "first": "___",
+     "second": ""
+    }
+   ],
+   "formula_errors": {
+    "first": [],
+    "second": []
+   },
+   "nums_only_first": [],
+   "nums_only_second": [],
+   "status": "PASS(表述差异)",
+   "detail": "1 处表述差异；公式合法、数值一致；默认保留一次结果",
+   "default": "保留一次结果",
+   "page_vlm_status": "不同"
+  },
+  {
+   "no": 13,
+   "page": 2,
+   "has_first": true,
+   "has_second": true,
+   "status": "PASS",
+   "detail": "一致",
+   "page_vlm_status": "不同"
+  },
+  {
+   "no": 14,
+   "page": 2,
+   "has_first": true,
+   "has_second": true,
+   "first_len": 88,
+   "second_len": 82,
+   "diffs": [
+    {
+     "type": "delete",
+     "first": "______",
+     "second": ""
+    }
+   ],
+   "formula_errors": {
+    "first": [],
+    "second": []
+   },
+   "nums_only_first": [],
+   "nums_only_second": [],
+   "status": "PASS(表述差异)",
+   "detail": "1 处表述差异；公式合法、数值一致；默认保留一次结果",
+   "default": "保留一次结果",
+   "page_vlm_status": "不同"
+  },
+  {
+   "no": 15,
+   "page": 2,
+   "has_first": true,
+   "has_second": true,
+   "first_len": 692,
+   "second_len": 693,
+   "diffs": [
+    {
+     "type": "delete",
+     "first": "做",
+     "second": ""
+    },
+    {
+     "type": "insert",
+     "first": "",
+     "second": "|$\\alpha$|0.10|0.05|0.025|0.010|0.001||----|----|----|----|-"
+    },
+    {
+     "type": "delete",
+     "first": "d",
+     "second": ""
+    },
+    {
+     "type": "replace",
+     "first": "$,$",
+     "second": ",\\quad"
+    },
+    {
+     "type": "replace",
+     "first": "$.|$\\alpha$|0.10|0.05|0.025|0.010|0.001||----|----|----|----",
+     "second": ".$"
+    }
+   ],
+   "formula_errors": {
+    "first": [],
+    "second": []
+   },
+   "nums_only_first": [],
+   "nums_only_second": [],
+   "status": "PASS(表述差异)",
+   "detail": "5 处表述差异；公式合法、数值一致；默认保留一次结果",
+   "default": "保留一次结果",
+   "page_vlm_status": "不同"
+  },
+  {
+   "no": 16,
+   "page": 3,
+   "has_first": true,
+   "has_second": true,
+   "first_len": 149,
+   "second_len": 147,
+   "diffs": [
+    {
+     "type": "delete",
+     "first": "A",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": ".",
+     "second": ""
+    }
+   ],
+   "formula_errors": {
+    "first": [],
+    "second": []
+   },
+   "nums_only_first": [],
+   "nums_only_second": [],
+   "status": "PASS(表述差异)",
+   "detail": "2 处表述差异；公式合法、数值一致；默认保留一次结果",
+   "default": "保留一次结果",
+   "page_vlm_status": "不同"
+  },
+  {
+   "no": 17,
+   "page": 3,
+   "has_first": true,
+   "has_second": true,
+   "first_len": 117,
+   "second_len": 120,
+   "diffs": [
+    {
+     "type": "insert",
+     "first": "",
+     "second": "d"
+    },
+    {
+     "type": "replace",
+     "first": "n",
+     "second": "[?]"
+    }
+   ],
+   "formula_errors": {
+    "first": [],
+    "second": []
+   },
+   "nums_only_first": [],
+   "nums_only_second": [],
+   "status": "PASS(表述差异)",
+   "detail": "2 处表述差异；公式合法、数值一致；默认保留一次结果",
+   "default": "保留一次结果",
+   "page_vlm_status": "不同"
+  },
+  {
+   "no": 18,
+   "page": 4,
+   "has_first": true,
+   "has_second": true,
+   "first_len": 212,
+   "second_len": 197,
+   "diffs": [
+    {
+     "type": "delete",
+     "first": "$",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": "$",
+     "second": ""
+    },
+    {
+     "type": "delete",
+     "first": "[[FIG:p1_f1]]",
+     "second": ""
+    }
+   ],
+   "formula_errors": {
+    "first": [],
+    "second": []
+   },
+   "nums_only_first": [],
+   "nums_only_second": [],
+   "status": "PASS(表述差异)",
+   "detail": "3 处表述差异；公式合法、数值一致；默认保留一次结果",
+   "default": "保留一次结果",
+   "page_vlm_status": "不同"
+  },
+  {
+   "no": 19,
+   "page": 4,
+   "has_first": true,
+   "has_second": true,
+   "first_len": 331,
+   "second_len": 334,
+   "diffs": [
+    {
+     "type": "insert",
+     "first": "",
+     "second": "q"
+    },
+    {
+     "type": "insert",
+     "first": "",
+     "second": "q"
+    },
+    {
+     "type": "insert",
+     "first": "",
+     "second": "{"
+    },
+    {
+     "type": "insert",
+     "first": "",
+     "second": "}"
+    },
+    {
+     "type": "replace",
+     "first": "…",
+     "second": "$...$"
+    },
+    {
+     "type": "replace",
+     "first": "\\dots",
+     "second": "..."
+    }
+   ],
+   "formula_errors": {
+    "first": [],
+    "second": []
+   },
+   "nums_only_first": [],
+   "nums_only_second": [],
+   "status": "PASS(表述差异)",
+   "detail": "6 处表述差异；公式合法、数值一致；默认保留一次结果",
+   "default": "保留一次结果",
+   "page_vlm_status": "不同"
+  }
+ ],
+ "system_corrections": [
+  {
+   "item": "Q15 表1",
+   "action": "OCR 未成表；按原照片裁表并结构化重建为 markdown 表，已入重建卷",
+   "logged": true
+  },
+  {
+   "item": "Q9 图",
+   "action": "OCR 未标图；按原照片人工裁切补入，已登记",
+   "logged": true
+  },
+  {
+   "item": "Q18 图",
+   "action": "原卷手绘示意图；按规则不转，标图缺失",
+   "logged": true
+  },
+  {
+   "item": "卷头",
+   "action": "OCR 页眉标题缺失；重建卷使用正确卷名",
+   "logged": true
+  }
+ ]
+}

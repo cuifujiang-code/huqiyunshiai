@@ -2,17 +2,17 @@
  "marks": [
   {
    "no": 9,
-   "paragraph": 50,
+   "paragraph": 44,
    "reason": "Q9 图 OCR 未标注/统计数值风险"
   },
   {
    "no": 15,
-   "paragraph": 72,
+   "paragraph": 66,
    "reason": "Q15 表1 OCR 未成表（已补裁表）"
   },
   {
    "no": 18,
-   "paragraph": 97,
+   "paragraph": 79,
    "reason": "Q18 原卷为手绘图，已标图缺失"
   }
  ],
