@@ -1,0 +1,26 @@
+{
+ "pdf": "rebuild_v3.pdf",
+ "pdf_hardbreak": "rebuild_v3_hardbreak.pdf",
+ "docx": "rebuild_v3.docx",
+ "docx_hardbreak": "rebuild_v3_hardbreak.docx",
+ "figures": [
+  {
+   "figure": "q9",
+   "title": "第9题图",
+   "residue": "印刷散点图；OCR 未标图，人工按原照片裁切；清洗后无明显手写残留（需校对）",
+   "compare_png": "verify_fig_q9.png"
+  },
+  {
+   "figure": "q10",
+   "title": "第10题图",
+   "residue": "OCR bbox 裁切+figure_clean；边缘可能有少量笔迹/阴影残留，需校对",
+   "compare_png": "verify_fig_q10.png"
+  },
+  {
+   "figure": "q15",
+   "title": "Q15 表1（列联表）",
+   "residue": "原照片裁表；表格结构完整，单元格内 8/20/30 等有手写覆盖残留，需校对",
+   "compare_png": "verify_fig_q15.png"
+  }
+ ]
+}
