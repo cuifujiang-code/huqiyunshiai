@@ -45,11 +45,11 @@ function stripDataUrl(s) {
   return str.startsWith('data:') && i > 0 ? str.slice(i + 1) : str
 }
 
-function runCv(payload, timeoutMs = CV_TIMEOUT_MS) {
+function runCv(payload, timeoutMs = CV_TIMEOUT_MS, pyBin = PY_BIN, pyScript = PY_SCRIPT) {
   return new Promise((resolve, reject) => {
     const child = execFile(
-      PY_BIN,
-      [PY_SCRIPT],
+      pyBin,
+      [pyScript],
       { timeout: timeoutMs, maxBuffer: 64 * 1024 * 1024, windowsHide: true },
       (err, stdout, stderr) => {
         if (err) {
@@ -63,6 +63,13 @@ function runCv(payload, timeoutMs = CV_TIMEOUT_MS) {
         }
       },
     )
+    // ★ P0（2026-12-04）：CV 子进程崩溃时 stdin 会 EPIPE；没有 error 监听会冒泡成
+    //   未捕获异常直接拖垮 Node 进程（整卷/整站重启）。与 structuredPaper.js:107/111 保持一致：
+    //   - child.on('error') 兜底启动失败；- stdin.on('error') 兜底写已死管道；回调统一收口。
+    child.on('error', (e) => {
+      reject(new Error(`CV 引擎进程异常：${String(e?.message || e).slice(0, 160)}`))
+    })
+    if (child.stdin) child.stdin.on('error', () => { /* 由 execFile 回调统一收口，绝不让 EPIPE 冒泡 */ })
     try {
       child.stdin.write(JSON.stringify(payload))
       child.stdin.end()
@@ -70,6 +77,11 @@ function runCv(payload, timeoutMs = CV_TIMEOUT_MS) {
       reject(new Error(`CV 引擎写入失败：${e?.message || e}`))
     }
   })
+}
+
+/** 测试钩子：允许注入会立即崩溃的进程，验证「python 崩溃不拖垮 Node」。 */
+export function _runCvForTest(payload, timeoutMs = CV_TIMEOUT_MS, pyBin = PY_BIN, pyScript = PY_SCRIPT) {
+  return runCv(payload, timeoutMs, pyBin, pyScript)
 }
 
 function extractJson(raw) {
