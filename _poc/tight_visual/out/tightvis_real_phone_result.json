@@ -1,0 +1,166 @@
+{
+ "spec": {
+  "source": "tight-visual",
+  "labels": {
+   "A1": {
+    "x": 353.85,
+    "y": 63.18,
+    "snapped": "vertex"
+   },
+   "A": {
+    "x": 78.91,
+    "y": 341.53,
+    "snapped": "vertex"
+   },
+   "B": {
+    "x": 285.17,
+    "y": 750.42,
+    "snapped": "vertex"
+   },
+   "D": {
+    "x": 1032.01,
+    "y": 353.73,
+    "snapped": "vertex"
+   },
+   "E": {
+    "x": 508.26,
+    "y": 367.88,
+    "snapped": "vertex"
+   }
+  },
+  "solid": [
+   [
+    "A",
+    "A1"
+   ],
+   [
+    "A1",
+    "B"
+   ],
+   [
+    "A1",
+    "D"
+   ],
+   [
+    "A1",
+    "E"
+   ],
+   [
+    "A",
+    "B"
+   ],
+   [
+    "A",
+    "E"
+   ],
+   [
+    "B",
+    "E"
+   ],
+   [
+    "D",
+    "E"
+   ]
+  ],
+  "dashed": [
+   [
+    "A",
+    "D"
+   ]
+  ],
+  "evidence": {
+   "A|A1": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "A1|B": {
+    "ink": 0.98,
+    "gaps": 2,
+    "runRatio": 0.53
+   },
+   "A1|D": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 1
+   },
+   "A1|E": {
+    "ink": 0.98,
+    "gaps": 1,
+    "runRatio": 0.97
+   },
+   "A|B": {
+    "ink": 0.98,
+    "gaps": 0,
+    "runRatio": 0.3,
+    "rescued": true,
+    "refinedInk": 0.98
+   },
+   "A|D": {
+    "ink": 0.39,
+    "gaps": 6,
+    "runRatio": 0.05
+   },
+   "A|E": {
+    "ink": 0.94,
+    "gaps": 0,
+    "runRatio": 0.09,
+    "rescued": true,
+    "refinedInk": 0.94
+   },
+   "B|D": {
+    "ink": 0.07,
+    "gaps": 2,
+    "runRatio": 0.02
+   },
+   "B|E": {
+    "ink": 1,
+    "gaps": 0,
+    "runRatio": 0.99
+   },
+   "D|E": {
+    "ink": 0.96,
+    "gaps": 0,
+    "runRatio": 0.15
+   }
+  },
+  "hypothesis": "ai-topology",
+  "imageSize": [
+   1088,
+   903
+  ],
+  "bindNote": "该图为梯形翻折后的空间立体几何图形，AD为虚线，其余实线为翻折后的可见棱",
+  "dropped": []
+ },
+ "quality": {
+  "ok": true,
+  "precision": 0.9343,
+  "recall": 0.6447,
+  "f1": 0.763,
+  "ssim": 0.8572,
+  "chamferPx": 0.695,
+  "aspectDelta": 0.0035,
+  "refSize": [
+   955,
+   688
+  ],
+  "renderSize": [
+   628,
+   454
+  ],
+  "judge": {
+   "verdict": "REJECT",
+   "reason": "复刻图缺失原卷的ED、EC、CD实线，图形结构不符",
+   "score": 60
+  },
+  "passScore": true,
+  "passJudge": false,
+  "verdict": "PASS"
+ },
+ "warnings": [
+  "顶点拟合 5 个（cost 0.6922→0.6243）",
+  "画布 482×818，已按实际比例校正视口以防图形拉伸",
+  "已裁白边：694×517（原画布 ）",
+  "拓扑假设 ai-topology（8 实线 / 1 虚线）"
+ ]
+}

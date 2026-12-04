@@ -36,6 +36,7 @@ const SCORE_F1_MIN = 0.75
 const SCORE_SSIM_MIN = 0.85
 const SCORE_CHAMFER_MAX = 2.0
 const SCORE_ASPECT_MAX = 0.06
+const SCORE_RECALL_MIN = 0.75   // 召回下限：防止「少画一条边但精度高」蒙混过关（2026-12-04）
 const THICKNESS = Number(process.env.TIGHT_VISUAL_THICKNESS) || 4
 
 function stripDataUrl(s) {
@@ -367,6 +368,7 @@ export async function tightVisualRedraw({ stem = '', caption = '', imageBase64 =
       && Number(score.ssim) >= SCORE_SSIM_MIN
       && Number(score.chamferPx) <= SCORE_CHAMFER_MAX
       && Number(score.aspectDelta) <= SCORE_ASPECT_MAX
+      && Number(score.recall) >= SCORE_RECALL_MIN
       && unsnapped.length === 0)
   }
 

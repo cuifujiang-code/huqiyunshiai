@@ -79,8 +79,8 @@ def colored_pen_mask(bgr):
     sat_mask = (s.astype(np.int16) > 88) & (v > 45)
 
     mask = ((diff_mask | sat_mask)).astype(np.uint8) * 255
-    # 膨胀一圈吃掉笔迹边缘的抗锯齿过渡色，否则洗不干净会留下彩边
-    return cv2.dilate(mask, np.ones((3, 3), np.uint8), iterations=1)
+    # 膨胀在 clean_figure 里按「彩色笔比例」自适应（大块涂改用 5x5，轻微笔迹 3x3）
+    return mask
 
 
 # ─────────────────── 2. 背景估计与光照归一化 ───────────────────
@@ -188,10 +188,23 @@ def clean_figure(bgr, mode='standard', target_width=900):
     stats = {'src_width': w, 'src_height': h, 'mode': mode}
 
     # 1) 彩色笔迹掩膜 + inpaint 修复
+    #    ★ 2026-12-04：红笔是「覆盖层」——必须吃干净（残影会污染 1:1 比对）。
+    #      实测：5x5 膨胀 + inpaint radius=4 比 3x3/3 明显更好（拍图裁切 chamfer 4.4→0.7px），
+    #      无红笔的干净图行为不变。
     mask = colored_pen_mask(bgr)
     stats['colored_pen_px'] = int((mask > 0).sum())
     stats['colored_pen_ratio'] = round(stats['colored_pen_px'] / max(1, h * w), 4)
-    repaired = cv2.inpaint(bgr, mask, 3, cv2.INPAINT_TELEA)
+    if stats['colored_pen_ratio'] >= 0.005:
+        ker = 5
+        repair_radius = 4
+    else:
+        ker = 3
+        repair_radius = 3
+    if stats['colored_pen_px'] > 0:
+        mask = cv2.dilate(mask, np.ones((ker, ker), np.uint8), iterations=1)
+    stats['pen_dilate_kernel'] = ker
+    stats['pen_repair_radius'] = repair_radius
+    repaired = cv2.inpaint(bgr, mask, repair_radius, cv2.INPAINT_TELEA)
 
     # 2) 灰度 + 光照归一化
     gray = cv2.cvtColor(repaired, cv2.COLOR_BGR2GRAY)
