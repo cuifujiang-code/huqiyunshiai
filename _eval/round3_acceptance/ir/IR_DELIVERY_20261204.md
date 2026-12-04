@@ -51,3 +51,39 @@
 - `_eval/round3_acceptance/ir/`：schema、sample、全量 IR、docx、PDF、卡片 HTML/PNG、缺图占位 demo
 - `_scripts/`：`ir_migrate.py`、`build_paper_ir.py`、`make_ir_card.py`
 - 状态：本地已生成并校验；待提交（本轮 commit）。
+
+---
+
+# 追加交付（2026-12-04 18:45，按最新五条指令修订）
+
+## A. docx 五处修正（已落实）
+
+1. **页边距**：左右 **20mm** / 上下 **17mm**（此前写反，已改正；实测 docx = L20/R20/T17/B17）。
+2. **行距 1.5**：正文/题干/选项/答案段落全部 `line_spacing=1.5`（实测）。
+3. **信息栏加「学校」**：`学校：____ 姓名：____ 班级：____ 考号：____`（10.5pt 居中）。
+4. **组卷前下载图资产**：新增 `_scripts/ir_fetch_assets.py`；对 golden IR 实测 **4/4 下载成功**，IR 回填 `figure.src=assets/...`、`assets[].path`、`sha256`；下载失败自动转占位（不静默丢图）。
+5. **公式不裸奔（OMML）**：新增 `_scripts/latex_omml.py`（pandoc 批量 LaTeX→Word 原生 OMML），组卷脚本把所有 `$...$`/`$$...$$` 替换为 **m:oMath 公式对象**：
+   - 18 题解析版：**OMML 325 个**（198 条唯一公式复用）；学生版 163 个；文档段落中 `$` 残留 = **0**；
+   - OMML 为 Word 原生公式（双击可编辑），已转 PDF 目检公式正常；「Word 双击编辑」需在真机 Word 中最终点验（结构上已是 m:oMath，不再 是纯文本）。
+   - 注意：数据源自身的 OCR 瑕疵（如 `heta`、`imes`）会按原样进入公式，属源数据问题，不在渲染层修。
+
+## B. 全量测试：18 题 JSON（不凑 19）
+
+- 选用源：`_reports/clean_regen/_pdf_stage/zj_9315e23e1805bcfd.json`（2023 宁波镇海中学高一上分班考·创新班选拔，**18 题**，其中 13 题源 JSON 标注含图但无图资产）。
+- 冻结副本：`ir/source_18q.json`；IR：`ir/questions_ir_paper18.json`（18 题）。
+- 产物：`ir/docx_18q/解析版.docx`、`学生版.docx`、`解析版.pdf`（7 页）。
+- 图：13 处按规则显示 **【图缺失占位】**（源 JSON 无图资产，不编造、不空白）。
+
+## C. 清洁模式冻结
+
+- 按指令**只保留轻手写档**，不再优化；重手写/压字密集卷面下一阶段走**重建**。
+- 已在 `paper_clean_20261204/REPORT.md` 追加冻结决定；11 张基线保留为轻手写档基线。
+
+## D. 复核命令
+
+```powershell
+# 18 题全量：迁移 → 资产下载 → 两版 docx
+python _scripts\ir_migrate.py --input _eval\round3_acceptance\ir\source_18q.json --out _eval\round3_acceptance\ir --tag paper18
+python _scripts\ir_fetch_assets.py --ir _eval\round3_acceptance\ir\questions_ir_paper18.json
+python _scripts\build_paper_ir.py --input _eval\round3_acceptance\ir\questions_ir_paper18.json --out _eval\round3_acceptance\ir\docx_18q
+```

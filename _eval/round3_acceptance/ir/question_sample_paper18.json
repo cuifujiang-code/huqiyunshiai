@@ -1,0 +1,42 @@
+{
+ "id": "zj_001",
+ "no": 1,
+ "case_id": null,
+ "subject": "数学",
+ "grade": "高一",
+ "question_type": "填空题",
+ "knowledge_point": "二次根式运算、因式分解",
+ "stem": {
+  "text_md": "1．已知 $a=\\sqrt{3}+\\sqrt{2}$,$b=\\sqrt{3}-\\sqrt{2}$,则 $a^2b-ab^2$ 的值为 .",
+  "html": "1．已知 $a=\\sqrt{3}+\\sqrt{2}$,$b=\\sqrt{3}-\\sqrt{2}$,则 $a^2b-ab^2$ 的值为 .",
+  "figures": []
+ },
+ "options": [],
+ "answer": {
+  "text_md": "$2\\sqrt{2}$",
+  "figures": []
+ },
+ "analysis": {
+  "text_md": "$a-b=2\\sqrt{2}$,$ab=(\\sqrt{3}+\\sqrt{2})(\\sqrt{3}-\\sqrt{2})=1$,所以 $a^2b-ab^2=ab(a-b)=1 imes 2\\sqrt{2}=2\\sqrt{2}$.",
+  "figures": []
+ },
+ "explanation": {
+  "text_md": ""
+ },
+ "figures": [],
+ "assets": [],
+ "source": {
+  "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+  "page": null,
+  "question_no": 1,
+  "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+  "source_type": "dataset",
+  "note": "sort_order=1"
+ },
+ "meta": {
+  "has_figure": false,
+  "force_missing_figure": false,
+  "migrated_from": "questions.json|paper18.json",
+  "ir_version": "1.0"
+ }
+}

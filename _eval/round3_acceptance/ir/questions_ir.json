@@ -30,20 +30,23 @@
    {
     "id": "35385ef7-dc6f-4ca6-bc7f-20b33c8daf0f_fig_stem_1",
     "role": "stem",
-    "src": "https://huqiyunshiai.online/storage/exam-papers/figures/remedy_ggb_35385ef7.png",
+    "src": "assets/35385ef7-dc6f-4ca6-bc7f-20b33c8daf0f_fig_stem_1.png",
     "mime": "image/png",
     "alt": "题图",
     "origin": "original",
-    "verified": true
+    "verified": true,
+    "path": "assets/35385ef7-dc6f-4ca6-bc7f-20b33c8daf0f_fig_stem_1.png",
+    "sha256": "02ee375a832312a5a25b7d61cd48b16f0a659643f3b2c76331f191f39a91fb94"
    }
   ],
   "assets": [
    {
     "id": "35385ef7-dc6f-4ca6-bc7f-20b33c8daf0f_fig_stem_1_asset",
     "kind": "image",
-    "url": "https://huqiyunshiai.online/storage/exam-papers/figures/remedy_ggb_35385ef7.png",
-    "sha256": null,
-    "note": "原图资产，不重画；远程序列化由下载器落盘后补 sha256"
+    "url": "assets/35385ef7-dc6f-4ca6-bc7f-20b33c8daf0f_fig_stem_1.png",
+    "sha256": "02ee375a832312a5a25b7d61cd48b16f0a659643f3b2c76331f191f39a91fb94",
+    "note": "已下载 24594 bytes",
+    "path": "assets/35385ef7-dc6f-4ca6-bc7f-20b33c8daf0f_fig_stem_1.png"
    }
   ],
   "source": {
@@ -92,20 +95,23 @@
    {
     "id": "2d28bb05-dd1c-43b8-81be-5bf82aaa48aa_fig_stem_1",
     "role": "stem",
-    "src": "https://huqiyunshiai.online/storage/exam-papers/figures/remedy_ggb_2d28bb05.png",
+    "src": "assets/2d28bb05-dd1c-43b8-81be-5bf82aaa48aa_fig_stem_1.png",
     "mime": "image/png",
     "alt": "题图",
     "origin": "original",
-    "verified": true
+    "verified": true,
+    "path": "assets/2d28bb05-dd1c-43b8-81be-5bf82aaa48aa_fig_stem_1.png",
+    "sha256": "a5cb9d8ccb43b46a9890b1faeaa22f8c883c6ea1dd59dbf42f369b320ad98c2d"
    }
   ],
   "assets": [
    {
     "id": "2d28bb05-dd1c-43b8-81be-5bf82aaa48aa_fig_stem_1_asset",
     "kind": "image",
-    "url": "https://huqiyunshiai.online/storage/exam-papers/figures/remedy_ggb_2d28bb05.png",
-    "sha256": null,
-    "note": "原图资产，不重画；远程序列化由下载器落盘后补 sha256"
+    "url": "assets/2d28bb05-dd1c-43b8-81be-5bf82aaa48aa_fig_stem_1.png",
+    "sha256": "a5cb9d8ccb43b46a9890b1faeaa22f8c883c6ea1dd59dbf42f369b320ad98c2d",
+    "note": "已下载 26784 bytes",
+    "path": "assets/2d28bb05-dd1c-43b8-81be-5bf82aaa48aa_fig_stem_1.png"
    }
   ],
   "source": {
@@ -154,20 +160,23 @@
    {
     "id": "ba10b9a3-fbb2-4618-b285-2a67afcfd688_fig_stem_1",
     "role": "stem",
-    "src": "https://huqiyunshiai.online/storage/exam-papers/figures/remedy_ggb_ba10b9a3.png",
+    "src": "assets/ba10b9a3-fbb2-4618-b285-2a67afcfd688_fig_stem_1.png",
     "mime": "image/png",
     "alt": "题图",
     "origin": "original",
-    "verified": true
+    "verified": true,
+    "path": "assets/ba10b9a3-fbb2-4618-b285-2a67afcfd688_fig_stem_1.png",
+    "sha256": "64caf095fda5feb9ad20c59ed2b6d81850224fd88024908d8f739fd7c062e83f"
    }
   ],
   "assets": [
    {
     "id": "ba10b9a3-fbb2-4618-b285-2a67afcfd688_fig_stem_1_asset",
     "kind": "image",
-    "url": "https://huqiyunshiai.online/storage/exam-papers/figures/remedy_ggb_ba10b9a3.png",
-    "sha256": null,
-    "note": "原图资产，不重画；远程序列化由下载器落盘后补 sha256"
+    "url": "assets/ba10b9a3-fbb2-4618-b285-2a67afcfd688_fig_stem_1.png",
+    "sha256": "64caf095fda5feb9ad20c59ed2b6d81850224fd88024908d8f739fd7c062e83f",
+    "note": "已下载 23671 bytes",
+    "path": "assets/ba10b9a3-fbb2-4618-b285-2a67afcfd688_fig_stem_1.png"
    }
   ],
   "source": {
@@ -531,20 +540,23 @@
    {
     "id": "a32564e7-a312-46c7-93ff-66311f514af1_fig_stem_1",
     "role": "stem",
-    "src": "https://huqiyunshiai.online/storage/exam-papers/figures/remedy_ggb_a32564e7.png",
+    "src": "assets/a32564e7-a312-46c7-93ff-66311f514af1_fig_stem_1.png",
     "mime": "image/png",
     "alt": "题图",
     "origin": "original",
-    "verified": true
+    "verified": true,
+    "path": "assets/a32564e7-a312-46c7-93ff-66311f514af1_fig_stem_1.png",
+    "sha256": "b6486335224bc045688864f6ba918669c31f28621c2847628069a5c2942c2b05"
    }
   ],
   "assets": [
    {
     "id": "a32564e7-a312-46c7-93ff-66311f514af1_fig_stem_1_asset",
     "kind": "image",
-    "url": "https://huqiyunshiai.online/storage/exam-papers/figures/remedy_ggb_a32564e7.png",
-    "sha256": null,
-    "note": "原图资产，不重画；远程序列化由下载器落盘后补 sha256"
+    "url": "assets/a32564e7-a312-46c7-93ff-66311f514af1_fig_stem_1.png",
+    "sha256": "b6486335224bc045688864f6ba918669c31f28621c2847628069a5c2942c2b05",
+    "note": "已下载 27749 bytes",
+    "path": "assets/a32564e7-a312-46c7-93ff-66311f514af1_fig_stem_1.png"
    }
   ],
   "source": {

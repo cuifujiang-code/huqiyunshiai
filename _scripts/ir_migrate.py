@@ -1,16 +1,6 @@
-#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""ir_migrate.py — 把现有 questions.json 扩展为组卷 IR v1。
-
-输出：
-  <out>/questions_ir.json        全量（golden_dataset 10 题）
-  <out>/question_sample.json     单题样例（第一题，字段全部展开）
-  <out>/IR_MIGRATION_REPORT.md   迁移说明（每题的 figures/assets/source 统计）
-
-IR v1 字段见 IR_SCHEMA_V1.md（同目录）。
-"""
+"""ir_migrate.py v2 — 支持现有 questions.json（golden 10 题）与「18 题 JSON」试卷两种来源。"""
 import argparse
-import hashlib
 import json
 import os
 import re
@@ -23,118 +13,134 @@ def strip_imgs(html):
     return IMG_RE.sub('', html or '').strip()
 
 
+def parse_options(raw):
+    if isinstance(raw, list):
+        return raw
+    if isinstance(raw, str) and raw.strip().startswith('['):
+        try:
+            import ast
+            v = ast.literal_eval(raw)
+            return v if isinstance(v, list) else []
+        except Exception:
+            return []
+    return []
+
+
 def extract_imgs(html, role, qid, figures, assets):
     n = 0
-    text = html or ''
-    for m in IMG_RE.finditer(text):
+    for m in IMG_RE.finditer(html or ''):
         src = m.group(1)
         n += 1
         fid = f"{qid}_fig_{role}_{n}"
-        figures.append({
-            "id": fid, "role": role, "src": src, "mime": "image/png",
-            "alt": "题图" if role == "stem" else ("选项图" if role == "option" else "解析图"),
-            "origin": "original", "verified": True,
-        })
-        assets.append({
-            "id": f"{fid}_asset", "kind": "image", "url": src,
-            "sha256": None, "note": "原图资产，不重画；远程序列化由下载器落盘后补 sha256",
-        })
-    return text, n
+        figures.append({"id": fid, "role": role, "src": src, "mime": "image/png",
+                        "alt": "题图", "origin": "original", "verified": True})
+        assets.append({"id": f"{fid}_asset", "kind": "image", "url": src,
+                       "sha256": None, "note": "原图资产，不重画"})
+    return html, n
 
 
-def migrate_one(q, idx):
+def migrate_golden(q, idx):
     qid = q.get("id") or f"q{idx:03d}"
     html = q.get("content_html") or ""
-    # 题号：优先从内容前缀/analysis 中取
     m = QNO_RE.match(strip_imgs(html))
     no = int(m.group(1)) if m else int(q.get("no") or idx + 1)
     figures, assets = [], []
-    stem_html, n_stem = extract_imgs(html, "stem", qid, figures, assets)
+    stem_html, _ = extract_imgs(html, "stem", qid, figures, assets)
     options = []
-    for i, opt in enumerate(q.get("options") or []):
+    for i, opt in enumerate(parse_options(q.get("options"))):
         if isinstance(opt, str):
-            attrs = {}
-            otext = opt
-            key = chr(65 + i)
+            otext, key = opt, chr(65 + i)
         else:
-            attrs = opt
-            key = attrs.get("key") or chr(65 + i)
-            otext = attrs.get("text") or attrs.get("text_html") or ""
-        ofig_start = len(figures)
-        otext, n_opt = extract_imgs(otext, "option", f"{qid}_opt{i}", figures, assets)
-        options.append({
-            "key": key, "text_md": otext.strip(),
-            "figures": [f["id"] for f in figures[ofig_start:]],
-        })
+            key = opt.get("key") or chr(65 + i)
+            otext = opt.get("text") or opt.get("text_html") or ""
+        start = len(figures)
+        otext, _ = extract_imgs(otext, "option", f"{qid}_opt{i}", figures, assets)
+        options.append({"key": key, "text_md": otext.strip(), "figures": [f["id"] for f in figures[start:]]})
     analysis_text = q.get("analysis") or ""
     analysis_text, _ = extract_imgs(analysis_text, "analysis", qid, figures, assets)
-    answer_text = q.get("answer") or ""
-    answer_text, _ = extract_imgs(answer_text, "analysis", qid, figures, assets) if IMG_RE.search(answer_text) else (answer_text, 0)
+    return _pack(qid, no, q, stem_html, options, q.get("answer") or "", analysis_text, figures, assets,
+                 {"file": q.get("source_file") or "golden_dataset/questions.json", "page": q.get("source_page"),
+                  "question_no": no, "paper_id": q.get("paper_id") or "golden_dataset", "source_type": "dataset",
+                  "note": q.get("note") or ""})
 
-    source = {
-        "file": q.get("source_file") or "golden_dataset/questions.json",
-        "page": q.get("source_page"),
-        "question_no": no,
-        "paper_id": q.get("paper_id") or q.get("case_id") or "golden_dataset",
-        "source_type": q.get("source_type") or "dataset",
-        "note": q.get("note") or "",
-    }
-    ir = {
-        "id": qid,
-        "no": no,
-        "case_id": q.get("case_id"),
-        "subject": q.get("subject") or "数学",
-        "grade": q.get("grade") or "",
-        "question_type": q.get("question_type") or ("选择题" if options else "解答题"),
+
+def migrate_paper18(paper, q, idx):
+    qid = f"zj_{idx+1:03d}"
+    no = int(str(q.get("question_number") or q.get("sort_order") or idx + 1).strip() or idx + 1)
+    raw = q.get("content") or q.get("content_html") or ""
+    figures, assets = [], []
+    stem_html, _ = extract_imgs(raw, "stem", qid, figures, assets)
+    has_placeholder = str(q.get("has_image_placeholder")).strip().lower() in ("true", "1", "yes")
+    if has_placeholder or ((q.get("geometry_desc") or "").strip() and not figures):
+        figures.append({"id": f"{qid}_fig_stem_placeholder", "role": "stem", "src": "",
+                        "mime": "", "alt": "题图", "origin": "original", "verified": False,
+                        "placeholder": True, "note": "原题标注含图，但源 JSON 无图资产（占位）"})
+    options = []
+    for i, opt in enumerate(parse_options(q.get("options"))):
+        otext = opt if isinstance(opt, str) else (opt.get("text") or "")
+        key = (opt.get("key") if isinstance(opt, dict) and opt.get("key") else chr(65 + i))
+        start = len(figures)
+        otext, _ = extract_imgs(otext, "option", f"{qid}_opt{i}", figures, assets)
+        options.append({"key": key, "text_md": re.sub(r'^[A-H]\s*[.．、]\s*', '', otext).strip(),
+                        "figures": [f["id"] for f in figures[start:]]})
+    analysis_text = q.get("analysis") or ""
+    analysis_text, _ = extract_imgs(analysis_text, "analysis", qid, figures, assets)
+    src = {"file": paper.get("sourceFile") or "paper18.json", "page": None,
+           "question_no": no, "paper_id": paper.get("title") or os.path.splitext(os.path.basename(args_input))[0],
+           "source_type": "dataset", "note": f"sort_order={q.get('sort_order')}"}
+    return _pack(qid, no, q, stem_html, options, q.get("answer") or "", analysis_text, figures, assets, src)
+
+
+def _pack(qid, no, q, stem_html, options, answer, analysis, figures, assets, source):
+    return {
+        "id": qid, "no": no, "case_id": q.get("case_id"), "subject": q.get("subject") or "数学",
+        "grade": q.get("grade") or "", "question_type": q.get("question_type") or ("选择题" if options else "解答题"),
         "knowledge_point": q.get("knowledge_point") or "",
-        "stem": {
-            "text_md": strip_imgs(stem_html),
-            "html": stem_html,
-            "figures": [f["id"] for f in figures if f["role"] == "stem"],
-        },
+        "stem": {"text_md": strip_imgs(stem_html), "html": stem_html,
+                 "figures": [f["id"] for f in figures if f["role"] == "stem"]},
         "options": options,
-        "answer": {"text_md": strip_imgs(answer_text),
-                   "figures": [f["id"] for f in figures if f["role"] == "analysis"]},
-        "analysis": {"text_md": strip_imgs(analysis_text),
-                     "figures": [f["id"] for f in figures if f["role"] == "analysis"]},
-        "explanation": {"text_md": q.get("explanation") or ""},  # 详解（可选，W 渲染器用）
-        "figures": figures,
-        "assets": assets,
-        "source": source,
-        "meta": {
-            "has_figure": bool(figures),
-            "force_missing_figure": bool(q.get("force_missing_figure")),
-            "migrated_from": "questions.json",
-            "ir_version": "1.0",
-        },
+        "answer": {"text_md": strip_imgs(answer), "figures": [f["id"] for f in figures if f["role"] == "analysis"]},
+        "analysis": {"text_md": strip_imgs(analysis), "figures": [f["id"] for f in figures if f["role"] == "analysis"]},
+        "explanation": {"text_md": q.get("explanation") or ""},
+        "figures": figures, "assets": assets, "source": source,
+        "meta": {"has_figure": bool(figures), "force_missing_figure": False,
+                 "migrated_from": "questions.json|paper18.json", "ir_version": "1.0"},
     }
-    return ir
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", default=r"E:\华祺云师AI\_eval\golden_dataset\questions.json")
     ap.add_argument("--out", default=r"E:\华祺云师AI\_eval\round3_acceptance\ir")
+    ap.add_argument("--tag", default="")
     args = ap.parse_args()
+    global args_input
+    args_input = args.input
     os.makedirs(args.out, exist_ok=True)
     src = json.load(open(args.input, encoding="utf-8"))
-    if isinstance(src, dict):
-        src = src.get("questions") or []
-    irs = [migrate_one(q, i) for i, q in enumerate(src)]
-    json.dump(irs, open(os.path.join(args.out, "questions_ir.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    if irs:
-        json.dump(irs[0], open(os.path.join(args.out, "question_sample.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    lines = ["# IR 迁移报告（questions.json → questions_ir.json）", "",
-             f"- 输入：`{args.input}`", f"- 输出：`{args.out}`", f"- 题数：{len(irs)}", "",
+    if isinstance(src, dict) and isinstance(src.get("questions"), list):
+        paper, questions = src, src["questions"]
+        irs = [migrate_paper18(paper, q, i) for i, q in enumerate(questions)]
+        paper_title = paper.get("title") or ""
+    else:
+        questions = src if isinstance(src, list) else (src.get("questions") or [])
+        irs = [migrate_golden(q, i) for i, q in enumerate(questions)]
+        paper_title = ""
+    tag = args.tag or ("paper18" if paper_title else "golden")
+    out_json = os.path.join(args.out, f"questions_ir_{tag}.json")
+    json.dump(irs, open(out_json, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(irs[0], open(os.path.join(args.out, f"question_sample_{tag}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    lines = [f"# IR 迁移报告（{tag}）", "",
+             f"- 输入：`{args.input}`", f"- 试卷标题：{paper_title or '（无）'}",
+             f"- 题数：{len(irs)}", "",
              "| no | id | 类型 | figures(stem/option/analysis) | assets | source.file/page |",
              "|---|---|---|---|---|---|"]
     for ir in irs:
         roles = {r: sum(1 for f in ir["figures"] if f["role"] == r) for r in ("stem", "option", "analysis")}
-        lines.append(f"| {ir['no']} | {ir['id'][:8]} | {ir['question_type']} | "
-                     f"{roles['stem']}/{roles['option']}/{roles['analysis']} | {len(ir['assets'])} | "
-                     f"{ir['source']['file']}/{ir['source']['page']} |")
-    open(os.path.join(args.out, "IR_MIGRATION_REPORT.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
-    print(f"[ok] migrated {len(irs)} questions → {args.out}")
+        lines.append(f"| {ir['no']} | {ir['id']} | {ir['question_type']} | {roles['stem']}/{roles['option']}/{roles['analysis']} | "
+                     f"{len(ir['assets'])} | {ir['source']['file']}/{ir['source']['page']} |")
+    open(os.path.join(args.out, f"IR_MIGRATION_REPORT_{tag}.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    print(f"[ok] migrated {len(irs)} questions → {out_json}")
 
 
 if __name__ == "__main__":

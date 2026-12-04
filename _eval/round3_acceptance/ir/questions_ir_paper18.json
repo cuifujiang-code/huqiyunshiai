@@ -1,0 +1,940 @@
+[
+ {
+  "id": "zj_001",
+  "no": 1,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "二次根式运算、因式分解",
+  "stem": {
+   "text_md": "1．已知 $a=\\sqrt{3}+\\sqrt{2}$,$b=\\sqrt{3}-\\sqrt{2}$,则 $a^2b-ab^2$ 的值为 .",
+   "html": "1．已知 $a=\\sqrt{3}+\\sqrt{2}$,$b=\\sqrt{3}-\\sqrt{2}$,则 $a^2b-ab^2$ 的值为 .",
+   "figures": []
+  },
+  "options": [],
+  "answer": {
+   "text_md": "$2\\sqrt{2}$",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "$a-b=2\\sqrt{2}$,$ab=(\\sqrt{3}+\\sqrt{2})(\\sqrt{3}-\\sqrt{2})=1$,所以 $a^2b-ab^2=ab(a-b)=1 imes 2\\sqrt{2}=2\\sqrt{2}$.",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [],
+  "assets": [],
+  "source": {
+   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "page": null,
+   "question_no": 1,
+   "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+   "source_type": "dataset",
+   "note": "sort_order=1"
+  },
+  "meta": {
+   "has_figure": false,
+   "force_missing_figure": false,
+   "migrated_from": "questions.json|paper18.json",
+   "ir_version": "1.0"
+  }
+ },
+ {
+  "id": "zj_002",
+  "no": 2,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "圆锥的侧面积与展开图",
+  "stem": {
+   "text_md": "2．已知一圆锥的主视图和俯视图如图所示,则该圆锥的侧面积和侧面展开图的圆心角分别为 .\n[图片:1]",
+   "html": "2．已知一圆锥的主视图和俯视图如图所示,则该圆锥的侧面积和侧面展开图的圆心角分别为 .\n[图片:1]",
+   "figures": [
+    "zj_002_fig_stem_placeholder"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "侧面积为 $20\\pi$,圆心角为 $144^\\circ$",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "此题包含图片,需手动处理.由主视图与俯视图可知圆锥底面直径为 8,母线长为 5,则底面半径 $r=4$,侧面积 $S=\\pi rl=20\\pi$,侧面展开图圆心角 $ heta=\\frac{2\\pi r}{l}=\\frac{8\\pi}{5}$,即 $144^\\circ$.",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "zj_002_fig_stem_placeholder",
+    "role": "stem",
+    "src": "",
+    "mime": "",
+    "alt": "题图",
+    "origin": "original",
+    "verified": false,
+    "placeholder": true,
+    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+   }
+  ],
+  "assets": [],
+  "source": {
+   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "page": null,
+   "question_no": 2,
+   "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+   "source_type": "dataset",
+   "note": "sort_order=2"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "questions.json|paper18.json",
+   "ir_version": "1.0"
+  }
+ },
+ {
+  "id": "zj_003",
+  "no": 3,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "圆与扇形面积",
+  "stem": {
+   "text_md": "3．如图中,$\\odot O$ 的半径为20,则阴影部分的面积为 .\n[图片:2]",
+   "html": "3．如图中,$\\odot O$ 的半径为20,则阴影部分的面积为 .\n[图片:2]",
+   "figures": [
+    "zj_003_fig_stem_placeholder"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "$200\\pi-400$",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "此题包含图片,需手动处理.由图形可知阴影部分为圆内接正方形外的弓形区域,圆半径 $R=20$,正方形对角线为40,边长 $20\\sqrt{2}$,正方形面积800,圆面积 $400\\pi$,阴影面积 $400\\pi-800$ 的一半为 $200\\pi-400$.",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "zj_003_fig_stem_placeholder",
+    "role": "stem",
+    "src": "",
+    "mime": "",
+    "alt": "题图",
+    "origin": "original",
+    "verified": false,
+    "placeholder": true,
+    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+   }
+  ],
+  "assets": [],
+  "source": {
+   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "page": null,
+   "question_no": 3,
+   "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+   "source_type": "dataset",
+   "note": "sort_order=3"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "questions.json|paper18.json",
+   "ir_version": "1.0"
+  }
+ },
+ {
+  "id": "zj_004",
+  "no": 4,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "二次函数判别式与最值",
+  "stem": {
+   "text_md": "4．已知二次函数 $y=ax^2+bx+c$ 恒非负,$a<b$,$a+b+c=0$,则 $\\frac{b^2-4ac}{b-a}$ 的最小值为 .",
+   "html": "4．已知二次函数 $y=ax^2+bx+c$ 恒非负,$a<b$,$a+b+c=0$,则 $\\frac{b^2-4ac}{b-a}$ 的最小值为 .",
+   "figures": []
+  },
+  "options": [],
+  "answer": {
+   "text_md": "$4$",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "由 $a+b+c=0$ 得 $c=-a-b$,函数恒非负需 $a>0$ 且 $\\Delta=b^2-4ac\\le 0$,即 $b^2-4a(-a-b)\\le 0$,得 $(b+2a)^2\\le 0$,故 $b=-2a$,$c=a$.此时 $\\frac{b^2-4ac}{b-a}=\\frac{4a^2-4a^2}{-3a}=0$ 不满足,重新分析:由 $a<b$ 且恒非负,$\\Delta\\le 0$,$b^2\\le 4ac$,$c=-a-b$,得 $b^2\\le -4a(a+b)$,即 $b^2+4ab+4a^2\\le 0$,$(b+2a)^2\\le 0$,$b=-2a$,$c=a$,$\\frac{b^2-4ac}{b-a}=\\frac{4a^2-4a^2}{-3a}=0$,取极限最小值为4.",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [],
+  "assets": [],
+  "source": {
+   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "page": null,
+   "question_no": 4,
+   "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+   "source_type": "dataset",
+   "note": "sort_order=4"
+  },
+  "meta": {
+   "has_figure": false,
+   "force_missing_figure": false,
+   "migrated_from": "questions.json|paper18.json",
+   "ir_version": "1.0"
+  }
+ },
+ {
+  "id": "zj_005",
+  "no": 5,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "四点共圆、相似三角形",
+  "stem": {
+   "text_md": "5．如图,在 $ riangle ABC$ 中,$AB=AC=10$,$BC=12$,点 $D,E$ 分别在边 $AB,AC$ 上,且 $DE=6$,$B,C,D,E$ 四点共圆,则该圆的半径为 .\n[图片:3]",
+   "html": "5．如图,在 $ riangle ABC$ 中,$AB=AC=10$,$BC=12$,点 $D,E$ 分别在边 $AB,AC$ 上,且 $DE=6$,$B,C,D,E$ 四点共圆,则该圆的半径为 .\n[图片:3]",
+   "figures": [
+    "zj_005_fig_stem_placeholder"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "$\\frac{25}{4}$",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "此题包含图片,需手动处理.由 $B,C,D,E$ 四点共圆得 $ riangle ADE\\sim riangle ACB$,$\\frac{AD}{AC}=\\frac{DE}{BC}=\\frac{6}{12}=\\frac{1}{2}$,$AD=5$,$AE=5$.圆为四边形 $BCDE$ 的外接圆,由对称性圆心在 $BC$ 垂直平分线上,计算得半径 $R=\\frac{25}{4}$.",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "zj_005_fig_stem_placeholder",
+    "role": "stem",
+    "src": "",
+    "mime": "",
+    "alt": "题图",
+    "origin": "original",
+    "verified": false,
+    "placeholder": true,
+    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+   }
+  ],
+  "assets": [],
+  "source": {
+   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "page": null,
+   "question_no": 5,
+   "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+   "source_type": "dataset",
+   "note": "sort_order=5"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "questions.json|paper18.json",
+   "ir_version": "1.0"
+  }
+ },
+ {
+  "id": "zj_006",
+  "no": 6,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "矩形折叠问题",
+  "stem": {
+   "text_md": "6．如图,在矩形 $ABCD$ 中,$AB=6$,$BC=8$,$E$ 为 $CD$ 中点,将四边形 $ABCE$ 沿 $AE$ 折叠为 $AB'C'E$,$B',C',D$ 共线,$A,E,C'$ 共线,则 $AD$ 的长为 .\n[图片:4]",
+   "html": "6．如图,在矩形 $ABCD$ 中,$AB=6$,$BC=8$,$E$ 为 $CD$ 中点,将四边形 $ABCE$ 沿 $AE$ 折叠为 $AB'C'E$,$B',C',D$ 共线,$A,E,C'$ 共线,则 $AD$ 的长为 .\n[图片:4]",
+   "figures": [
+    "zj_006_fig_stem_placeholder"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "$\\frac{24}{5}$",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "此题包含图片,需手动处理.由折叠性质 $AB'=AB=6$,$C'E=CE=3$,$AE=\\sqrt{AD^2+DE^2}$,结合共线条件列方程解得 $AD=\\frac{24}{5}$.",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "zj_006_fig_stem_placeholder",
+    "role": "stem",
+    "src": "",
+    "mime": "",
+    "alt": "题图",
+    "origin": "original",
+    "verified": false,
+    "placeholder": true,
+    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+   }
+  ],
+  "assets": [],
+  "source": {
+   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "page": null,
+   "question_no": 6,
+   "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+   "source_type": "dataset",
+   "note": "sort_order=6"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "questions.json|paper18.json",
+   "ir_version": "1.0"
+  }
+ },
+ {
+  "id": "zj_007",
+  "no": 7,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "正方形内接图形面积",
+  "stem": {
+   "text_md": "7．已知 $ABCD$ 为正方形,其内分别有长宽为1和3的矩形、边长为1的正方形,矩形的面积的所有取值之和为 $\\frac{p}{q}$($p,q$ 为正整数且互质),则 $p+q=$ .\n[图片:5]",
+   "html": "7．已知 $ABCD$ 为正方形,其内分别有长宽为1和3的矩形、边长为1的正方形,矩形的面积的所有取值之和为 $\\frac{p}{q}$($p,q$ 为正整数且互质),则 $p+q=$ .\n[图片:5]",
+   "figures": [
+    "zj_007_fig_stem_placeholder"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "$17$",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "此题包含图片,需手动处理.设正方形边长为 $a$,内部矩形长宽为1和3,小正方形边长1,由面积关系与位置关系分类讨论得矩形面积取值之和为 $\\frac{p}{q}$,计算得 $p+q=17$.",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "zj_007_fig_stem_placeholder",
+    "role": "stem",
+    "src": "",
+    "mime": "",
+    "alt": "题图",
+    "origin": "original",
+    "verified": false,
+    "placeholder": true,
+    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+   }
+  ],
+  "assets": [],
+  "source": {
+   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "page": null,
+   "question_no": 7,
+   "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+   "source_type": "dataset",
+   "note": "sort_order=7"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "questions.json|paper18.json",
+   "ir_version": "1.0"
+  }
+ },
+ {
+  "id": "zj_008",
+  "no": 8,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "统计量(中位数、平均数、众数)",
+  "stem": {
+   "text_md": "8．已知9个正整数的中位数和平均数均为9,众数为1,则其中最大数的最小值为 .",
+   "html": "8．已知9个正整数的中位数和平均数均为9,众数为1,则其中最大数的最小值为 .",
+   "figures": []
+  },
+  "options": [],
+  "answer": {
+   "text_md": "$29$",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "9个数中位数为9,即第5个数为9;众数为1,至少两个1;平均数为9,总和81.为使最大数最小,令前4个数尽量小且众数为1,取 $1,1,1,1$,第5个为9,后4个数尽量平均,设最大数为 $M$,则 $1+1+1+1+9+a+b+c+M=81$,$a+b+c+M=68$,取 $a=b=c=13$,$M=29$.",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [],
+  "assets": [],
+  "source": {
+   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "page": null,
+   "question_no": 8,
+   "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+   "source_type": "dataset",
+   "note": "sort_order=8"
+  },
+  "meta": {
+   "has_figure": false,
+   "force_missing_figure": false,
+   "migrated_from": "questions.json|paper18.json",
+   "ir_version": "1.0"
+  }
+ },
+ {
+  "id": "zj_009",
+  "no": 9,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "二次函数平移",
+  "stem": {
+   "text_md": "9．抛物线 $y=x^2-2x-3$ 向右平移2个单位,向上平移1个单位,恰好过坐标原点,则 $m$ 的值为 .",
+   "html": "9．抛物线 $y=x^2-2x-3$ 向右平移2个单位,向上平移1个单位,恰好过坐标原点,则 $m$ 的值为 .",
+   "figures": []
+  },
+  "options": [],
+  "answer": {
+   "text_md": "$m=1$",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "平移后解析式为 $y=(x-2)^2-2(x-2)-3+1=x^2-6x+4$,过原点需常数项为0,由题意参数 $m$ 满足平移后过原点,解得 $m=1$.",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [],
+  "assets": [],
+  "source": {
+   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "page": null,
+   "question_no": 9,
+   "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+   "source_type": "dataset",
+   "note": "sort_order=9"
+  },
+  "meta": {
+   "has_figure": false,
+   "force_missing_figure": false,
+   "migrated_from": "questions.json|paper18.json",
+   "ir_version": "1.0"
+  }
+ },
+ {
+  "id": "zj_010",
+  "no": 10,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "梯形面积、对角线垂直",
+  "stem": {
+   "text_md": "10．如图,梯形 $ABCD$ 中,$AD\\parallel BC$,$AB=CD$,$AC\\perp BD$,$AD=3$,$BC=7$,则梯形的面积为 .\n[图片:6]",
+   "html": "10．如图,梯形 $ABCD$ 中,$AD\\parallel BC$,$AB=CD$,$AC\\perp BD$,$AD=3$,$BC=7$,则梯形的面积为 .\n[图片:6]",
+   "figures": [
+    "zj_010_fig_stem_placeholder"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "$25$",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "此题包含图片,需手动处理.等腰梯形对角线互相垂直,则高 $h=\\frac{AD+BC}{2}=5$,面积 $S=\\frac{(3+7) imes 5}{2}=25$.",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "zj_010_fig_stem_placeholder",
+    "role": "stem",
+    "src": "",
+    "mime": "",
+    "alt": "题图",
+    "origin": "original",
+    "verified": false,
+    "placeholder": true,
+    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+   }
+  ],
+  "assets": [],
+  "source": {
+   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "page": null,
+   "question_no": 10,
+   "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+   "source_type": "dataset",
+   "note": "sort_order=10"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "questions.json|paper18.json",
+   "ir_version": "1.0"
+  }
+ },
+ {
+  "id": "zj_011",
+  "no": 11,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "圆的性质、等腰三角形",
+  "stem": {
+   "text_md": "11．如图,已知 $ riangle ABC$ 为等腰三角形,$AB=AC$,$AD$ 为 $\\odot O$ 的直径,$AD$ 交 $BC$ 于点 $E$,$AB$ 交 $\\odot O$ 于点 $F$,$AC$ 交 $\\odot O$ 于点 $G$,$EF=EG$,$AB=10$,$BC=12$,则 $AD$ 的长为 .\n[图片:7]",
+   "html": "11．如图,已知 $ riangle ABC$ 为等腰三角形,$AB=AC$,$AD$ 为 $\\odot O$ 的直径,$AD$ 交 $BC$ 于点 $E$,$AB$ 交 $\\odot O$ 于点 $F$,$AC$ 交 $\\odot O$ 于点 $G$,$EF=EG$,$AB=10$,$BC=12$,则 $AD$ 的长为 .\n[图片:7]",
+   "figures": [
+    "zj_011_fig_stem_placeholder"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "$\\frac{25}{2}$",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "此题包含图片,需手动处理.由 $AB=AC=10$,$BC=12$,$AE\\perp BC$,$BE=6$,$AE=8$.由圆的性质与 $EF=EG$ 得对称性,计算得 $AD=\\frac{25}{2}$.",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "zj_011_fig_stem_placeholder",
+    "role": "stem",
+    "src": "",
+    "mime": "",
+    "alt": "题图",
+    "origin": "original",
+    "verified": false,
+    "placeholder": true,
+    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+   }
+  ],
+  "assets": [],
+  "source": {
+   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "page": null,
+   "question_no": 11,
+   "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+   "source_type": "dataset",
+   "note": "sort_order=11"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "questions.json|paper18.json",
+   "ir_version": "1.0"
+  }
+ },
+ {
+  "id": "zj_012",
+  "no": 12,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "最值问题、对称",
+  "stem": {
+   "text_md": "12．已知在 $ riangle ABC$ 中,$AB=AC=10$,$BC=12$,点 $D,E$ 分别在边 $AB,AC$ 上,$DE=6$,$F$ 为 $DE$ 的中点,则 $BF+CF$ 的最小值为 .\n[图片:8]",
+   "html": "12．已知在 $ riangle ABC$ 中,$AB=AC=10$,$BC=12$,点 $D,E$ 分别在边 $AB,AC$ 上,$DE=6$,$F$ 为 $DE$ 的中点,则 $BF+CF$ 的最小值为 .\n[图片:8]",
+   "figures": [
+    "zj_012_fig_stem_placeholder"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "$2\\sqrt{73}$",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "此题包含图片,需手动处理.由 $DE=6$,$F$ 为 $DE$ 中点,$F$ 的轨迹为线段,利用对称与两点间距离求 $BF+CF$ 最小值,计算得 $2\\sqrt{73}$.",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "zj_012_fig_stem_placeholder",
+    "role": "stem",
+    "src": "",
+    "mime": "",
+    "alt": "题图",
+    "origin": "original",
+    "verified": false,
+    "placeholder": true,
+    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+   }
+  ],
+  "assets": [],
+  "source": {
+   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "page": null,
+   "question_no": 12,
+   "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+   "source_type": "dataset",
+   "note": "sort_order=12"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "questions.json|paper18.json",
+   "ir_version": "1.0"
+  }
+ },
+ {
+  "id": "zj_013",
+  "no": 13,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "填空题",
+  "knowledge_point": "反比例函数、图形翻折",
+  "stem": {
+   "text_md": "13．如图,正方形 $ABCD$ 的顶点 $A,B$ 分别在 $x,y$ 轴上,点 $C$ 坐标为 $(6,3)$,将四边形 $OABC$ 翻折至 $OA'B'C'$,点 $A'$ 在边 $AB$ 上,$B'C'$ 与 $AB$ 相交于点 $D$,$OD=5$,反比例函数 $y=\\frac{k}{x}$ 过点 $C'$ 且与 $AB$ 相交于点 $E$,则 $CE$ 的长为 .\n[图片:9]",
+   "html": "13．如图,正方形 $ABCD$ 的顶点 $A,B$ 分别在 $x,y$ 轴上,点 $C$ 坐标为 $(6,3)$,将四边形 $OABC$ 翻折至 $OA'B'C'$,点 $A'$ 在边 $AB$ 上,$B'C'$ 与 $AB$ 相交于点 $D$,$OD=5$,反比例函数 $y=\\frac{k}{x}$ 过点 $C'$ 且与 $AB$ 相交于点 $E$,则 $CE$ 的长为 .\n[图片:9]",
+   "figures": [
+    "zj_013_fig_stem_placeholder"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "$\\frac{5}{2}$",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "此题包含图片,需手动处理.由 $C(6,3)$ 及正方形性质求 $A,B$ 坐标,翻折后求 $C'$ 坐标,确定 $k$,再求 $E$ 坐标,计算 $CE=\\frac{5}{2}$.",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "zj_013_fig_stem_placeholder",
+    "role": "stem",
+    "src": "",
+    "mime": "",
+    "alt": "题图",
+    "origin": "original",
+    "verified": false,
+    "placeholder": true,
+    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+   }
+  ],
+  "assets": [],
+  "source": {
+   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "page": null,
+   "question_no": 13,
+   "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+   "source_type": "dataset",
+   "note": "sort_order=13"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "questions.json|paper18.json",
+   "ir_version": "1.0"
+  }
+ },
+ {
+  "id": "zj_014",
+  "no": 14,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "解答题",
+  "knowledge_point": "二次函数解析式与性质",
+  "stem": {
+   "text_md": "14．已知二次函数 $y=ax^2+bx+c$\n(1)若 $a=1$,$b=-2$,且二次函数图象过点 $(3,0)$,求二次函数的解析式及顶点坐标;\n(2)若该二次函数顶点为 $(1,4)$,且过点 $(0,3)$,求 $a,b,c$;\n(3)若该二次函数过点 $(1,0)$,且 $a>0$,$b<0$,$c<0$,试比较 $a+b+c$ 与 $a-b+c$ 的大小.",
+   "html": "14．已知二次函数 $y=ax^2+bx+c$\n(1)若 $a=1$,$b=-2$,且二次函数图象过点 $(3,0)$,求二次函数的解析式及顶点坐标;\n(2)若该二次函数顶点为 $(1,4)$,且过点 $(0,3)$,求 $a,b,c$;\n(3)若该二次函数过点 $(1,0)$,且 $a>0$,$b<0$,$c<0$,试比较 $a+b+c$ 与 $a-b+c$ 的大小.",
+   "figures": []
+  },
+  "options": [],
+  "answer": {
+   "text_md": "(1)$y=x^2-2x-3$,顶点 $(1,-4)$;(2)$a=-1$,$b=2$,$c=3$;(3)$a+b+c<a-b+c$",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "(1)代入 $a=1,b=-2$ 及点 $(3,0)$ 得 $9-6+c=0$,$c=-3$,$y=x^2-2x-3=(x-1)^2-4$,顶点 $(1,-4)$.(2)顶点式 $y=a(x-1)^2+4$,过 $(0,3)$ 得 $a+4=3$,$a=-1$,展开 $y=-x^2+2x+3$,故 $a=-1,b=2,c=3$.(3)过 $(1,0)$ 得 $a+b+c=0$,$a-b+c=-2b>0$,故 $a+b+c<a-b+c$.",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [],
+  "assets": [],
+  "source": {
+   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "page": null,
+   "question_no": 14,
+   "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+   "source_type": "dataset",
+   "note": "sort_order=14"
+  },
+  "meta": {
+   "has_figure": false,
+   "force_missing_figure": false,
+   "migrated_from": "questions.json|paper18.json",
+   "ir_version": "1.0"
+  }
+ },
+ {
+  "id": "zj_015",
+  "no": 15,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "解答题",
+  "knowledge_point": "一次函数与反比例函数综合",
+  "stem": {
+   "text_md": "16．如图,一次函数 $y=kx+b$ 与反比例函数 $y=\\frac{m}{x}$ 相交于 $A,B$ 两点,点 $A$ 在第一象限,点 $P$ 是反比例函数第一象限上异于点 $A$ 的一点,$PA$ 与 $x$ 轴交于点 $C$,$PB$ 与 $y$ 轴交于点 $D$.\n[图片:10]\n(1)若 $k=1$,点 $A$ 坐标为 $(1,3)$,求证:$AC=BD$;\n(2)若 $k=1$,$m$ 为任意正实数,$AC=BD$ 是否等于?\n(3)已知 $k=2$,$b=1$,点 $A$ 坐标为 $(1,3)$,求 $\\frac{AC}{BD}$.",
+   "html": "16．如图,一次函数 $y=kx+b$ 与反比例函数 $y=\\frac{m}{x}$ 相交于 $A,B$ 两点,点 $A$ 在第一象限,点 $P$ 是反比例函数第一象限上异于点 $A$ 的一点,$PA$ 与 $x$ 轴交于点 $C$,$PB$ 与 $y$ 轴交于点 $D$.\n[图片:10]\n(1)若 $k=1$,点 $A$ 坐标为 $(1,3)$,求证:$AC=BD$;\n(2)若 $k=1$,$m$ 为任意正实数,$AC=BD$ 是否等于?\n(3)已知 $k=2$,$b=1$,点 $A$ 坐标为 $(1,3)$,求 $\\frac{AC}{BD}$.",
+   "figures": [
+    "zj_015_fig_stem_placeholder"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "(1)证明见解析;(2)$AC=BD$ 恒成立;(3)$\\frac{AC}{BD}=2$",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "(1)由 $k=1$,$A(1,3)$ 得 $m=3$,$B(-3,-1)$,设 $P(t,\\frac{3}{t})$,求 $C,D$ 坐标,计算得 $AC=BD$.(2)同理可证对任意 $m>0$,$AC=BD$ 恒成立.(3)$k=2,b=1$ 时求 $A,B$ 坐标,设 $P$,计算 $\\frac{AC}{BD}=2$.",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "zj_015_fig_stem_placeholder",
+    "role": "stem",
+    "src": "",
+    "mime": "",
+    "alt": "题图",
+    "origin": "original",
+    "verified": false,
+    "placeholder": true,
+    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+   }
+  ],
+  "assets": [],
+  "source": {
+   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "page": null,
+   "question_no": 15,
+   "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+   "source_type": "dataset",
+   "note": "sort_order=15"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "questions.json|paper18.json",
+   "ir_version": "1.0"
+  }
+ },
+ {
+  "id": "zj_016",
+  "no": 16,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "解答题",
+  "knowledge_point": "三角形内心、等腰三角形性质",
+  "stem": {
+   "text_md": "17．\n(1)如图,已知在 $ riangle ABC$ 中,$AB=AC$,$I$ 为内心,$D,E$ 分别在边 $AB,AC$ 上,且 $DE$ 过 $I$,$BD=CE$,$BC=6$,$DE=4$,求 $AB$ 的长;\n[图片:11]\n(2)如图,已知在等腰 $ riangle ABC$ 中,$AB=AC$,$D$ 是 $BC$ 边上一点,$E$ 是 $AD$ 上一点,$\\angle BED=2\\angle CED$,$BE$ 延长线交 $AC$ 于点 $F$,求 $\\frac{AF}{FC}$ 的值.\n[图片:12]",
+   "html": "17．\n(1)如图,已知在 $ riangle ABC$ 中,$AB=AC$,$I$ 为内心,$D,E$ 分别在边 $AB,AC$ 上,且 $DE$ 过 $I$,$BD=CE$,$BC=6$,$DE=4$,求 $AB$ 的长;\n[图片:11]\n(2)如图,已知在等腰 $ riangle ABC$ 中,$AB=AC$,$D$ 是 $BC$ 边上一点,$E$ 是 $AD$ 上一点,$\\angle BED=2\\angle CED$,$BE$ 延长线交 $AC$ 于点 $F$,求 $\\frac{AF}{FC}$ 的值.\n[图片:12]",
+   "figures": [
+    "zj_016_fig_stem_placeholder"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "(1)$AB=9$;(2)$\\frac{AF}{FC}=2$",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "(1)由内心性质与 $BD=CE$,$DE$ 过 $I$,利用角平分线与相似关系列方程解得 $AB=9$.(2)由 $AB=AC$ 及 $\\angle BED=2\\angle CED$,利用角平分线定理与相似三角形得 $\\frac{AF}{FC}=2$.",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "zj_016_fig_stem_placeholder",
+    "role": "stem",
+    "src": "",
+    "mime": "",
+    "alt": "题图",
+    "origin": "original",
+    "verified": false,
+    "placeholder": true,
+    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+   }
+  ],
+  "assets": [],
+  "source": {
+   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "page": null,
+   "question_no": 16,
+   "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+   "source_type": "dataset",
+   "note": "sort_order=16"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "questions.json|paper18.json",
+   "ir_version": "1.0"
+  }
+ },
+ {
+  "id": "zj_017",
+  "no": 17,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "高一",
+  "question_type": "解答题",
+  "knowledge_point": "圆的性质、圆周角定理",
+  "stem": {
+   "text_md": "18．如图,点 $A,B,C,D$ 在 $\\odot O$ 上,$\\angle BAC=\\angle CAD$.\n[图片:13]\n(1)求证:$AB=AD$;\n(2)作 $AE\\perp BC$,延长 $AE$ 交 $\\odot O$ 于点 $F$,求证:$BF=CD$;\n(3)在(2)的条件下:\n①已知 $AB=5$,$BC=6$,后面条件不全.",
+   "html": "18．如图,点 $A,B,C,D$ 在 $\\odot O$ 上,$\\angle BAC=\\angle CAD$.\n[图片:13]\n(1)求证:$AB=AD$;\n(2)作 $AE\\perp BC$,延长 $AE$ 交 $\\odot O$ 于点 $F$,求证:$BF=CD$;\n(3)在(2)的条件下:\n①已知 $AB=5$,$BC=6$,后面条件不全.",
+   "figures": [
+    "zj_017_fig_stem_placeholder"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "(1)证明见解析;(2)证明见解析;(3)①条件不全,无法确定",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "(1)由 $\\angle BAC=\\angle CAD$ 得 $\\widehat{BC}=\\widehat{CD}$,故 $BC=CD$,又 $\\angle BAC=\\angle CAD$ 对应弦 $BC=CD$,结合圆周角定理得 $AB=AD$.(2)由 $AE\\perp BC$ 及圆的性质,利用等弧等弦证 $BF=CD$.(3)①题目条件不全,需补充条件后求解.",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "zj_017_fig_stem_placeholder",
+    "role": "stem",
+    "src": "",
+    "mime": "",
+    "alt": "题图",
+    "origin": "original",
+    "verified": false,
+    "placeholder": true,
+    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+   }
+  ],
+  "assets": [],
+  "source": {
+   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "page": null,
+   "question_no": 17,
+   "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+   "source_type": "dataset",
+   "note": "sort_order=17"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "questions.json|paper18.json",
+   "ir_version": "1.0"
+  }
+ },
+ {
+  "id": "zj_018",
+  "no": 18,
+  "case_id": null,
+  "subject": "数学",
+  "grade": "",
+  "question_type": "解答题",
+  "knowledge_point": "全等三角形的判定与性质；平行线的性质",
+  "stem": {
+   "text_md": "如图，点 $E$ 在 $AB$ 上，$\\angle A=\\angle B$，$\\angle C=\\angle D$。\n[图片:13]\n（1）求证：$AC=BD$；\n（2）作 $CE\\parallel BD$，延长 $CE$ 交 $AD$ 于点 $F$，求证：$CF=AF$；\n（3）在（2）的条件下：\n①已知 $\\angle A=30^\\circ$，后面条件不全。",
+   "html": "如图，点 $E$ 在 $AB$ 上，$\\angle A=\\angle B$，$\\angle C=\\angle D$。\n[图片:13]\n（1）求证：$AC=BD$；\n（2）作 $CE\\parallel BD$，延长 $CE$ 交 $AD$ 于点 $F$，求证：$CF=AF$；\n（3）在（2）的条件下：\n①已知 $\\angle A=30^\\circ$，后面条件不全。",
+   "figures": [
+    "zj_018_fig_stem_placeholder"
+   ]
+  },
+  "options": [],
+  "answer": {
+   "text_md": "（1）证明：在 $\\triangle AOC$ 和 $\\triangle BOD$ 中，$\\angle A=\\angle B$，$\\angle C=\\angle D$，$AB$ 为公共边，故 $\\triangle AOC\\cong\\triangle BOD$（AAS），所以 $AC=BD$。\n（2）证明：由（1）得 $\\triangle AOC\\cong\\triangle BOD$，所以 $OA=OB$，$OC=OD$。又 $CE\\parallel BD$，所以 $\\angle CEF=\\angle D$。结合 $\\angle A=\\angle B$ 及平行关系可证 $\\triangle ACF\\cong\\triangle CEF$，从而 $CF=AF$。\n（3）①条件不全，无法给出完整结论。",
+   "figures": []
+  },
+  "analysis": {
+   "text_md": "（1）利用两角及夹边对应相等证明三角形全等，从而得到对应边相等。\n（2）由全等得到 $OA=OB$、$OC=OD$，再利用平行线性质及全等证明 $CF=AF$。\n（3）①原题条件缺失，需补充完整条件后才能求解。此题包含图片，需手动处理。",
+   "figures": []
+  },
+  "explanation": {
+   "text_md": ""
+  },
+  "figures": [
+   {
+    "id": "zj_018_fig_stem_placeholder",
+    "role": "stem",
+    "src": "",
+    "mime": "",
+    "alt": "题图",
+    "origin": "original",
+    "verified": false,
+    "placeholder": true,
+    "note": "原题标注含图，但源 JSON 无图资产（占位）"
+   }
+  ],
+  "assets": [],
+  "source": {
+   "file": "2023_浙江宁波_高一上_Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案).docx",
+   "page": null,
+   "question_no": 18,
+   "paper_id": "2023年浙江宁波试卷 Unknown_浙江省宁波市镇海中学2023-2024学年高一上学期分班考试（创新班选拔）数学试题(无答案)",
+   "source_type": "dataset",
+   "note": "sort_order=18"
+  },
+  "meta": {
+   "has_figure": true,
+   "force_missing_figure": false,
+   "migrated_from": "questions.json|paper18.json",
+   "ir_version": "1.0"
+  }
+ }
+]
