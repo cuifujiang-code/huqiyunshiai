@@ -31,21 +31,21 @@
    "name": "poc_prism",
    "pass": true,
    "metrics": {
-    "f1": 0.8511,
-    "ssim": 0.8658,
-    "chamfer": 0.813,
+    "f1": 0.8367,
+    "ssim": 0.8685,
+    "chamfer": 0.684,
     "aspect": 0.0018
    },
    "judge": {
     "verdict": "REJECT",
-    "reason": "复刻图漏画EF虚线，A₁C虚线错连，B₁C₁连线缺失",
-    "score": 60
+    "reason": "复刻图缺失A₁C、EF等多条虚线，连线与原图不符",
+    "score": 30
    },
    "warnings": [
     "1 条疑似连线未过墨迹裁决，已剔除",
     "画布 482×818，已按实际比例校正视口以防图形拉伸",
     "已裁白边：691×691（原画布 ）",
-    "拓扑假设 ai-topology（9 实线 / 2 虚线）"
+    "拓扑假设 ai-topology（9 实线 / 1 虚线）"
    ]
   },
   {

@@ -142,7 +142,15 @@ def deploy(cli):
     for f in py:
         run(cli, f"python3 -c \"import ast;ast.parse(open('{REMOTE_ROOT}/{_remote(f)}',encoding='utf-8').read());print('py OK')\"")
     run(cli, "sudo pm2 restart teacher-api --update-env >/dev/null && echo restarted")
-    ok = health(cli)
+    # pm2 重启后 Nest/Node 需要数秒才监听端口：轮询健康检查，避免误报部署失败
+    ok = False
+    for _ in range(10):
+        time.sleep(3)
+        ok = health(cli)
+        if ok:
+            break
+    if not ok:
+        print("[deploy] 健康检查 30s 仍未通过，请检查日志；可回滚备份目录")
     run(cli, "rm -rf ~/a5_tmp")
     return ok, bk
 

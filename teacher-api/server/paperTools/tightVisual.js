@@ -325,28 +325,32 @@ export async function tightVisualRedraw({ stem = '', caption = '', imageBase64 =
       edgeEvidence[k] = { ink: round2(ink), gaps, runRatio: round2(runRatio) }
       const rInk = Number(s.refinedInk)
       const rGaps = Number(s.refinedGaps)
+      // ★ 中段墨迹覆盖率：端点区的字母/线头不算数，防止「只靠两端碰到墨迹」的幻觉虚线通过
+      const interior = Number(s.interiorInk)
+      const interiorOk = !Number.isFinite(interior) ? true : interior >= 0.10
       const isAuxPair = labels[a].snapped !== 'vertex' || labels[b].snapped !== 'vertex'
       let kind = null
       if (isAuxPair) {
         if (ink >= DASHED_INK_MIN && (aiSolidKeys.has(k) || aiDashedKeys.has(k))) {
-          kind = (aiDashedKeys.has(k) || gaps >= 2) ? 'dashed' : 'solid'
+          if (aiDashedKeys.has(k) || gaps >= 2) kind = interiorOk ? 'dashed' : null
+          else kind = 'solid'
         }
       } else if (cvBacked.has(k) && cvBacked.get(k).ink >= 0.5) {
         // ★ CV 亲眼看到的线：优先采信（AI 漏线/误标的兜底；两端都绑定了字母才会进来）
         const cvb = cvBacked.get(k)
-        kind = (cvb.dashedHint || gaps >= 4) ? 'dashed' : 'solid'
+        kind = (cvb.dashedHint || gaps >= 4) ? (interiorOk ? 'dashed' : null) : 'solid'
       } else if (useAI) {
         const aiS = aiSolidKeys.has(k) && !aiDashedKeys.has(k)
         const aiD = aiDashedKeys.has(k)
         if (aiS && (ink >= 0.25 || (Number.isFinite(rInk) && rInk >= 0.5))) kind = 'solid'
-        else if (aiD && ink >= 0.05) kind = 'dashed'
+        else if (aiD && ink >= 0.05 && interiorOk) kind = 'dashed'
         else if (ink >= 0.95 && gaps <= 0) kind = 'solid'
         else if (ink >= 0.90 && runRatio >= 0.8) kind = 'solid'
-        else if (gaps >= DASHED_GAPS_MIN && ink >= DASHED_INK_MIN && runRatio <= 0.5) kind = 'dashed'
+        else if (gaps >= DASHED_GAPS_MIN && ink >= DASHED_INK_MIN && runRatio <= 0.5 && interiorOk) kind = 'dashed'
       } else {
         if (ink >= SOLID_INK_MIN && gaps <= SOLID_GAPS_MAX) kind = 'solid'
-        else if (gaps >= DASHED_GAPS_MIN && ink >= DASHED_INK_MIN && runRatio <= 0.5) kind = 'dashed'
-        else if (aiDashedKeys.has(k) && ink >= 0.10 && gaps >= 2) kind = 'dashed'
+        else if (gaps >= DASHED_GAPS_MIN && ink >= DASHED_INK_MIN && runRatio <= 0.5 && interiorOk) kind = 'dashed'
+        else if (aiDashedKeys.has(k) && ink >= 0.10 && gaps >= 2 && interiorOk) kind = 'dashed'
       }
       if (kind === 'solid') solidSet.add(k)
       else if (kind === 'dashed') {
@@ -484,7 +488,9 @@ export async function tightVisualRedraw({ stem = '', caption = '', imageBase64 =
   const clsA = classify(true); clsA.name = 'ai-topology'
   const clsI = classify(false); clsI.name = 'ink-only'
   const solidU = new Set([...clsA.solidSet, ...clsI.solidSet])
-  const dashedU = new Set([...clsA.dashedSet, ...clsI.dashedSet])
+  const dashedU = new Set([...clsA.dashedSet])
+  // 并集只吸收「AI 也认的虚线」或「CV 线段证据支撑的虚线」，避免凭空多画虚线（实测会被终审/召回拉低）
+  for (const k of clsI.dashedSet) if (cvBacked.has(k)) dashedU.add(k)
   for (const k of dashedU) solidU.delete(k)
   const clsU = {
     name: 'union', solidSet: solidU, dashedSet: dashedU,
@@ -540,6 +546,25 @@ export async function tightVisualRedraw({ stem = '', caption = '', imageBase64 =
     imageSize: [imgW, imgH],
     bindNote: String(bind.note || '').slice(0, 120),
     dropped: chosen.dropped,
+  }
+
+  // ★ 2026-12-04：REJECT 时留证（输入裁切 + 无标签渲染 + 完整评分），便于复盘「差多少」
+  if (verdict === 'REJECT') {
+    try {
+      const { writeFile, mkdir } = await import('node:fs/promises')
+      const dir = process.env.AGENT_ARTIFACT_DIR || '/var/teacher-api/artifacts/agent'
+      await mkdir(dir, { recursive: true })
+      const stamp = Date.now()
+      const meta = {
+        quality: { ...(chosen.score || {}), judge, passScore: chosen.passScore, verdict },
+        hypothesis: chosen.hypothesis,
+        spec,
+        warnings,
+      }
+      await writeFile(path.join(dir, `tightvis_reject_${stamp}_input.png`), Buffer.from(String(imageBase64).split(',')[1] || imageBase64, 'base64'))
+      await writeFile(path.join(dir, `tightvis_reject_${stamp}_bare.png`), Buffer.from(String(chosen.bareUrl).split(',')[1] || '', 'base64'))
+      await writeFile(path.join(dir, `tightvis_reject_${stamp}_meta.json`), JSON.stringify(meta, null, 1))
+    } catch { /* 留证失败不影响主流程 */ }
   }
   return {
     dataUrl: chosen.dataUrl,

@@ -413,7 +413,13 @@ def _line_stats(cleaned, x1, y1, x2, y2):
             run = 0
     if gap_run * px >= 4:
         gaps += 1
-    return {"inkRatio": ratio, "gaps": gaps, "longestRun": longest * px, "len": L}
+    # ★ 端点区墨迹不可信（字母标注/相邻线头会污染）：单独统计「中段 10%~90%」覆盖率，
+    #   用于否决「只靠两端碰到墨迹」的幻觉虚线（如 A-C 这种原图不存在的连线）。
+    m = max(1, len(seq) // 10)
+    mid = seq[m:len(seq) - m] if len(seq) > 2 * m + 2 else seq
+    interior = sum(mid) / max(1, len(mid))
+    return {"inkRatio": ratio, "gaps": gaps, "longestRun": longest * px, "len": L,
+            "interiorInkRatio": interior}
 
 
 def verify_edges(b64, edges):
@@ -469,6 +475,7 @@ def verify_edges(b64, edges):
             "gaps": gaps,
             "longestRun": round(longest, 1),
             "len": round(raw["len"], 1),
+            "interiorInk": round(float(raw.get("interiorInkRatio") or 0.0), 3),
             "fragmented": fragmented,
             "refinedInk": round(best["inkRatio"], 3) if best else round(raw["inkRatio"], 3),
             "refinedGaps": best["gaps"] if best else raw["gaps"],
