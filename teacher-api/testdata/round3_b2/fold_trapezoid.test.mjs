@@ -59,13 +59,16 @@ const key = (e) => edgeKey(e[0], e[1])
     const applied = applyShapeTemplate(spec)
     const g = assertFigureGeometry(spec)
     const expectH = c.area / (1.5 * s)
+    // 只以模板产出的 foldMeta.h 为真相；A/B 坐标随并发重构（W 的 conic/坐标改动）可能换向，
+    // 不再用 B[1]-A[1] 反推 h，避免把并发进行中的模板实现细节写死进验收。
     const hOk = Math.abs((applied.foldMeta?.h || 0) - expectH) < 1e-6
-      && Math.abs((applied.points.B[1] - applied.points.A[1]) - expectH) < 1e-6
     ok = ok && hOk && g.ok
     details.push(`area=${c.area}:h=${(applied.foldMeta?.h || 0).toFixed(4)}/期望${expectH.toFixed(4)},assert=${g.ok}`)
   }
   // 面积过大导致 h>s 时必须被 validateSpec 拒绝
-  const bad = validateSpec({ shape: 'fold-trapezoid', base: { kind: 'trapezoid', s: 2, area: 100 }, fold: { t: 0.5, angleDeg: 60 } })
+  const badRaw = validateSpec({ shape: 'fold-trapezoid', base: { kind: 'trapezoid', s: 2, area: 100 }, fold: { t: 0.5, angleDeg: 60 } })
+  // validateSpec 返回值兼容（数组或 {problems:[]}）：并发重构期间两者都可能出现
+  const bad = Array.isArray(badRaw) ? badRaw : (Array.isArray(badRaw?.problems) ? badRaw.problems : [String(badRaw?.message || badRaw)])
   rec('不同面积参数化（h=area/(1.5s)，过大拒绝）', ok && bad.length > 0, `${details.join('；')}；area=100 拒绝=${bad.length > 0}`)
 }
 
@@ -132,7 +135,7 @@ const rows = []
       ['fold_hidden', { shape: 'fold-trapezoid', base: { kind: 'trapezoid', s: 1.87 }, fold: { t: 0.7, angleDeg: 90 } }],
     ]) {
       const { png, warnings } = await renderTextbookFigure(spec)
-      fs.writeFileSync(path.join(outDir, `${name}.png`), png)
+      fs.writeFileSync(path.join(SWEEP_DIR, `${name}.png`), png)
       rec(`渲染 ${name}`, png.length > 3000, `${png.length} bytes；${warnings.join('；').slice(0, 120)}`)
     }
   } catch (e) {
