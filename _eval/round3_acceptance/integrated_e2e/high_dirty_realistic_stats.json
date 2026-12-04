@@ -1,0 +1,39 @@
+{
+ "parseHttp": 200,
+ "success": true,
+ "stats": {
+  "mathCount": 9,
+  "questionCount": 1,
+  "duplicatesRemoved": 0,
+  "duplicatesMerged": 0,
+  "figureCount": 0,
+  "failedFigures": 1,
+  "skippedFigures": 0,
+  "originalCropFigures": 0,
+  "commanderRedrawFigures": 0,
+  "tightVisualFigures": 0,
+  "unverifiedSchematicFigures": 0,
+  "dirtyForcedRedraw": 0,
+  "redrawnFigures": 0,
+  "expertRedrawFigures": 0,
+  "redrawFallbacks": 1
+ },
+ "warnings": [
+  "第 1 页图形「p1_f1」检测到手写/噪点（残留彩色笔迹 2.31%），已强制矢量重绘，不使用原卷裁切。",
+  "第 1 页图形「p1_f1」1:1 紧复刻未过原图比对（复刻图新增原卷没有的虚线AC，线条虚实与原卷不符。），已转下一级引擎。",
+  "第 1 页图形「p1_f1」脏图重绘全部失败，已留白（拒绝未验证示意图）。",
+  "第 1 页图形「p1_f1」未能精确裁切，原位置已留白，请核对原图。"
+ ],
+ "figures": [
+  {
+   "id": "p1_f1",
+   "source": "figure-missing",
+   "hasImg": false,
+   "srcW": 1120,
+   "srcH": 931
+  }
+ ],
+ "parseMs": 54466,
+ "pdfHttp": 200,
+ "pdfBytes": 208859
+}
