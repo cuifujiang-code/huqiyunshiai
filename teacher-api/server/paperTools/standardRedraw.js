@@ -28,7 +28,7 @@ export async function standardRedraw({ stem = '', caption = '', signal, budgetMs
   let red = null
   let lastReason = ''
   let lastSpec = null
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < 3; attempt++) {
     const feedback = attempt === 0 ? '' : `上一次结构未通过确定性几何断言：${lastReason}。请按题干修正虚实线/遮挡关系或去掉原图不存在的辅助线，只输出结构 JSON。`
     try {
       red = await Promise.race([
