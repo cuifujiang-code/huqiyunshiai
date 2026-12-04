@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { Link } from 'react-router-dom'
 import DashboardHeader from '../components/layout/DashboardHeader'
 import MathRenderer from '../components/common/MathRenderer'
@@ -6,11 +6,14 @@ import SplitQuestionEditor from '../components/SplitQuestionEditor'
 import LatexFormulaEditor from '../components/common/LatexFormulaEditor'
 import GeometryBoard from '../components/common/GeometryBoard'
 import { useAuth } from '../context/AuthContext'
+import { useQuestionBasket } from '../context/QuestionBasketContext'
 import { prepareExamFileForDecompose } from '../lib/examUploadPrepare'
 import QuestionImportModal from '../components/QuestionImportModal'
 import SearchHighlight from '../components/common/SearchHighlight'
 import QuestionAiPanel from '../components/QuestionAiPanel'
 import KnowledgePointTreeSelector from '../components/knowledge/KnowledgePointTreeSelector'
+import QuestionBankSidebar, { type SidebarTab } from '../components/questionBank/QuestionBankSidebar'
+import { defaultGradeForSubject, hasTopicTaxonomy } from '../data/topicTaxonomy'
 import {
   batchImportQuestions,
   batchGenerateQuestionAnalysis,
@@ -27,8 +30,17 @@ import {
 } from '../lib/teacherApi'
 import QuestionMetadataFields from '../components/QuestionMetadataFields'
 import { sanitizeAnalysisText } from '../lib/analysisText'
+import { questionVisualState } from '../lib/questionVisualGuard'
 import { knowledgeIdsToLegacyString } from '../lib/knowledgePointTree'
-import type { BankQuestion } from '../types/teacher'
+import { normalizeOption, detectChoiceKind, choiceKindLabel } from '../utils/choiceOptions'
+import { formatQuestionTag, formatQuestionTags } from '../lib/questionTagLabels'
+import type { BankQuestion, MathTopicGroup, TopicsResponse } from '../types/teacher'
+import {
+  KNOWLEDGE_POINTS,
+  buildSubjectKnowledgeTree,
+  type TreeNode,
+  type TreeNodeLevel,
+} from '../data/knowledgePointsBySubject'
 import {
   ABILITY_DIMENSIONS,
   DIFFICULTIES,
@@ -49,15 +61,7 @@ import {
    Tree Data Types & Constants
    =================================================================== */
 
-type TreeNodeLevel = 'subject' | 'grade' | 'semester' | 'knowledge_point'
 
-interface TreeNode {
-  id: string
-  label: string
-  level: TreeNodeLevel
-  children?: TreeNode[]
-  icon?: string
-}
 
 interface FilterPath {
   subject: string
@@ -77,255 +81,11 @@ interface ActiveTag {
    Knowledge Points by Subject → Grade → Semester
    =================================================================== */
 
-const KNOWLEDGE_POINTS: Record<string, Record<string, Record<string, string[]>>> = {
-  '物理': {
-    '七年级': {
-      '上册': ['科学入门', '观察生物', '人类的家园——地球', '物质的特性'],
-      '下册': ['对环境的察觉', '运动和力', '压强', '地球与宇宙'],
-    },
-    '八年级': {
-      '上册': ['机械运动', '声现象', '物态变化', '光现象', '透镜及其应用', '质量与密度', '测量', '力'],
-      '下册': ['力', '运动和力', '压强', '浮力', '功和机械能', '简单机械'],
-    },
-    '九年级': {
-      '上册': ['内能', '内能的利用', '电流和电路', '电压 电阻', '欧姆定律', '电功率', '生活用电', '电与磁'],
-      '下册': ['信息的传递', '能源与可持续发展', '声现象归纳', '光现象归纳', '热现象归纳', '力学归纳', '电学归纳'],
-    },
-    '高一': {
-      '上册': ['运动的描述', '匀变速直线运动', '相互作用——力', '牛顿运动定律'],
-      '下册': ['曲线运动', '万有引力与航天', '机械能守恒定律', '动量守恒定律'],
-    },
-    '高二': {
-      '上册': ['静电场', '恒定电流', '磁场', '电磁感应'],
-      '下册': ['交变电流', '传感器', '机械振动', '机械波', '光', '电磁波', '相对论简介'],
-    },
-    '高三': {
-      '上册': ['热学', '原子物理', '实验专题'],
-      '下册': ['力学综合', '电磁学综合', '高考总复习'],
-    },
-  },
-  '数学': {
-    '七年级': {
-      '上册': ['有理数', '整式的加减', '一元一次方程', '几何图形初步', '实数'],
-      '下册': ['相交线与平行线', '平面直角坐标系', '二元一次方程组', '不等式与不等式组', '数据的收集整理与描述'],
-    },
-    '八年级': {
-      '上册': ['三角形', '全等三角形', '轴对称', '整式的乘法与因式分解', '分式'],
-      '下册': ['二次根式', '勾股定理', '平行四边形', '一次函数', '数据的分析'],
-    },
-    '九年级': {
-      '上册': ['一元二次方程', '二次函数', '旋转', '圆', '概率初步'],
-      '下册': ['反比例函数', '相似', '锐角三角函数', '投影与视图'],
-    },
-    '高一': {
-      '上册': ['集合与常用逻辑用语', '一元二次函数、方程和不等式', '函数概念与性质', '指数函数与对数函数', '三角函数'],
-      '下册': ['平面向量', '复数', '立体几何初步', '统计', '概率'],
-    },
-    '高二': {
-      '上册': ['空间向量与立体几何', '直线和圆的方程', '圆锥曲线的方程'],
-      '下册': ['数列', '导数及其应用', '计数原理', '随机变量及其分布'],
-    },
-    '高三': {
-      '上册': ['高考一轮复习——代数', '高考一轮复习——几何', '高考一轮复习——概率统计'],
-      '下册': ['高考二轮专题', '高考冲刺模拟'],
-    },
-  },
-  '化学': {
-    '七年级': {
-      '上册': [],
-      '下册': [],
-    },
-    '八年级': {
-      '上册': [],
-      '下册': [],
-    },
-    '九年级': {
-      '上册': ['走进化学世界', '我们周围的空气', '物质构成的奥秘', '自然界的水', '化学方程式', '碳和碳的氧化物', '燃料及其利用'],
-      '下册': ['金属和金属材料', '溶液', '酸和碱', '盐 化肥', '化学与生活'],
-    },
-    '高一': {
-      '上册': ['化学实验基础', '化学计量', '离子反应', '氧化还原反应', '钠及其化合物', '氯及其化合物', '物质的量'],
-      '下册': ['硫及其化合物', '氮及其化合物', '硅及其无机非金属材料', '化学反应与能量', '化学反应速率与限度', '有机化合物基础'],
-    },
-    '高二': {
-      '上册': ['化学反应的热效应', '化学反应速率', '化学平衡', '水溶液中的离子平衡'],
-      '下册': ['原电池与电解池', '物质结构与性质', '有机化学基础'],
-    },
-    '高三': {
-      '上册': ['化学实验综合', '高考总复习——基本概念', '高考总复习——元素化合物'],
-      '下册': ['高考总复习——有机化学', '高考总复习——化学反应原理', '高考冲刺'],
-    },
-  },
-  '语文': {
-    '七年级': {
-      '上册': ['现代文阅读', '古诗文阅读', '写作', '名著导读', '语言运用'],
-      '下册': ['现代文阅读', '古诗文阅读', '写作', '综合性学习', '名著导读'],
-    },
-    '八年级': {
-      '上册': ['新闻阅读', '说明文阅读', '古诗文阅读', '写作', '名著导读'],
-      '下册': ['现代文阅读', '古诗文阅读', '写作', '口语交际', '名著导读'],
-    },
-    '九年级': {
-      '上册': ['议论文阅读', '古诗文阅读', '写作', '名著导读'],
-      '下册': ['中考复习——现代文', '中考复习——古诗文', '中考复习——写作', '中考冲刺'],
-    },
-    '高一': {
-      '上册': ['必修上册——现代文', '必修上册——古诗文', '写作', '整本书阅读'],
-      '下册': ['必修下册——现代文', '必修下册——古诗文', '写作', '整本书阅读'],
-    },
-    '高二': {
-      '上册': ['选择性必修上——现代文', '选择性必修上——古诗文', '写作'],
-      '下册': ['选择性必修下——现代文', '选择性必修下——古诗文', '写作'],
-    },
-    '高三': {
-      '上册': ['高考复习——语言文字运用', '高考复习——古代诗文', '高考复习——现代文阅读'],
-      '下册': ['高考复习——作文', '高考冲刺模拟'],
-    },
-  },
-  '英语': {
-    '七年级': {
-      '上册': ['语法', '词汇', '阅读', '写作', '听力'],
-      '下册': ['语法', '词汇', '阅读', '写作', '听力'],
-    },
-    '八年级': {
-      '上册': ['语法', '词汇', '阅读', '写作', '听力'],
-      '下册': ['语法', '词汇', '阅读', '写作', '听力'],
-    },
-    '九年级': {
-      '上册': ['语法综合', '完形填空', '阅读理解', '书面表达', '中考听力'],
-      '下册': ['中考词汇', '中考语法', '中考阅读', '中考写作', '中考冲刺'],
-    },
-    '高一': {
-      '上册': ['必修一——词汇语法', '必修一——阅读', '必修一——写作'],
-      '下册': ['必修二——词汇语法', '必修二——阅读', '必修二——写作'],
-    },
-    '高二': {
-      '上册': ['选择性必修一', '选择性必修二——阅读写作'],
-      '下册': ['选择性必修三', '选择性必修四——阅读写作'],
-    },
-    '高三': {
-      '上册': ['高考一轮语法', '高考一轮词汇', '高考一轮阅读'],
-      '下册': ['高考完形', '高考写作', '高考冲刺'],
-    },
-  },
-  '生物': {
-    '七年级': {
-      '上册': ['认识生物', '生物体的结构层次', '生物圈中的绿色植物'],
-      '下册': ['人的由来', '人体的营养', '人体的呼吸', '人体内物质的运输'],
-    },
-    '八年级': {
-      '上册': ['动物的主要类群', '动物的运动和行为', '细菌和真菌', '生物的多样性及其保护'],
-      '下册': ['生物的生殖和发育', '生物的遗传和变异', '生物的进化', '传染病和免疫'],
-    },
-    '九年级': {
-      '上册': ['中考复习——七年级', '中考复习——八年级'],
-      '下册': ['中考专题', '中考冲刺'],
-    },
-    '高一': {
-      '上册': ['走进细胞', '组成细胞的分子', '细胞的基本结构', '细胞的物质输入和输出'],
-      '下册': ['细胞的能量供应和利用', '细胞的生命历程'],
-    },
-    '高二': {
-      '上册': ['遗传因子的发现', '基因和染色体的关系', '基因的本质', '基因的表达'],
-      '下册': ['生物的变异', '育种与进化', '稳态与内环境', '体液调节与神经调节'],
-    },
-    '高三': {
-      '上册': ['高考复习——必修一', '高考复习——必修二'],
-      '下册': ['高考复习——选择性必修', '高考冲刺'],
-    },
-  },
-  '历史': {
-    '七年级': {
-      '上册': ['中国古代史——先秦', '中国古代史——秦汉', '中国古代史——三国两晋南北朝'],
-      '下册': ['中国古代史——隋唐', '中国古代史——辽宋夏金元', '中国古代史——明清'],
-    },
-    '八年级': {
-      '上册': ['中国近代史——列强侵略', '中国近代史——近代化探索', '中国近代史——新民主主义革命（上）'],
-      '下册': ['中国现代史——建国初期', '中国现代史——社会主义建设', '中国现代史——改革开放'],
-    },
-    '九年级': {
-      '上册': ['世界古代史', '世界近代史——文艺复兴与新航路', '世界近代史——资产阶级革命'],
-      '下册': ['世界近代史——工业革命', '世界现代史——一战与二战', '世界现代史——冷战与当代'],
-    },
-    '高一': {
-      '上册': ['中外历史纲要（上）——中国古代史'],
-      '下册': ['中外历史纲要（上）——中国近现代史'],
-    },
-    '高二': {
-      '上册': ['中外历史纲要（下）——世界古代史', '中外历史纲要（下）——世界近代史'],
-      '下册': ['选择性必修——国家制度', '选择性必修——经济与社会生活'],
-    },
-    '高三': {
-      '上册': ['高考一轮复习——中国古代史', '高考一轮复习——中国近现代史'],
-      '下册': ['高考一轮复习——世界史', '高考冲刺'],
-    },
-  },
-  '地理': {
-    '七年级': {
-      '上册': ['地球和地图', '陆地和海洋', '天气与气候', '居民与聚落'],
-      '下册': ['我们生活的大洲——亚洲', '我们邻近的地区和国家', '东半球其他的地区和国家', '西半球的国家'],
-    },
-    '八年级': {
-      '上册': ['中国的疆域与人口', '中国的自然环境', '中国的自然资源', '中国的经济发展'],
-      '下册': ['中国的地理差异', '北方地区', '南方地区', '西北地区', '青藏地区'],
-    },
-    '九年级': {
-      '上册': ['中考复习——世界地理', '中考复习——中国地理'],
-      '下册': ['中考专题', '中考冲刺'],
-    },
-    '高一': {
-      '上册': ['宇宙中的地球', '地球上的大气', '地球上的水'],
-      '下册': ['地貌', '植被与土壤', '自然环境的整体性与差异性'],
-    },
-    '高二': {
-      '上册': ['人口', '聚落', '产业区位', '交通运输布局与区域发展'],
-      '下册': ['区域与区域发展', '区域生态环境建设', '资源与国家安全'],
-    },
-    '高三': {
-      '上册': ['高考复习——自然地理', '高考复习——人文地理'],
-      '下册': ['高考复习——区域地理', '高考冲刺'],
-    },
-  },
-}
 
 /* ===================================================================
    Build Tree
    =================================================================== */
 
-function buildSubjectKnowledgeTree(subject: string): TreeNode[] {
-  const subjectKp = KNOWLEDGE_POINTS[subject] || {}
-  return TEACHER_GRADES.map((grade) => {
-    const gradeKp = subjectKp[grade] || {}
-    const semesters: TreeNode[] = [
-      {
-        id: `${grade}::上册`,
-        label: '上册',
-        level: 'semester' as const,
-        children: (gradeKp['上册'] || []).map((kp: string) => ({
-          id: `${grade}::上册::${kp}`,
-          label: kp,
-          level: 'knowledge_point' as const,
-        })),
-      },
-      {
-        id: `${grade}::下册`,
-        label: '下册',
-        level: 'semester' as const,
-        children: (gradeKp['下册'] || []).map((kp: string) => ({
-          id: `${grade}::下册::${kp}`,
-          label: kp,
-          level: 'knowledge_point' as const,
-        })),
-      },
-    ]
-    return {
-      id: grade,
-      label: grade,
-      level: 'grade' as const,
-      children: semesters,
-    }
-  })
-}
 
 /** 学科内知识点树节点解析（节点 ID 不含学科，学科由当前选定学科决定） */
 function parseSubjectNodeId(nodeId: string, subject: string): FilterPath {
@@ -376,119 +136,15 @@ const LEVEL_ICONS: Record<TreeNodeLevel, string> = {
 }
 
 const LEVEL_COLORS: Record<TreeNodeLevel, string> = {
-  subject: '#5C9DFF',
+  subject: '#165DFF',
   grade: '#A78BFA',
-  semester: '#34D399',
-  knowledge_point: '#FBBF24',
+  semester: '#00B42A',
+  knowledge_point: '#D97706',
 }
 
 /* ===================================================================
-   Sub-component: SidebarTreeView
+   Sub-component: TreeNodeItem
    =================================================================== */
-
-function SidebarTreeView(props: {
-  tree: TreeNode[]
-  subjectLabel: string
-  expanded: Set<string>
-  selected: string | null
-  onToggle: (id: string) => void
-  onSelect: (id: string) => void
-  collapsed: boolean
-  onToggleCollapse: () => void
-  kpSearch: string
-  onKpSearchChange: (v: string) => void
-}) {
-  const { tree, subjectLabel, expanded, selected, onToggle, onSelect, collapsed, onToggleCollapse, kpSearch, onKpSearchChange } = props
-
-  const filteredTree = useMemo(() => {
-    const q = kpSearch.trim().toLowerCase()
-    if (!q) return tree
-    const filterNodes = (nodes: TreeNode[]): TreeNode[] => nodes.flatMap((node) => {
-      if (node.level === 'knowledge_point') {
-        return node.label.toLowerCase().includes(q) ? [node] : []
-      }
-      const children = node.children ? filterNodes(node.children) : []
-      if (children.length > 0 || node.label.toLowerCase().includes(q)) {
-        return [{ ...node, children }]
-      }
-      return []
-    })
-    return filterNodes(tree)
-  }, [tree, kpSearch])
-
-  if (collapsed) {
-    return (
-      <div className="flex flex-col items-center gap-3 py-4" style={{ backgroundColor: '#1C2332', width: 48 }}>
-        <button
-          type="button"
-          className="rounded-[8px] p-1.5 text-[#8A94A9] hover:text-[#E8ECF3] hover:bg-white/[0.06] transition"
-          onClick={onToggleCollapse}
-          title="展开学科树"
-        >
-          <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="9 18 15 12 9 6" />
-          </svg>
-        </button>
-        {tree.map((n) => (
-          <button
-            key={n.id}
-            type="button"
-            className={`rounded-[8px] p-1.5 text-base transition ${
-              selected === n.id || selected?.startsWith(n.id)
-                ? 'bg-[#2584FF]/20 text-[#5C9DFF]'
-                : 'text-[#8A94A9] hover:text-[#E8ECF3] hover:bg-white/[0.06]'
-            }`}
-            onClick={() => { onSelect(n.id); onToggle(n.id) }}
-            title={n.label}
-          >
-            {LEVEL_ICONS[n.level]}
-          </button>
-        ))}
-      </div>
-    )
-  }
-
-  return (
-    <div className="flex flex-col h-full" style={{ backgroundColor: '#1C2332' }}>
-      {/* Header */}
-      <div className="flex items-center justify-between px-3 py-3 border-b border-white/[0.06] shrink-0">
-        <span className="text-sm font-semibold text-[#E8ECF3] truncate">{subjectLabel} · 知识点</span>
-        <button
-          type="button"
-          className="rounded-[6px] p-1 text-[#8A94A9] hover:text-[#E8ECF3] hover:bg-white/[0.06] transition"
-          onClick={onToggleCollapse}
-          title="收起侧边栏"
-        >
-          <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
-        </button>
-      </div>
-      <div className="shrink-0 px-2 py-2 border-b border-white/[0.06]">
-        <input
-          className="w-full rounded-[6px] border border-white/[0.08] bg-[#121722] px-2 py-1.5 text-xs text-[#E8ECF3] placeholder-[#6B7394] outline-none focus:border-[#2584FF]"
-          placeholder="搜索知识点…"
-          value={kpSearch}
-          onChange={(e) => onKpSearchChange(e.target.value)}
-        />
-      </div>
-      {/* Tree */}
-      <div className="flex-1 overflow-y-auto py-2 px-1">
-        {filteredTree.map((gradeNode) => (
-          <TreeNodeItem
-            key={gradeNode.id}
-            node={gradeNode}
-            expanded={expanded}
-            selected={selected}
-            depth={0}
-            onToggle={onToggle}
-            onSelect={onSelect}
-          />
-        ))}
-      </div>
-    </div>
-  )
-}
 
 function TreeNodeItem(props: {
   node: TreeNode
@@ -511,8 +167,8 @@ function TreeNodeItem(props: {
         type="button"
         className={`w-full flex items-center gap-1.5 rounded-[6px] px-2 py-1.5 text-left text-sm transition cursor-pointer
           ${isSelected || isInPath
-            ? 'bg-[#2584FF]/10 text-[#5C9DFF]'
-            : 'text-[#C8CFDF] hover:bg-white/[0.04] hover:text-[#E8ECF3]'
+            ? 'bg-[#165DFF]/10 text-[#165DFF]'
+            : 'text-[#4E5969] hover:bg-[#1D2129]/[0.04] hover:text-[#1D2129]'
           }
           ${isTopLevel ? 'font-semibold' : 'font-normal'}
         `}
@@ -578,13 +234,13 @@ function TopicFilterBar(props: {
 
   return (
     <div className="flex items-center gap-1 flex-wrap mb-2">
-      <span className="text-[11px] text-[#6B7394] mr-1 shrink-0">专题：</span>
+      <span className="text-[11px] text-[#86909C] mr-1 shrink-0">专题：</span>
       <button
         type="button"
         className={`rounded-[6px] px-2.5 py-0.5 text-[11px] transition border ${
           !selectedTopic
-            ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/25'
-            : 'bg-white/[0.02] text-[#8A94A9] border-white/[0.04] hover:bg-white/[0.04] hover:text-[#C8CFDF]'
+            ? 'bg-emerald-500/15 text-[#00A870] border-emerald-500/25'
+            : 'bg-[#1D2129]/[0.02] text-[#4E5969] border-[#1D2129]/[0.04] hover:bg-[#1D2129]/[0.04] hover:text-[#4E5969]'
         }`}
         onClick={() => onTopicChange('')}
       >
@@ -598,13 +254,13 @@ function TopicFilterBar(props: {
             type="button"
             className={`rounded-[6px] px-2.5 py-0.5 text-[11px] transition border ${
               isActive
-                ? 'bg-[#2584FF]/15 text-[#5C9DFF] border-[#2584FF]/30'
-                : 'bg-white/[0.02] text-[#8A94A9] border-white/[0.04] hover:bg-white/[0.04] hover:text-[#C8CFDF]'
+                ? 'bg-[#165DFF]/15 text-[#165DFF] border-[#165DFF]/30'
+                : 'bg-[#1D2129]/[0.02] text-[#4E5969] border-[#1D2129]/[0.04] hover:bg-[#1D2129]/[0.04] hover:text-[#4E5969]'
             }`}
             onClick={() => onTopicChange(isActive ? '' : topic)}
           >
             {topic}
-            <span className={`ml-1 opacity-70 ${isActive ? 'text-[#5C9DFF]' : ''}`}>{count}</span>
+            <span className={`ml-1 opacity-70 ${isActive ? 'text-[#165DFF]' : ''}`}>{count}</span>
           </button>
         )
       })}
@@ -621,14 +277,14 @@ function FilterTagRow(props: {
   const { label, value, options, onChange } = props
   return (
     <div className="flex items-start gap-2 py-1.5 flex-wrap">
-      <span className="shrink-0 pt-0.5 text-xs font-medium text-[#8A94A9] w-10">{label}</span>
+      <span className="shrink-0 pt-0.5 text-xs font-medium text-[#4E5969] w-10">{label}</span>
       <div className="flex flex-wrap gap-1.5">
         <button
           type="button"
           className={`rounded-full px-3 py-0.5 text-xs transition border ${
             !value
-              ? 'bg-[#2584FF] text-white border-[#2584FF]'
-              : 'bg-white/[0.03] text-[#C8CFDF] border-white/[0.08] hover:border-[#2584FF]/40'
+              ? 'bg-[#165DFF] text-white border-[#165DFF]'
+              : 'bg-[#1D2129]/[0.03] text-[#4E5969] border-[#1D2129]/[0.08] hover:border-[#165DFF]/40'
           }`}
           onClick={() => onChange('')}
         >
@@ -640,8 +296,8 @@ function FilterTagRow(props: {
             type="button"
             className={`rounded-full px-3 py-0.5 text-xs transition border ${
               value === opt
-                ? 'bg-[#2584FF] text-white border-[#2584FF]'
-                : 'bg-white/[0.03] text-[#C8CFDF] border-white/[0.08] hover:border-[#2584FF]/40'
+                ? 'bg-[#165DFF] text-white border-[#165DFF]'
+                : 'bg-[#1D2129]/[0.03] text-[#4E5969] border-[#1D2129]/[0.08] hover:border-[#165DFF]/40'
             }`}
             onClick={() => onChange(value === opt ? '' : opt)}
           >
@@ -662,17 +318,17 @@ function SubjectSelector(props: {
   return (
     <div className="relative">
       <select
-        className="appearance-none rounded-[8px] border border-[#2584FF]/40 bg-[#2584FF] pl-3 pr-8 py-2 text-sm font-semibold text-white shadow-sm outline-none cursor-pointer hover:bg-[#1a6fe0] transition min-w-[140px]"
+        className="appearance-none rounded-[8px] border border-[#165DFF]/40 bg-[#165DFF] pl-3 pr-8 py-2 text-sm font-semibold text-white shadow-sm outline-none cursor-pointer hover:bg-[#165DFF] transition min-w-[140px]"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       >
         {TEACHER_SUBJECTS.map((s) => (
-          <option key={s} value={s} className="bg-[#1C2332] text-[#E8ECF3]">
+          <option key={s} value={s} className="bg-[#FFFFFF] text-[#1D2129]">
             高中{s}{counts?.[s] != null ? ` (${counts[s]})` : ''}
           </option>
         ))}
       </select>
-      <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-white/80 text-xs">▼</span>
+      <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[#1D2129]/80 text-xs">▼</span>
     </div>
   )
 }
@@ -690,14 +346,14 @@ function ActivePathBar(props: { selected: string | null; subject: string }) {
 
   return (
     <div className="flex items-center gap-1.5 mb-4 text-xs">
-      <span className="text-[#8A94A9]">当前位置：</span>
+      <span className="text-[#4E5969]">当前位置：</span>
       {parts.map((part, i) => (
         <span key={i} className="flex items-center gap-1.5">
           {i > 0 && <span className="text-[#4A5266]">/</span>}
           <span className={`px-2 py-0.5 rounded-[6px] font-medium ${
             i === parts.length - 1
-              ? 'bg-[#2584FF]/15 text-[#5C9DFF]'
-              : 'bg-white/[0.04] text-[#8A94A9]'
+              ? 'bg-[#165DFF]/15 text-[#165DFF]'
+              : 'bg-[#1D2129]/[0.04] text-[#4E5969]'
           }`}>
             {part}
           </span>
@@ -723,12 +379,12 @@ function FilterChips(props: {
       {chips.map((chip) => (
         <span
           key={chip.id}
-          className="inline-flex items-center gap-1 rounded-[6px] bg-[#2584FF]/10 px-2 py-0.5 text-xs text-[#5C9DFF] border border-[#2584FF]/20"
+          className="inline-flex items-center gap-1 rounded-[6px] bg-[#165DFF]/10 px-2 py-0.5 text-xs text-[#165DFF] border border-[#165DFF]/20"
         >
           {chip.label}
           <button
             type="button"
-            className="rounded-full p-0.5 hover:bg-[#2584FF]/20 transition"
+            className="rounded-full p-0.5 hover:bg-[#165DFF]/20 transition"
             onClick={chip.onRemove}
             title="移除"
           >
@@ -742,7 +398,7 @@ function FilterChips(props: {
       {chips.length > 1 && onClearAll && (
         <button
           type="button"
-          className="text-xs text-[#8A94A9] hover:text-[#E8ECF3] underline"
+          className="text-xs text-[#4E5969] hover:text-[#1D2129] underline"
           onClick={onClearAll}
         >
           清除全部
@@ -755,6 +411,15 @@ function FilterChips(props: {
 /* ===================================================================
    Sub-component: QuestionCard
    =================================================================== */
+
+/** 来源展示统一为「试题来源：高一」，去掉历史遗留的“拆题”字样 */
+function questionSourceLabel(q: BankQuestion): string {
+  const clean = (v?: string) => String(v || '').replace(/拆题/g, '').replace(/\s+/g, ' ').trim()
+  const grade = clean(q.grade)
+  const source = clean(q.source)
+  const label = grade || source || '未标注'
+  return `试题来源：${label}`
+}
 
 function QuestionCard(props: {
   question: BankQuestion
@@ -770,129 +435,252 @@ function QuestionCard(props: {
   onTagClick: (tag: string) => void
 }) {
   const { question: q, index, isPublicTab, selected, highlightKeyword, onToggleSelect, onEdit, onDelete, onAddToBasket, inBasket, onTagClick } = props
+  const latexBlocks = Array.isArray(q.latex_blocks) ? q.latex_blocks : []
+  const [showDetail, setShowDetail] = useState(false)
+  // 视觉守卫：源图丢失打红色警告；乱码题隐藏内容（任务二兜底 + 任务四前端过滤）
+  const visual = useMemo(() => questionVisualState(q), [q.content, q.is_dirty, q.needs_figure])
+  const needsFigure = visual.needsFigure || q.needs_figure === true
+  // 乱码隐藏只认前端 100% 确定的水印块；is_dirty 题已由后端查询过滤，
+  // 不再用字段重复隐藏（避免个别 API 返回脏字段造成合法题被误藏）
+  const garbled = visual.garbled
+  // 斩草除根：废题（原图丢失/公式损坏/死链）整卡隐藏，绝不让老师滑到半成品
+  const unusable = visual.unusable
+
+  const answerText = String(q.answer ?? '').trim()
+  const analysisText = String(q.analysis ?? '').trim()
+  const hasAnswer = answerText.length > 0 && !/^略$|^无$|^—$|-$/.test(answerText)
+  const hasAnalysis = analysisText.length > 0 && !/^略$|^暂无$|^无$/.test(analysisText)
+  const canExpand = hasAnswer || hasAnalysis
+
+  const handleCardClick = (e: MouseEvent<HTMLDivElement>) => {
+    if (!canExpand) return
+    const target = e.target as HTMLElement
+    if (target.closest('button, a, input, label, [data-no-expand]')) return
+    setShowDetail((v) => !v)
+  }
 
   const difficultyColors: Record<string, string> = {
-    '基础': 'bg-emerald-500/15 text-emerald-400 border-emerald-500/25',
-    '中等': 'bg-amber-500/15 text-amber-400 border-amber-500/25',
-    '拔高': 'bg-red-500/15 text-red-400 border-red-500/25',
+    '基础': 'bg-emerald-500/15 text-[#00A870] border-emerald-500/25',
+    '中等': 'bg-amber-500/15 text-[#D97706] border-amber-500/25',
+    '拔高': 'bg-red-500/15 text-[#F53F3F] border-red-500/25',
   }
+  // 层级标签：[知识点] [意图方法1] [意图方法2]；无意图库命中时退化为知识点 + 旧意图标签
+  const hierarchyTags = (
+    q.intent_tags?.length ? q.intent_tags : [q.knowledge_point, q.intent_tag].filter(Boolean) as string[]
+  ).map((t) => String(t || '').trim()).filter(Boolean).slice(0, 3)
+
+  // 标签中文化：保留 raw 供筛选，label 只用于展示，重复 label 去重
+  const visibleTags = useMemo(() => {
+    const seen = new Set<string>()
+    const out: { raw: string; label: string }[] = []
+    for (const raw of Array.isArray(q.tags) ? q.tags : []) {
+      const label = formatQuestionTag(String(raw ?? ''))
+      if (!label || seen.has(label)) continue
+      seen.add(label)
+      out.push({ raw: String(raw ?? ''), label })
+    }
+    return out.slice(0, 8)
+  }, [q.tags])
+
+  // 原图丢失/公式损坏/死链的废题：整卡不渲染，列表中彻底消失
+  if (unusable) return null
 
   return (
     <div
-      className="rounded-[10px] border border-white/[0.08] bg-[#1a2030] p-4 transition-all hover:border-[#2584FF]/30 hover:shadow-md"
-      style={{ backgroundColor: selected ? 'rgba(37,132,255,0.05)' : '#1a2030' }}
+      role={canExpand ? 'button' : undefined}
+      tabIndex={canExpand ? 0 : undefined}
+      onClick={handleCardClick}
+      onKeyDown={(e) => {
+        if (!canExpand) return
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          setShowDetail((v) => !v)
+        }
+      }}
+      className={`rounded-[10px] border border-[#1D2129]/[0.08] bg-[#FFFFFF] p-4 transition-all hover:border-[#165DFF]/30 hover:shadow-md ${canExpand ? 'cursor-pointer' : ''} ${showDetail ? 'border-[#165DFF]/40 ring-1 ring-[#165DFF]/20' : ''}`}
+      style={{ backgroundColor: selected ? 'rgba(37,132,255,0.05)' : '#FFFFFF' }}
     >
       {/* 题源 / 元信息（组卷网风格） */}
       <div className="mb-2 flex items-start justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-2 flex-wrap min-w-0">
-          <label className="flex items-center gap-2 cursor-pointer select-none shrink-0">
+          <label className="flex items-center gap-2 cursor-pointer select-none shrink-0" data-no-expand>
             <input
               type="checkbox"
               checked={selected}
               onChange={onToggleSelect}
-              className="rounded border-white/20 bg-transparent accent-[#2584FF]"
+              className="rounded border-white/20 bg-transparent accent-[#165DFF]"
             />
           </label>
-          <span className="text-xs text-[#5C9DFF] hover:underline truncate">
-            {[q.grade, q.source].filter(Boolean).join(' · ') || '未标注题源'}
+          <span className="text-xs text-[#165DFF] hover:underline truncate" title={questionSourceLabel(q)}>
+            {questionSourceLabel(q)}
           </span>
         </div>
-        <span className="text-[10px] text-[#6B7394] shrink-0">
+        <span className="text-[10px] text-[#86909C] shrink-0">
           {q.updated_at ? new Date(q.updated_at).toLocaleDateString('zh-CN') : ''}
         </span>
       </div>
 
       {/* 标签行：题型 / 难度 / 知识点 / 能力维度 */}
       <div className="mb-3 flex flex-wrap gap-1.5">
-        <span className="rounded-full bg-[#2584FF]/12 px-2.5 py-0.5 text-[11px] text-[#5C9DFF] border border-[#2584FF]/20">
-          {q.question_type}
+        <span className="rounded-full bg-[#165DFF]/12 px-2.5 py-0.5 text-[11px] text-[#165DFF] border border-[#165DFF]/20">
+          {/* 选择题细分为单选/多选，其它题型保持原样 */}
+          {q.question_type === '选择题' || q.question_type === '多选题'
+            ? choiceKindLabel(detectChoiceKind(q.question_type, q.answer))
+            : q.question_type}
         </span>
-        <span className={`rounded-full px-2.5 py-0.5 text-[11px] border ${difficultyColors[q.difficulty] || 'bg-white/[0.04] text-[#8A94A9] border-white/[0.06]'}`}>
+        <span className={`rounded-full px-2.5 py-0.5 text-[11px] border ${difficultyColors[q.difficulty] || 'bg-[#1D2129]/[0.04] text-[#4E5969] border-[#1D2129]/[0.06]'}`}>
           {q.difficulty}
         </span>
-        {q.knowledge_point && (
-          <span className="rounded-full bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-[#8A94A9] border border-white/[0.06] max-w-[200px] truncate">
-            {q.knowledge_point}
+        {hierarchyTags.length > 0 && (
+          <span className="flex flex-wrap items-center gap-1" title={q.intent_detail || hierarchyTags.join(' / ')}>
+            {hierarchyTags.map((tag, i) => (
+              <span
+                key={i}
+                className={`rounded px-1.5 py-0.5 text-[11px] border max-w-[220px] truncate ${
+                  i === 0
+                    ? 'bg-[#1D2129]/[0.04] text-[#4E5969] border-[#1D2129]/[0.06]'
+                    : 'bg-[#165DFF]/10 text-[#165DFF] border-[#165DFF]/20'
+                }`}
+              >
+                [{tag}]
+              </span>
+            ))}
           </span>
         )}
         {q.ability_dimension && (
-          <span className="rounded-full bg-violet-500/10 px-2.5 py-0.5 text-[11px] text-violet-300 border border-violet-500/20">
+          <span className="rounded-full bg-violet-500/10 px-2.5 py-0.5 text-[11px] text-[#722ED1] border border-violet-500/20">
             {q.ability_dimension}
           </span>
         )}
         {q.suitable_stage && (
-          <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11px] text-amber-300 border border-amber-500/20">
+          <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11px] text-[#D97706] border border-amber-500/20">
             {q.suitable_stage}
           </span>
         )}
         {q.textbook_version && (
-          <span className="rounded-full bg-cyan-500/10 px-2.5 py-0.5 text-[11px] text-cyan-300 border border-cyan-500/20">
+          <span className="rounded-full bg-cyan-500/10 px-2.5 py-0.5 text-[11px] text-[#0A9FCF] border border-cyan-500/20">
             {q.textbook_version}
           </span>
         )}
         {q.stats && q.stats.total_attempts > 0 && (
           <>
             {q.stats.error_rate != null && (
-              <span className="rounded-full bg-red-500/10 px-2.5 py-0.5 text-[11px] text-red-300 border border-red-500/20" title="错误率">
+              <span className="rounded-full bg-red-500/10 px-2.5 py-0.5 text-[11px] text-[#F53F3F] border border-red-500/20" title="错误率">
                 错 {(q.stats.error_rate * 100).toFixed(0)}%
               </span>
             )}
             {q.stats.avg_score_rate != null && (
-              <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] text-emerald-300 border border-emerald-500/20" title="平均得分率">
+              <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] text-[#00A870] border border-emerald-500/20" title="平均得分率">
                 得分 {(q.stats.avg_score_rate * 100).toFixed(0)}%
               </span>
             )}
           </>
         )}
+        {canExpand && !showDetail && (
+          <span className="rounded-full bg-[#165DFF]/8 px-2.5 py-0.5 text-[11px] text-[#165DFF]/80 border border-[#165DFF]/15">
+            点击查看解析
+          </span>
+        )}
       </div>
 
-      {/* 题干 */}
-      <div className="mb-3 text-sm leading-relaxed text-[#E8ECF3]">
-        <SearchHighlight text={q.content} keyword={highlightKeyword} className="text-sm leading-relaxed" />
+      {/* 视觉守卫警告条：源图丢失 / 乱码隐藏（绝不让老师拿到盲题） */}
+      {(needsFigure || garbled) && (
+        <div className="mb-2 flex flex-wrap gap-1.5" data-no-expand>
+          {needsFigure && (
+            <span
+              className="inline-flex items-center gap-1 rounded border border-red-500/40 bg-red-500/10 px-2 py-1 text-[11px] font-medium text-[#F53F3F]"
+              title="题干写明「如图/下图」，但源文件里没有图片"
+            >
+              ⚠️ 本题依赖图形，但源图丢失，请老师手动补图
+            </span>
+          )}
+          {garbled && (
+            <span className="inline-flex items-center gap-1 rounded border border-red-500/40 bg-red-500/10 px-2 py-1 text-[11px] font-medium text-[#F53F3F]">
+              ⚠️ 题目内容解析异常，已隐藏
+            </span>
+          )}
+        </div>
+      )}
+
+      {/* 题干：学科网式清晰层级——题干加粗、行高舒展 */}
+      <div className="mb-3 text-[15px] font-semibold leading-[1.75] text-[#1D2129] question-content-render">
+        {garbled ? (
+          <span className="text-[#86909C] italic">（内容解析异常，已隐藏以避免误导）</span>
+        ) : highlightKeyword?.trim() ? (
+          <SearchHighlight text={q.content} keyword={highlightKeyword} className="text-[15px] font-semibold leading-[1.75]" />
+        ) : (
+          <MathRenderer text={q.content} latexBlocks={latexBlocks} className="text-[15px] font-semibold leading-[1.75]" />
+        )}
       </div>
 
-      {/* Options - 2x2 grid for choice questions */}
-      {q.options && q.options.length > 0 && (
-        <div className="mb-3 grid grid-cols-2 gap-2 text-sm">
+      {/* Options：正文比题干小一档，字母只由渲染层画一次 */}
+      {Array.isArray(q.options) && q.options.length > 0 && (
+        <div className="mb-1 grid grid-cols-2 gap-2.5">
           {q.options.map((opt: string, oi: number) => {
-            const letters = ['A. ', 'B. ', 'C. ', 'D. ', 'E. ', 'F. ']
+            const { displayLetter, body } = normalizeOption(opt, oi)
             return (
               <div
                 key={oi}
-                className="rounded-[8px] bg-white/[0.03] border border-white/[0.04] px-3 py-2"
+                className="rounded-[6px] bg-[#F7F8FA] border border-[#E5E6EB] px-3 py-2 text-[13px] leading-6 text-[#4E5969]"
               >
-                <span className="font-semibold text-[#5C9DFF] mr-1">{letters[oi] || `${oi + 1}. `}</span>
-                <SearchHighlight text={opt} keyword={highlightKeyword} className="inline text-sm" />
+                <span className="mr-1 font-semibold text-[#165DFF]">{displayLetter}.</span>
+                {highlightKeyword?.trim() ? (
+                  <SearchHighlight text={body} keyword={highlightKeyword} className="inline text-[13px] leading-6" />
+                ) : (
+                  <MathRenderer text={body} latexBlocks={latexBlocks} className="inline text-[13px] leading-6" />
+                )}
               </div>
             )
           })}
         </div>
       )}
 
-      {/* 列表页不展开答案解析，编辑/查看可见 */}
-      {q.tags && q.tags.length > 0 && (
-        <div className="mb-3 flex flex-wrap gap-1.5">
-          {q.tags.map((tag: string, i: number) => (
+      {/* 点击展开：答案与解析 */}
+      {showDetail && canExpand && (
+        <div className="mb-3 rounded-[8px] border border-[#165DFF]/20 bg-[#165DFF]/5 px-3 py-3 space-y-2 text-sm" data-no-expand>
+          {hasAnswer && (
+            <div>
+              <span className="text-xs font-medium text-[#00A870]">答案</span>
+              <div className="mt-1 text-[#1D2129]">
+                <MathRenderer text={q.answer!} latexBlocks={latexBlocks} />
+              </div>
+            </div>
+          )}
+          {hasAnalysis && (
+            <div>
+              <span className="text-xs font-medium text-[#165DFF]">解析</span>
+              <div className="mt-1 text-[#4E5969] leading-relaxed">
+                <MathRenderer text={q.analysis!} latexBlocks={latexBlocks} />
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {visibleTags.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-1.5" data-no-expand>
+          {visibleTags.map(({ raw, label }, i) => (
             <button
-              key={i}
+              key={`${label}-${i}`}
               type="button"
-              className="rounded-[6px] bg-[#2584FF]/8 px-2 py-0.5 text-[11px] text-[#5C9DFF] border border-[#2584FF]/12 hover:bg-[#2584FF]/16 transition cursor-pointer"
-              onClick={() => onTagClick(tag)}
-              title="点击筛选此标签"
+              data-no-expand
+              className="rounded-[4px] bg-[#F2F3F5] px-2 py-0.5 text-[11px] leading-5 text-[#86909C] border border-transparent hover:bg-[#E8F3FF] hover:text-[#165DFF] transition cursor-pointer"
+              onClick={() => onTagClick(raw)}
+              title={`筛选：${label}`}
             >
-              {tag}
+              {label}
             </button>
           ))}
         </div>
       )}
 
       {/* Action Buttons */}
-      <div className="flex items-center gap-2 pt-2 border-t border-white/[0.04]">
+      <div className="flex items-center gap-2 pt-2 border-t border-[#1D2129]/[0.04]" data-no-expand>
         {!isPublicTab && (
           <>
             <button
               type="button"
-              className="inline-flex items-center gap-1 rounded-[6px] bg-white/[0.04] px-3 py-1.5 text-xs text-[#C8CFDF] border border-white/[0.06] hover:bg-white/[0.08] hover:text-[#E8ECF3] transition"
+              className="inline-flex items-center gap-1 rounded-[6px] bg-[#1D2129]/[0.04] px-3 py-1.5 text-xs text-[#4E5969] border border-[#1D2129]/[0.06] hover:bg-[#1D2129]/[0.08] hover:text-[#1D2129] transition"
               onClick={onEdit}
             >
               <svg width={12} height={12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
@@ -903,7 +691,7 @@ function QuestionCard(props: {
             </button>
             <button
               type="button"
-              className="inline-flex items-center gap-1 rounded-[6px] bg-red-500/8 px-3 py-1.5 text-xs text-red-400 border border-red-500/12 hover:bg-red-500/16 transition"
+              className="inline-flex items-center gap-1 rounded-[6px] bg-red-500/8 px-3 py-1.5 text-xs text-[#F53F3F] border border-red-500/12 hover:bg-red-500/16 transition"
               onClick={onDelete}
             >
               <svg width={12} height={12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
@@ -917,7 +705,7 @@ function QuestionCard(props: {
         {isPublicTab && (
           <button
             type="button"
-            className="inline-flex items-center gap-1 rounded-[6px] bg-white/[0.04] px-3 py-1.5 text-xs text-[#C8CFDF] border border-white/[0.06] hover:bg-white/[0.08] transition"
+            className="inline-flex items-center gap-1 rounded-[6px] bg-[#1D2129]/[0.04] px-3 py-1.5 text-xs text-[#4E5969] border border-[#1D2129]/[0.06] hover:bg-[#1D2129]/[0.08] transition"
             onClick={onEdit}
           >
             <svg width={12} height={12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -929,8 +717,8 @@ function QuestionCard(props: {
           type="button"
           className={`inline-flex items-center gap-1 rounded-[6px] px-4 py-1.5 text-xs font-medium border transition ${
             inBasket
-              ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
-              : 'bg-[#2584FF] text-white border-[#2584FF] hover:bg-[#1a6fe0]'
+              ? 'bg-emerald-500/15 text-[#00A870] border-emerald-500/30'
+              : 'bg-[#165DFF] text-white border-[#165DFF] hover:bg-[#165DFF]'
           }`}
           onClick={onAddToBasket}
         >
@@ -963,34 +751,41 @@ function EditQuestionModal(props: {
   const readonly = editingMode === 'view'
   const [showGeoboard, setShowGeoboard] = useState(false)
 
+  // 后端行数据可能是字符串/null，防御性收敛，避免详情弹窗 .map/.join 崩溃
+  const options = Array.isArray(editing.options) ? editing.options : []
+  const tags = Array.isArray(editing.tags) ? editing.tags : []
+  const questionContent = String(editing.content ?? '')
+  const answerText = String(editing.answer ?? '')
+  const analysisText = String(editing.analysis ?? '')
+
   const subjectTypes = SUBJECT_QUESTION_TYPES[editing.subject] || ALL_QUESTION_TYPES
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={onClose}>
       <div
-        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/[0.08] p-6 shadow-2xl"
-        style={{ backgroundColor: '#121722' }}
+        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#1D2129]/[0.08] p-6 shadow-2xl"
+        style={{ backgroundColor: '#F5F7FA' }}
         onClick={(e) => e.stopPropagation()}
       >
-        <h3 className="mb-5 text-lg font-semibold text-[#E8ECF3] flex items-center gap-2">
+        <h3 className="mb-5 text-lg font-semibold text-[#1D2129] flex items-center gap-2">
           {editing.id
             ? (readonly ? '查看题目' : '编辑题目')
             : '添加题目'}
-          {editing.id && <span className="text-xs text-[#8A94A9] font-normal">ID: {editing.id.slice(0, 8)}</span>}
+          {editing.id && <span className="text-xs text-[#4E5969] font-normal">ID: {editing.id.slice(0, 8)}</span>}
         </h3>
 
         {editing.stats && editing.stats.total_attempts > 0 && (
           <div className="mb-4 flex flex-wrap gap-2 text-xs">
-            <span className="rounded-[6px] bg-white/[0.04] px-2 py-1 text-[#8A94A9]">
+            <span className="rounded-[6px] bg-[#1D2129]/[0.04] px-2 py-1 text-[#4E5969]">
               作答 {editing.stats.total_attempts} 次
             </span>
             {editing.stats.error_rate != null && (
-              <span className="rounded-[6px] bg-red-500/10 px-2 py-1 text-red-300">
+              <span className="rounded-[6px] bg-red-500/10 px-2 py-1 text-[#F53F3F]">
                 错误率 {(editing.stats.error_rate * 100).toFixed(1)}%
               </span>
             )}
             {editing.stats.avg_score_rate != null && (
-              <span className="rounded-[6px] bg-emerald-500/10 px-2 py-1 text-emerald-300">
+              <span className="rounded-[6px] bg-emerald-500/10 px-2 py-1 text-[#00A870]">
                 平均得分率 {(editing.stats.avg_score_rate * 100).toFixed(1)}%
               </span>
             )}
@@ -1050,11 +845,11 @@ function EditQuestionModal(props: {
           {/* Content with LaTeX Editor */}
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-xs text-[#8A94A9]">题目内容</label>
+              <label className="text-xs text-[#4E5969]">题目内容</label>
               {!readonly && (
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1 rounded-[6px] border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[11px] text-[#5C9DFF] hover:bg-[#2584FF]/10 transition"
+                  className="inline-flex items-center gap-1 rounded-[6px] border border-[#1D2129]/[0.08] bg-[#1D2129]/[0.03] px-2 py-0.5 text-[11px] text-[#165DFF] hover:bg-[#165DFF]/10 transition"
                   onClick={() => setShowGeoboard(true)}
                 >
                   <svg width={12} height={12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
@@ -1067,12 +862,12 @@ function EditQuestionModal(props: {
               )}
             </div>
             {readonly ? (
-              <div className="rounded-[8px] border border-white/[0.06] bg-[#1C2332] p-3 min-h-[80px]">
-                <MathRenderer text={editing.content} className="text-sm leading-relaxed" />
+              <div className="rounded-[8px] border border-[#1D2129]/[0.06] bg-[#FFFFFF] p-3 min-h-[80px]">
+                <MathRenderer text={questionContent} className="text-sm leading-relaxed" />
               </div>
             ) : (
               <LatexFormulaEditor
-                value={editing.content}
+                value={questionContent}
                 onChange={(value: string) => setEditing({ ...editing, content: value })}
                 placeholder="题目内容（支持 LaTeX: $...$ 行内公式, $$...$$ 独立公式）"
                 className="min-h-[120px]"
@@ -1083,27 +878,27 @@ function EditQuestionModal(props: {
           {/* Content Preview (LaTeX rendering) */}
           {!readonly && (
             <div>
-              <label className="mb-1 block text-xs text-[#8A94A9]">内容预览（公式渲染）</label>
-              <div className="rounded-[8px] border border-white/[0.06] bg-[#1C2332] p-3 min-h-[40px]">
-                <MathRenderer text={editing.content} className="text-sm leading-relaxed" />
+              <label className="mb-1 block text-xs text-[#4E5969]">内容预览（公式渲染）</label>
+              <div className="rounded-[8px] border border-[#1D2129]/[0.06] bg-[#FFFFFF] p-3 min-h-[40px]">
+                <MathRenderer text={questionContent} className="text-sm leading-relaxed" />
               </div>
             </div>
           )}
 
           {/* Options */}
           <div>
-            <label className="mb-1 block text-xs text-[#8A94A9]">选项（每行一个）</label>
+            <label className="mb-1 block text-xs text-[#4E5969]">选项（每行一个）</label>
             {readonly ? (
               <div className="space-y-1">
-                {editing.options.map((opt, i) => (
-                  <div key={i} className="rounded-[6px] bg-[#1C2332] border border-white/[0.04] px-3 py-1.5 text-xs text-[#C8CFDF]">
-                    <MathRenderer text={opt} />
+                {options.map((opt, i) => (
+                  <div key={i} className="rounded-[6px] bg-[#FFFFFF] border border-[#1D2129]/[0.04] px-3 py-1.5 text-xs text-[#4E5969]">
+                    <MathRenderer text={String(opt ?? '')} />
                   </div>
                 ))}
               </div>
             ) : (
               <LatexFormulaEditor
-                value={editing.options.join('\n')}
+                value={options.join('\n')}
                 onChange={(text) => setEditing({ ...editing, options: text.split('\n') })}
                 placeholder="A. 选项A（每行一个，支持 LaTeX）"
               />
@@ -1112,14 +907,14 @@ function EditQuestionModal(props: {
 
           {/* Answer */}
           <div>
-            <label className="mb-1 block text-xs text-[#8A94A9]">正确答案（支持 LaTeX）</label>
+            <label className="mb-1 block text-xs text-[#4E5969]">正确答案（支持 LaTeX）</label>
             {readonly ? (
-              <div className="rounded-[8px] border border-white/[0.06] bg-[#1C2332] p-3">
-                <span className="text-emerald-400 text-sm"><MathRenderer text={editing.answer} /></span>
+              <div className="rounded-[8px] border border-[#1D2129]/[0.06] bg-[#FFFFFF] p-3">
+                <span className="text-[#00A870] text-sm"><MathRenderer text={answerText} /></span>
               </div>
             ) : (
               <LatexFormulaEditor
-                value={editing.answer}
+                value={answerText}
                 onChange={(value: string) => setEditing({ ...editing, answer: value })}
                 placeholder="正确答案（支持 LaTeX）"
               />
@@ -1128,22 +923,22 @@ function EditQuestionModal(props: {
 
           {/* Analysis — Markdown/LaTeX 纯文本 */}
           <div>
-            <label className="mb-1 block text-xs text-[#8A94A9]">解析（Markdown/LaTeX，块级公式用 $$...$$）</label>
+            <label className="mb-1 block text-xs text-[#4E5969]">解析（Markdown/LaTeX，块级公式用 $$...$$）</label>
             {readonly ? (
-              <div className="rounded-[8px] border border-white/[0.06] bg-[#1C2332] p-3">
-                <MathRenderer text={editing.analysis} className="text-sm text-[#5C9DFF]" />
+              <div className="rounded-[8px] border border-[#1D2129]/[0.06] bg-[#FFFFFF] p-3">
+                <MathRenderer text={analysisText} className="text-sm text-[#165DFF]" />
               </div>
             ) : (
               <>
                 <LatexFormulaEditor
-                  value={editing.analysis}
+                  value={analysisText}
                   onChange={(value: string) => setEditing({ ...editing, analysis: sanitizeAnalysisText(value) })}
                   placeholder="解析：支持 $行内$ 与 $$块级$$ 公式"
                 />
-                {editing.analysis && (
-                  <div className="mt-2 rounded-[8px] border border-white/[0.06] bg-[#0f1419] p-3">
-                    <p className="mb-1 text-[10px] text-[#6B7394]">KaTeX 预览</p>
-                    <MathRenderer text={editing.analysis} className="text-sm text-[#5C9DFF]" />
+                {analysisText && (
+                  <div className="mt-2 rounded-[8px] border border-[#1D2129]/[0.06] bg-[#F5F7FA] p-3">
+                    <p className="mb-1 text-[10px] text-[#86909C]">KaTeX 预览</p>
+                    <MathRenderer text={analysisText} className="text-sm text-[#165DFF]" />
                   </div>
                 )}
               </>
@@ -1152,11 +947,11 @@ function EditQuestionModal(props: {
 
           {/* Tags */}
           <div>
-            <label className="mb-1 block text-xs text-[#8A94A9]">标签（逗号分隔）</label>
+            <label className="mb-1 block text-xs text-[#4E5969]">标签（逗号分隔）</label>
             <input
               className={inputClass}
               placeholder="中考真题, 上海, 力学"
-              value={editing.tags.join(',')}
+              value={tags.join(',')}
               onChange={(e) => setEditing({ ...editing, tags: e.target.value.split(',').map((t: string) => t.trim()).filter(Boolean) })}
               disabled={readonly}
             />
@@ -1165,7 +960,7 @@ function EditQuestionModal(props: {
           {/* Visibility */}
           {!readonly && (
             <div className="flex items-center gap-2">
-              <span className="text-xs text-[#8A94A9]">可见性：</span>
+              <span className="text-xs text-[#4E5969]">可见性：</span>
               <select
                 className={`${inputClass} w-auto`}
                 value={editing.visibility || 'personal'}
@@ -1231,6 +1026,8 @@ export default function TeacherQuestionBankPage() {
     keyword: '',
     visibility: 'personal' as 'personal' | 'public',
     knowledge_point: '',
+    topic_group: '',
+    topic_tag: '',
     textbook_version: '',
     ability_dimension: '',
     suitable_stage: '',
@@ -1251,6 +1048,7 @@ export default function TeacherQuestionBankPage() {
   const [expandedNodes, setExpandedNodes] = useState<Set<string>>(new Set())
   const [selectedTreeNode, setSelectedTreeNode] = useState<string | null>(null)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  const [sidebarTab, setSidebarTab] = useState<SidebarTab>('knowledge')
 
   // Tag chips from filters
   const [activeFilterTags, setActiveFilterTags] = useState<string[]>([])
@@ -1264,20 +1062,26 @@ export default function TeacherQuestionBankPage() {
   const [excelImportOpen, setExcelImportOpen] = useState(false)
   const [excelImporting, setExcelImporting] = useState(false)
 
-  // Exam basket
-  const [examBasket, setExamBasket] = useState<string[]>([])
+  // Exam basket：改用全局试题篮，保证题库页加题后能在智能组卷页继续排版导出
+  const basket = useQuestionBasket()
 
   // Subject/Topic quick filter
-  const [subjectTopics, setSubjectTopics] = useState<Record<string, { topic: string; count: number }[]> | null>(null)
+  const [subjectTopics, setSubjectTopics] = useState<TopicsResponse | null>(null)
   const [questionStats, setQuestionStats] = useState<{ subjectCounts: Record<string, number>; topicCounts: Record<string, Record<string, number>> } | null>(null)
   const [quickTopicTag, setQuickTopicTag] = useState('')
+  const [quickTopicGroup, setQuickTopicGroup] = useState('')
 
   // Scroll to top on filter/page change
   const mainRef = useRef<HTMLDivElement>(null)
 
   // Question types based on current filter subject
   const questionTypes = SUBJECT_QUESTION_TYPES[activeSubject] || ALL_QUESTION_TYPES
-  const currentTopics = subjectTopics?.[activeSubject] || []
+  const topicGrade = filters.grade || defaultGradeForSubject(activeSubject)
+  const topicGroups: MathTopicGroup[] = useMemo(
+    () => (subjectTopics?.grouped ? subjectTopics.groups : []),
+    [subjectTopics],
+  )
+  const showTopicTab = hasTopicTaxonomy(topicGrade, activeSubject)
 
   /* ---- Load data ---- */
   const load = useCallback(async () => {
@@ -1296,6 +1100,8 @@ export default function TeacherQuestionBankPage() {
       if (filters.source) apiFilters.source = filters.source
       if (filters.keyword) apiFilters.keyword = filters.keyword
       if (filters.knowledge_point) apiFilters.knowledge_point = filters.knowledge_point
+      if (filters.topic_group) apiFilters.topic_group = filters.topic_group
+      if (filters.topic_tag) apiFilters.topic_tag = filters.topic_tag
       if (filters.textbook_version) apiFilters.textbook_version = filters.textbook_version
       if (filters.ability_dimension) apiFilters.ability_dimension = filters.ability_dimension
       if (filters.suitable_stage) apiFilters.suitable_stage = filters.suitable_stage
@@ -1324,7 +1130,7 @@ export default function TeacherQuestionBankPage() {
     if (!teacherId) return
     let cancelled = false
     Promise.all([
-      fetchTopics(teacherId, activeSubject).catch(() => null),
+      fetchTopics(teacherId, activeSubject, topicGrade).catch(() => null),
       fetchQuestionStats(teacherId).catch(() => null),
     ]).then(([topics, stats]) => {
       if (cancelled) return
@@ -1332,7 +1138,7 @@ export default function TeacherQuestionBankPage() {
       setQuestionStats(stats)
     })
     return () => { cancelled = true }
-  }, [teacherId, activeSubject])
+  }, [teacherId, activeSubject, topicGrade])
 
   /* ---- Subject / topic handlers ---- */
   const handleSubjectChange = useCallback((subject: string) => {
@@ -1341,10 +1147,14 @@ export default function TeacherQuestionBankPage() {
       subject,
       grade: '',
       knowledge_point: '',
+      topic_group: '',
+      topic_tag: '',
       question_type: '',
     }))
     setQuickTopicTag('')
+    setQuickTopicGroup('')
     setSelectedTreeNode(null)
+    setSidebarTab('knowledge')
     setExpandedNodes(new Set())
     setKpSearch('')
     setPage(1)
@@ -1352,7 +1162,23 @@ export default function TeacherQuestionBankPage() {
 
   const handleQuickTopic = useCallback((topic: string) => {
     setQuickTopicTag(topic)
-    setFilters((f) => ({ ...f, knowledge_point: topic }))
+    setQuickTopicGroup('')
+    setFilters((f) => ({ ...f, knowledge_point: topic, topic_tag: '', topic_group: '' }))
+    setPage(1)
+  }, [])
+
+  const handleMathTopicTag = useCallback((tag: string, group?: string) => {
+    setSidebarTab('topic')
+    setQuickTopicTag(tag)
+    setQuickTopicGroup(group || '')
+    setSelectedTreeNode(null)
+    setFilters((f) => ({
+      ...f,
+      topic_tag: tag,
+      topic_group: group || '',
+      knowledge_point: '',
+      grade: '',
+    }))
     setPage(1)
   }, [])
 
@@ -1373,6 +1199,19 @@ export default function TeacherQuestionBankPage() {
         label: filters.knowledge_point,
         type: 'knowledge_point',
         onRemove: () => { setFilters((f) => ({ ...f, knowledge_point: '' })); setPage(1) },
+      })
+    }
+    if (filters.topic_tag) {
+      chips.push({
+        id: 'tag-topic',
+        label: filters.topic_group ? `${filters.topic_group} / ${filters.topic_tag}` : filters.topic_tag,
+        type: 'custom',
+        onRemove: () => {
+          setQuickTopicTag('')
+          setQuickTopicGroup('')
+          setFilters((f) => ({ ...f, topic_tag: '', topic_group: '' }))
+          setPage(1)
+        },
       })
     }
     if (filters.question_type) {
@@ -1427,7 +1266,7 @@ export default function TeacherQuestionBankPage() {
     activeFilterTags.forEach((tag) => {
       chips.push({
         id: `tag-ft-${tag}`,
-        label: tag,
+        label: formatQuestionTag(tag),
         type: 'custom',
         onRemove: () => setActiveFilterTags((t) => t.filter((x) => x !== tag)),
       })
@@ -1446,6 +1285,7 @@ export default function TeacherQuestionBankPage() {
   }, [])
 
   const handleTreeSelect = useCallback((nodeId: string) => {
+    setSidebarTab('knowledge')
     setSelectedTreeNode(nodeId)
     const path = parseSubjectNodeId(nodeId, activeSubject)
     setFilters((f) => ({
@@ -1478,6 +1318,8 @@ export default function TeacherQuestionBankPage() {
       keyword: '',
       visibility: filters.visibility,
       knowledge_point: '',
+      topic_group: '',
+      topic_tag: '',
       textbook_version: '',
       ability_dimension: '',
       suitable_stage: '',
@@ -1491,6 +1333,7 @@ export default function TeacherQuestionBankPage() {
     setActiveFilterTags([])
     setSelectedTreeNode(null)
     setQuickTopicTag('')
+    setQuickTopicGroup('')
     setPage(1)
   }, [filters.visibility, activeSubject])
 
@@ -1510,6 +1353,9 @@ export default function TeacherQuestionBankPage() {
       setEditing(null)
       setMessage('保存成功')
       load()
+      if (payload.subject) {
+        fetchTopics(teacherId, payload.subject, payload.grade || defaultGradeForSubject(payload.subject)).then(setSubjectTopics).catch(() => {})
+      }
     } catch (e) {
       setMessage(e instanceof Error ? e.message : '保存失败')
     }
@@ -1609,9 +1455,12 @@ export default function TeacherQuestionBankPage() {
   const confirmImport = async () => {
     if (!splitPreview || !teacherId) return
     try {
-      await batchImportQuestions(teacherId, splitPreview)
+      const { questions, topicTagging } = await batchImportQuestions(teacherId, splitPreview)
       setSplitPreview(null)
-      setMessage('批量入库成功')
+      const tagMsg = topicTagging
+        ? `；专题自动归类：成功 ${topicTagging.matched}，归入综合题型 ${topicTagging.fallback}`
+        : ''
+      setMessage(`批量入库成功 ${questions.length} 题${tagMsg}`)
       load()
     } catch (e) {
       setMessage(e instanceof Error ? e.message : '入库失败')
@@ -1641,52 +1490,72 @@ export default function TeacherQuestionBankPage() {
   }, [])
 
   /* ---- Exam basket ---- */
-  const toggleBasket = useCallback((id: string) => {
-    setExamBasket((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-    )
-  }, [])
+  const toggleBasket = useCallback((q: BankQuestion) => {
+    const id = String(q.id || '')
+    if (!id) return
+    if (basket.isInBasket(id)) basket.removeItem(id)
+    else basket.addItem(q, 'bank')
+  }, [basket])
 
   /* ---- Derived values ---- */
   const pageCount = Math.max(1, Math.ceil(total / 10))
   const isPublicTab = filters.visibility === 'public'
   const hasFilters = !!(
     filters.grade || filters.question_type || filters.difficulty || filters.source || filters.keyword
-    || filters.knowledge_point || filters.textbook_version || filters.ability_dimension || filters.suitable_stage
+    || filters.knowledge_point || filters.topic_tag || filters.topic_group
+    || filters.textbook_version || filters.ability_dimension || filters.suitable_stage
     || filters.knowledge_point_id || filters.min_error_rate || filters.max_error_rate
     || filters.min_estimated_time || filters.max_estimated_time || activeFilterTags.length > 0
   )
 
   return (
-    <div className="min-h-screen text-[#E8ECF3]" style={{ backgroundColor: '#121722' }}>
+    <div className="min-h-screen text-[#1D2129]" style={{ backgroundColor: '#F5F7FA' }}>
       <DashboardHeader title="我的题库" backTo="/teacher/dashboard" backLabel="返回工作台" featureNavRole="teacher" />
 
       {/* Main layout: sidebar + content */}
       <div className="flex" style={{ height: 'calc(100vh - 56px)' }}>
         {/* ---- LEFT SIDEBAR ---- */}
         <div
-          className="shrink-0 border-r border-white/[0.06] overflow-hidden transition-all duration-200"
-          style={{ width: sidebarCollapsed ? 48 : 260 }}
+          className="shrink-0 border-r border-[#1D2129]/[0.06] overflow-hidden transition-all duration-200"
+          style={{ width: sidebarCollapsed ? 48 : (showTopicTab ? 280 : 260) }}
         >
-          <SidebarTreeView
-            tree={subjectTree}
-            subjectLabel={`高中${activeSubject}`}
-            expanded={expandedNodes}
-            selected={selectedTreeNode}
-            onToggle={handleTreeToggle}
-            onSelect={handleTreeSelect}
+          <QuestionBankSidebar
+            subjectLabel={topicGrade ? `${topicGrade}${activeSubject}` : activeSubject}
+            grade={topicGrade}
+            subject={activeSubject}
             collapsed={sidebarCollapsed}
             onToggleCollapse={() => setSidebarCollapsed((v) => !v)}
+            showTopicTab={showTopicTab}
+            activeTab={sidebarTab}
+            onTabChange={setSidebarTab}
             kpSearch={kpSearch}
             onKpSearchChange={setKpSearch}
+            tree={subjectTree}
+            renderTreeNode={(node, depth) => (
+              <TreeNodeItem
+                key={node.id}
+                node={node}
+                expanded={expandedNodes}
+                selected={selectedTreeNode}
+                depth={depth}
+                onToggle={handleTreeToggle}
+                onSelect={handleTreeSelect}
+              />
+            )}
+            topicGroups={topicGroups}
+            selectedTopicTag={quickTopicTag}
+            selectedTopicGroup={quickTopicGroup}
+            onTopicTagChange={handleMathTopicTag}
           />
         </div>
 
         {/* ---- RIGHT CONTENT ---- */}
         <div className="flex-1 flex flex-col overflow-hidden">
+          {/* 筛选区 + 题目列表：统一滚动，向下滚动时筛选栏向上滑出 */}
+          <div className="flex-1 overflow-y-auto" ref={mainRef}>
           {/* Top bar: 学科选择 + tabs */}
-          <div className="shrink-0 px-5 pt-4 pb-3 flex items-center justify-between gap-3 border-b border-white/[0.04] flex-wrap"
-            style={{ backgroundColor: '#121722' }}
+          <div className="px-5 pt-4 pb-3 flex items-center justify-between gap-3 border-b border-[#1D2129]/[0.04] flex-wrap"
+            style={{ backgroundColor: '#F5F7FA' }}
           >
             <div className="flex items-center gap-4 flex-wrap">
               <SubjectSelector
@@ -1694,12 +1563,12 @@ export default function TeacherQuestionBankPage() {
                 onChange={handleSubjectChange}
                 counts={questionStats?.subjectCounts}
               />
-              <span className="text-sm text-[#8A94A9]">知识点选题</span>
-              <div className="flex items-center gap-1 rounded-[10px] p-1" style={{ backgroundColor: '#1C2332' }}>
+              <span className="text-sm text-[#4E5969]">知识点选题</span>
+              <div className="flex items-center gap-1 rounded-[10px] p-1" style={{ backgroundColor: '#FFFFFF' }}>
                 <button
                   type="button"
                   className={`rounded-[8px] px-4 py-2 text-sm font-medium transition ${
-                    !isPublicTab ? 'bg-[#2584FF] text-white shadow' : 'text-[#8A94A9] hover:text-[#E8ECF3]'
+                    !isPublicTab ? 'bg-[#165DFF] text-white shadow' : 'text-[#4E5969] hover:text-[#1D2129]'
                   }`}
                   onClick={() => {
                     setFilters((f) => ({ ...f, visibility: 'personal', grade: '', knowledge_point: '' }))
@@ -1711,7 +1580,7 @@ export default function TeacherQuestionBankPage() {
                 <button
                   type="button"
                   className={`rounded-[8px] px-4 py-2 text-sm font-medium transition ${
-                    isPublicTab ? 'bg-emerald-600 text-white shadow' : 'text-[#8A94A9] hover:text-[#E8ECF3]'
+                    isPublicTab ? 'bg-emerald-600 text-white shadow' : 'text-[#4E5969] hover:text-[#1D2129]'
                   }`}
                   onClick={() => {
                     setFilters((f) => ({ ...f, visibility: 'public', grade: '', knowledge_point: '' }))
@@ -1724,22 +1593,22 @@ export default function TeacherQuestionBankPage() {
             </div>
 
             {/* Exam basket indicator */}
-            {examBasket.length > 0 && (
+            {basket.count > 0 && (
               <Link
                 to="/teacher/exam-builder"
-                className="inline-flex items-center gap-1.5 rounded-[8px] bg-emerald-500/10 px-3 py-1.5 text-xs text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/16 transition"
+                className="inline-flex items-center gap-1.5 rounded-[8px] bg-emerald-500/10 px-3 py-1.5 text-xs text-[#00A870] border border-emerald-500/20 hover:bg-emerald-500/16 transition"
               >
                 <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                   <circle cx={9} cy={21} r={1} /><circle cx={20} cy={21} r={1} />
                   <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
                 </svg>
-                试卷筐 ({examBasket.length})
+                试卷筐 ({basket.count})
               </Link>
             )}
           </div>
 
           {/* 组卷网风格多维筛选 */}
-          <div className="shrink-0 px-5 py-3 border-b border-white/[0.04] space-y-1" style={{ backgroundColor: '#161c28' }}>
+          <div className="px-5 py-3 border-b border-[#1D2129]/[0.04] space-y-1" style={{ backgroundColor: '#F7F9FC' }}>
             <FilterTagRow
               label="来源"
               value={filters.source}
@@ -1778,7 +1647,7 @@ export default function TeacherQuestionBankPage() {
             />
             <div className="flex items-center gap-3 pt-2 flex-wrap">
               <input
-                className="rounded-[8px] border border-white/[0.08] bg-[#1C2332] px-3 py-1.5 text-xs text-[#E8ECF3] placeholder-[#8A94A9] outline-none transition focus:border-[#2584FF] flex-1 min-w-[160px] max-w-xs"
+                className="rounded-[8px] border border-[#1D2129]/[0.08] bg-[#FFFFFF] px-3 py-1.5 text-xs text-[#1D2129] placeholder-[#4E5969] outline-none transition focus:border-[#165DFF] flex-1 min-w-[160px] max-w-xs"
                 placeholder="全文搜索：题干/选项/答案/解析…"
                 value={filters.keyword}
                 onChange={(e) => { setFilters((f) => ({ ...f, keyword: e.target.value })); setPage(1) }}
@@ -1787,16 +1656,16 @@ export default function TeacherQuestionBankPage() {
                 type="button"
                 className={`rounded-[8px] border px-3 py-1.5 text-xs transition ${
                   showAdvanced
-                    ? 'border-[#2584FF]/40 bg-[#2584FF]/10 text-[#5C9DFF]'
-                    : 'border-white/[0.08] text-[#8A94A9] hover:text-[#E8ECF3]'
+                    ? 'border-[#165DFF]/40 bg-[#165DFF]/10 text-[#165DFF]'
+                    : 'border-[#1D2129]/[0.08] text-[#4E5969] hover:text-[#1D2129]'
                 }`}
                 onClick={() => setShowAdvanced((v) => !v)}
               >
                 高级搜索
               </button>
-              <span className="text-xs text-[#6B7394] shrink-0">
-                共计 <strong className="text-[#E8ECF3]">{total}</strong> 道试题
-                <span className="ml-2 text-[#5C9DFF]">· 高中{activeSubject}</span>
+              <span className="text-xs text-[#86909C] shrink-0">
+                共计 <strong className="text-[#1D2129]">{total}</strong> 道试题
+                <span className="ml-2 text-[#165DFF]">· 高中{activeSubject}</span>
               </span>
               <div className="flex-1" />
               {!isPublicTab && (
@@ -1817,10 +1686,10 @@ export default function TeacherQuestionBankPage() {
               )}
             </div>
             {showAdvanced && (
-              <div className="mt-2 rounded-[8px] border border-white/[0.06] bg-[#121722] p-3 space-y-3">
+              <div className="mt-2 rounded-[8px] border border-[#1D2129]/[0.06] bg-[#F5F7FA] p-3 space-y-3">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <label className="block text-xs">
-                    <span className="text-[#8A94A9]">最低错误率 (0-1)</span>
+                    <span className="text-[#4E5969]">最低错误率 (0-1)</span>
                     <input
                       type="number"
                       step="0.01"
@@ -1833,7 +1702,7 @@ export default function TeacherQuestionBankPage() {
                     />
                   </label>
                   <label className="block text-xs">
-                    <span className="text-[#8A94A9]">最高错误率</span>
+                    <span className="text-[#4E5969]">最高错误率</span>
                     <input
                       type="number"
                       step="0.01"
@@ -1846,7 +1715,7 @@ export default function TeacherQuestionBankPage() {
                     />
                   </label>
                   <label className="block text-xs">
-                    <span className="text-[#8A94A9]">最短答题时间(秒)</span>
+                    <span className="text-[#4E5969]">最短答题时间(秒)</span>
                     <input
                       type="number"
                       min={0}
@@ -1856,7 +1725,7 @@ export default function TeacherQuestionBankPage() {
                     />
                   </label>
                   <label className="block text-xs">
-                    <span className="text-[#8A94A9]">最长答题时间(秒)</span>
+                    <span className="text-[#4E5969]">最长答题时间(秒)</span>
                     <input
                       type="number"
                       min={0}
@@ -1867,7 +1736,7 @@ export default function TeacherQuestionBankPage() {
                   </label>
                 </div>
                 <div>
-                  <span className="mb-1 block text-xs text-[#8A94A9]">知识点（树形选择，需先选左侧年级）</span>
+                  <span className="mb-1 block text-xs text-[#4E5969]">知识点（树形选择，需先选左侧年级）</span>
                   <KnowledgePointTreeSelector
                     subject={activeSubject}
                     grade={filters.grade || '高一'}
@@ -1882,27 +1751,22 @@ export default function TeacherQuestionBankPage() {
             )}
           </div>
 
-          {/* 专题 + 路径 + 筛选标签 */}
-          <div className="shrink-0 px-5 pt-3">
-            <TopicFilterBar
-              topics={currentTopics}
-              selectedTopic={quickTopicTag}
-              onTopicChange={handleQuickTopic}
-            />
+          {/* 路径 + 筛选标签（专题已移至左侧边栏） */}
+          <div className="px-5 pt-3">
             <ActivePathBar selected={selectedTreeNode} subject={activeSubject} />
             <FilterChips chips={activeTagChips} onClearAll={hasFilters ? handleClearAll : undefined} />
           </div>
 
           {/* Message toast */}
           {message && (
-            <div className="shrink-0 px-5 mb-2">
-              <p className="rounded-[8px] border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm text-blue-200">{message}</p>
+            <div className="px-5 mb-2 mt-2">
+              <p className="rounded-[8px] border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm text-[#165DFF]">{message}</p>
             </div>
           )}
 
           {/* Batch operation bar */}
           {selected.length > 0 && (
-            <div className="shrink-0 px-5 py-2 flex flex-wrap gap-2 border-b border-white/[0.04]">
+            <div className="px-5 py-2 flex flex-wrap gap-2 border-b border-[#1D2129]/[0.04]">
               {!isPublicTab && (
                 <>
                   <button type="button" className={btnSecondary} style={{ fontSize: 12 }} onClick={handleBatchDelete}>
@@ -1913,7 +1777,7 @@ export default function TeacherQuestionBankPage() {
                   </button>
                   <button
                     type="button"
-                    className="inline-flex items-center gap-1 rounded-[8px] border border-violet-600/30 bg-transparent px-3 py-1.5 text-xs font-medium text-violet-300 transition hover:bg-violet-500/10 disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-[8px] border border-violet-600/30 bg-transparent px-3 py-1.5 text-xs font-medium text-[#722ED1] transition hover:bg-violet-500/10 disabled:opacity-50"
                     disabled={batchAiLoading}
                     onClick={handleBatchAiAnalysis}
                   >
@@ -1921,7 +1785,7 @@ export default function TeacherQuestionBankPage() {
                   </button>
                   <button
                     type="button"
-                    className="inline-flex items-center gap-1 rounded-[8px] border border-emerald-600/30 bg-transparent px-3 py-1.5 text-xs font-medium text-emerald-400 transition hover:bg-emerald-500/10"
+                    className="inline-flex items-center gap-1 rounded-[8px] border border-emerald-600/30 bg-transparent px-3 py-1.5 text-xs font-medium text-[#00A870] transition hover:bg-emerald-500/10"
                     onClick={() => handleVisibilityChange(selected, 'public')}
                   >
                     移至公域
@@ -1931,7 +1795,7 @@ export default function TeacherQuestionBankPage() {
               {isPublicTab && (
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1 rounded-[8px] border border-amber-600/30 bg-transparent px-3 py-1.5 text-xs font-medium text-amber-400 transition hover:bg-amber-500/10"
+                  className="inline-flex items-center gap-1 rounded-[8px] border border-amber-600/30 bg-transparent px-3 py-1.5 text-xs font-medium text-[#D97706] transition hover:bg-amber-500/10"
                   onClick={() => handleVisibilityChange(selected, 'personal')}
                 >
                   移至个人 ({selected.length})
@@ -1940,11 +1804,11 @@ export default function TeacherQuestionBankPage() {
             </div>
           )}
 
-          {/* Question list (scrollable) */}
-          <div className="flex-1 overflow-y-auto px-5 py-4 space-y-3" ref={mainRef}>
+          {/* Question list */}
+          <div className="px-5 py-4 space-y-3">
             {loading ? (
               <div className="flex items-center justify-center py-20">
-                <div className="flex items-center gap-2 text-[#8A94A9]">
+                <div className="flex items-center gap-2 text-[#4E5969]">
                   <svg className="animate-spin" width={18} height={18} viewBox="0 0 24 24" fill="none">
                     <circle cx={12} cy={12} r={10} stroke="currentColor" strokeWidth={3} strokeDasharray="32" strokeLinecap="round" />
                   </svg>
@@ -1953,14 +1817,14 @@ export default function TeacherQuestionBankPage() {
               </div>
             ) : items.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-20 text-center">
-                <svg width={48} height={48} viewBox="0 0 24 24" fill="none" stroke="#8A94A9" strokeWidth={1} strokeLinecap="round" strokeLinejoin="round" className="mb-4 opacity-40">
+                <svg width={48} height={48} viewBox="0 0 24 24" fill="none" stroke="#4E5969" strokeWidth={1} strokeLinecap="round" strokeLinejoin="round" className="mb-4 opacity-40">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                   <polyline points="14 2 14 8 20 8" />
                   <line x1={16} y1={13} x2={8} y2={13} />
                   <line x1={16} y1={17} x2={8} y2={17} />
                   <polyline points="10 9 9 9 8 9" />
                 </svg>
-                <p className="text-[#8A94A9] mb-4">
+                <p className="text-[#4E5969] mb-4">
                   {hasFilters ? '筛选条件下暂无题目' : (isPublicTab ? '公域题库暂无题目' : '暂无试题数据')}
                 </p>
                 {!isPublicTab && !hasFilters && (
@@ -1984,34 +1848,35 @@ export default function TeacherQuestionBankPage() {
                   onToggleSelect={() => toggleSelect(q.id!)}
                   onEdit={() => setEditing(q)}
                   onDelete={() => handleDeleteOne(q.id!)}
-                  onAddToBasket={() => toggleBasket(q.id!)}
-                  inBasket={examBasket.includes(q.id!)}
+                  onAddToBasket={() => toggleBasket(q)}
+                  inBasket={basket.isInBasket(String(q.id || ''))}
                   onTagClick={handleTagClick}
                 />
               ))
             )}
           </div>
+          </div>{/* end scroll area */}
 
           {/* Pagination */}
-          <div className="shrink-0 px-5 py-3 flex items-center justify-between text-sm text-[#8A94A9] border-t border-white/[0.04]">
+          <div className="shrink-0 px-5 py-3 flex items-center justify-between text-sm text-[#4E5969] border-t border-[#1D2129]/[0.04]">
             <span>共 {total} 题</span>
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 disabled={page <= 1}
-                className="rounded-[6px] border border-white/[0.08] bg-transparent px-3 py-1 text-xs text-[#C8CFDF] hover:bg-white/[0.04] disabled:opacity-30 disabled:cursor-not-allowed transition"
+                className="rounded-[6px] border border-[#1D2129]/[0.08] bg-transparent px-3 py-1 text-xs text-[#4E5969] hover:bg-[#1D2129]/[0.04] disabled:opacity-30 disabled:cursor-not-allowed transition"
                 onClick={() => setPage((p) => p - 1)}
               >
                 上一页
               </button>
               <span className="text-xs">
-                <span className="text-[#E8ECF3]">{page}</span>
-                <span className="text-[#6B7394]"> / {pageCount}</span>
+                <span className="text-[#1D2129]">{page}</span>
+                <span className="text-[#86909C]"> / {pageCount}</span>
               </span>
               <button
                 type="button"
                 disabled={page >= pageCount}
-                className="rounded-[6px] border border-white/[0.08] bg-transparent px-3 py-1 text-xs text-[#C8CFDF] hover:bg-white/[0.04] disabled:opacity-30 disabled:cursor-not-allowed transition"
+                className="rounded-[6px] border border-[#1D2129]/[0.08] bg-transparent px-3 py-1 text-xs text-[#4E5969] hover:bg-[#1D2129]/[0.04] disabled:opacity-30 disabled:cursor-not-allowed transition"
                 onClick={() => setPage((p) => p + 1)}
               >
                 下一页
@@ -2039,17 +1904,17 @@ export default function TeacherQuestionBankPage() {
       {splitPreview && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={() => setSplitPreview(null)}>
           <div
-            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/[0.08] p-6 shadow-2xl"
-            style={{ backgroundColor: '#121722' }}
+            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#1D2129]/[0.08] p-6 shadow-2xl"
+            style={{ backgroundColor: '#F5F7FA' }}
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="mb-4 text-lg font-semibold text-[#E8ECF3]">
+            <h3 className="mb-4 text-lg font-semibold text-[#1D2129]">
               拆题结果确认（{splitPreview.length} 道）
             </h3>
             <div className="space-y-3">
               {splitPreview.map((q, i) => (
-                <div key={i} className="rounded-[10px] border border-white/[0.06] p-4" style={{ backgroundColor: '#1C2332' }}>
-                  <p className="text-xs text-[#8A94A9] mb-2">
+                <div key={i} className="rounded-[10px] border border-[#1D2129]/[0.06] p-4" style={{ backgroundColor: '#FFFFFF' }}>
+                  <p className="text-xs text-[#4E5969] mb-2">
                     {q.question_type} · {q.difficulty} · {q.knowledge_point || '未分类'}
                   </p>
                   {teacherId && (

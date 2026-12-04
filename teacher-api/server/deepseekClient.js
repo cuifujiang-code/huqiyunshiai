@@ -2,6 +2,13 @@
  * DeepSeek API 统一调用客户端（OpenAI 兼容格式）
  */
 import { resolveChatCompletionsUrl } from './urlUtil.js'
+import {
+  isBalanceError,
+  isDoubaoTextConfigured,
+  isDoubaoVisionConfigured,
+  callDoubaoTextRaw,
+  callDoubaoVisionRaw,
+} from './aiFallback.js'
 
 export class DeepSeekApiError extends Error {
   constructor(message, { statusCode, responseBody, url, model, config } = {}) {
@@ -95,7 +102,7 @@ function extractMessageContent(data) {
   return ''
 }
 
-async function executeDeepSeekRequest(body, { label = 'DeepSeek', model, attempt = 0, timeoutMs = 45000 } = {}) {
+async function executeDeepSeekRequest(body, { label = 'DeepSeek', model, attempt = 0, timeoutMs = 45000, signal } = {}) {
   const cfg = getDeepSeekConfig()
   const requestBody = JSON.stringify(body)
   const requestBodyBytes = Buffer.byteLength(requestBody, 'utf8')
@@ -126,7 +133,8 @@ async function executeDeepSeekRequest(body, { label = 'DeepSeek', model, attempt
         Accept: 'application/json',
       },
       body: requestBody,
-      signal: AbortSignal.timeout(timeoutMs),
+      // ★ 外部中止信号与超时信号合并：任一触发都真正断掉连接
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]) : AbortSignal.timeout(timeoutMs),
     })
   } catch (fetchErr) {
     const message = fetchErr instanceof Error ? fetchErr.message : String(fetchErr)
@@ -187,6 +195,14 @@ async function executeDeepSeekRequest(body, { label = 'DeepSeek', model, attempt
     throw err
   }
 
+  // Token 计量：从 API usage 记录真实消耗（失败/缓存命中不计）
+  if (data?.usage) {
+    try {
+      const { recordUsage } = await import('./batch/aiTokenMeter.js')
+      recordUsage({ provider: 'deepseek', model: resolvedModel, label, usage: data.usage })
+    } catch { /* 计量失败不影响主流程 */ }
+  }
+
   const content = extractMessageContent(data)
   if (!content) {
     console.warn('[DeepSeek] 响应内容为空', {
@@ -243,19 +259,54 @@ export async function callDeepSeekAI(systemPrompt, userPrompt, options = {}) {
   }
 
   // OpenAI 兼容格式：POST {base}/chat/completions
-  return executeDeepSeekRequest(
-    {
+  const body = {
+    model,
+    messages: [
+      { role: 'system', content: systemPrompt },
+      { role: 'user', content: userPrompt },
+    ],
+    temperature: options.temperature ?? 0.7,
+    max_tokens: maxTokens,
+    stream: false,
+  }
+
+  // 缓存：同一 prompt → 复用上次结果，不再二次付费
+  // （充值后 DeepSeek 恢复可用，重复分析同一份试卷时这一层能直接省下整轮调用）
+  // ⚠️ 用显式的 lookup/store，**不**用 withCache 包装 ——
+  //    否则调用失败会被缓存层抛出，降级逻辑就永远不会执行。
+  const { cacheLookup, cacheStore } = await import('./aiCache.js')
+  const cacheSpec = {
+    provider: 'deepseek',
+    model,
+    system: systemPrompt,
+    user: userPrompt,
+    images: [],
+    params: { maxTokens, temperature: options.temperature ?? 0.7 },
+    label,
+  }
+  const hit = cacheLookup(cacheSpec)
+  if (hit) return hit.content
+
+  try {
+    const content = await executeDeepSeekRequest(body, { label, model, timeoutMs, signal: options.signal })
+    cacheStore(cacheSpec, content)
+    return content
+  } catch (err) {
+    // DeepSeek 余额不足（HTTP 402）等不可用错误 → 自动降级豆包，避免功能整体不可用
+    if (!isBalanceError(err) || !isDoubaoTextConfigured()) throw err
+    console.warn('[DeepSeek] 调用不可用，自动降级到豆包文本模型', {
+      label,
       model,
-      messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userPrompt },
-      ],
+      status: err?.statusCode ?? null,
+      message: err?.message,
+    })
+    return callDoubaoTextRaw(systemPrompt, userPrompt, {
+      label: `${label}-Doubao`,
       temperature: options.temperature ?? 0.7,
-      max_tokens: maxTokens,
-      stream: false,
-    },
-    { label, model, timeoutMs },
-  )
+      maxTokens,
+      timeoutMs,
+    })
+  }
 }
 
 /**
@@ -264,6 +315,7 @@ export async function callDeepSeekAI(systemPrompt, userPrompt, options = {}) {
 export async function callDeepSeekVisionAI(systemPrompt, userPrompt, imageBase64, mimeType = 'image/jpeg', options = {}) {
   const cfg = getDeepSeekConfig()
   const visionModel = options.model || cfg.visionModel
+  const visionTimeoutMs = options.timeoutMs ?? 45000
   const { base64, mimeType: resolvedMime } = normalizeImageBase64(imageBase64, mimeType)
 
   console.log('[DeepSeek Vision] 配置检查', {
@@ -291,28 +343,40 @@ export async function callDeepSeekVisionAI(systemPrompt, userPrompt, imageBase64
 
   const dataUrl = `data:${resolvedMime};base64,${base64}`
 
-  return executeDeepSeekRequest(
-    {
+  const body = {
+    model: visionModel,
+    messages: [
+      { role: 'system', content: systemPrompt },
+      {
+        role: 'user',
+        content: [
+          {
+            type: 'image_url',
+            image_url: { url: dataUrl, detail: 'high' },
+          },
+          { type: 'text', text: userPrompt },
+        ],
+      },
+    ],
+    temperature: 0.4,
+    max_tokens: 8192,
+    stream: false,
+  }
+
+  try {
+    return await executeDeepSeekRequest(body, { label: 'DeepSeek Vision', model: visionModel, timeoutMs: visionTimeoutMs })
+  } catch (err) {
+    if (!isBalanceError(err) || !isDoubaoVisionConfigured()) throw err
+    console.warn('[DeepSeek Vision] 调用不可用，自动降级到豆包视觉模型', {
       model: visionModel,
-      messages: [
-        { role: 'system', content: systemPrompt },
-        {
-          role: 'user',
-          content: [
-            {
-              type: 'image_url',
-              image_url: { url: dataUrl, detail: 'high' },
-            },
-            { type: 'text', text: userPrompt },
-          ],
-        },
-      ],
-      temperature: 0.4,
-      max_tokens: 8192,
-      stream: false,
-    },
-    { label: 'DeepSeek Vision', model: visionModel },
-  )
+      status: err?.statusCode ?? null,
+      message: err?.message,
+    })
+    return callDoubaoVisionRaw(systemPrompt, userPrompt, base64, resolvedMime, {
+      label: 'Doubao-Vision-Fallback',
+      timeoutMs: visionTimeoutMs,
+    })
+  }
 }
 
 export function extractJson(text) {

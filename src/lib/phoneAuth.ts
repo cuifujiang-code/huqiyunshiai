@@ -1,11 +1,10 @@
 import { supabase, type UserRole } from './supabase'
 import { localMockSignIn } from './localMockAuth'
-import type { Session } from '@supabase/supabase-js'
+import type { Session } from './supabase'
 
 export function isSupabaseConfigured(): boolean {
-  const url = import.meta.env.VITE_SUPABASE_URL ?? ''
-  const key = import.meta.env.VITE_SUPABASE_ANON_KEY ?? ''
-  return Boolean(url && key && !url.includes('placeholder'))
+  // 本地认证后端（腾讯云 /api/auth/*）始终可用
+  return true
 }
 
 export function formatPhoneE164(phone: string): string {
@@ -41,7 +40,7 @@ export async function sendPhoneOtp(
   phone: string,
   password: string,
   role: UserRole,
-): Promise<void> {
+): Promise<number> {
   if (!isSupabaseConfigured()) {
     throw new Error('SUPABASE_NOT_CONFIGURED')
   }
@@ -49,7 +48,7 @@ export async function sendPhoneOtp(
   const pwdError = validatePassword(password)
   if (pwdError) throw new Error(pwdError)
 
-  const { error: signUpError } = await supabase.auth.signUp({
+  const { error: signUpError, data: signUpData } = await supabase.auth.signUp({
     phone,
     password,
     options: {
@@ -57,12 +56,13 @@ export async function sendPhoneOtp(
     },
   })
 
-  if (!signUpError) return
+  // 首次注册返回赠送积分，交给登录页弹窗提示
+  if (!signUpError) return Number((signUpData as any)?.welcomeBonus || 0)
 
   if (isAlreadyRegistered(signUpError.message)) {
     const { error: otpError } = await supabase.auth.signInWithOtp({ phone })
     if (otpError) throw otpError
-    return
+    return 0
   }
 
   throw signUpError

@@ -67,7 +67,23 @@ async function processOneItem(item, meta, batchId, teacherId) {
     itemId: item.id, itemIndex: item.item_index,
     chunkLength: item.chunk_text?.length ?? 0,
   })
-  await markItemProcessing(item.id)
+
+  // DB 层失败兜底：标记 processing 失败时提前返回失败结果，避免分块永久卡在 pending
+  try {
+    await markItemProcessing(item.id)
+  } catch (markErr) {
+    const markMsg = `标记分块 processing 失败: ${markErr.message}`
+    console.error('[batchWorker] markItemProcessing 失败', { itemId: item.id, batchId, msg: markMsg })
+    try { await markItemFailed(item.id, markMsg) } catch { /* DB 全挂，交由上层兜底 */ }
+    return {
+      success: false,
+      error: markMsg,
+      itemId: item.id,
+      insertedCount: 0,
+      questions: [],
+      skipTaskFail: true,
+    }
+  }
 
   try {
     const result = await forceDecomposeAndInsert(
@@ -89,7 +105,9 @@ async function processOneItem(item, meta, batchId, teacherId) {
 
     if (!result.success || result.insertedCount === 0) {
       const detailMsg = result.error || '稳健拆题未返回有效题目'
-      await markItemFailed(item.id, detailMsg)
+      try { await markItemFailed(item.id, detailMsg) } catch (markFailErr) {
+        console.error('[batchWorker] 标记分块 failed 也失败', { itemId: item.id, batchId, msg: markFailErr.message })
+      }
       const isJsonError = isJsonParseFailure(detailMsg)
       return {
         success: false,
@@ -119,7 +137,9 @@ async function processOneItem(item, meta, batchId, teacherId) {
     const isDataIssue = /文本为空|缺少 batchId|缺少 teacherId|chunk_text/i.test(msg)
 
     if (isDataIssue || isJsonError) {
-      await markItemFailed(item.id, msg)
+      try { await markItemFailed(item.id, msg) } catch (markFailErr) {
+        console.error('[batchWorker] 标记分块 failed 也失败', { itemId: item.id, batchId, msg: markFailErr.message })
+      }
     } else {
       console.warn('[batchWorker] 分块保持 processing，等待 auto-retry', { itemId: item.id, batchId, msg })
     }

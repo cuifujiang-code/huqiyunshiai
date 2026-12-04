@@ -1,0 +1,29 @@
+{
+  "auxiliary_lines": [
+    {
+      "from": "A1",
+      "to": "C",
+      "style": "dashed",
+      "color": [
+        230,
+        28,
+        28
+      ],
+      "off_a": [
+        10,
+        -22
+      ],
+      "off_b": [
+        10,
+        -22
+      ]
+    }
+  ],
+  "coordinate_system": {
+    "origin": "A",
+    "axis_x_toward": "B",
+    "axis_y_toward": "C",
+    "axis_z_toward": "A1",
+    "length": 44
+  }
+}

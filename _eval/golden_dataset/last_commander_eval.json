@@ -1,0 +1,232 @@
+{
+  "at": "2026-12-03T02:21:11.313Z",
+  "mode": "commander",
+  "rows": [
+    {
+      "case_id": "g01",
+      "category": "geometry",
+      "parse": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "layout": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "draw": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS",
+        "mode": "cv"
+      },
+      "_markdown": "# 试卷名称：试卷\n\n## 一、解答题\n\n1. 如图，在四棱锥 $P-ABCD$ 中，$PD\\perp$ 底面 $ABCD$，$CD\\parallel AB$，$AD=DC=CB=1$，$AB=2$，直线 $PB$ 与平面 $ABCD$ 所成的角为 $45^\\circ$。\n[[FIG:1]]\n（1）证明：$BD\\perp PA$；\n（2）求二面角 $D-PB-C$ 的余弦值。",
+      "_summary": "考点为线面垂直与二面角向量法；易错在坐标系中误判梯形关系及PB与底面夹角45°对应PD长度，致法向…"
+    },
+    {
+      "case_id": "g02",
+      "category": "geometry",
+      "parse": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "layout": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "draw": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS",
+        "mode": "cv"
+      },
+      "_markdown": "# 试卷名称：试卷\n\n## 三、解答题（本题共 1 小题，共 17 分）\n\n18.（本小题满分 17 分）\n\n如图，在四棱锥 $P-ABCD$ 中，$PA\\perp$ 平面 $ABCD$，$AB\\parallel CD$，且 $AB=2CD$，$E$ 为 $CD$ 的中点。\n\n[[FIG:18]]\n\n（1）求证：$BE\\parallel$ 平面 $PAD$；\n\n（2）求平面 $PAD$ 与平面 $PCD$ 夹角的余弦值；\n\n（3）若点 $M$ 在线段 $AP$ 上，直线 $CM$ 与平面 $PAD$ 所成角的正弦值为 $\\frac{2}{3}$，求点 $M$ 到平面 $PCD$ 的距离。",
+      "_summary": "空间向量法求线面平行、二面角、线面角及点面距；易错坐标系与法向量方向、正余弦转化、距离公式代入。"
+    },
+    {
+      "case_id": "g03",
+      "category": "geometry",
+      "parse": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "layout": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "draw": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS",
+        "mode": "cv"
+      },
+      "_markdown": "# 试卷名称：试卷\n\n## 一、解答题\n\n17. 如图所示的四棱锥 $P-ABCD$ 中，$PA\\perp$ 平面 $ABCD$，$AB\\parallel CD$，$AD=CD=2$，$AB=1$．\n[[FIG:17]]\n（1）证明：平面 $PAD\\perp$ 平面 $PCD$；\n（2）$PA=2$，$AD\\perp CD$，$A,B,C,D,P$ 在同一个球面上，设该球面的球心为 $O$．\n（i）证明：$O$ 在平面 $ABCD$ 上；\n（ii）求直线 $PO$ 与直线 $AB$ 所成角的余弦值．",
+      "_summary": "考点为线面、面面垂直转化及四点共球球心定位；易错在误判球心或方向向量选错。"
+    },
+    {
+      "case_id": "g04",
+      "category": "fold",
+      "parse": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "layout": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "draw": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS",
+        "mode": "placeholder"
+      },
+      "_markdown": "# 试卷名称：试卷\n\n## 一、解答题\n\n1. 菱形 $ABCD$ 的边长为 $2$，$\\angle ABC=\\frac{2\\pi}{3}$，沿 $CD$ 折起，使得 $DE=2$。将三角形 $ACE$ 沿 $AC$ 翻折到三角形 $ACE'$，此时 $AC$ 中点为 $O$，$CE'$ 中点为 $D'$。\n（1）证明：$AC\\perp$ 平面 $OBD'$；\n（2）若二面角 $E'-AC-B$ 的余弦值为 $\\frac{2}{3}$，求平面 $ACE'$ 与平面 $ABE'$ 的夹角的余弦值；\n（3）若二面角 $E'-AC-B$ 的大小为 $\\frac{\\pi}{3}$，若存在实数 $\\lambda$，$\\mu$，使得 $\\overrightarrow{E'S}=\\lambda\\overrightarrow{E'B}$，$\\overrightarrow{E'T}=\\mu\\overrightarrow{E'B}$，且平面 $ACE'\\perp$ 平面 $ACS$，平面 $ABC\\perp$ 平面 $ACT$，求 $\\lambda-\\frac{1}{\\mu}$ 的值。",
+      "_summary": "核心是折叠垂直关系与二面角计算，易错在翻折后点位置、空间向量建系及二面角余弦符号。"
+    },
+    {
+      "case_id": "g05",
+      "category": "fold",
+      "parse": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "layout": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "draw": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS",
+        "mode": "placeholder"
+      },
+      "_markdown": "# 试卷名称：试卷\n\n## 一、填空题\n\n1. 等腰直角三角形 $ABC$ 沿斜边上的中线 $AD$ 翻折成直二面角，此时中线 $AD$ 与面 $ABC$ 所成的角的正弦值 ____．",
+      "_summary": "翻折后需重新确定点线面位置关系，易误用原平面角；核心是建系或作垂线求线面角正弦值。"
+    },
+    {
+      "case_id": "g06",
+      "category": "formula",
+      "parse": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "layout": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "draw": {
+        "ok": null,
+        "status": "skip"
+      },
+      "_markdown": "# 试卷名称：试卷\n\n## 一、单选题\n\n1. 双曲线 $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1(a>0,b>0)$ 的离心率是 $2$，左右焦点分别为 $F_1, F_2$，$P$ 为双曲线左支上一点，则 $\\frac{|PF_2|^2}{|PF_1|}$ 的最大值是（ ）\nA. $\\frac{9}{2}$\nB. $2$\nC. $3$\nD. $4$",
+      "_summary": "考查双曲线离心率与焦半径，易错未用左支距离差定值转化，需设|PF1|=t并注意范围求最值。"
+    },
+    {
+      "case_id": "g07",
+      "category": "formula",
+      "parse": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "layout": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "draw": {
+        "ok": null,
+        "status": "skip"
+      },
+      "_markdown": "# 试卷名称：试卷\n\n## 一、填空题\n\n1. 已知平面四边形 $ABCD$ 中，$AB=AD=2$，$BC=CD=2\\sqrt{2}$，$\\angle BAD=\\frac{\\pi}{2}$，现将 $\\triangle ABD$ 沿 $BD$ 折成一个四面体，则当四面体的外接球表面积最小时，异面直线 $AB$ 与 $CD$ 所成角的余弦值是____。",
+      "_summary": "折叠后由外接球表面积最小定二面角，再求异面直线夹角余弦，注意球心位置与二面角关系。"
+    },
+    {
+      "case_id": "g08",
+      "category": "choice",
+      "parse": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "layout": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "draw": {
+        "ok": null,
+        "status": "skip"
+      },
+      "_markdown": "# 试卷名称：试卷\n\n## 一、单选题（本题共 1 小题，每小题 5 分，共 5 分）\n\n1. 下列说法不正确的有（ ）\nA. 直线的倾斜角越大，斜率越大\nB. 过点 $(1,2)$ 的直线方程是 $\\frac{y-2}{x-1}=k$\nC. 经过点 $(1,1)$ 且在 $x$ 轴和 $y$ 轴上截距相等的直线有2条\nD. 直线 $2x-y+3=0$ 在 $y$ 轴上的截距是3",
+      "_summary": "考查倾斜角与斜率、点斜式及截距相等直线；易错忽略斜率不存在、分母为零和截距为0。"
+    },
+    {
+      "case_id": "g09",
+      "category": "choice",
+      "parse": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "layout": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "draw": {
+        "ok": null,
+        "status": "skip"
+      },
+      "_markdown": "# 试卷名称：试卷\n\n## 一、单选题\n\n1. 已知集合 $A=\\{-3,-2,0,1,2\\}$，$B=\\{x \\in \\mathbf{N} \\mid x^2-x-6 \\geqslant 0\\}$，则 $A \\cap (\\complement_{\\mathbf{N}}B)=$（ ）\nA. $\\{-3,-2,0,1,2\\}$\nB. $\\{-1,0,1,2\\}$\nC. $\\{0,1,2\\}$\nD. $\\{1,2\\}$",
+      "_summary": "集合交集补集运算，注意B中x为自然数及一元二次不等式端点取舍"
+    },
+    {
+      "case_id": "g10",
+      "category": "missing_figure",
+      "parse": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "layout": {
+        "ok": true,
+        "status": "success",
+        "qa": "PASS"
+      },
+      "draw": {
+        "ok": null,
+        "status": "skip"
+      },
+      "_markdown": "# 试卷名称：试卷\n\n## 一、解答题\n\n1. 如图，在四棱锥 $P-ABCD$ 中，底面 $ABCD$ 是正方形，$PA \\perp$ 平面 $ABCD$，$PA = AB = 2$。\n[[FIG:1]]\n（1）求证：$BD \\perp$ 平面 $PAC$；\n（2）求直线 $PB$ 与平面 $PCD$ 所成角的正弦值。",
+      "_summary": "核心考点是线面垂直判定与线面角计算，易错在建立空间直角坐标系时写错点坐标或法向量，导致正弦值误算。"
+    }
+  ],
+  "summary": {
+    "parse": {
+      "pass": 10,
+      "total": 10
+    },
+    "layout": {
+      "pass": 10,
+      "total": 10
+    },
+    "draw": {
+      "pass": 5,
+      "total": 5
+    },
+    "overall": 10,
+    "total": 10
+  }
+}

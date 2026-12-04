@@ -1,6 +1,6 @@
 import { supabase, type UserRole } from './supabase'
 import { localMockSignIn } from './localMockAuth'
-import type { Session } from '@supabase/supabase-js'
+import type { Session } from './supabase'
 
 /** 虚拟账号邮箱域名：Supabase 内部域名，不触发外部邮件 */
 const MOCK_EMAIL_DOMAIN = 'supabase.co'

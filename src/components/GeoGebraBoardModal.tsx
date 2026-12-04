@@ -120,15 +120,15 @@ export default function GeoGebraBoardModal({
 
   return (
     <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-      <div className="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-600 bg-slate-900 shadow-2xl">
-        <div className="flex shrink-0 items-center justify-between border-b border-slate-700 px-4 py-3">
+      <div className="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#E5E6EB] bg-white shadow-2xl">
+        <div className="flex shrink-0 items-center justify-between border-b border-[#E5E6EB] px-4 py-3">
           <div>
-            <h3 className="text-base font-semibold text-white">几何画板</h3>
-            <p className="text-xs text-slate-400">GeoGebra 图形编辑器 · 插入后仅保存 SVG 图片链接</p>
+            <h3 className="text-base font-semibold text-[#1D2129]">几何画板</h3>
+            <p className="text-xs text-[#4E5969]">GeoGebra 图形编辑器 · 插入后仅保存 SVG 图片链接</p>
           </div>
           <button
             type="button"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+            className="rounded-lg p-1.5 text-[#4E5969] hover:bg-white hover:text-[#165DFF]"
             onClick={onClose}
             disabled={inserting}
           >
@@ -138,7 +138,7 @@ export default function GeoGebraBoardModal({
 
         <div className="relative min-h-0 flex-1 bg-white">
           {loading && (
-            <div className="absolute inset-0 z-10 flex items-center justify-center bg-slate-900/60 text-sm text-slate-200">
+            <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/60 text-sm text-[#1D2129]">
               正在加载 GeoGebra…
             </div>
           )}
@@ -149,7 +149,7 @@ export default function GeoGebraBoardModal({
           />
         </div>
 
-        <div className="flex shrink-0 items-center justify-end gap-3 border-t border-slate-700 bg-slate-900 px-4 py-3">
+        <div className="flex shrink-0 items-center justify-end gap-3 border-t border-[#E5E6EB] bg-white px-4 py-3">
           <button type="button" className={btnSecondary} onClick={onClose} disabled={inserting}>
             取消关闭
           </button>

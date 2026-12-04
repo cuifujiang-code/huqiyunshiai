@@ -232,7 +232,7 @@ export async function handleCatalogRequest(req, res) {
   if (!isSupabaseAdminConfigured()) {
     return json(res, 503, {
       success: false,
-      message: 'Supabase 未配置：请设置 SUPABASE_URL 与 SUPABASE_SERVICE_ROLE_KEY',
+      message: '本地数据库不可用，请检查 PostgreSQL 服务',
     })
   }
 

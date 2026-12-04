@@ -1,0 +1,1086 @@
+{
+ "version": "2.0.0",
+ "updated": "2026-11-12",
+ "subject": "数学",
+ "description": "高中学科知识树：年级 → 章节 → 知识点 → 考点（覆盖高考全内容）",
+ "gkTopics": {
+  "T01": "集合与常用逻辑用语",
+  "T02": "复数",
+  "T03": "平面向量及其应用",
+  "T04": "三角函数与解三角形",
+  "T05": "数列",
+  "T06": "不等式",
+  "T07": "函数与导数",
+  "T08": "立体几何与空间向量",
+  "T09": "解析几何",
+  "T10": "概率",
+  "T11": "数学建模与创新题",
+  "T12": "统计"
+ },
+ "grades": [
+  {
+   "id": "math-grade-senior3",
+   "name": "高三",
+   "sortOrder": 1,
+   "chapters": [
+    {
+     "id": "math-s3-ch01",
+     "name": "第一章 集合与常用逻辑用语",
+     "sortOrder": 1,
+     "gkTopic": "T01",
+     "knowledgePoints": [
+      {
+       "id": "math-s3-ch01-kp01",
+       "name": "集合的概念与表示",
+       "sortOrder": 1,
+       "gkTopic": "T01",
+       "examPoints": [
+        {
+         "id": "math-s3-ch01-kp01-ep01",
+         "name": "集合的列举法与描述法",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch01-kp01-ep02",
+         "name": "子集与真子集",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch01-kp01-ep03",
+         "name": "集合相等判定",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch01-kp01-ep04",
+         "name": "空集",
+         "sortOrder": 4
+        },
+        {
+         "id": "math-s3-ch01-kp01-ep05",
+         "name": "集合元素的三性",
+         "sortOrder": 5
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch01-kp02",
+       "name": "集合的基本运算",
+       "sortOrder": 2,
+       "gkTopic": "T01",
+       "examPoints": [
+        {
+         "id": "math-s3-ch01-kp02-ep01",
+         "name": "交集与并集",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch01-kp02-ep02",
+         "name": "补集与容斥原理",
+         "sortOrder": 2
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch01-kp03",
+       "name": "充分条件与必要条件",
+       "sortOrder": 3,
+       "gkTopic": "T01",
+       "examPoints": [
+        {
+         "id": "math-s3-ch01-kp03-ep01",
+         "name": "命题真假判定",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch01-kp03-ep02",
+         "name": "充要条件证明",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch01-kp03-ep03",
+         "name": "全称量词与存在量词",
+         "sortOrder": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "math-s3-ch02",
+     "name": "第二章 函数的概念与性质、导数及其应用",
+     "sortOrder": 2,
+     "gkTopic": "T07",
+     "knowledgePoints": [
+      {
+       "id": "math-s3-ch02-kp01",
+       "name": "函数的概念与性质",
+       "sortOrder": 1,
+       "gkTopic": "T07",
+       "examPoints": [
+        {
+         "id": "math-s3-ch02-kp01-ep01",
+         "name": "定义域与值域",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch02-kp01-ep02",
+         "name": "单调性与奇偶性",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch02-kp01-ep03",
+         "name": "复合函数",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch02-kp01-ep04",
+         "name": "函数零点",
+         "sortOrder": 4
+        },
+        {
+         "id": "math-s3-ch02-kp01-ep05",
+         "name": "分段函数与抽象函数",
+         "sortOrder": 5
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch02-kp02",
+       "name": "二次函数、指数函数与对数函数",
+       "sortOrder": 2,
+       "gkTopic": "T07",
+       "examPoints": [
+        {
+         "id": "math-s3-ch02-kp02-ep01",
+         "name": "幂运算与指数运算",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch02-kp02-ep02",
+         "name": "指数函数的图像与性质",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch02-kp02-ep03",
+         "name": "对数运算",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch02-kp02-ep04",
+         "name": "对数函数的图像与性质",
+         "sortOrder": 4
+        },
+        {
+         "id": "math-s3-ch02-kp02-ep05",
+         "name": "指数对数方程与不等式",
+         "sortOrder": 5
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch02-kp03",
+       "name": "导数的概念与运算",
+       "sortOrder": 3,
+       "gkTopic": "T07",
+       "examPoints": [
+        {
+         "id": "math-s3-ch02-kp03-ep01",
+         "name": "导数定义与几何意义",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch02-kp03-ep02",
+         "name": "基本求导法则",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch02-kp03-ep03",
+         "name": "隐函数与参数方程求导",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch02-kp03-ep04",
+         "name": "四则与复合求导",
+         "sortOrder": 4
+        },
+        {
+         "id": "math-s3-ch02-kp03-ep05",
+         "name": "导数与原函数",
+         "sortOrder": 5
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch02-kp04",
+       "name": "导数的应用",
+       "sortOrder": 4,
+       "gkTopic": "T07",
+       "examPoints": [
+        {
+         "id": "math-s3-ch02-kp04-ep01",
+         "name": "单调区间与极值",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch02-kp04-ep02",
+         "name": "最值问题",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch02-kp04-ep03",
+         "name": "恒成立与存在性问题",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch02-kp04-ep04",
+         "name": "切线问题",
+         "sortOrder": 4
+        },
+        {
+         "id": "math-s3-ch02-kp04-ep05",
+         "name": "证明不含参不等式",
+         "sortOrder": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "math-s3-ch03",
+     "name": "第三章 三角函数与解三角形",
+     "sortOrder": 3,
+     "gkTopic": "T04",
+     "knowledgePoints": [
+      {
+       "id": "math-s3-ch03-kp01",
+       "name": "三角函数图像与性质",
+       "sortOrder": 1,
+       "gkTopic": "T04",
+       "examPoints": [
+        {
+         "id": "math-s3-ch03-kp01-ep01",
+         "name": "周期与对称性",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch03-kp01-ep02",
+         "name": "图像变换",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch03-kp01-ep03",
+         "name": "任意角与弧度制",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch03-kp01-ep04",
+         "name": "同角三角函数关系",
+         "sortOrder": 4
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch03-kp02",
+       "name": "三角恒等变换",
+       "sortOrder": 2,
+       "gkTopic": "T04",
+       "examPoints": [
+        {
+         "id": "math-s3-ch03-kp02-ep01",
+         "name": "和差角公式",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch03-kp02-ep02",
+         "name": "二倍角与半角公式",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch03-kp02-ep03",
+         "name": "辅助角公式",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch03-kp02-ep04",
+         "name": "积化和差与和差化积",
+         "sortOrder": 4
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch03-kp03",
+       "name": "解三角形",
+       "sortOrder": 3,
+       "gkTopic": "T04",
+       "examPoints": [
+        {
+         "id": "math-s3-ch03-kp03-ep01",
+         "name": "正弦定理与余弦定理",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch03-kp03-ep02",
+         "name": "面积与最值",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch03-kp03-ep03",
+         "name": "解三角形应用题（测量/航向）",
+         "sortOrder": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "math-s3-ch04",
+     "name": "第四章 平面向量及其应用",
+     "sortOrder": 4,
+     "gkTopic": "T03",
+     "knowledgePoints": [
+      {
+       "id": "math-s3-ch04-kp01",
+       "name": "平面向量的概念与运算",
+       "sortOrder": 1,
+       "gkTopic": "T03",
+       "examPoints": [
+        {
+         "id": "math-s3-ch04-kp01-ep01",
+         "name": "向量加法与减法",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch04-kp01-ep02",
+         "name": "数乘运算",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch04-kp01-ep03",
+         "name": "平面向量基本定理",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch04-kp01-ep04",
+         "name": "坐标运算",
+         "sortOrder": 4
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch04-kp02",
+       "name": "平面向量的应用",
+       "sortOrder": 2,
+       "gkTopic": "T03",
+       "examPoints": [
+        {
+         "id": "math-s3-ch04-kp02-ep01",
+         "name": "向量共线判定",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch04-kp02-ep02",
+         "name": "夹角与数量积",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch04-kp02-ep03",
+         "name": "向量垂直判定",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch04-kp02-ep04",
+         "name": "解三角形中的向量应用",
+         "sortOrder": 4
+        },
+        {
+         "id": "math-s3-ch04-kp02-ep05",
+         "name": "图形中的向量转化",
+         "sortOrder": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "math-s3-ch05",
+     "name": "第五章 数列",
+     "sortOrder": 5,
+     "gkTopic": "T05",
+     "knowledgePoints": [
+      {
+       "id": "math-s3-ch05-kp01",
+       "name": "等差数列与等比数列",
+       "sortOrder": 1,
+       "gkTopic": "T05",
+       "examPoints": [
+        {
+         "id": "math-s3-ch05-kp01-ep01",
+         "name": "通项公式",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch05-kp01-ep02",
+         "name": "前 n 项和",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch05-kp01-ep03",
+         "name": "等差等比性质",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch05-kp01-ep04",
+         "name": "由数列前n项求通项",
+         "sortOrder": 4
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch05-kp02",
+       "name": "数列求和与放缩",
+       "sortOrder": 2,
+       "gkTopic": "T05",
+       "examPoints": [
+        {
+         "id": "math-s3-ch05-kp02-ep01",
+         "name": "裂项相消",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch05-kp02-ep02",
+         "name": "错位相减",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch05-kp02-ep03",
+         "name": "放缩证明不等式",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch05-kp02-ep04",
+         "name": "分组求和",
+         "sortOrder": 4
+        },
+        {
+         "id": "math-s3-ch05-kp02-ep05",
+         "name": "由递推关系求通项",
+         "sortOrder": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "math-s3-ch06",
+     "name": "第六章 不等式",
+     "sortOrder": 6,
+     "gkTopic": "T06",
+     "knowledgePoints": [
+      {
+       "id": "math-s3-ch06-kp01",
+       "name": "不等式的性质与基本不等式",
+       "sortOrder": 1,
+       "gkTopic": "T06",
+       "examPoints": [
+        {
+         "id": "math-s3-ch06-kp01-ep01",
+         "name": "不等式性质",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch06-kp01-ep02",
+         "name": "基本不等式及其变形",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch06-kp01-ep03",
+         "name": "均值不等式的应用",
+         "sortOrder": 3
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch06-kp02",
+       "name": "一元二次不等式与高次不等式",
+       "sortOrder": 2,
+       "gkTopic": "T06",
+       "examPoints": [
+        {
+         "id": "math-s3-ch06-kp02-ep01",
+         "name": "一元二次不等式解法",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch06-kp02-ep02",
+         "name": "高次不等式解法",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch06-kp02-ep03",
+         "name": "分式不等式与绝对值不等式",
+         "sortOrder": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "math-s3-ch07",
+     "name": "第七章 立体几何与空间向量",
+     "sortOrder": 7,
+     "gkTopic": "T08",
+     "knowledgePoints": [
+      {
+       "id": "math-s3-ch07-kp01",
+       "name": "空间几何体",
+       "sortOrder": 1,
+       "gkTopic": "T08",
+       "examPoints": [
+        {
+         "id": "math-s3-ch07-kp01-ep01",
+         "name": "表面积与体积",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch07-kp01-ep02",
+         "name": "截面问题",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch07-kp01-ep03",
+         "name": "几何体的结构与视图",
+         "sortOrder": 3
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch07-kp02",
+       "name": "线面位置关系",
+       "sortOrder": 2,
+       "gkTopic": "T08",
+       "examPoints": [
+        {
+         "id": "math-s3-ch07-kp02-ep01",
+         "name": "平行与垂直判定",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch07-kp02-ep02",
+         "name": "空间角与距离",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch07-kp02-ep03",
+         "name": "空间平行关系的证明",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch07-kp02-ep04",
+         "name": "空间垂直关系的证明",
+         "sortOrder": 4
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch07-kp03",
+       "name": "空间向量与立体几何综合",
+       "sortOrder": 3,
+       "gkTopic": "T08",
+       "examPoints": [
+        {
+         "id": "math-s3-ch07-kp03-ep01",
+         "name": "空间向量运算",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch07-kp03-ep02",
+         "name": "空间向量求夹角",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch07-kp03-ep03",
+         "name": "空间向量求距离",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch07-kp03-ep04",
+         "name": "空间向量建系与证明",
+         "sortOrder": 4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "math-s3-ch08",
+     "name": "第八章 解析几何",
+     "sortOrder": 8,
+     "gkTopic": "T09",
+     "knowledgePoints": [
+      {
+       "id": "math-s3-ch08-kp01",
+       "name": "直线与圆",
+       "sortOrder": 1,
+       "gkTopic": "T09",
+       "examPoints": [
+        {
+         "id": "math-s3-ch08-kp01-ep01",
+         "name": "直线方程",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch08-kp01-ep02",
+         "name": "斜率与倾斜角",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch08-kp01-ep03",
+         "name": "圆的方程",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch08-kp01-ep04",
+         "name": "圆与直线位置关系",
+         "sortOrder": 4
+        },
+        {
+         "id": "math-s3-ch08-kp01-ep05",
+         "name": "圆与圆位置关系",
+         "sortOrder": 5
+        },
+        {
+         "id": "math-s3-ch08-kp01-ep06",
+         "name": "直线与圆综合",
+         "sortOrder": 6
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch08-kp02",
+       "name": "圆锥曲线",
+       "sortOrder": 2,
+       "gkTopic": "T09",
+       "examPoints": [
+        {
+         "id": "math-s3-ch08-kp02-ep01",
+         "name": "椭圆定义与性质",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch08-kp02-ep02",
+         "name": "椭圆方程",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch08-kp02-ep03",
+         "name": "双曲线定义与性质",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch08-kp02-ep04",
+         "name": "双曲线方程",
+         "sortOrder": 4
+        },
+        {
+         "id": "math-s3-ch08-kp02-ep05",
+         "name": "抛物线定义与性质",
+         "sortOrder": 5
+        },
+        {
+         "id": "math-s3-ch08-kp02-ep06",
+         "name": "抛物线方程",
+         "sortOrder": 6
+        },
+        {
+         "id": "math-s3-ch08-kp02-ep07",
+         "name": "弦长与面积",
+         "sortOrder": 7
+        },
+        {
+         "id": "math-s3-ch08-kp02-ep08",
+         "name": "焦半径与焦点弦",
+         "sortOrder": 8
+        },
+        {
+         "id": "math-s3-ch08-kp02-ep09",
+         "name": "圆锥曲线综合",
+         "sortOrder": 9
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch08-kp03",
+       "name": "解析几何综合（设而不求）",
+       "sortOrder": 3,
+       "gkTopic": "T09",
+       "examPoints": [
+        {
+         "id": "math-s3-ch08-kp03-ep01",
+         "name": "设而不求与点差法",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch08-kp03-ep02",
+         "name": "定点定值问题",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch08-kp03-ep03",
+         "name": "最值问题",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch08-kp03-ep04",
+         "name": "范围问题",
+         "sortOrder": 4
+        },
+        {
+         "id": "math-s3-ch08-kp03-ep05",
+         "name": "充要条件与存在性",
+         "sortOrder": 5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "math-s3-ch09",
+     "name": "第九章 复数",
+     "sortOrder": 9,
+     "gkTopic": "T02",
+     "knowledgePoints": [
+      {
+       "id": "math-s3-ch09-kp01",
+       "name": "复数的概念与表示",
+       "sortOrder": 1,
+       "gkTopic": "T02",
+       "examPoints": [
+        {
+         "id": "math-s3-ch09-kp01-ep01",
+         "name": "复数的概念",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch09-kp01-ep02",
+         "name": "复数的几何意义",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch09-kp01-ep03",
+         "name": "复数的模与共轭复数",
+         "sortOrder": 3
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch09-kp02",
+       "name": "复数的运算",
+       "sortOrder": 2,
+       "gkTopic": "T02",
+       "examPoints": [
+        {
+         "id": "math-s3-ch09-kp02-ep01",
+         "name": "复数代数形式运算",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch09-kp02-ep02",
+         "name": "复数的三角形式",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch09-kp02-ep03",
+         "name": "复数的指数形式",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch09-kp02-ep04",
+         "name": "复数的四则运算",
+         "sortOrder": 4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "math-s3-ch10",
+     "name": "第十章 计数原理、概率与统计",
+     "sortOrder": 10,
+     "gkTopic": "T10",
+     "knowledgePoints": [
+      {
+       "id": "math-s3-ch10-kp01",
+       "name": "计数原理",
+       "sortOrder": 1,
+       "gkTopic": "T10",
+       "examPoints": [
+        {
+         "id": "math-s3-ch10-kp01-ep01",
+         "name": "分类加法与分步乘法",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch10-kp01-ep02",
+         "name": "排列组合",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch10-kp01-ep03",
+         "name": "二项式定理",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch10-kp01-ep04",
+         "name": "二项式系数与指定项",
+         "sortOrder": 4
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch10-kp02",
+       "name": "概率",
+       "sortOrder": 2,
+       "gkTopic": "T10",
+       "examPoints": [
+        {
+         "id": "math-s3-ch10-kp02-ep01",
+         "name": "随机事件与概率",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch10-kp02-ep02",
+         "name": "古典概型",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch10-kp02-ep03",
+         "name": "对立事件与互斥事件",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch10-kp02-ep04",
+         "name": "条件概率与全概率",
+         "sortOrder": 4
+        },
+        {
+         "id": "math-s3-ch10-kp02-ep05",
+         "name": "独立性与伯努利概型",
+         "sortOrder": 5
+        },
+        {
+         "id": "math-s3-ch10-kp02-ep06",
+         "name": "离散型随机变量及其分布列",
+         "sortOrder": 6
+        },
+        {
+         "id": "math-s3-ch10-kp02-ep07",
+         "name": "几何概型",
+         "sortOrder": 7
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch10-kp03",
+       "name": "统计",
+       "sortOrder": 3,
+       "gkTopic": "T12",
+       "examPoints": [
+        {
+         "id": "math-s3-ch10-kp03-ep01",
+         "name": "统计图表与数字特征",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch10-kp03-ep02",
+         "name": "平均数与中位数",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch10-kp03-ep03",
+         "name": "众数与方差标准差",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch10-kp03-ep04",
+         "name": "频率分布直方图",
+         "sortOrder": 4
+        },
+        {
+         "id": "math-s3-ch10-kp03-ep05",
+         "name": "分位数与百分位数",
+         "sortOrder": 5
+        },
+        {
+         "id": "math-s3-ch10-kp03-ep06",
+         "name": "回归分析",
+         "sortOrder": 6
+        },
+        {
+         "id": "math-s3-ch10-kp03-ep07",
+         "name": "独立性检验",
+         "sortOrder": 7
+        },
+        {
+         "id": "math-s3-ch10-kp03-ep08",
+         "name": "样本的数字特征",
+         "sortOrder": 8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "math-s3-ch11",
+     "name": "第十一章 数学建模与创新题",
+     "sortOrder": 11,
+     "gkTopic": "T11",
+     "knowledgePoints": [
+      {
+       "id": "math-s3-ch11-kp01",
+       "name": "新定义问题",
+       "sortOrder": 1,
+       "gkTopic": "T11",
+       "examPoints": [
+        {
+         "id": "math-s3-ch11-kp01-ep01",
+         "name": "新定义的解读",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch11-kp01-ep02",
+         "name": "新定义与已有模型的转化",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch11-kp01-ep03",
+         "name": "多定义情形",
+         "sortOrder": 3
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch11-kp02",
+       "name": "实际应用与建模",
+       "sortOrder": 2,
+       "gkTopic": "T11",
+       "examPoints": [
+        {
+         "id": "math-s3-ch11-kp02-ep01",
+         "name": "函数建模",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch11-kp02-ep02",
+         "name": "数列建模",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch11-kp02-ep03",
+         "name": "几何建模",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch11-kp02-ep04",
+         "name": "概率统计建模",
+         "sortOrder": 4
+        },
+        {
+         "id": "math-s3-ch11-kp02-ep05",
+         "name": "优化决策与最值建模",
+         "sortOrder": 5
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch11-kp03",
+       "name": "开放性与创新性命题",
+       "sortOrder": 3,
+       "gkTopic": "T11",
+       "examPoints": [
+        {
+         "id": "math-s3-ch11-kp03-ep01",
+         "name": "条件开放题",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch11-kp03-ep02",
+         "name": "结论开放题",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch11-kp03-ep03",
+         "name": "存在性与唯一性",
+         "sortOrder": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "math-s3-ch12",
+     "name": "第十二章 坐标系与参数方程、几何不等式选讲",
+     "sortOrder": 12,
+     "gkTopic": "T11",
+     "knowledgePoints": [
+      {
+       "id": "math-s3-ch12-kp01",
+       "name": "坐标系与参数方程",
+       "sortOrder": 1,
+       "gkTopic": "T11",
+       "examPoints": [
+        {
+         "id": "math-s3-ch12-kp01-ep01",
+         "name": "参数方程与普通方程互化",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch12-kp01-ep02",
+         "name": "参数方程表示的几何意义",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch12-kp01-ep03",
+         "name": "直线与圆的参数方程",
+         "sortOrder": 3
+        },
+        {
+         "id": "math-s3-ch12-kp01-ep04",
+         "name": "椭圆的参数方程",
+         "sortOrder": 4
+        },
+        {
+         "id": "math-s3-ch12-kp01-ep05",
+         "name": "参数方程的简单应用",
+         "sortOrder": 5
+        }
+       ]
+      },
+      {
+       "id": "math-s3-ch12-kp02",
+       "name": "几何不等式选讲",
+       "sortOrder": 2,
+       "gkTopic": "T11",
+       "examPoints": [
+        {
+         "id": "math-s3-ch12-kp02-ep01",
+         "name": "三角形中的不等式",
+         "sortOrder": 1
+        },
+        {
+         "id": "math-s3-ch12-kp02-ep02",
+         "name": "多边形中的不等式",
+         "sortOrder": 2
+        },
+        {
+         "id": "math-s3-ch12-kp02-ep03",
+         "name": "几何不等式的证明方法",
+         "sortOrder": 3
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

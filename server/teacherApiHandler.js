@@ -1,8 +1,7 @@
-import { isSupabaseAdminConfigured } from './supabaseAdmin.js'
 import * as questionBank from './teacher/questionBankStore.js'
 import { importQuestionsFromExcel } from './teacher/questionExcelImport.js'
 import { splitExamToQuestions } from './teacher/questionImportService.js'
-import { buildSmartExam } from './teacher/examBuilderService.js'
+import { buildSmartExam, listIntentTagsForQuestions, replaceExamQuestion } from './teacher/examBuilderService.js'
 import * as lessonPlan from './teacher/lessonPlanStore.js'
 import * as handout from './teacher/handoutStore.js'
 import * as book from './teacher/bookStore.js'
@@ -17,28 +16,85 @@ import {
   batchGenerateAnalysis,
 } from './teacher/questionAiService.js'
 
+/** 从 AI 原始输出稳健提取单道题目对象（对象优先，兜底多字段名） */
+function parseGeneratedQuestion(raw) {
+  const text = String(raw ?? '').replace(/^\uFEFF/, '').trim()
+    .replace(/```(?:json|JSON)?\s*/gi, '').replace(/```\s*/g, '').trim()
+  const isQuestion = (o) => o && typeof o === 'object' && !Array.isArray(o) &&
+    ['content', 'stem', 'question', '题干', 'question_text'].some((k) => typeof o[k] === 'string' && o[k].trim())
+  let depth = 0, start = -1, inStr = false, esc = false
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i]
+    if (inStr) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') inStr = false; continue }
+    if (ch === '"') { inStr = true; continue }
+    if (ch === '{') { if (depth === 0) start = i; depth++; continue }
+    if (ch === '}' && depth > 0) {
+      depth--
+      if (depth === 0 && start >= 0) {
+        try { const o = JSON.parse(text.slice(start, i + 1)); if (isQuestion(o)) return o } catch { /* 兜底 */ }
+        start = -1
+      }
+    }
+  }
+  const field = (key) => {
+    const m = text.match(new RegExp('"' + key + '"\\s*:\\s*"((?:\\\\.|[^"\\\\])*)"'))
+    if (!m) return ''
+    try { return JSON.parse('"' + m[1] + '"') } catch { return m[1] }
+  }
+  const obj = {
+    content: field('content') || field('stem') || field('question') || field('题干') || field('question_text'),
+    answer: field('answer'), analysis: field('analysis') || field('解析'), knowledge_point: field('knowledge_point'), options: [],
+  }
+  const om = text.match(/"options"\s*:\s*\[([\s\S]*?)\]/)
+  if (om) { try { obj.options = JSON.parse('[' + om[1] + ']') } catch { obj.options = [] } }
+  return obj
+}
+
+/** ★ 组卷失败退款：按扣费 refId 原路返还 */
+async function refundExamCharge(charge, teacherId, reason) {
+  if (!charge?.ok || !charge?.refId || charge.free || charge.duplicate) return false
+  try {
+    const { refundByConsumeRef } = await import('./teacher/walletStore.js')
+    const r = await refundByConsumeRef({ userId: teacherId, consumeRefId: charge.refId })
+    console.log('[teacherApi] 组卷失败退款完成:', reason, { teacherId, refId: charge.refId, ok: r.ok })
+    return !!r.ok
+  } catch (e) {
+    console.error('[teacherApi] ⚠️ 组卷退款失败需人工介入:', reason, e?.message || e)
+    return false
+  }
+}
+
+/** 用意图库按 md5 给题库行附加层级标签（零 API） */
+function attachIntentTags(items) {
+  if (!Array.isArray(items) || !items.length) return items
+  try {
+    const map = listIntentTagsForQuestions()
+    if (!map) return items
+    for (const q of items) {
+      const hit = map.get(String(q?.id || q?.md5 || q?.content_md5 || ''))
+      if (!hit) continue
+      if (!q.intent_tag) q.intent_tag = hit.method || ''
+      if (!q.intent_detail) q.intent_detail = hit.intent || ''
+      if (!q.intent_depth) q.intent_depth = hit.depth || 0
+      const methods = String(hit.method || q.intent_tag || '').split(/\s*\+\s*|\s*[、，,／/·]\s*/).map((x) => x.trim()).filter(Boolean)
+      q.intent_tags = [String(hit.kp || q.knowledge_point || '').trim(), ...methods].filter(Boolean).slice(0, 3)
+    }
+  } catch {}
+  return items
+}
+
 function requireTeacher(body, query) {
   const teacherId = body?.teacherId?.trim() || query?.teacherId?.trim()
   if (!teacherId) throw new Error('缺少 teacherId')
   return teacherId
 }
 
-function notConfigured(res) {
-  return res.status(503).json({ success: false, message: '请配置 VITE_SUPABASE_URL 与 SUPABASE_SERVICE_ROLE_KEY' })
-}
-
-function needsSupabase(path) {
-  return !path.startsWith('questions-import/') && path !== 'questions/generate'
-}
-
-/** Vercel / Express 统一教师 API 路由 */
+/** Vercel / Express 统一教师 API 路由（数据层一律走本地 PostgreSQL） */
 export async function handleTeacherApi(req, res, pathSegments = []) {
   const method = req.method
   const path = pathSegments.join('/')
   const body = req.body ?? {}
   const query = req.query ?? {}
-
-  if (needsSupabase(path) && !isSupabaseAdminConfigured()) return notConfigured(res)
 
   try {
     // GET /questions
@@ -46,7 +102,14 @@ export async function handleTeacherApi(req, res, pathSegments = []) {
       const teacherId = query.teacherId
       if (!teacherId) return res.status(400).json({ success: false, message: '缺少 teacherId' })
       const result = await questionBank.listQuestions(teacherId, query)
+      if (result && Array.isArray(result.items)) result.items = attachIntentTags(result.items)
       return res.status(200).json({ success: true, ...result })
+    }
+
+    if (path === 'exam-builder/replace' && method === 'POST') {
+      const teacherId = requireTeacher(body, query)
+      const q = await replaceExamQuestion(teacherId, body.config || {}, body)
+      return res.status(200).json({ success: true, question: q })
     }
 
     if (path === 'analytics/dashboard' && method === 'GET') {
@@ -184,9 +247,11 @@ export async function handleTeacherApi(req, res, pathSegments = []) {
 
     if (path === 'questions/generate' && method === 'POST') {
       const { subject, grade, question_type, difficulty, knowledge_point } = body
-      const prompt = `生成一道${grade}${subject}${question_type}，难度${difficulty}，知识点${knowledge_point}。返回 JSON: content, options, answer, analysis, knowledge_point`
+      const prompt = `生成一道${grade}${subject}${question_type}，难度${difficulty}，知识点${knowledge_point}。
+严格只返回一个 JSON 对象，字段齐全：{"content":"题干正文","options":[],"answer":"","analysis":"","knowledge_point":""}`
       const content = await callDeepSeekAI('只输出 JSON', prompt)
-      const q = JSON.parse(extractJson(content))
+      const q = parseGeneratedQuestion(content)
+      const questionText = q.content || q.stem || q.question || q['题干'] || ''
       return res.status(200).json({
         success: true,
         question: {
@@ -195,7 +260,7 @@ export async function handleTeacherApi(req, res, pathSegments = []) {
           question_type,
           difficulty,
           knowledge_point: q.knowledge_point || knowledge_point,
-          content: q.content,
+          content: questionText,
           options: q.options ?? [],
           answer: q.answer,
           analysis: q.analysis,
@@ -207,8 +272,22 @@ export async function handleTeacherApi(req, res, pathSegments = []) {
 
     if (path === 'exam-builder' && method === 'POST') {
       const teacherId = requireTeacher(body, query)
-      const exam = await buildSmartExam(teacherId, body)
-      return res.status(200).json({ success: true, exam })
+      // 商业闭环：组卷扣 5 积分（教师月卡免费）；失败必退款
+      const { enforceCredits } = await import('../teacher/walletGuard.js')
+      const charge = await enforceCredits(req, res, 'exam_build_docx', teacherId)
+      if (!charge) return
+      try {
+        const exam = await buildSmartExam(teacherId, body)
+        // 空试卷视为生成失败
+        if (!exam || (Array.isArray(exam.questions) && !exam.questions.length)) {
+          await refundExamCharge(charge, teacherId, '组卷结果为空')
+          return res.status(502).json({ success: false, code: 'GENERATION_FAILED_REFUNDED', message: '组卷失败，已退还积分', refunded: true })
+        }
+        return res.status(200).json({ success: true, exam })
+      } catch (e) {
+        await refundExamCharge(charge, teacherId, '组卷异常')
+        throw e
+      }
     }
 
     if (path === 'lesson-plans' && method === 'GET') {

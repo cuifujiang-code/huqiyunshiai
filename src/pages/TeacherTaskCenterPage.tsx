@@ -9,6 +9,7 @@ import {
   retryDecomposeTask,
   type DecomposeTaskSummary,
 } from '../lib/teacherApi'
+import SplitQuestionEditor from '../components/SplitQuestionEditor'
 import type { BankQuestion } from '../types/teacher'
 import { btnPrimary, btnSecondary, inputClass } from '../types/teacher'
 
@@ -40,9 +41,9 @@ function statusLabel(status: DecomposeTaskSummary['status'], batchProgress?: Dec
 }
 
 function statusColor(status: DecomposeTaskSummary['status']) {
-  if (status === 'completed') return 'text-emerald-400'
-  if (status === 'failed') return 'text-red-400'
-  return 'text-amber-300'
+  if (status === 'completed') return 'text-[#00A870]'
+  if (status === 'failed') return 'text-[#F53F3F]'
+  return 'text-[#D97706]'
 }
 
 export default function TeacherTaskCenterPage() {
@@ -137,9 +138,12 @@ export default function TeacherTaskCenterPage() {
     if (!splitPreview || !teacherId) return
     setImporting(true)
     try {
-      await batchImportQuestions(teacherId, splitPreview)
+      const { questions, topicTagging } = await batchImportQuestions(teacherId, splitPreview)
       setSplitPreview(null)
-      setMessage('批量入库成功')
+      const tagMsg = topicTagging
+        ? `；专题自动归类：成功 ${topicTagging.matched}，归入综合题型 ${topicTagging.fallback}`
+        : ''
+      setMessage(`批量入库成功 ${questions.length} 题${tagMsg}`)
     } catch (e) {
       setMessage(e instanceof Error ? e.message : '入库失败')
     } finally {
@@ -148,11 +152,15 @@ export default function TeacherTaskCenterPage() {
   }
 
   return (
-    <div className="min-h-screen text-[#E8ECF3]" style={{ backgroundColor: '#121722' }}>
+    <div className="min-h-screen text-[#1D2129]" style={{ backgroundColor: '#F5F7FA' }}>
       <DashboardHeader title="拆题任务中心" backTo="/teacher/question-bank" backLabel="返回题库" featureNavRole="teacher" />
       <main className="mx-auto max-w-5xl px-5 py-6">
-        {/* 顶部居中说明 */}
-        <p className="text-center text-sm text-[#8A94A9] mb-5">上传 PDF 自动异步拆卷，解析完成自动存入个人题库</p>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-[#4E5969]">上传 PDF/Word 自动异步拆卷，解析完成自动存入个人题库</p>
+          <Link to="/teacher/batch-upload" className="btn-brand text-sm px-4 py-2">
+            上传试卷拆题
+          </Link>
+        </div>
 
         {/* 右上角刷新按钮 */}
         <div className="flex justify-end mb-4">
@@ -162,12 +170,12 @@ export default function TeacherTaskCenterPage() {
         </div>
 
         {message && (
-          <p className="mb-4 rounded-[8px] border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm text-blue-200">{message}</p>
+          <p className="mb-4 rounded-[8px] border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm text-[#165DFF]">{message}</p>
         )}
 
-        <div className="overflow-x-auto rounded-[12px] border border-white/[0.06]" style={{ backgroundColor: '#1C2332' }}>
+        <div className="overflow-x-auto rounded-[12px] border border-[#1D2129]/[0.06]" style={{ backgroundColor: '#FFFFFF' }}>
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="text-[#8A94A9] text-xs" style={{ backgroundColor: '#1C2332' }}>
+            <thead className="text-[#4E5969] text-xs" style={{ backgroundColor: '#FFFFFF' }}>
               <tr>
                 <th className="p-3">文件名</th>
                 <th className="p-3">提交时间</th>
@@ -176,30 +184,39 @@ export default function TeacherTaskCenterPage() {
                 <th className="p-3">操作</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-[#1D2129]/[0.04]">
               {loading && tasks.length === 0 ? (
-                <tr><td colSpan={5} className="p-6 text-center text-[#8A94A9]">加载中...</td></tr>
+                <tr><td colSpan={5} className="p-6 text-center text-[#4E5969]">加载中...</td></tr>
               ) : tasks.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="p-12 text-center">
-                    <p className="text-[#8A94A9] mb-5">暂无拆题任务</p>
-                    <Link to="/teacher/question-bank" className="btn-brand text-base px-6 py-3">
-                      去上传试卷
+                    <p className="text-[#4E5969] mb-5">暂无拆题任务</p>
+                    <Link to="/teacher/batch-upload" className="btn-brand text-base px-6 py-3">
+                      上传试卷拆题
                     </Link>
                   </td>
                 </tr>
               ) : (
                 tasks.map((task) => (
-                  <tr key={task.taskId} className="transition hover:bg-white/[0.03]">
+                  <tr key={task.taskId} className="transition hover:bg-[#1D2129]/[0.03]">
                     <td className="p-3">
                       <div className="font-medium">{task.fileName}</div>
-                      <div className="text-xs text-[#8A94A9]">{task.subject} · {task.grade}</div>
+                      <div className="text-xs text-[#4E5969]">{task.subject} · {task.grade}</div>
                     </td>
-                    <td className="p-3 text-[#8A94A9]">{formatTime(task.created_at)}</td>
+                    <td className="p-3 text-[#4E5969]">{formatTime(task.created_at)}</td>
                     <td className={`p-3 ${statusColor(task.status)}`}>
                       {statusLabel(task.status, task.batchProgress ?? undefined)}
                       {task.status === 'failed' && task.error_message && (
-                        <div className="mt-1 text-xs text-red-300/80">{task.error_message}</div>
+                        <div className="mt-1 text-xs text-[#F53F3F]/80">
+                          {task.error_message}
+                          {/扫描版\s*PDF/i.test(task.error_message) && (
+                            <div className="mt-1 text-[#D97706]/90">
+                              请从
+                              <Link to="/teacher/question-bank" className="mx-1 underline">题库</Link>
+                              重新上传该 PDF（系统会自动转为图片 OCR）
+                            </div>
+                          )}
+                        </div>
                       )}
                     </td>
                     <td className="p-3">{task.questionCount || '—'}</td>
@@ -210,7 +227,7 @@ export default function TeacherTaskCenterPage() {
                           <button type="button" className="btn-secondary text-xs px-3 py-1.5" disabled={refreshingId === task.taskId} onClick={() => refreshTask(task.taskId)}>
                             {refreshingId === task.taskId ? '刷新中…' : '刷新进度'}
                           </button>
-                          <button type="button" className="btn-secondary text-xs px-3 py-1.5 text-amber-300" disabled={retryingId === task.taskId} onClick={() => handleRetry(task.taskId)}>
+                          <button type="button" className="btn-secondary text-xs px-3 py-1.5 text-[#D97706]" disabled={retryingId === task.taskId} onClick={() => handleRetry(task.taskId)}>
                             {retryingId === task.taskId ? '提交中…' : '重新拆题'}
                           </button>
                           </>
@@ -237,15 +254,21 @@ export default function TeacherTaskCenterPage() {
 
       {splitPreview && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[12px] border border-white/[0.06] p-6" style={{ backgroundColor: '#1C2332' }}>
+          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[12px] border border-[#1D2129]/[0.06] p-6" style={{ backgroundColor: '#FFFFFF' }}>
             <h3 className="mb-4 text-lg font-semibold">拆题结果确认（{splitPreview.length} 道）</h3>
             <div className="space-y-3">
               {splitPreview.map((q, i) => (
-                <div key={i} className="rounded-[8px] border border-white/[0.06] p-3">
-                  <p className="text-xs text-[#8A94A9]">{q.question_type} · {q.difficulty} · {q.knowledge_point}</p>
-                  <textarea className="input-brand mt-2" rows={2} value={q.content} onChange={(e) => {
-                      const next = [...splitPreview]; next[i] = { ...q, content: e.target.value }; setSplitPreview(next)
-                    }} />
+                <div key={i} className="rounded-[8px] border border-[#1D2129]/[0.06] p-3">
+                  <p className="text-xs text-[#4E5969] mb-2">{q.question_type} · {q.difficulty} · {q.knowledge_point}</p>
+                  <SplitQuestionEditor
+                    question={q}
+                    teacherId={teacherId}
+                    onChange={(updated) => {
+                      const next = [...splitPreview]
+                      next[i] = updated
+                      setSplitPreview(next)
+                    }}
+                  />
                 </div>
               ))}
             </div>

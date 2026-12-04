@@ -3,15 +3,10 @@
  * 处理诊断历史、班级对比、教育规划进度等学生端专属路由
  */
 
-import { createClient } from '@supabase/supabase-js'
+import { getSupabaseAdmin } from '../supabaseAdmin.js'
 
 function getSupabase() {
-  const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || ''
-  const key =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.SUPABASE_SERVICE_KEY ||
-    ''
-  return createClient(url, key)
+  return getSupabaseAdmin()
 }
 
 /** 获取请求体（兼容 Vercel Serverless 已解析或未解析的情况） */
@@ -380,7 +375,125 @@ async function getStudentPlansForTeacher(req, res) {
 }
 
 // ============================================================
-// 6. OPTIONS — CORS 预检请求
+// 6. POST /api/student/paper-analysis
+//    学生试卷批改分析（上传试卷 + 答题卷 → 逐题表/错因表/汇总表）
+//
+//    注意：这条路由必须挂在这里 —— 服务器入口 server.js 走的是
+//    apiRouter.js 的显式分发，/api/student/* 全部被 studentApiHandler
+//    接管；不显式注册就会落到 catch-all 返回 404
+//    （"API route not found: /student/paper-analysis"）。
+// ============================================================
+async function analyzeStudentPapers(req, res) {
+  setCorsHeaders(req, res)
+  try {
+    const body = await getBody(req)
+    const {
+      userId,
+      subject = '数学',
+      grade = '高三',
+      papers = [],
+    } = body || {}
+
+    if (!userId?.trim()) {
+      return json(res, { success: false, message: '缺少 userId' }, 400)
+    }
+    if (!Array.isArray(papers) || !papers.length) {
+      return json(res, { success: false, message: '请至少上传一份试卷' }, 400)
+    }
+
+    const { analyzePapers } = await import('../student/paperAnalysisService.js')
+
+    /** base64 → Buffer（支持 data URL 与裸 base64） */
+    const decodeFilePayload = (payload) => {
+      if (!payload) return null
+      if (payload.buffer) return Buffer.from(payload.buffer)
+      const b64 = String(payload.base64 || '').replace(/^data:[^;]+;base64,/, '')
+      if (!b64) return null
+      return Buffer.from(b64, 'base64')
+    }
+
+    const normalized = papers
+      .map((p) => ({
+        examName: p.examName?.trim() || '未命名试卷',
+        examDate: p.examDate?.trim() || '',
+        subject: p.subject || subject,
+        grade: p.grade || grade,
+        examText: p.examText || '',
+        answerSheetText: p.answerSheetText || '',
+        uploadedAnswers: p.uploadedAnswers || null,
+        // 分值四级来源 + rubric推断开关（P0/P1 护栏）
+        scoringRubricScores: p.scoringRubricScores || null,
+        aiScores: p.aiScores || null,
+        defaultScores: p.defaultScores === undefined ? undefined : p.defaultScores,
+        enableRubricInference: p.enableRubricInference,
+        examFile: p.examFile
+          ? { buffer: decodeFilePayload(p.examFile), fileName: p.examFile.fileName }
+          : null,
+        answerSheet: p.answerSheet
+          ? {
+              buffer: decodeFilePayload(p.answerSheet),
+              fileName: p.answerSheet.fileName,
+              mimeType: p.answerSheet.mimeType,
+            }
+          : null,
+        answerFile: p.answerFile
+          ? { buffer: decodeFilePayload(p.answerFile), fileName: p.answerFile.fileName }
+          : null,
+        // 答题卷照片（多张）：解答题走 AI 视觉批改
+        answerSheetImages: Array.isArray(p.answerSheetImages)
+          ? p.answerSheetImages
+              .filter((img) => img?.base64)
+              .map((img, i) => ({
+                base64: img.base64,
+                name: img.name || `answer-sheet-${i + 1}.jpg`,
+                mimeType: img.mimeType || 'image/jpeg',
+              }))
+          : [],
+      }))
+      .filter((p) => p.examFile?.buffer || p.examText)
+
+    if (!normalized.length) {
+      return json(res, { success: false, message: '试卷内容为空，请上传试卷文件或提供试卷文本' }, 400)
+    }
+
+    const result = await analyzePapers({ papers: normalized, subject, grade })
+    return json(res, { success: true, message: '试卷分析完成', result })
+  } catch (err) {
+    console.error('[studentApi] analyzeStudentPapers error', err)
+    return json(res, {
+      success: false,
+      message: err instanceof Error ? err.message : '试卷分析失败',
+    }, 500)
+  }
+}
+
+// ============================================================
+// 7. GET /api/student/ai-health
+//    查看 AI 提供方健康状态（DeepSeek 是否欠费下线、当前走哪个 provider）
+// ============================================================
+async function getAiHealth(req, res) {
+  setCorsHeaders(req, res)
+  try {
+    const { getProviderHealth } = await import('../student/aiProvider.js')
+    const health = getProviderHealth()
+    const dead = Object.entries(health).filter(([, v]) => v.dead)
+    return json(res, {
+      success: true,
+      health,
+      primary: process.env.PAPER_AI_PRIMARY || 'doubao',
+      // 有 provider 欠费下线时给出可操作提示
+      notice: dead.length
+        ? `${dead.map(([k]) => k).join('、')} 不可用（余额不足或鉴权失败），已自动切换到可用服务，请尽快充值/更换密钥`
+        : '',
+    })
+  } catch (err) {
+    console.error('[studentApi] getAiHealth error', err)
+    return json(res, { success: false, message: err.message }, 500)
+  }
+}
+
+// ============================================================
+// 8. OPTIONS — CORS 预检请求
 // ============================================================
 async function handleOptions(req, res) {
   setCorsHeaders(req, res)
@@ -392,7 +505,11 @@ async function handleOptions(req, res) {
 // ============================================================
 export default async function studentApiHandler(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`)
-  const pathname = url.pathname
+  // ⚠️ 不同部署形态下 req.url 的前缀不一致：
+  //   · 本地 server/index.js（Express 直接注册）→ '/api/student/xxx'
+  //   · 服务器 apiRouter.js 转发             → '/student/xxx'（/api 前缀已被剥掉）
+  // 所以统一去掉开头的 '/api' 再比对，避免某个形态下路由静默失效。
+  const pathname = url.pathname.replace(/^\/api(?=\/|$)/, '') || '/'
 
   console.log('[studentApi] 请求', { method: req.method, pathname })
 
@@ -401,28 +518,38 @@ export default async function studentApiHandler(req, res) {
 
   try {
     // GET /api/student/diagnosis-history
-    if (pathname === '/api/student/diagnosis-history' && req.method === 'GET') {
+    if (pathname === '/student/diagnosis-history' && req.method === 'GET') {
       return getDiagnosisHistory(req, res)
     }
 
     // GET /api/student/class-comparison
-    if (pathname === '/api/student/class-comparison' && req.method === 'GET') {
+    if (pathname === '/student/class-comparison' && req.method === 'GET') {
       return getClassComparison(req, res)
     }
 
     // POST /api/student/planning-progress
-    if (pathname === '/api/student/planning-progress' && req.method === 'POST') {
+    if (pathname === '/student/planning-progress' && req.method === 'POST') {
       return savePlanningProgress(req, res)
     }
 
     // GET /api/student/planning-progress
-    if (pathname === '/api/student/planning-progress' && req.method === 'GET') {
+    if (pathname === '/student/planning-progress' && req.method === 'GET') {
       return getPlanningProgress(req, res)
     }
 
     // GET /api/teacher/student-plans
-    if (pathname === '/api/teacher/student-plans' && req.method === 'GET') {
+    if (pathname === '/teacher/student-plans' && req.method === 'GET') {
       return getStudentPlansForTeacher(req, res)
+    }
+
+    // POST /api/student/paper-analysis
+    if (pathname === '/student/paper-analysis' && req.method === 'POST') {
+      return analyzeStudentPapers(req, res)
+    }
+
+    // GET /api/student/ai-health
+    if (pathname === '/student/ai-health' && req.method === 'GET') {
+      return getAiHealth(req, res)
     }
 
     return json(res, { success: false, message: `未知学生 API 路由: ${pathname}` }, 404)

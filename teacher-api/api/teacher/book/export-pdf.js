@@ -11,7 +11,7 @@
  *   双版本: application/json { studentBase64, teacherBase64 }
  */
 
-import { generateBookPdf } from '../../teacher/bookPdfExporter.js'
+import { generateBookPdf, PdfEngineUnavailableError } from '../../../server/teacher/bookPdfExporter.js'
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -32,7 +32,7 @@ export default async function handler(req, res) {
 
     // 双版本导出
     if (studentHtml && teacherHtml) {
-      const { generateBookDualPdf } = await import('../../teacher/bookPdfExporter.js')
+      const { generateBookDualPdf } = await import('../../../server/teacher/bookPdfExporter.js')
       const { studentBuffer, teacherBuffer } = await generateBookDualPdf({
         htmlStudent: studentHtml,
         htmlTeacher: teacherHtml,
@@ -61,6 +61,14 @@ export default async function handler(req, res) {
     res.status(200).send(pdfBuffer)
   } catch (err) {
     console.error('[book-export-pdf] 导出失败:', err.message)
+    // PDF 引擎缺失 → 503 + 明确中文提示（前端可据此降级为 html2canvas 导出）
+    if (err?.code === 'PDF_ENGINE_UNAVAILABLE') {
+      return res.status(503).json({
+        success: false,
+        code: 'PDF_ENGINE_UNAVAILABLE',
+        message: '服务器 PDF 引擎未安装，请稍后重试；也可在前端使用降级导出（图片版 PDF）',
+      })
+    }
     res.status(500).json({ error: `PDF 导出失败: ${err.message}` })
   }
 }

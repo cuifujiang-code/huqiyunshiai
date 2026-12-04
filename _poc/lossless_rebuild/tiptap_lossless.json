@@ -1,0 +1,11245 @@
+{
+ "type": "doc",
+ "content": [
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "立体几何从中档到培优"
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "attrs": {
+    "level": 2
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "第1讲：几何法基础必过关"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "核心知识回顾——平行与垂直关系"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线面平行、面面平行的判定定理及性质定理"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线面平行的定义：                                                               "
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线面平行的判定定理："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线面平行的性质定理："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "面面平行的定义：                                                               "
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "面面平行的判定定理："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "面面平行的性质定理："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线面垂直、面面垂直、线线垂直"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线面垂直的定义：                                                               "
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线面垂直的判定定理："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线面垂直的性质定理："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "面面垂直的定义：                                                               "
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "面面垂直的判定定理："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "面面垂直的性质定理："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线线垂直证明方法：通过证明一条直线垂直于过另外一条直线的平面，进而利用线面垂直证明线线垂直"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "垂面寻找方法：以证明AB⊥CD为例"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "思路1：证明AC垂直于过CD的平面：过C（或D）作CH⊥AB于H，连DH（或CH），则AB⊥平面CDH"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "思路2：证明CD垂直于过AB的平面：过A（或B）作AM⊥CD于M，连BM（或AM），则"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "CD⊥平面ABM"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "三垂线定理及其逆定理："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "三垂线定理：在平面内的一条直线，如果它和这个平面的一条斜线的射影垂直，那么它也和这条斜线垂直；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "逆定理：在平面内的一条直线，如果和这个平面的一条斜线垂直，那么，它也和这条斜线垂直。"
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "attrs": {
+    "src": "/api/textbook-assets/image1.png",
+    "alt": "image1.png"
+   }
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "自我检查，以下证明是否能逻辑严谨进行证明"
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 1,
+    "label": "例1",
+    "rawTitle": "例1：如图，三棱柱$ABC-A_{ 1 }B_{ 1 }C_{ 1 }$中，侧面$BB_{ 1 }C_{ 1 }C\\perp$底面ABC，且$AB=AC$，$A"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例1：如图，三棱柱"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABC-A_{ 1 }B_{ 1 }C_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，侧面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BB_{ 1 }C_{ 1 }C\\perp"
+       }
+      },
+      {
+       "type": "text",
+       "text": "底面ABC，且"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB=AC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A_{ 1 }B=A_{ 1 }C"
+       }
+      },
+      {
+       "type": "text",
+       "text": "．"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "（1）证明："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AA_{ 1 }\\perp"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面ABC；"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image7.png",
+      "alt": "image7.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 2,
+    "label": "例2",
+    "rawTitle": "例2：如图，矩形$ABCD$是圆柱$O'O$的轴截面，$AB=4$，$AD=2\\sqrt { 2 }$，$E$,$F$分别是上、下底面圆周上的点，且$CF//A"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例2：如图，矩形"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是圆柱"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O'O"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的轴截面，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB=4"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AD=2\\sqrt { 2 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "E"
+       }
+      },
+      {
+       "type": "text",
+       "text": ","
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "F"
+       }
+      },
+      {
+       "type": "text",
+       "text": "分别是上、下底面圆周上的点，且"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "CF//AE"
+       }
+      },
+      {
+       "type": "text",
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)求证："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "DF//BE"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image16.png",
+      "alt": "image16.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 3,
+    "label": "例3",
+    "rawTitle": "例3：如图，在长方体$ABCD-EFGH$中，P，Q是长方形EFGH内互异的两点，$\\angle APC$是二面角$A-PQ-C$的平面角．"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例3：如图，在长方体"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD-EFGH"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，P，Q是长方形EFGH内互异的两点，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle APC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是二面角"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A-PQ-C"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的平面角．"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)证明：点P在EG上；"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image20.png",
+      "alt": "image20.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "几何法求解线面角及二面角"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线面角的定义：                                                                  "
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "二面角的定义：                                                                  "
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线面角或者二面角找角难点在于如何找到一个点在一个面上的投影，以及投影的具体位置。我们将分三个步骤进行处理，同时对关键步骤进行分类"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "空间中的四个角：线线角、线面角、二面角、面面角"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线线角：两条异面直线所成角，范围为"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "[0,\\frac { \\pi } { 2 }]"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线面角：直线与平面所成角，范围为"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "[0,\\frac { \\pi } { 2 }]"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "二面角：两个半平面所成角，范围为"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "[0,\\pi)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "面面角：两个平面所成角，范围为"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "[0,\\frac { \\pi } { 2 }]"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线线角的求法：将两条直线平移至同一个平面，然后借助解三角形进行求解"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线面角与二面角求法：关键在于找一个点在一个面的投影，找投影的方法三步走"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线面角与二面角虽然定义不一样，但是线面角与二面角都可以统一的用找一个点在一个面上的投影的方法找出，找到投影然后作图，即可找出对应的平面角，然后再进行计算。具体找一个点在一个面上的投影步骤如下："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "第一步：找出与已知平面垂直的面；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "第二步：看该点是否在该面上，若在，则找出这两个平面的交线；若不在，则将该平面进行平移，直至过该点，然后找出两个平面的交线；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "第三步：过该点作交线的垂线，垂足即为投影。"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "对于线面角：只需将投影与斜足相连，则可立马得出线面角的平面角"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "对于二面角：先过投影（已知点）作棱的垂线，得到垂足，然后再将已知点（投影）与垂足相连，则立马可得出二面角的平面角。"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "特别强调：找垂面是最关键的，找垂面可以通过以下步骤进行："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "第一步：已知条件中是否直接给出垂面，若有则直接用；若无，则转向第二步；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "第二步：第一问证明垂直关系之中是否给出垂面，往往垂面隐藏在线面垂直之中；若无则转向第三步；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "第三步：自己作出一个垂面，此处特别强调需要找到两条异面垂直的直线，然后通过异面垂直作垂面即可。"
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 4,
+    "label": "例1",
+    "rawTitle": "例1：如图，已知多面体ABC-A1B1C1，A1A，B1B，C1C均垂直于平面ABC，∠ABC=120°，A1A=4，C1C=1，AB=BC=B1B=2．"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例1：如图，已知多面体ABC-A1B1C1，A1A，B1B，C1C均垂直于平面ABC，∠ABC=120°，A1A=4，C1C=1，AB=BC=B1B=2．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image23.png",
+      "alt": "image23.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "（Ⅰ）证明：AB1⊥平面A1B1C1；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "（Ⅱ）求直线AC1与平面ABB1所成的角的正弦值．"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 5,
+    "label": "例2",
+    "rawTitle": "例2：（2024·新高考Ⅰ卷真题）如图，四棱锥$P-ABCD$中，$PA\\perp$底面ABCD，$PA=AC=2$，$BC=1,AB=\\sqrt { 3 }$"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例2：（2024·新高考Ⅰ卷真题）如图，四棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P-ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PA\\perp"
+       }
+      },
+      {
+       "type": "text",
+       "text": "底面ABCD，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PA=AC=2"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BC=1,AB=\\sqrt { 3 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "．"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)若"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AD\\perp PB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，证明："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AD{ \\mathrm{ / } }{ \\mathrm{ / } }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PBC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(2)若"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AD\\perp DC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，且二面角"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A-CP-D"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的正弦值为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\frac { \\sqrt { 42 } } { 7 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，求"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image35.png",
+      "alt": "image35.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 6,
+    "label": "例3",
+    "rawTitle": "例3：【2022年新Ⅰ卷19题】如图,直三棱柱$ABC-A_{ 1 }B_{ 1 }C_{ 1 }$的体积为4,$\\vartriangle A_{ 1 }BC$"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例3：【2022年新Ⅰ卷19题】如图,直三棱柱"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABC-A_{ 1 }B_{ 1 }C_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的体积为4,"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\vartriangle A_{ 1 }BC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的面积为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "2\\sqrt { 2 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "．（1）求A到平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A_{ 1 }BC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的距离；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "（2）设D为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A_{ 1 }C"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的中点,"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AA_{ 1 }=AB"
+       }
+      },
+      {
+       "type": "text",
+       "text": ",平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A_{ 1 }BC\\perp"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABB_{ 1 }A_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": ",求二面角"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A-BD-C"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的正弦值．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image45.png",
+      "alt": "image45.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 7,
+    "label": "例4",
+    "rawTitle": "例4：【2023年新Ⅱ卷20题】如图，三棱锥$A-BCD$中，$DA=DB=DC$，$BD\\perp CD$，$\\angle ADB=\\angle ADC=60"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例4：【2023年新Ⅱ卷20题】如图，三棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A-BCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "DA=DB=DC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BD\\perp CD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle ADB=\\angle ADC=60"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，E为BC的中点．"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "（1）证明："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BC\\perp DA"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "（2）点F满足"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\overset{\\rightarrow}{ EF }=\\overset{\\rightarrow}{ DA }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，求二面角"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "D-AB-F"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的正弦值．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image53.png",
+      "alt": "image53.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 8,
+    "label": "例5",
+    "rawTitle": "例5：【全国Ⅱ卷T17】如图，在四边形$ABCD$中，$AB//CD,\\angle DAB=90^\\circ$，F为CD的中点，点E在AB上，$EF//AD$，"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例5：【全国Ⅱ卷T17】如图，在四边形"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB//CD,\\angle DAB=90^\\circ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，F为CD的中点，点E在AB上，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "EF//AD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB=3AD,CD=2AD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，将四边形"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "EFDA"
+       }
+      },
+      {
+       "type": "text",
+       "text": "沿"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "EF"
+       }
+      },
+      {
+       "type": "text",
+       "text": "翻折至四边形"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "EFD'A'"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，使得面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "EFD'A'"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与面EFCB所成的二面角为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "60^\\circ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "．"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "（1）证明:"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A'B//"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "CD'F"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "（2）求面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BCD'"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "EFD'A'"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所成的二面角的正弦值．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image65.png",
+      "alt": "image65.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 9,
+    "label": "例6",
+    "rawTitle": "例6：（2017·浙江）如图，已知四棱锥P-ABCD，△PAD是以AD为斜边的等腰直角三角形，BC∥AD，CD⊥AD，PC=AD=2DC=2CB,E为PD的中点"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例6：（2017·浙江）如图，已知四棱锥P-ABCD，△PAD是以AD为斜边的等腰直角三角形，BC∥AD，CD⊥AD，PC=AD=2DC=2CB,E为PD的中点."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image66.png",
+      "alt": "image66.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "（I）证明：CE∥平面PAB；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "（II）求直线CE与平面PBC所成角的正弦值"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "attrs": {
+    "level": 2
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "第2讲：空间向量与空间直角坐标系"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "模块一：空间直角坐标系应用"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "法向量的快速计算方法"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "法一：含0速算法"
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 10,
+    "label": "例10",
+    "rawTitle": "例：$\\overset{\\rightarrow}{ a }=(1,3,0),\\overset{\\rightarrow}{ b }=(0,2,7)$，则法向量$\\"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\overset{\\rightarrow}{ a }=(1,3,0),\\overset{\\rightarrow}{ b }=(0,2,7)"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，则法向量"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\overset{\\rightarrow}{ m }=(-3,1,z)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "由"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\overset{\\rightarrow}{ b }⋅\\overset{\\rightarrow}{ m }=0\\Rightarrow0\\times(-3)+1\\times2+z\\times7=0\\Rightarrow z=-\\frac { 2 } { 7 }\\Rightarrow\\overset{\\rightarrow}{ m }=(-3,1,-\\frac { 2 } { 7 })"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "法二：矢量积公式法"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "已知平面"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\alpha"
+     }
+    },
+    {
+     "type": "text",
+     "text": "的两个非零不共线向量"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\overset{\\rightarrow}{ a }=(x_{ 1 },y_{ 1 },z_{ 1 }),\\overset{\\rightarrow}{ b }=(x_{ 2 },y_{ 2 },z_{ 2 })"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "则法向量【公式待补】掐头去尾，中间左斜乘-右斜乘"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "空间中常常容易被忽略的距离公式"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "①两条平行线之间的距离公式推导"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "②由线面角公式推导点到面的距离公式"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "③由点到面距离推导异面直线之间距离"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "典例分析"
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 11,
+    "label": "例1",
+    "rawTitle": "例1：【全国Ⅰ卷T17】 如图所示的四棱锥$P-ABCD$中，$PA\\perp$平面$ABCD$，$BC\\parallel AD,AB\\perp AD$．"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例1：【全国Ⅰ卷T17】 如图所示的四棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P-ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PA\\perp"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BC\\parallel AD,AB\\perp AD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "．"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "（1）证明：平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PAB\\perp"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PAD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "（2）"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PA=AB=\\sqrt { 2 },AD=1+\\sqrt { 3 },BC=2"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "B"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "C"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "D"
+       }
+      },
+      {
+       "type": "text",
+       "text": "在同一个球面上，设该球面的球心为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O"
+       }
+      },
+      {
+       "type": "text",
+       "text": "．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image85.png",
+      "alt": "image85.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "（i）证明："
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "O"
+     }
+    },
+    {
+     "type": "text",
+     "text": "在平面"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "ABCD"
+     }
+    },
+    {
+     "type": "text",
+     "text": "上；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "（ⅱ）求直线"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "AC"
+     }
+    },
+    {
+     "type": "text",
+     "text": "与直线"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "PO"
+     }
+    },
+    {
+     "type": "text",
+     "text": "所成角的余弦值．"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 12,
+    "label": "例2",
+    "rawTitle": "例2：（19浙江）如图，已知三棱柱$ABC-A_{ 1 }B_{ 1 }C_{ 1 }$，平面$A_{ 1 }AC_{ 1 }C\\perp$平面$ABC$,$\\"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例2：（19浙江）如图，已知三棱柱"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABC-A_{ 1 }B_{ 1 }C_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A_{ 1 }AC_{ 1 }C\\perp"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": ","
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle ABC=90^\\circ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle BAC=30^\\circ,A_{ 1 }A=A_{ 1 }C=AC,E,F"
+       }
+      },
+      {
+       "type": "text",
+       "text": "分别是"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AC,A_{ 1 }B_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的中点."
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "（1）证明："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "EF\\perp BC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "（2）求直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "EF"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A_{ 1 }BC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所成角的余弦值."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image95.png",
+      "alt": "image95.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 13,
+    "label": "例3",
+    "rawTitle": "例3：（2026·全国一卷）如图，在直三棱柱$ABC-A_{ 1 }B_{ 1 }C_{ 1 }$中，$\\angle ACB=90^\\circ$，$AC=BC$"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例3：（2026·全国一卷）如图，在直三棱柱"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABC-A_{ 1 }B_{ 1 }C_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle ACB=90^\\circ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AC=BC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "D"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "E"
+       }
+      },
+      {
+       "type": "text",
+       "text": "分别为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AC_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的中点．"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)证明："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "DE{ \\mathrm{ / } }{ \\mathrm{ / } }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BCC_{ 1 }B_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(2)设"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "CC_{ 1 }=2"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "DE"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ACC_{ 1 }A_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所成的角为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "45^\\circ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，求直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "DE"
+       }
+      },
+      {
+       "type": "text",
+       "text": "到平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BCC_{ 1 }B_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的距离．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image109.png",
+      "alt": "image109.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 14,
+    "label": "例4",
+    "rawTitle": "例4：（2023·全国甲卷）如图，在三棱柱$ABC-A_{ 1 }B_{ 1 }C_{ 1 }$中，$A_{ 1 }C\\perp$底面ABC，$\\angle A"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例4：（2023·全国甲卷）如图，在三棱柱"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABC-A_{ 1 }B_{ 1 }C_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A_{ 1 }C\\perp"
+       }
+      },
+      {
+       "type": "text",
+       "text": "底面ABC，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle ACB=90^\\circ,AA_{ 1 }=2"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "到平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BCC_{ 1 }B_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的距离为1．  "
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)证明："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A_{ 1 }C=AC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(2)已知"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AA_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BB_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的距离为2，求"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BCC_{ 1 }B_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所成角的正弦值．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image117.png",
+      "alt": "image117.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 15,
+    "label": "例5",
+    "rawTitle": "例5：（2025·全国二卷）如图，在四边形$ABCD$中，$AB//CD,\\angle DAB=90^\\circ$，F为CD的中点，点E在AB上，$EF//AD"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例5：（2025·全国二卷）如图，在四边形"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB//CD,\\angle DAB=90^\\circ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，F为CD的中点，点E在AB上，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "EF//AD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB=3AD,CD=2AD"
+       }
+      },
+      {
+       "type": "text",
+       "text": ".将四边形"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "EFDA"
+       }
+      },
+      {
+       "type": "text",
+       "text": "沿"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "EF"
+       }
+      },
+      {
+       "type": "text",
+       "text": "翻折至四边形"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "EFD'A'"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，使得面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "EFD'A'"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与面EFCB所成的二面角为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "60^\\circ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "．"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)证明："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A'B//"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "CD'F"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(2)求面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BCD'"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "EFD'A'"
+       }
+      },
+      {
+       "type": "text",
+       "text": "夹角的正弦值．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image129.png",
+      "alt": "image129.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 16,
+    "label": "例6",
+    "rawTitle": "例6：（2006·江西节选）如图,在三棱锥$A-BCD$中,侧面$ABD,ACD$是全等的直角三角形,$AD$是公共的斜边,且$AD=\\sqrt { 3 },B"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例6：（2006·江西节选）如图,在三棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A-BCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中,侧面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABD,ACD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是全等的直角三角形,"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是公共的斜边,且"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AD=\\sqrt { 3 },BD=CD=1"
+       }
+      },
+      {
+       "type": "text",
+       "text": ",另一个侧面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是正三角形."
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)求证:"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AD\\perp BC"
+       }
+      },
+      {
+       "type": "text",
+       "text": ";"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 3
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(3)在直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "上是否存在一点F,使"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "FD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "成"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "30"
+       }
+      },
+      {
+       "type": "text",
+       "text": "角？若存在,确定F的位置;若不存在,说明理由."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image140.png",
+      "alt": "image140.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 17,
+    "label": "例7",
+    "rawTitle": "例7：（2025·江苏南京·二模）如图，已知四棱锥$P-ABCE$中，$PA\\perp$平面$ABCE$，平面$PAB\\perp$平面$PBC$，且$AB=1$"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例7：（2025·江苏南京·二模）如图，已知四棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P-ABCE"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PA\\perp"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCE"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PAB\\perp"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PBC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，且"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB=1"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BC=2,BE=2\\sqrt { 2 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A"
+       }
+      },
+      {
+       "type": "text",
+       "text": "在平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PCE"
+       }
+      },
+      {
+       "type": "text",
+       "text": "内的射影恰为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\vartriangle PCE"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的重心"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "G"
+       }
+      },
+      {
+       "type": "text",
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)证明："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BC\\perp AB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(2)求线段"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PA"
+       }
+      },
+      {
+       "type": "text",
+       "text": "长；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 3
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(3)求直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "CG"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PBC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所成角的正弦值."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image154.png",
+      "alt": "image154.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "建系应用能力提高"
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 18,
+    "label": "例1",
+    "rawTitle": "例1：在三棱锥$P-ABC$中，若$AB\\perp BC$，$AB=3$，$BC=6$，且$PB=\\sqrt { 6 }$，$PA=\\sqrt { 3 }$，$"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例1：在三棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P-ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，若"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB\\perp BC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB=3"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BC=6"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，且"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PB=\\sqrt { 6 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PA=\\sqrt { 3 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PC=3\\sqrt { 6 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "Q"
+       }
+      },
+      {
+       "type": "text",
+       "text": "为底面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\vartriangle ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "内部及边界上的动点，则"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PQ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与底面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所成角的正弦值的取值范围为      ．"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 19,
+    "label": "例2",
+    "rawTitle": "例2：在棱长为2的正方体$ABCD-A_{ 1 }B_{ 1 }C_{ 1 }D_{ 1 }$中，E，F，G分别是棱$BC$，$BB_{ 1 }$，$DD_{ "
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例2：在棱长为2的正方体"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD-A_{ 1 }B_{ 1 }C_{ 1 }D_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，E，F，G分别是棱"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BB_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "DD_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的中点，过"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "FG"
+       }
+      },
+      {
+       "type": "text",
+       "text": "作平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，使得"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A_{ 1 }E{ \\mathrm{ / } }{ \\mathrm{ / } }\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，则点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A"
+       }
+      },
+      {
+       "type": "text",
+       "text": "到平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的距离是（    ）"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "A."
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { \\sqrt { 17 } } { 17 }"
+     }
+    },
+    {
+     "type": "text",
+     "text": "B."
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { 3\\sqrt { 17 } } { 17 }"
+     }
+    },
+    {
+     "type": "text",
+     "text": "C."
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { 5\\sqrt { 17 } } { 17 }"
+     }
+    },
+    {
+     "type": "text",
+     "text": "D."
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { 7\\sqrt { 17 } } { 17 }"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 20,
+    "label": "例3",
+    "rawTitle": "例3：在三棱锥$A-BCD$中，$AC\\perp AB,BD\\perp AB$，且$AC=BD=10,AB=3$，若三棱锥$A-BCD$的外接球表面积的取值范围"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例3：在三棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A-BCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AC\\perp AB,BD\\perp AB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，且"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AC=BD=10,AB=3"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，若三棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A-BCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的外接球表面积的取值范围为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\left[ \\frac { 661 } { 4 }{ \\mathrm{ \\pi } },409{ \\mathrm{ \\pi } } \\right]"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，则三棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A-BCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "体积的取值范围为__________."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 21,
+    "label": "例4",
+    "rawTitle": "例4：如图1，在平面四边形$ABCD$中，$AB=AC=CD=1$，$\\angle ADC=30$，$\\angle DAB=120$，如图2，将$\\vartri"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例4：如图1，在平面四边形"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB=AC=CD=1"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle ADC=30"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle DAB=120"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，如图2，将"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\vartriangle ACD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "沿"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "斜折至"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\vartriangle ACP"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，其中P为动点．"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)设"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PC\\perp AB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(2)求二面角"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A-CP-B"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的余弦值的最小值．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image194.png",
+      "alt": "image194.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "（i）求证：平面"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "PAC\\perp"
+     }
+    },
+    {
+     "type": "text",
+     "text": "平面"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "ABC"
+     }
+    },
+    {
+     "type": "text",
+     "text": "；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "（ii）求直线"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "PB"
+     }
+    },
+    {
+     "type": "text",
+     "text": "与平面"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "ABC"
+     }
+    },
+    {
+     "type": "text",
+     "text": "所成角的正弦值．"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "模块二：注意空间向量的基本定理及其应用"
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 22,
+    "label": "例1",
+    "rawTitle": "例1：如图，已知四棱锥$T-ABCD$的底面为平行四边形，平面$\\alpha$与直线$AD$、$TA$、$TC$分别交于点$P$、$Q$、$R$，且满足$\\fr"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例1：如图，已知四棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "T-ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的底面为平行四边形，平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "、"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "TA"
+       }
+      },
+      {
+       "type": "text",
+       "text": "、"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "TC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "分别交于点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P"
+       }
+      },
+      {
+       "type": "text",
+       "text": "、"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "Q"
+       }
+      },
+      {
+       "type": "text",
+       "text": "、"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "R"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，且满足"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\frac { AP } { AD }=\\frac { TQ } { TA }=\\frac { CR } { CT }=x"
+       }
+      },
+      {
+       "type": "text",
+       "text": ".点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "M"
+       }
+      },
+      {
+       "type": "text",
+       "text": "在直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "TB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "上，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "N"
+       }
+      },
+      {
+       "type": "text",
+       "text": "为棱"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "CD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的中点，且直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "MN//"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)设"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\overset{\\rightarrow}{ TA }=\\overset{\\rightarrow}{ a }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\overset{\\rightarrow}{ TB }=\\overset{\\rightarrow}{ b }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\overset{\\rightarrow}{ TC }=\\overset{\\rightarrow}{ c }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，试用基底"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\left \\{ \\begin{array}{l} \\overset{\\rightarrow}{ a },\\overset{\\rightarrow}{ b },\\overset{\\rightarrow}{ c } \\end{array} \\right \\}"
+       }
+      },
+      {
+       "type": "text",
+       "text": "表示向量"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\overset{\\rightarrow}{ TD }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(2)若点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "M"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的轨迹长度与棱长"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "TB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的比值为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\mu"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，试讨论"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\mu"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是否为定值，若"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\mu"
+       }
+      },
+      {
+       "type": "text",
+       "text": "为定值，请求出"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\mu"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，若"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\mu"
+       }
+      },
+      {
+       "type": "text",
+       "text": "不为定值，请说明理由."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image214.png",
+      "alt": "image214.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 23,
+    "label": "例2",
+    "rawTitle": "例2：已知四面体$ABCD$."
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例2：已知四面体"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)若该四面体为正四面体，球"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与其四个面都相切，证明：该四面体与球"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的体积之比等于它们的表面积之比；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(2)设点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "G"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是满足"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\overset{\\rightarrow}{ GA }+\\overset{\\rightarrow}{ GB }+\\overset{\\rightarrow}{ GC }+\\overset{\\rightarrow}{ GD }=\\overset{\\rightarrow}{ 0 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，过点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "G"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\Omega"
+       }
+      },
+      {
+       "type": "text",
+       "text": "分别与直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "交于点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "Q"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "R"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，且"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\overset{\\rightarrow}{ AP }=\\lambda_{ 1 }\\overset{\\rightarrow}{ AB }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\overset{\\rightarrow}{ AQ }=\\lambda_{ 2 }\\overset{\\rightarrow}{ AC }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\overset{\\rightarrow}{ AR }=\\lambda_{ 3 }\\overset{\\rightarrow}{ AD }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，证明："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\frac { 1 } { \\lambda_{ 1 } }+\\frac { 1 } { \\lambda_{ 2 } }+\\frac { 1 } { \\lambda_{ 3 } }=4"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 3
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(3)若空间内一点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "H"
+       }
+      },
+      {
+       "type": "text",
+       "text": "满足"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "a\\overset{\\rightarrow}{ HA }+b\\overset{\\rightarrow}{ HB }+c\\overset{\\rightarrow}{ HC }+d\\overset{\\rightarrow}{ HD }=\\overset{\\rightarrow}{ 0 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "（"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "a"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "b"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "c"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "d"
+       }
+      },
+      {
+       "type": "text",
+       "text": "均为实数，且全不为0），证明："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "V_{ H-BCD }:V_{ H-ACD }:V_{ H-ABD }:V_{ H-ABC }=\\left | { a } \\right |:\\left | { b } \\right |:\\left | { c } \\right |:\\left | { d } \\right |"
+       }
+      },
+      {
+       "type": "text",
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "立体几何微专题精讲（拔尖系列）"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "微专题1——截面与体积问题"
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 24,
+    "label": "例1",
+    "rawTitle": "例1：如图，在棱长为2的正方体$ABCD-A_{ 1 }B_{ 1 }C_{ 1 }D_{ 1 }$中，$E$为$A_{ 1 }D_{ 1 }$的中点．"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例1：如图，在棱长为2的正方体"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD-A_{ 1 }B_{ 1 }C_{ 1 }D_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "E"
+       }
+      },
+      {
+       "type": "text",
+       "text": "为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A_{ 1 }D_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的中点．"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)证明："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB_{ 1 }\\perp CE"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(2)若点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P"
+       }
+      },
+      {
+       "type": "text",
+       "text": "为该正方体表面上的动点，且满足"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "CE\\perp AP"
+       }
+      },
+      {
+       "type": "text",
+       "text": "．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image236.png",
+      "alt": "image236.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "（i）作出点"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "P"
+     }
+    },
+    {
+     "type": "text",
+     "text": "的轨迹图形，并求该图形的周长；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "（ii）过"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "A"
+     }
+    },
+    {
+     "type": "text",
+     "text": "的平面"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\alpha"
+     }
+    },
+    {
+     "type": "text",
+     "text": "满足"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "CE\\perp\\alpha"
+     }
+    },
+    {
+     "type": "text",
+     "text": "，求"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\alpha"
+     }
+    },
+    {
+     "type": "text",
+     "text": "截正方体"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "ABCD-A_{ 1 }B_{ 1 }C_{ 1 }D_{ 1 }"
+     }
+    },
+    {
+     "type": "text",
+     "text": "所得两个几何体的体积之比．"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 25,
+    "label": "例2",
+    "rawTitle": "例2：学完立体几何后，小明同学对一个平面将六棱锥分成两部分的问题产生了浓厚的兴趣，请你帮小明同学解答下列问题：如图，正六棱锥$P-ABCDEF$侧棱长为2，底面"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例2：学完立体几何后，小明同学对一个平面将六棱锥分成两部分的问题产生了浓厚的兴趣，请你帮小明同学解答下列问题：如图，正六棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P-ABCDEF"
+       }
+      },
+      {
+       "type": "text",
+       "text": "侧棱长为2，底面棱长为1，如果过"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A"
+       }
+      },
+      {
+       "type": "text",
+       "text": "和"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "D_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "有一个平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "将该棱锥分成两部分."
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "（1）当截面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "不与底面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "垂直时，记"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与底面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所成锐二面角为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\theta"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，，截面除了六边形外，还有可能是什么图形，除了六边形以外的不同平面图形对应的"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\theta"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的取值范围（请直接给出答案）"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(2)截面变化时，求"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P"
+       }
+      },
+      {
+       "type": "text",
+       "text": "到截面所在平面的距离的最大值；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 3
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(3)当截面与六条侧棱都有交点且均不交于点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P"
+       }
+      },
+      {
+       "type": "text",
+       "text": "时，记截面为六边形"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB_{ 1 }C_{ 1 }D_{ 1 }E_{ 1 }F_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "﻿，﻿"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\frac { \\left | { PB_{ 1 } } \\right | } { \\left | { PB } \\right | }=t"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "V_{ P-D_{ 1 }E_{ 1 }F_{ 1 }A }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "﻿是四棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P-D_{ 1 }E_{ 1 }F_{ 1 }A"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的体积，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "V_{ P-DEFA }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是四棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P-DEFA"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的体积，记"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\frac { V_{ P-D_{ 1 }E_{ 1 }F_{ 1 }A } } { V_{ P-DEFA } }=g\\left ( { t } \\right )"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，求函数"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "g\\left ( { t } \\right )"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的表达式并写出定义域."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image249.png",
+      "alt": "image249.png"
+     }
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 3
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(3)当截面与六条侧棱都有交点且均不交于点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P"
+       }
+      },
+      {
+       "type": "text",
+       "text": "时，记截面为六边形"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB_{ 1 }C_{ 1 }D_{ 1 }E_{ 1 }F_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "﻿，﻿"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\frac { \\left | { PB_{ 1 } } \\right | } { \\left | { PB } \\right | }=t"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "V_{ P-D_{ 1 }E_{ 1 }F_{ 1 }A }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "﻿是四棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P-D_{ 1 }E_{ 1 }F_{ 1 }A"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的体积，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "V_{ P-DEFA }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是四棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P-DEFA"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的体积，记"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\frac { V_{ P-D_{ 1 }E_{ 1 }F_{ 1 }A } } { V_{ P-DEFA } }=g\\left ( { t } \\right )"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，求函数"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "g\\left ( { t } \\right )"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的表达式并写出定义域."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image249.png",
+      "alt": "image249.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 26,
+    "label": "例3",
+    "rawTitle": "例3：已知四面体$ABCD$中，$\\Delta ABC$和$\\Delta ABD$的面积分别是3和5，二面角$C-AB-D$的平面角为$120$，设$I$为四面"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例3：已知四面体"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\Delta ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "和"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\Delta ABD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的面积分别是3和5，二面角"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "C-AB-D"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的平面角为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "120"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，设"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "I"
+       }
+      },
+      {
+       "type": "text",
+       "text": "为四面体内切球的球心，则经过棱"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "和"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "I"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的平面截该四面体所得截面的面积为             ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 27,
+    "label": "例4",
+    "rawTitle": "例4：在四面体$ABCD$中，已知$AD\\perp BC,AD=6,BC=2$，且$\\frac { AB } { BD }=\\frac { AC } { CD "
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例4：在四面体"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，已知"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AD\\perp BC,AD=6,BC=2"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，且"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\frac { AB } { BD }=\\frac { AC } { CD }=2"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，则"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "V_{ A-BCD }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的最大值为          ."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image261.png",
+      "alt": "image261.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "微专题2——翻折与旋转"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "如图，将▲ACD沿AD进行翻折，在翻折问题中，其变化本质是二面角的变化，因此变量为二面角。注意以下规律："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "动点C的轨迹：以H为圆心，HC为半径的圆，且该圆与折痕AD垂直；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "AC的轨迹：以折痕AD为轴的圆锥；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "动点C在运动过程中的投影：始终在平面图中过点C与折痕的垂线CG上；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线线垂直判断：利用三垂线定理进行判断，例如AC与BD，只需判断AC在底面ABD上的投影与BD是否垂直；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "面面垂直的判断：只需观察动点的投影线段与两面的交线是否垂直；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "二面角的求法：多用射影面积法，即投影面积与原面积之比；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "坐标系建立：以H为原点，HA，HG为横纵坐标轴，将动点C以二面角进行刻画；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "H点的轨迹：若D为动点，则H点轨迹为以AC为直径的圆。"
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "attrs": {
+    "level": 3
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "题型一：翻折中的平行垂直问题"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "处理方法：①特殊化+排除法；②三垂线定理应用；③必要的定性定量计算"
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 28,
+    "label": "例1",
+    "rawTitle": "例1：（2012浙江理12）已知矩形ABCD，AB=1，BC=。将△ABD沿矩形的对角线BD所在的直线进行翻折，在翻折过程中          "
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例1：（2012浙江理12）已知矩形ABCD，AB=1，BC=。将△ABD沿矩形的对角线BD所在的直线进行翻折，在翻折过程中          "
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image262.png",
+      "alt": "image262.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "A.存在某个位置，使得直线AC与直线BD垂直."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "B.存在某个位置，使得直线AB与直线CD垂直."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "C.存在某个位置，使得直线AD与直线BC垂直."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "D.对任意位置，三对直线“AC与BD”，“AB与CD”，“AD与BC”均不垂直"
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 29,
+    "label": "例2",
+    "rawTitle": "例2：如图，在长方形$ABCD$中，$AB=2$，$BC=1$，$E$为$DC$的中点，$F$为线段$EC$（端点除外）上一动点．现将$\\Delta AFD$沿"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例2：如图，在长方形"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB=2"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BC=1"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "E"
+       }
+      },
+      {
+       "type": "text",
+       "text": "为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "DC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的中点，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "F"
+       }
+      },
+      {
+       "type": "text",
+       "text": "为线段"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "EC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "（端点除外）上一动点．现将"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\Delta AFD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "沿"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AF"
+       }
+      },
+      {
+       "type": "text",
+       "text": "折起，使平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABD\\perp"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "．在平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "内过点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "D"
+       }
+      },
+      {
+       "type": "text",
+       "text": "作"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "DK\\perp AB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "K"
+       }
+      },
+      {
+       "type": "text",
+       "text": "为垂足．设"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AK=t"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，则"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "t"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的取值范围是             ．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image280.jpeg",
+      "alt": "image280.jpeg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 30,
+    "label": "例3",
+    "rawTitle": "例3：如图1，等腰直角三角形$ABC$，$AB=BC=8$， $D$为$AC$中点，$l$为平面$ABC$内过$D$ 点的一条动直线，沿直线$l$作如图2的翻折"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例3：如图1，等腰直角三角形"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB=BC=8"
+       }
+      },
+      {
+       "type": "text",
+       "text": "， "
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "D"
+       }
+      },
+      {
+       "type": "text",
+       "text": "为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中点，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "l"
+       }
+      },
+      {
+       "type": "text",
+       "text": "为平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "内过"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "D"
+       }
+      },
+      {
+       "type": "text",
+       "text": " 点的一条动直线，沿直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "l"
+       }
+      },
+      {
+       "type": "text",
+       "text": "作如图2的翻折，点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "C-y+1-m=0"
+       }
+      },
+      {
+       "type": "text",
+       "text": "在翻折过程中记为点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "C'"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "C'"
+       }
+      },
+      {
+       "type": "text",
+       "text": "在直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "l"
+       }
+      },
+      {
+       "type": "text",
+       "text": "上的射影为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "C_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "C'"
+       }
+      },
+      {
+       "type": "text",
+       "text": "在平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "上的射影"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "C_{ 2 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "落在直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "上，则当"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\frac { C_{ 1 }C_{ 2 } } { C'C_{ 1 } }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "取得最小值时，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "C_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "到直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的距离为        ．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image292.png",
+      "alt": "image292.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "attrs": {
+    "level": 3
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "题型二：翻折中的角度问题"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "最小角定理与最大角定理："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "如图：P在面上的投影为O，AB∥m，OB⊥AB。则∠PAO为PA与面所成角，∠PAB为异面直线PA与m所成角，∠PBO为二面角P-AB-O的平面角。"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\begin{aligned} sin\\angle PAO=\\frac{PO}{PA},sin\\angle PAB=\\frac{PB}{PA},sin\\angle PBO=\\frac{PO}{PB}\\Rightarrow sin\\angle PAO=sin\\angle PAB⋅sin\\angle PBO \\\\ cos\\angle PAO=\\frac{OA}{PA},cos\\angle PAB=\\frac{AB}{PA},cos\\angle OAB=\\frac{AB}{OA}\\Rightarrow cos\\angle PAB=cos\\angle PAO⋅cos\\angle OAB \\end{aligned}"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "①、最小角定理：直线与平面所成角是直线与平面内所有直线所成角中最小的角。（线面角是最小的线线角）；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "②、最大角定理：二面角是平面内的直线与另一个平面所成角的最大角。（二面角是最大的线面角）"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线面角与线面角的大小比较：主要比较顶点在底面投影与斜足之间的距离（正切转化）"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "二面角与二面角的大小比较：主要比较顶点在底面投影到棱之间的距离（正切转化）"
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "attrs": {
+    "src": "/api/textbook-assets/image294.png",
+    "alt": "image294.png"
+   }
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 31,
+    "label": "例1",
+    "rawTitle": "例1：如图，已知$\\Delta ABC$，$D$是$AB$的中点，沿直线$CD$将$\\Delta ACD$折成$\\Delta A'CD$，所成二面角$A'-CD"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例1：如图，已知"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\Delta ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "D"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的中点，沿直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "CD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "将"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\Delta ACD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "折成"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\Delta A'CD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，所成二面角"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A'-CD-B"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的平面角为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，则"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image305.jpeg",
+      "alt": "image305.jpeg"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "A．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\angle A'DB\\leq\\alpha"
+     }
+    },
+    {
+     "type": "text",
+     "text": "B．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\angle A'DB\\geq\\alpha"
+     }
+    },
+    {
+     "type": "text",
+     "text": "C．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\angle A'CB\\leq\\alpha"
+     }
+    },
+    {
+     "type": "text",
+     "text": "D．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\angle A'CB\\leq\\alpha"
+     }
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 32,
+    "label": "例2",
+    "rawTitle": "例2：在等腰梯形$ABCD$中，$AD\\parallel BC$，$AB=AD=CD=\\frac { 1 } { 2 }BC$，AC交BD于O点，$\\trian"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例2：在等腰梯形"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AD\\parallel BC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB=AD=CD=\\frac { 1 } { 2 }BC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，AC交BD于O点，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\triangle ABD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "沿着直线BD翻折成"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\vartriangle A_{ 1 }BD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，所成二面角"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A_{ 1 }-BD-C"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的大小为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\theta"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，则下列选项中错误的是（    ）"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image317.png",
+      "alt": "image317.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "A．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\angle A_{ 1 }BC\\leq\\theta"
+     }
+    },
+    {
+     "type": "text",
+     "text": "B．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\angle A_{ 1 }OC\\geq\\theta"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "C．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\angle A_{ 1 }DC\\leq\\theta"
+     }
+    },
+    {
+     "type": "text",
+     "text": "                        D．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\angle A_{ 1 }BC+\\angle A_{ 1 }DC\\geq\\theta"
+     }
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 33,
+    "label": "例3",
+    "rawTitle": "例3：如图，已知平面四边形ABCD，AB=BC=3，CD=1，AD=，∠ADC=90°．沿直线AC将△ACD翻折成△ACD'，直线AC与BD'所成角的余弦的最大"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例3：如图，已知平面四边形ABCD，AB=BC=3，CD=1，AD=，∠ADC=90°．沿直线AC将△ACD翻折成△ACD'，直线AC与BD'所成角的余弦的最大值是______．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image318.wmf",
+      "alt": "image318.wmf"
+     }
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image319.png",
+      "alt": "image319.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 34,
+    "label": "例4",
+    "rawTitle": "例4：如图，在△ABC中，AB=BC=2，∠ABC=120°.若平面ABC外的点P和线段AC上的点D，满足PD=DA，PB=BA，则四面体PBCD的体积的最大值"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例4：如图，在△ABC中，AB=BC=2，∠ABC=120°.若平面ABC外的点P和线段AC上的点D，满足PD=DA，PB=BA，则四面体PBCD的体积的最大值是____."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image320.png",
+      "alt": "image320.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "attrs": {
+    "level": 3
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "题型三：旋转问题是别样的翻折"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "旋转问题处理思路："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "①、确定旋转轴"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "②、确定旋转过程中在底面投影变化"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "③、平面旋转，则法向量也旋转相应角度"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "对思路③的详细推导如下："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 35,
+    "label": "例1",
+    "rawTitle": "例1：正四面体$ABCD$中，$CD$在平面$\\alpha$内，点$E$是线段$AC$的中点，在该四面体绕$CD$旋转的过程中，直线$BE$与平面$\\alpha"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例1：正四面体"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "CD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "在平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "内，点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "E"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是线段"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的中点，在该四面体绕"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "CD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "旋转的过程中，直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BE"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所成角余弦值取值范围           "
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 36,
+    "label": "例2",
+    "rawTitle": "例2：如图，已知四面体$ABCD$的棱$AB{ \\mathrm{ / } }{ \\mathrm{ / } }$平面$\\alpha$，且$CD=1$，其余的棱长均"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例2：如图，已知四面体"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的棱"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB{ \\mathrm{ / } }{ \\mathrm{ / } }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，且"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "CD=1"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，其余的棱长均为2，有一束平行光线垂直于平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，若四面体"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "绕"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所在直线旋转.且始终在平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的上方，则它在平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "内影子面积的最小值为________."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image331.png",
+      "alt": "image331.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 37,
+    "label": "例3",
+    "rawTitle": "例3：如图，已知$\\vartriangle ABC$的顶点$C\\in$平面$\\alpha$，点$A,B$在平面$\\alpha$的同一侧，且$\\|AC\\|=2\\s"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例3：如图，已知"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\vartriangle ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的顶点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "C\\in"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A,B"
+       }
+      },
+      {
+       "type": "text",
+       "text": "在平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的同一侧，且"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\|AC\\|=2\\sqrt { 3 },\\|BC\\|=2"
+       }
+      },
+      {
+       "type": "text",
+       "text": "．若"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AC,BC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所成的角分别为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\frac { 5\\pi } { 12 },\\frac { \\pi } { 4 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，则"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\vartriangle ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "面积的取值范围是（    ）"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image338.png",
+      "alt": "image338.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "A．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "[\\sqrt { 6 },3]"
+     }
+    },
+    {
+     "type": "text",
+     "text": "B．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "[\\sqrt { 3 },3]"
+     }
+    },
+    {
+     "type": "text",
+     "text": "C．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "[\\sqrt { 3 },2\\sqrt { 3 }]"
+     }
+    },
+    {
+     "type": "text",
+     "text": "D．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "[\\sqrt { 6 },2\\sqrt { 3 }]"
+     }
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 38,
+    "label": "例4",
+    "rawTitle": "例4：如图，直线$l\\perp$平面$\\alpha$，垂足为$O$，正四面体（所有棱长都相等的三棱锥）$ABCD$的棱长为$2$，$B$是直线$l$上的动点，$"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例4：如图，直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "l\\perp"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，垂足为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，正四面体（所有棱长都相等的三棱锥）"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的棱长为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "2"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "B"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "l"
+       }
+      },
+      {
+       "type": "text",
+       "text": "上的动点，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "C-y+1-m=0"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "上的动点，求"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O"
+       }
+      },
+      {
+       "type": "text",
+       "text": "到点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "D"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的距离的最大值______．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image348.png",
+      "alt": "image348.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 39,
+    "label": "例5",
+    "rawTitle": "例5：将一水平放置的矩形纸片$ABCD$绕着边$AB$所在的直线向上旋转$30^\\circ$到$ABEF$位置，再继续绕着边$AF$所在的直线向上旋转$60^\\"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例5：将一水平放置的矩形纸片"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "绕着边"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所在的直线向上旋转"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "30^\\circ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "到"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABEF"
+       }
+      },
+      {
+       "type": "text",
+       "text": "位置，再继续绕着边"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AF"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所在的直线向上旋转"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "60^\\circ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "到"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AFGH"
+       }
+      },
+      {
+       "type": "text",
+       "text": "位置（如图所示），则平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AFGH"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所成锐二面角的余弦值为_________．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image353.png",
+      "alt": "image353.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "微专题三：空间中的曲线轨迹问题"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "判断方法1：找出动点所在圆锥面的轴，得出轴与母线所成角"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\alpha"
+     }
+    },
+    {
+     "type": "text",
+     "text": "及轴与截面（题设中动点所在平面）所成线面角"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\theta"
+     }
+    },
+    {
+     "type": "text",
+     "text": "，比较二者之间大小。具体如下："
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\alpha{ \\mathrm{ = } }\\theta 为抛物线"
+     }
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\alpha\\succ \\theta 为双曲线"
+     }
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\alpha\\prec \\theta 为椭圆"
+     }
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\theta{ \\mathrm{ = } }90为圆"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "具体如下图进行记忆，同时注意离心率"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "e=\\frac { cos\\alpha } { cos }"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "判断方法2：圆曲曲线定义判断，主要为圆定义以及第一定义"
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 40,
+    "label": "例1",
+    "rawTitle": "例1：斜线段PA与平面M成α角，斜足为A，动直线PB与直线PA成β（β＜α）角，交平面M于点B，动点B的轨迹图形为（    ）"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例1：斜线段PA与平面M成α角，斜足为A，动直线PB与直线PA成β（β＜α）角，交平面M于点B，动点B的轨迹图形为（    ）"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image361.png",
+      "alt": "image361.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "A．一条直线B．一个圆C．一个半圆D．一个椭圆"
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 41,
+    "label": "例2",
+    "rawTitle": "例2：如图，将边长为2的正方形$ABCD$沿$PD$、$PC$翻折至$A$、$B$两点重合，其中$P$是$AB$中点，在折成的三棱锥$A(B)-PDC$中，点$"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例2：如图，将边长为2的正方形"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "沿"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "、"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "翻折至"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A"
+       }
+      },
+      {
+       "type": "text",
+       "text": "、"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "B"
+       }
+      },
+      {
+       "type": "text",
+       "text": "两点重合，其中"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中点，在折成的三棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A(B)-PDC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "Q"
+       }
+      },
+      {
+       "type": "text",
+       "text": "在平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PDC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "内运动，且直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AQ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与棱"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AP"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所成角为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "60"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，则点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "Q"
+       }
+      },
+      {
+       "type": "text",
+       "text": "运动的轨迹是（  ）"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image372.png",
+      "alt": "image372.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "A．圆B．椭圆C．双曲线D．抛物线"
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 42,
+    "label": "例3",
+    "rawTitle": "例3：在正方体ABCD﹣A1B1C1D1中，点Q为对角面A1BCD1内一动点，点M、N分别在直线AD和AC上自由滑动，直线DQ与MN所成角的最小值为θ，则下列结"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例3：在正方体ABCD﹣A1B1C1D1中，点Q为对角面A1BCD1内一动点，点M、N分别在直线AD和AC上自由滑动，直线DQ与MN所成角的最小值为θ，则下列结论中正确的是（　　）"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image373.png",
+      "alt": "image373.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "A．若θ=15°，则点Q的轨迹为椭圆的一部分  B．若θ=30°，则点Q的轨迹为椭圆的一部分"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "C．若θ=45°，则点Q的轨迹为椭圆的一部分   D．若θ=60°，则点Q的轨迹为椭圆的一部分"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 43,
+    "label": "例4",
+    "rawTitle": "例4：已知正方体$ABCD-A_{ 1 }B_{ 1 }C_{ 1 }D_{ 1 }$的棱长为$2\\sqrt { 3 }$，M，N为体对角线$BD_{ 1 }$"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例4：已知正方体"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD-A_{ 1 }B_{ 1 }C_{ 1 }D_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的棱长为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "2\\sqrt { 3 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，M，N为体对角线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BD_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的三等分点，动点P在三角形"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ACB_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "内，且三角形"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PMN"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的面积"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "S_{ \\triangle PMN }=\\frac { 2\\sqrt { 6 } } { 3 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，则点P的轨迹长度为（    ）"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image380.png",
+      "alt": "image380.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "A．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { 2\\sqrt { 6 } } { 9 }\\pi"
+     }
+    },
+    {
+     "type": "text",
+     "text": "B．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { 2\\sqrt { 6 } } { 3 }\\pi"
+     }
+    },
+    {
+     "type": "text",
+     "text": "C．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { 4\\sqrt { 6 } } { 9 }\\pi"
+     }
+    },
+    {
+     "type": "text",
+     "text": "D．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { 4\\sqrt { 6 } } { 3 }\\pi"
+     }
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 44,
+    "label": "例5",
+    "rawTitle": "例5：已知棱长为$3$的正四面体$ABCD$，$E$为$AD$的中点，动点$P$满足$PA=2PD$，平面$\\alpha$经过点$D$，且平面$\\alpha{ "
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例5：已知棱长为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "3"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的正四面体"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "E"
+       }
+      },
+      {
+       "type": "text",
+       "text": "为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的中点，动点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P"
+       }
+      },
+      {
+       "type": "text",
+       "text": "满足"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PA=2PD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "经过点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "D"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，且平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha{ \\mathrm{ / } }{ \\mathrm{ / } }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BCE"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，则平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "截点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的轨迹所形成的图形的周长为_________."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 45,
+    "label": "例6",
+    "rawTitle": "例6：在三棱锥$P-ABC$中，$AB=2\\sqrt { 2 }$，$PC=1$，$PA+PB=4$，$CA-CB=2$，且$PC\\perp AB$，则二面角$"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例6：在三棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P-ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB=2\\sqrt { 2 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PC=1"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PA+PB=4"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "CA-CB=2"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，且"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PC\\perp AB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，则二面角"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P-AB-C"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的余弦值的最小值为（    ）"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "A."
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { \\sqrt { 2 } } { 3 }"
+     }
+    },
+    {
+     "type": "text",
+     "text": "B."
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { 3 } { 4 }"
+     }
+    },
+    {
+     "type": "text",
+     "text": "C."
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { 1 } { 2 }"
+     }
+    },
+    {
+     "type": "text",
+     "text": "D."
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { \\sqrt { 10 } } { 5 }"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 46,
+    "label": "例7",
+    "rawTitle": "例7：在斜边为AC的RT▲ABC中，∠ACB的平分线交AB于点D，且AB=3DB=3，BC⊥平面$\\alpha$于点B，点$E\\in\\alpha$,$\\angl"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例7：在斜边为AC的RT▲ABC中，∠ACB的平分线交AB于点D，且AB=3DB=3，BC⊥平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "于点B，点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "E\\in\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": ","
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle ECD=\\frac { \\pi } { 4 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，当四面体E-ABC体积最大时，直线AB与CE所成角的正弦值为            "
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 47,
+    "label": "例8",
+    "rawTitle": "例8：在△ABC中，$\\angle ABC=90^\\circ$，$AB=6$，∠ACB的平分线交AB于点D，$AD=2DB$．平面α过直线AB，且与△ABC所在"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例8：在△ABC中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle ABC=90^\\circ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB=6"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，∠ACB的平分线交AB于点D，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AD=2DB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "．平面α过直线AB，且与△ABC所在的平面垂直．"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "（1）求直线CD与平面α所成角的大小；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "（2）设点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "E\\in\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，且"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle ECD=30^\\circ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，记E的轨迹为曲线Γ．"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "（ⅰ）判断Γ是什么曲线，并说明理由；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "（ⅱ）不与直线AB重合的直线l过点D且交Γ于P，Q两点，试问：在平面α内是否存在定点T，使得无论l绕点D如何转动，总有"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\angle PTC=\\angle QTC"
+     }
+    },
+    {
+     "type": "text",
+     "text": "？若存在，指出点T的位置；若不存在，说明理由．"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 48,
+    "label": "例9",
+    "rawTitle": "例9：一个椭圆沿着垂直于其所在平面的方向上平行移动形成的空间图形叫作椭圆柱，平移起止位置的两个面叫作椭圆柱的底面．如图，在椭圆柱$OO'$中，椭圆$O$的长轴长"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例9：一个椭圆沿着垂直于其所在平面的方向上平行移动形成的空间图形叫作椭圆柱，平移起止位置的两个面叫作椭圆柱的底面．如图，在椭圆柱"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "OO'"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，椭圆"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的长轴长为4，短轴长为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "2,OO'=2.A,B"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是椭圆"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O"
+       }
+      },
+      {
+       "type": "text",
+       "text": "上关于"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O"
+       }
+      },
+      {
+       "type": "text",
+       "text": "对称的两点，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "C,D"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是椭圆"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O'"
+       }
+      },
+      {
+       "type": "text",
+       "text": "上关于"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O'"
+       }
+      },
+      {
+       "type": "text",
+       "text": "对称的两点，且"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB\\perp CD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "．"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)证明："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "CD\\perp"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AO'B"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(2)若"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB=CD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，求直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与底面所成角的正弦值；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 3
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(3)求四面体"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的内切球半径的最小值．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image422.png",
+      "alt": "image422.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 49,
+    "label": "例10",
+    "rawTitle": "例10：已知$PA\\perp$平面$\\gamma$，垂足为$A$，直线$AC\\subset\\gamma$，$B,D$是$\\gamma$内的动点，且$B,\\ D$"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例10：已知"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PA\\perp"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\gamma"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，垂足为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AC\\subset\\gamma"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "B,D"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\gamma"
+       }
+      },
+      {
+       "type": "text",
+       "text": "内的动点，且"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "B,\\ D"
+       }
+      },
+      {
+       "type": "text",
+       "text": "始终在"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的两侧．"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)若"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB\\perp AD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，证明："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\triangle PBD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是锐角三角形；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(2)若"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PA=AC=3"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "Q"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是线段"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "CP"
+       }
+      },
+      {
+       "type": "text",
+       "text": "上靠近"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "C"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的三等分点，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle CQB=\\angle CQD=\\frac { { \\mathrm{ \\pi } } } { 3 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image442.png",
+      "alt": "image442.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "（i）证明：二面角"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "B-AP-D"
+     }
+    },
+    {
+     "type": "text",
+     "text": "为锐角；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "（ii）直线"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "PB,\\,PD"
+     }
+    },
+    {
+     "type": "text",
+     "text": "与"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\gamma"
+     }
+    },
+    {
+     "type": "text",
+     "text": "所成的角分别为"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\alpha,\\ \\beta"
+     }
+    },
+    {
+     "type": "text",
+     "text": "，记"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\theta=max\\left \\{ \\begin{array}{l} \\alpha,\\,\\beta \\end{array} \\right \\}"
+     }
+    },
+    {
+     "type": "text",
+     "text": "．若平面"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "QBD\\perp\\gamma"
+     }
+    },
+    {
+     "type": "text",
+     "text": "，且"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\triangle PBD"
+     }
+    },
+    {
+     "type": "text",
+     "text": "不是任何一个长方体的截面，求"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "tan\\theta"
+     }
+    },
+    {
+     "type": "text",
+     "text": "的最小值．"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "微专题四：外接球与内切球"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "熟练外接球的常见模型，能放入正方体长方体模型，正棱锥正棱台，一条侧棱垂直于底面模型，二面角模型等；内切球常用轴截面以及等体积方法，棱切球注意垂直关系的分析。"
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 50,
+    "label": "例1",
+    "rawTitle": "例1：已知正四棱锥的侧棱长为$l$，其各顶点都在同一球面上．若该球的体积为$36{ \\mathrm{ \\pi } }$，且${ \\mathrm{ 3 } }ʄ$"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例1：已知正四棱锥的侧棱长为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "l"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，其各顶点都在同一球面上．若该球的体积为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "36{ \\mathrm{ \\pi } }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，且"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "{ \\mathrm{ 3 } }ʄ"
+       }
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "l"
+       }
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ʄ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，则该正四棱雉体积的取值范围是"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "A．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "[18,\\frac { 81 } { 4 }]"
+     }
+    },
+    {
+     "type": "text",
+     "text": "B．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "[\\frac { 27 } { 4 },\\frac { 81 } { 4 }]"
+     }
+    },
+    {
+     "type": "text",
+     "text": "C．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "[\\frac { 27 } { 4 },\\frac { 64 } { 3 }]"
+     }
+    },
+    {
+     "type": "text",
+     "text": "D．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "[18,27]"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 51,
+    "label": "例2",
+    "rawTitle": "例2：在三棱锥$$A−BCD$$中, $$AD⊥$$平面$$BCD,∠ABD+∠CBD=π2,BD=BC=2$$, 则三棱锥$$A−BCD$$外接球表面积的最小"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例2：在三棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "$A−BCD$"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中, "
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "$AD⊥$"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "$BCD,∠ABD+∠CBD=π2,BD=BC=2$"
+       }
+      },
+      {
+       "type": "text",
+       "text": ", 则三棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "$A−BCD$"
+       }
+      },
+      {
+       "type": "text",
+       "text": "外接球表面积的最小值为(    )A. "
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "$(25−2)π$"
+       }
+      },
+      {
+       "type": "text",
+       "text": "    B. "
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "$(25−1)π$"
+       }
+      },
+      {
+       "type": "text",
+       "text": "    C. "
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "$(25+1)π$"
+       }
+      },
+      {
+       "type": "text",
+       "text": "    D. "
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "$(25+2)π$"
+       }
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image453.png",
+      "alt": "image453.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "详细推导过程：注意理解外接球球心的真正来源，以及对多点知识的融合应用"
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 52,
+    "label": "例1",
+    "rawTitle": "例1：在$\\vartriangle ABC$中，$\\angle BAC=60,AC=8,AB=2,D$是边$AC$上一点，将$\\triangle ABD$沿$B"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例1：在"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\vartriangle ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle BAC=60,AC=8,AB=2,D"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是边"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "上一点，将"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\triangle ABD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "沿"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "折起，得"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\triangle PBD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，使得平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PBD\\perp"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，当直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所成角正弦值最大时三棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P-BCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的外接球的半径为（    ）"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "A．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { 14 } { 3 }\\sqrt { 3 }"
+     }
+    },
+    {
+     "type": "text",
+     "text": "B．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\sqrt { 53 }"
+     }
+    },
+    {
+     "type": "text",
+     "text": "C．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "2\\sqrt { 13 }"
+     }
+    },
+    {
+     "type": "text",
+     "text": "D．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { \\sqrt { 53 } } { 2 }"
+     }
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 53,
+    "label": "例2",
+    "rawTitle": "例2：如图，在平面四边形$ABCD$中，$AB\\perp BD,CD\\perp BD,\\angle BAD=30$，$\\angle BCD=45$，且$CD=1"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例2：如图，在平面四边形"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB\\perp BD,CD\\perp BD,\\angle BAD=30"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle BCD=45"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，且"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "CD=1"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，将"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\triangle ABD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "沿"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所在直线翻折，得到三棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A-BCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，已知该三棱锥的顶点均在同一个球"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的表面上，则球"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O"
+       }
+      },
+      {
+       "type": "text",
+       "text": "体积的最小值为___________."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image469.png",
+      "alt": "image469.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 54,
+    "label": "例3",
+    "rawTitle": "例3：如图，一个由四根细铁杆$PA$、$PB$、$PC$、$PD$组成的支架（$PA$、$PB$、$PC$、$PD$按照逆时针排布），若$\\angle APB="
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例3：如图，一个由四根细铁杆"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PA"
+       }
+      },
+      {
+       "type": "text",
+       "text": "、"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "、"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "、"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "组成的支架（"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PA"
+       }
+      },
+      {
+       "type": "text",
+       "text": "、"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "、"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "、"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "按照逆时针排布），若"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle APB=\\angle BPC=\\angle CPD=\\angle DPA=\\frac { { \\mathrm{ \\pi } } } { 3 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，一个半径为1的球恰好放在支架上与四根细铁杆均有接触，则球心"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O"
+       }
+      },
+      {
+       "type": "text",
+       "text": "到点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的距离是（    ）"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image479.png",
+      "alt": "image479.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "A．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\sqrt { 3 }"
+     }
+    },
+    {
+     "type": "text",
+     "text": "B．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\sqrt { 2 }"
+     }
+    },
+    {
+     "type": "text",
+     "text": "C．2D．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { 3 } { 2 }"
+     }
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 55,
+    "label": "例4",
+    "rawTitle": "例4：已知三棱锥$P-ABC$的棱长均为4，先在三棱锥$P-ABC$内放入一个内切球$O_{ 1 }$，然后再放入一个球$O_{ 2 }$，使得球$O_{ 2 "
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例4：已知三棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P-ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的棱长均为4，先在三棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P-ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "内放入一个内切球"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，然后再放入一个球"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O_{ 2 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，使得球"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O_{ 2 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与球"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "及三棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P-ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的三个侧面都相切，则球"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "O_{ 2 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的表面积为__________."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 56,
+    "label": "例5",
+    "rawTitle": "例5：如图，在四面体$ABCD$中，$\\angle ACD=\\angle BDC=\\frac { { \\mathrm{ \\pi } } } { 2 },AC=B"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例5：如图，在四面体"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle ACD=\\angle BDC=\\frac { { \\mathrm{ \\pi } } } { 2 },AC=BD=1,CD=x"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，记二面角"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "A-CD-B"
+       }
+      },
+      {
+       "type": "text",
+       "text": "为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\theta,M,N"
+       }
+      },
+      {
+       "type": "text",
+       "text": "分别为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AD,BC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的中点."
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "（1）求证："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "MN\\perp CD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "（2）若"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "x=\\frac { \\sqrt { 3 } } { 2 },\\theta=\\frac { { \\mathrm{ \\pi } } } { 3 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，求直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "MN"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所成角正弦值；"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image490.wmf",
+      "alt": "image490.wmf"
+     }
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 3
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "（3）设在四面体"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "内有一个半径为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "r"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的球，若"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "x=\\theta"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，求证："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "r < \\frac { 1 } { 4 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image494.png",
+      "alt": "image494.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "微专题五：线段范围及线段和问题"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "线段最值主要为两类："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "①单一线段最值——确定动点轨迹是关键，同时合理转换变量表达是关键"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "②线段和最值——平铺至同一平面、对称思想，系数不等借助相似转化"
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 57,
+    "label": "例1",
+    "rawTitle": "例1：四棱锥$P-ABCD$中，$AB=AD=\\sqrt { 10 }$，$CB=CD=5$，$\\angle BAD=90^\\circ$，$PB=4$，$PC="
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例1：四棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P-ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB=AD=\\sqrt { 10 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "CB=CD=5"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle BAD=90^\\circ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PB=4"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PC=3"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\triangle PBC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "内部点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "Q"
+       }
+      },
+      {
+       "type": "text",
+       "text": "满足四棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "Q-ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与三棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "Q-PAD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的体积相等，则"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PQ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "长的最小值为______．"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 58,
+    "label": "例2",
+    "rawTitle": "例2：已知正三棱锥$D-ABC$中，底面是边长为$1$的正三角形$ABC$，侧棱长为$\\frac { \\sqrt { 2 } } { 2 }$，$M$为$AC$"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例2：已知正三棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "D-ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，底面是边长为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "1"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的正三角形"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，侧棱长为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\frac { \\sqrt { 2 } } { 2 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "M"
+       }
+      },
+      {
+       "type": "text",
+       "text": "为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的中点，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "E"
+       }
+      },
+      {
+       "type": "text",
+       "text": "为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中点，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "DM"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的动点，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "Q"
+       }
+      },
+      {
+       "type": "text",
+       "text": "是平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ECD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "上的动点，则"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AP+PQ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的最小值是（    ）"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image521.png",
+      "alt": "image521.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "A．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { \\sqrt { 3 }+1 } { 4 }"
+     }
+    },
+    {
+     "type": "text",
+     "text": "B．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { \\sqrt { 6 }+\\sqrt { 2 } } { 4 }"
+     }
+    },
+    {
+     "type": "text",
+     "text": "C．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { \\sqrt { 3 }-1 } { 4 }"
+     }
+    },
+    {
+     "type": "text",
+     "text": "D．"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\frac { \\sqrt { 6 }-\\sqrt { 2 } } { 4 }"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "微专题六：立体几何压轴解答题选讲"
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 59,
+    "label": "例1",
+    "rawTitle": "例1：如图，$MN\\perp MA$，$MN\\perp NB$，垂足分别为$M$，$N$，异面直线$MA$，$NB$所成角为$\\frac { { \\mathrm"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例1：如图，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "MN\\perp MA"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "MN\\perp NB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，垂足分别为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "M"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "N"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，异面直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "MA"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "NB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所成角为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\frac { { \\mathrm{ \\pi } } } { 3 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\left | { MN } \\right |=2"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "Q"
+       }
+      },
+      {
+       "type": "text",
+       "text": "分别是直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "MA"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "NB"
+       }
+      },
+      {
+       "type": "text",
+       "text": "上的动点，且"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\left | { PQ } \\right |=4"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，设线段"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PQ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的中点为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "R"
+       }
+      },
+      {
+       "type": "text",
+       "text": ".  "
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)求异面直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "MN"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PQ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所成的角；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(2)求"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\left | { MR } \\right |"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的取值范围；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 3
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(3)求四面体"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "MNPQ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的体积的最大值."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image537.png",
+      "alt": "image537.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 60,
+    "label": "例2",
+    "rawTitle": "例2：如图，几何体由两个直三棱柱拼接而成，在直三棱柱$ABC-A_{ 1 }B_{ 1 }C_{ 1 }$中，$\\angle ACB=90,AC=AA_{ 1 "
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例2：如图，几何体由两个直三棱柱拼接而成，在直三棱柱"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABC-A_{ 1 }B_{ 1 }C_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle ACB=90,AC=AA_{ 1 }=1"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；在直三棱柱"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AA_{ 1 }A_{ 2 }-BB_{ 1 }B_{ 2 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle AA_{ 1 }A_{ 2 }=90"
+       }
+      },
+      {
+       "type": "text",
+       "text": "．直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "B_{ 2 }B_{ 1 },B_{ 2 }B"
+       }
+      },
+      {
+       "type": "text",
+       "text": "分别交平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ACC_{ 1 }A_{ 1 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "于点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P,Q"
+       }
+      },
+      {
+       "type": "text",
+       "text": "．"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)求证："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "B_{ 1 }B//PQ"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(2)若"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle A_{ 2 }AA_{ 1 }=\\angle BAC=\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，则"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image551.png",
+      "alt": "image551.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "（i）当"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\alpha=45"
+     }
+    },
+    {
+     "type": "text",
+     "text": "时，求线段"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "PQ"
+     }
+    },
+    {
+     "type": "text",
+     "text": "的长度；"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "（ii）当平面"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "ABB_{ 2 }A_{ 2 }"
+     }
+    },
+    {
+     "type": "text",
+     "text": "与平面"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "ACC_{ 1 }A_{ 1 }"
+     }
+    },
+    {
+     "type": "text",
+     "text": "的夹角与"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "\\alpha"
+     }
+    },
+    {
+     "type": "text",
+     "text": "互余时，求"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "{ \\mathrm{ s } }{ \\mathrm{ i } }{ \\mathrm{ n } }\\alpha"
+     }
+    },
+    {
+     "type": "text",
+     "text": "的值．"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 61,
+    "label": "例3",
+    "rawTitle": "例3：如图，五面体$ABCDEF$中，$AE//BF//CD$，$AE=1$，$BF=3$，$CD=5$，$AB=AC=2$，$\\angle EAB=\\angl"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例3：如图，五面体"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCDEF"
+       }
+      },
+      {
+       "type": "text",
+       "text": "中，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AE//BF//CD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AE=1"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BF=3"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "CD=5"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AB=AC=2"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle EAB=\\angle EAC=\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\angle BAC=\\beta"
+       }
+      },
+      {
+       "type": "text",
+       "text": "."
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)证明："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AE\\perp BC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(2)当"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha=\\beta=\\frac { { \\mathrm{ \\pi } } } { { \\mathrm{ 3 } } }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "时，求直线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BE"
+       }
+      },
+      {
+       "type": "text",
+       "text": "与平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BCDF"
+       }
+      },
+      {
+       "type": "text",
+       "text": "所成角的正弦值；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 3
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(3)若"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha+\\beta=\\frac { { \\mathrm{ \\pi } } } { { \\mathrm{ 2 } } }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，当该五面体的体积取到最大值时，求"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "cos\\beta"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的值."
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image566.png",
+      "alt": "image566.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 62,
+    "label": "例4",
+    "rawTitle": "例4：如图所示，已知四棱锥$P-ABCD$，$PC\\perp$平面$ABCD$，点$E$为$PA$的中点，$EF\\perp PB,EG\\perp PD$，垂足分"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例4：如图所示，已知四棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P-ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PC\\perp"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "ABCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "E"
+       }
+      },
+      {
+       "type": "text",
+       "text": "为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PA"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的中点，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "EF\\perp PB,EG\\perp PD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，垂足分别为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "F,G"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PC=2"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PA=2\\sqrt { 2 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "EF=EG=1"
+       }
+      },
+      {
+       "type": "text",
+       "text": "．"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)证明："
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PA\\perp FG"
+       }
+      },
+      {
+       "type": "text",
+       "text": "；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 2
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(2)若"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "PC//"
+       }
+      },
+      {
+       "type": "text",
+       "text": "平面EBD，设二面角"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "B-AP-D"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的平面角为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\theta"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，且"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\theta"
+       }
+      },
+      {
+       "type": "text",
+       "text": "为钝角，求"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "cos\\theta"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的最大值；"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 3
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(3)若"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BD//FG"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，点"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P,A,B,D"
+       }
+      },
+      {
+       "type": "text",
+       "text": "都在同一个球面上，且给定该球的半径时，三棱锥"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P-BCD"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的体积有3个可能的值，求该球半径的取值范围．"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image581.png",
+      "alt": "image581.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "exampleContainer",
+   "attrs": {
+    "index": 63,
+    "label": "例5",
+    "rawTitle": "例5：已知四面体OABC， $OA=2,OB=3,OC=4,\\angle AOB=\\angle BOC=\\angle AOC=\\theta$，N为$BC$的三等"
+   },
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "例5：已知四面体OABC， "
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "OA=2,OB=3,OC=4,\\angle AOB=\\angle BOC=\\angle AOC=\\theta"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，N为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "BC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的三等分点(靠近B)，M为"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "AN"
+       }
+      },
+      {
+       "type": "text",
+       "text": "的中点，过点M的动平面"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\alpha"
+       }
+      },
+      {
+       "type": "text",
+       "text": "交射线"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "OA,OB,OC"
+       }
+      },
+      {
+       "type": "text",
+       "text": "于"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "P"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "Q"
+       }
+      },
+      {
+       "type": "text",
+       "text": "，"
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "R"
+       }
+      },
+      {
+       "type": "text",
+       "text": "．"
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "attrs": {
+      "subQuestion": 1
+     },
+     "content": [
+      {
+       "type": "text",
+       "text": "(1)如图，当 "
+      },
+      {
+       "type": "mathInline",
+       "attrs": {
+        "latex": "\\theta=\\frac { { \\mathrm{ \\pi } } } { 3 }"
+       }
+      },
+      {
+       "type": "text",
+       "text": "时，"
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "attrs": {
+      "src": "/api/textbook-assets/image593.png",
+      "alt": "image593.png"
+     }
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "①求"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "OM"
+     }
+    },
+    {
+     "type": "text",
+     "text": "的长．"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "②空间中一动点T，定义"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "d\\left ( { T } \\right )=TP+TQ+TR."
+     }
+    },
+    {
+     "type": "text",
+     "text": "当四面体"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "O-PQR"
+     }
+    },
+    {
+     "type": "text",
+     "text": "的体积最小时，是否存在点T，使得"
+    },
+    {
+     "type": "mathInline",
+     "attrs": {
+      "latex": "d\\left ( { T } \\right ) < d\\left ( { M } \\right )"
+     }
+    },
+    {
+     "type": "text",
+     "text": "？并说明理由．"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "content": [
+    {
+     "type": "text",
+     "text": "要点总结："
+    }
+   ]
+  }
+ ]
+}

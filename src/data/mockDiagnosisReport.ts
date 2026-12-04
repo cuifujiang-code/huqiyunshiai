@@ -46,7 +46,7 @@ export function buildLocalDiagnosisReport(form?: Partial<DiagnosisFormData>): Di
         type: 'psychology',
         label: '心理因素型',
         percentage: 15,
-        color: '#3b82f6',
+        color: '#165DFF',
         explanation: '实验探究题因前面耗时过多，后半场紧张导致原理表述不完整。',
       },
     ],

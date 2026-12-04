@@ -4,6 +4,7 @@
  */
 import { callDeepSeekAI, DeepSeekApiError } from '../deepseekClient.js'
 import { createServiceRoleClient, getSupabaseAdmin } from '../supabaseAdmin.js'
+import { filterCompliantRows, stripDarkInlineImages } from './questionComplianceGuard.js'
 import {
   backupPrompt,
   BATCH_SYSTEM_PROMPT,
@@ -22,6 +23,14 @@ import { filterCompleteQuestions } from './questionCompleteness.js'
 import { normalizeQuestionsBatch, normalizeQuestionType } from './questionNormalizer.js'
 import { repairJSON } from './jsonRepairEngine.js'
 import { countBatchQuestionsInBank } from './batchTaskStore.js'
+import { replaceDslBlocks } from '../paperTools/dslRenderer.js'
+import {
+  analyzeCoverage,
+  buildSupplementChunks,
+  extractExpectedNumbers,
+  mergeByQuestionNumber,
+  COVERAGE_CONFIG,
+} from './questionCoverageGuard.js'
 
 const BANK = 'batch_question_bank'
 const TASKS = 'batch_decompose_tasks'
@@ -353,7 +362,7 @@ async function tryDecomposeOnce(text, model, label, promptMode, retry) {
   return { ok: false, error: new Error('AI 返回空数组') }
 }
 
-async function decomposeWithModels(text, taskMeta = {}) {
+async function _decomposeWithModelsRaw(text, taskMeta = {}) {
   const models = [
     { model: PRIMARY_MODEL, label: 'robust-decompose-primary' },
     { model: BACKUP_MODEL, label: 'robust-decompose-backup' },
@@ -448,6 +457,105 @@ async function decomposeWithModels(text, taskMeta = {}) {
   throw lastError || new Error('拆题失败：经 ' + DECOMPOSE_MAX_RETRIES + ' 轮重试，所有模型均未返回有效题目')
 }
 
+/** 针对缺失题号构造补拆 prompt：明确告知原题号，要求原样回填 */
+function buildSupplementUserPrompt(chunkText, questionNumber) {
+  return `【补拆任务 · 第 ${questionNumber} 题】
+下方文本是试卷中遗漏的第 ${questionNumber} 题。请只提取这一道题，返回一个含 1 个对象的 JSON 数组。
+【强制】该对象的 question_number 字段必须填写 ${questionNumber}，禁止从 1 重新编号。
+该题若含 (1)(2)(3) 子问题，全部放在同一个 content 字段中，不要拆成多道题。
+每道题必须包含：content(完整题干), answer(答案), analysis(解析), question_type, difficulty, knowledge_point；选择题含 options 数组。
+${LATEX_STRICT_RULE}
+${IMAGE_PLACEHOLDER_RULE}
+只输出 JSON 数组，不要 markdown 代码块。
+
+待补拆文本（第 ${questionNumber} 题）：
+${chunkText}`
+}
+
+/** 按缺失题号补拆：每题独立一次 AI 调用，题号强制回填 */
+async function supplementMissingQuestions(text, missingNumbers, taskMeta) {
+  const chunks = buildSupplementChunks(text, missingNumbers)
+  const supplements = []
+  console.log('[coverage] 补拆开始', {
+    missingNumbers,
+    chunksFound: chunks.length,
+    missingChunks: missingNumbers.filter(n => !chunks.some(c => c.number === n)),
+  })
+  for (const chunk of chunks) {
+    const prompt = buildSupplementUserPrompt(chunk.text, chunk.number)
+    try {
+      const raw = await callDeepSeekAI(ROBUST_SYSTEM_PROMPT, prompt, {
+        model: PRIMARY_MODEL,
+        maxTokens: Math.min(MAX_TOKENS, 4096),
+        timeoutMs: AI_TIMEOUT_MS,
+        temperature: EXTRACT_TEMPERATURE,
+        label: 'robust-coverage-supplement',
+      })
+      const { arraySlice } = cleanAiResponseString(raw)
+      const arr = parseJsonArrayWithFallback(arraySlice || raw)
+      for (const q of arr) {
+        supplements.push({ ...q, question_number: chunk.number, source: '补拆' })
+      }
+      console.log('[coverage] 补拆单题成功', { number: chunk.number, got: arr.length })
+    } catch (err) {
+      console.warn('[coverage] 补拆单题失败', {
+        number: chunk.number,
+        message: err instanceof Error ? err.message : String(err),
+      })
+    }
+    await sleep(300)
+  }
+  return supplements
+}
+
+/**
+ * 题号覆盖护栏包装层：所有调用方（forceDecomposeAndInsert / decomposeTextToQuestions）
+ * 都必须经过此校验，未达 95% 自动补拆，最多 MAX_SUPPLEMENT_ROUNDS 轮。
+ */
+async function decomposeWithModels(text, taskMeta = {}) {
+  const expectedNumbers = extractExpectedNumbers(text)
+  const result = await _decomposeWithModelsRaw(text, taskMeta)
+
+  let coverage = analyzeCoverage(expectedNumbers, result.rawArray)
+  console.log('[coverage] 首轮校验', {
+    expected: coverage.expectedCount,
+    actual: coverage.actualCount,
+    rate: coverage.rate,
+    missing: coverage.missingNumbers,
+    passed: coverage.passed,
+  })
+
+  if (coverage.passed || !expectedNumbers.length) {
+    return { ...result, coverage }
+  }
+
+  let merged = [...result.rawArray]
+  for (let round = 1; round <= COVERAGE_CONFIG.MAX_SUPPLEMENT_ROUNDS && !coverage.passed; round++) {
+    const supplements = await supplementMissingQuestions(text, coverage.missingNumbers, taskMeta)
+    if (!supplements.length) break
+    merged = mergeByQuestionNumber(merged, supplements)
+    coverage = analyzeCoverage(expectedNumbers, merged)
+    console.log('[coverage] 补拆后校验', {
+      round,
+      expected: coverage.expectedCount,
+      actual: coverage.actualCount,
+      rate: coverage.rate,
+      missing: coverage.missingNumbers,
+      passed: coverage.passed,
+    })
+  }
+
+  if (!coverage.passed) {
+    console.warn('[coverage] 未达阈值，仍返回已拆题目（上层可据此拦截）', {
+      rate: coverage.rate,
+      threshold: coverage.threshold,
+      missing: coverage.missingNumbers,
+    })
+  }
+
+  return { ...result, rawArray: merged, coverage }
+}
+
 async function insertQuestionsToBank(batchId, teacherId, itemId, questions, taskMeta) {
   const admin = createServiceRoleClient()
   console.log('[robustDecomposer] Supabase 客户端已初始化（SERVICE_ROLE_KEY）', {
@@ -458,14 +566,47 @@ async function insertQuestionsToBank(batchId, teacherId, itemId, questions, task
   })
 
   const rows = questions.map((q, i) => normalizeBankInsertRow(q, batchId, teacherId, itemId, i, taskMeta))
+
+  // ★ DSL 代码成图：AI 只输出 [[DSL:{...}]] 拓扑，Matplotlib 精确渲染成 <img>。
+  //   渲染失败 → 回退该题原图裁切 <img> → 都没有则留白警告（绝不展示错误图）。
+  for (const row of rows) {
+    const fallback = String(row.content || '').match(/<img[^>]+src=["']([^"']+)["']/i)?.[1] || ''
+    for (const field of ['content', 'analysis']) {
+      if (!/\[\[DSL:/.test(String(row[field] || ''))) continue
+      try {
+        const result = await replaceDslBlocks(row[field], { mode: 'html', style: 'textbook', fallbackImage: fallback })
+        row[field] = result.text
+        if (result.stats.rendered || result.stats.fallback || result.stats.warned) {
+          console.log('[robustDecomposer] DSL 渲染', { field, stats: result.stats })
+        }
+      } catch (e) {
+        console.warn('[robustDecomposer] DSL 渲染异常，清理残留标记', { field, error: e?.message })
+        row[field] = String(row[field] || '').replace(/\[\[DSL:[\s\S]*?\]\]/g, '（图形渲染失败，请核对原图）')
+      }
+    }
+  }
+
+  // ★ 合规底线：三字段含 supabase / 非本站外链图片 / 半成品题，一律不允许入库。
+  //   统一走合规守卫，命中即丢弃并打 COMPLIANCE_ALERT 日志报警。
+  const darkCleaned = await stripDarkInlineImages(rows, { entry: 'robustDecomposer', batchId, itemId })
+  const guarded = filterCompliantRows(darkCleaned, { entry: 'robustDecomposer', batchId, itemId })
+  const cleanRows = guarded.rows
+  const rejected = guarded.rejected
+
   console.log('[robustDecomposer] 准备入库', {
     batchId,
     itemId,
-    rowCount: rows.length,
-    firstRowPreview: rows[0] ? JSON.stringify(rows[0]).slice(0, 400) : '(空)',
+    rowCount: cleanRows.length,
+    rejected,
+    firstRowPreview: cleanRows[0] ? JSON.stringify(cleanRows[0]).slice(0, 400) : '(空)',
   })
 
-  const { error, status, statusText } = await admin.from(BANK).insert(rows)
+  if (cleanRows.length === 0) {
+    console.warn('[robustDecomposer] 全部题目均为半成品被拦截，跳过入库', { batchId, itemId })
+    return 0
+  }
+
+  const { error, status, statusText } = await admin.from(BANK).insert(cleanRows)
 
   if (error) {
     console.error('[robustDecomposer] 入库失败', {
@@ -573,7 +714,26 @@ export async function forceDecomposeAndInsert(batchId, teacherId, text, subject,
       }
     }
 
-    const { rawArray, model } = decomposeResult
+    const { rawArray, model, coverage } = decomposeResult
+    if (coverage && !coverage.passed) {
+      console.error('[coverage] 题号对齐率未达阈值，拒绝入库', {
+        batchId: normalizedBatchId,
+        itemId,
+        rate: coverage.rate,
+        threshold: coverage.threshold,
+        missing: coverage.missingNumbers,
+      })
+      return {
+        success: false,
+        insertedCount: 0,
+        parsedCount: coverage.actualCount,
+        questions: [],
+        realCount: 0,
+        status: 'failed',
+        error: `题号对齐率 ${(coverage.rate * 100).toFixed(1)}% 未达 ${(coverage.threshold * 100).toFixed(0)}%，缺失题号: ${coverage.missingNumbers.join(',')}`,
+        coverage,
+      }
+    }
     const startSort = await countBatchQuestionsInBank(normalizedBatchId)
     const { valid: normalizedRaw, rawCount, filteredCount } = normalizeQuestionsBatch(
       rawArray,
@@ -581,19 +741,44 @@ export async function forceDecomposeAndInsert(batchId, teacherId, text, subject,
       startSort,
     )
 
-    const normalizedQuestions = filterCompleteQuestions(normalizedRaw)
+    let finalQuestions = filterCompleteQuestions(normalizedRaw)
+
+    // 二次护栏：标准化后覆盖率若跌破阈值，补拆缺失题号并直接合并
+    const expectedNumbers = extractExpectedNumbers(chunkText)
+    let finalCoverage = analyzeCoverage(expectedNumbers, finalQuestions)
+    if (!finalCoverage.passed && expectedNumbers.length) {
+      console.warn('[coverage] 入库前标准化导致覆盖率下降，二次补拆', {
+        rate: finalCoverage.rate,
+        missing: finalCoverage.missingNumbers,
+      })
+      const supplements = await supplementMissingQuestions(chunkText, finalCoverage.missingNumbers, taskMeta)
+      if (supplements.length) {
+        const { valid: normalizedSupplements } = normalizeQuestionsBatch(supplements, { ...taskMeta, startSort: 0 }, 0)
+        const rows = normalizedSupplements.length ? normalizedSupplements : supplements
+        finalQuestions = mergeByQuestionNumber(finalQuestions, rows)
+        finalCoverage = analyzeCoverage(expectedNumbers, finalQuestions)
+      }
+    }
+    if (!finalCoverage.passed && expectedNumbers.length) {
+      console.error('[coverage] 二次补拆后仍未达标，拒绝入库', { rate: finalCoverage.rate, missing: finalCoverage.missingNumbers })
+      return {
+        success: false, insertedCount: 0, parsedCount: finalQuestions.length, questions: [],
+        realCount: 0, status: 'failed',
+        error: `题号对齐率 ${(finalCoverage.rate * 100).toFixed(1)}% 未达阈值`, coverage: finalCoverage,
+      }
+    }
 
     console.log('[robustDecomposer] 标准化结果', {
       batchId: normalizedBatchId,
       itemId,
       rawCount,
       afterNormalize: normalizedRaw.length,
-      afterCompleteness: normalizedQuestions.length,
+      afterCompleteness: finalQuestions.length,
       filteredCount,
-      rejectedIncomplete: normalizedRaw.length - normalizedQuestions.length,
+      rejectedIncomplete: normalizedRaw.length - finalQuestions.length,
     })
 
-    if (!normalizedQuestions.length) {
+    if (!finalQuestions.length) {
       const realCount = await syncImportedQuestionsOnly(normalizedBatchId).catch(() => 0)
       return {
         success: false,
@@ -611,7 +796,7 @@ export async function forceDecomposeAndInsert(batchId, teacherId, text, subject,
       normalizedBatchId,
       normalizedTeacherId,
       itemId,
-      normalizedQuestions,
+      finalQuestions,
       taskMeta,
     )
 
@@ -621,16 +806,18 @@ export async function forceDecomposeAndInsert(batchId, teacherId, text, subject,
       batchId: normalizedBatchId,
       itemId,
       insertedCount,
-      parsedCount: normalizedQuestions.length,
+      parsedCount: finalQuestions.length,
       realCount,
       model,
+      coverage: finalCoverage,
     })
 
     return {
       success: insertedCount > 0,
       insertedCount,
-      parsedCount: normalizedQuestions.length,
-      questions: normalizedQuestions,
+      parsedCount: finalQuestions.length,
+      questions: finalQuestions,
+      coverage: finalCoverage,
       realCount,
       status: 'running',
       model,
@@ -659,4 +846,78 @@ export async function forceDecomposeAndInsert(batchId, teacherId, text, subject,
       jsonParseFailed: /JSON\s*解析|JSON\s*修复|repairJSON/i.test(msg),
     }
   }
+}
+
+/**
+ * 稳健拆题（不入库）：DeepSeek 拆题 → 标准化 → 公式/图片占位符替换
+ * 供上传拆题、预览等场景复用，与批量拆题同一套 prompt 与 normalizer。
+ *
+ * @param {string} text 试卷文本（含【公式】、[图片占位符] 等）
+ * @param {object} [meta] subject, grade, formulaImages, images, startSort, _formulaIdx, _imageIdx
+ * @returns {Promise<object[]>}
+ */
+export async function decomposeTextToQuestions(text, meta = {}) {
+  const chunkText = String(text ?? '').trim()
+  if (!chunkText) return []
+
+  const taskMeta = {
+    subject: meta.subject || '数学',
+    grade: meta.grade || '八年级',
+    formulaImages: meta.formulaImages || meta.formula_images || [],
+    images: meta.images || meta.extracted_images || [],
+    _formulaIdx: meta._formulaIdx ?? 0,
+    _imageIdx: meta._imageIdx ?? 0,
+  }
+
+  const decomposeResult = await decomposeWithModels(chunkText, taskMeta)
+
+  if (decomposeResult.skippedFragment) {
+    console.log('[robustDecomposer] decomposeTextToQuestions 跳过噪声片段', {
+      textLength: chunkText.length,
+    })
+    return []
+  }
+
+  const { rawArray, coverage } = decomposeResult
+  const expectedNumbers = extractExpectedNumbers(chunkText)
+  const startSort = Number.isFinite(Number(meta.startSort)) ? Number(meta.startSort) : 0
+  let { valid: normalizedRaw } = normalizeQuestionsBatch(rawArray, taskMeta, startSort)
+  let normalizedQuestions = filterCompleteQuestions(normalizedRaw)
+
+  // 二次护栏：标准化后若跌破阈值，对新增缺失题号补拆并直接合并（不再过会误杀的过滤器）
+  let finalCoverage = analyzeCoverage(expectedNumbers, normalizedQuestions)
+  if (!finalCoverage.passed && expectedNumbers.length) {
+    console.warn('[coverage] 标准化后覆盖率下降，触发二次补拆', {
+      before: coverage?.rate,
+      after: finalCoverage.rate,
+      missing: finalCoverage.missingNumbers,
+    })
+    const supplements = await supplementMissingQuestions(chunkText, finalCoverage.missingNumbers, taskMeta)
+    if (supplements.length) {
+      // 对补拆题做轻量标准化（只补字段，不做完整性过滤）
+      const { valid: normalizedSupplements } = normalizeQuestionsBatch(supplements, { ...taskMeta, startSort: 0 }, 0)
+      const supplementRows = normalizedSupplements.length ? normalizedSupplements : supplements
+      normalizedQuestions = mergeByQuestionNumber(normalizedQuestions, supplementRows)
+      finalCoverage = analyzeCoverage(expectedNumbers, normalizedQuestions)
+      console.log('[coverage] 二次补拆后', { rate: finalCoverage.rate, missing: finalCoverage.missingNumbers, passed: finalCoverage.passed })
+    }
+  }
+  meta._formulaIdx = taskMeta._formulaIdx
+  meta._imageIdx = taskMeta._imageIdx
+
+  console.log('[robustDecomposer] decomposeTextToQuestions 完成', {
+    rawCount: rawArray.length,
+    validCount: normalizedQuestions.length,
+    coverage: finalCoverage,
+    formulaIdx: taskMeta._formulaIdx,
+    imageIdx: taskMeta._imageIdx,
+  })
+
+  const result = normalizedQuestions.map((q) => ({
+    ...q,
+    source: q.source || '试卷导入',
+  }))
+  // 覆盖率作为数组属性透传，不改变 Array 语义（基准测试与上层可读取）
+  result.coverage = finalCoverage
+  return result
 }

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head><meta charset="utf-8"><title>XSS 注入验证</title></head>
+<body>
+<div id="results"></div>
+<script src="./purify.min.js"></script>
+<script>
+(function () {
+  // —— 与 src/lib/sanitizeHtml.ts 完全相同的白名单/黑名单 ——
+  var ALLOWED_TAGS = [
+    'span','br','hr','strong','b','em','i','u','s','sub','sup',
+    'p','div','ul','ol','li','blockquote','code','pre',
+    'table','thead','tbody','tr','th','td',
+    'img','math','semantics','annotation','mrow','mi','mn','mo','ms','mtext',
+    'annotation-xml','mfrac','msqrt','msub','msup','msubsup'
+  ];
+  var ALLOWED_ATTR = [
+    'class','style','id','title','alt','src','width','height',
+    'colspan','rowspan','data-wmf-fmt','data-wmf-b64','data-math-root',
+    'aria-hidden','encoding','display'
+  ];
+  DOMPurify.setConfig({
+    ADD_TAGS: ALLOWED_TAGS.filter(function(t){return ['p','div','table'].indexOf(t)<0}),
+    ADD_ATTR: ['data-*'],
+    ALLOWED_URI_REGEXP: /^(?:(?:https?|blob|data):|[^a-z]|[a-z+.-]+(?:[^a-z+.\-:]|$))/i,
+    FORBID_TAGS: ['script','style','iframe','object','embed','link','meta','form','input','svg','foreignObject'],
+    FORBID_ATTR: ['onerror','onload','onclick','onmouseover','srcdoc','formaction','href']
+  });
+  function sanitizeHtml(html) {
+    if (!html) return '';
+    try { return DOMPurify.sanitize(String(html), { ALLOWED_TAGS: ALLOWED_TAGS, ALLOWED_ATTR: ALLOWED_ATTR }); }
+    catch (e) { return ''; }
+  }
+
+  var results = [];
+  function ok(cond, name, detail) {
+    results.push({ pass: !!cond, name: name, detail: detail || '' });
+  }
+
+  // 攻击载荷
+  var attacks = [
+    ['<script>alert(1)<\/script>你好', 'script 标签'],
+    ['<img src=x onerror="alert(1)">题干', 'img onerror'],
+    ['<a href="javascript:alert(1)">点我</a>', 'javascript: 协议'],
+    ['<iframe src="javascript:alert(1)"></iframe>', 'iframe 注入'],
+    ['<span onmouseover="alert(1)">文本</span>', '事件属性'],
+    ['<svg><script>alert(1)<\/script></svg>', 'svg 内嵌脚本'],
+    ['<div><script>window.__XSS__=true<\/script></div>', '全局注入']
+  ];
+  attacks.forEach(function (a) {
+    var out = sanitizeHtml(a[0]);
+    var dangerous = /<script|onerror=|onmouseover=|onclick=|javascript:|<iframe|<svg/i.test(out);
+    ok(!dangerous, a[1], out);
+  });
+
+  // 公式保真
+  var katex = '<span class="katex"><span class="katex-mathml"><math><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true">x</span></span>';
+  var kOut = sanitizeHtml(katex);
+  ok(kOut.indexOf('class="katex"') >= 0, 'KaTeX span/class 保留', kOut);
+  ok(kOut.indexOf('<annotation') >= 0, 'annotation 标签保留', kOut);
+  ok(kOut.indexOf('aria-hidden') >= 0, 'aria-hidden 属性保留', kOut);
+  var img = '<img class="book-formula-img" data-wmf-fmt="wmf" data-wmf-b64="AQID" src="" alt="公式" />';
+  var iOut = sanitizeHtml(img);
+  ok(iOut.indexOf('book-formula-img') >= 0, '公式图片 class 保留', iOut);
+  ok(iOut.indexOf('data-wmf-b64') >= 0, 'WMF data 属性保留', iOut);
+
+  // 组合真实题干
+  var mixed = '已知 $x^2=4$ <img src="data:image/png;base64,AAAA" alt="图" /><script>alert(document.cookie)<\/script> 求 x';
+  var mOut = sanitizeHtml(mixed);
+  ok(mOut.indexOf('<script') < 0, '组合载荷脚本被剥离', mOut);
+  ok(mOut.indexOf('data:image/png') >= 0, '合法 data:image 保留', mOut);
+  ok(mOut.indexOf('求 x') >= 0, '正常文本保留', mOut);
+
+  // 输出为 JSON，供 --dump-dom 抓取
+  var passed = results.filter(function(r){return r.pass}).length;
+  var failed = results.length - passed;
+  var summary = { passed: passed, failed: failed, results: results, xssExecuted: window.__XSS__ === true };
+  document.getElementById('results').textContent = 'XSS_TEST_JSON:' + JSON.stringify(summary);
+})();
+</script>
+</body>
+</html>

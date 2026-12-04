@@ -83,8 +83,14 @@ export function normalizeBatchQuestions(raw: unknown): BatchQuestion[] {
   })
 }
 
-async function callBatch<T>(url: string, body: unknown, label: string, method: 'GET' | 'POST' = 'POST') {
-  const r = await postApiJson<T>(url, body, label, { method, timeoutMs: 120000 })
+async function callBatch<T>(
+  url: string,
+  body: unknown,
+  label: string,
+  method: 'GET' | 'POST' = 'POST',
+  timeoutMs = 120000,
+) {
+  const r = await postApiJson<T>(url, body, label, { method, timeoutMs })
   if (r.kind === 'success') return r.data
   throw new Error(r.reason)
 }
@@ -172,6 +178,8 @@ export async function uploadBatchTask(
       ...(options?.knowledgeCoverage ? { knowledgeCoverage: options.knowledgeCoverage } : {}),
     },
     '批量上传',
+    'POST',
+    300000,
   )
   const normalized = normalizeBatchUploadResponse(data)
   if (!normalized.batchId) {
@@ -181,7 +189,7 @@ export async function uploadBatchTask(
       hint: '若 raw 含 status:"ok" 而无 batchId，说明请求落到了健康检查路由，请检查 Vercel Root Directory 与 teacher-api 部署',
     })
     throw new Error(
-      '上传成功但未返回 batchId：API 可能未正确路由到 batch/upload，或 Supabase 未配置。请检查 teacher-api 部署与环境变量 SUPABASE_URL、SUPABASE_SERVICE_ROLE_KEY',
+      '上传成功但未返回 batchId：API 可能未正确路由到 batch/upload。请检查 teacher-api 部署与本地 PostgreSQL 连接（PG_HOST/PG_DATABASE）',
     )
   }
   return normalized

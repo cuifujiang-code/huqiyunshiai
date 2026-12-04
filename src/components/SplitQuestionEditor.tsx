@@ -79,7 +79,7 @@ export default function SplitQuestionEditor({ question, teacherId, onChange }: S
   const fieldBtn = (field: EditField, label: string) => (
     <button
       type="button"
-      className={`text-xs px-2 py-1 rounded ${activeField === field ? 'bg-blue-500/30 text-blue-200' : 'bg-white/5 text-[#8A94A9]'}`}
+      className={`text-xs px-2 py-1 rounded ${activeField === field ? 'bg-blue-500/30 text-[#165DFF]' : 'bg-white/5 text-[#4E5969]'}`}
       onClick={() => setActiveField(field)}
     >
       {label}
@@ -93,22 +93,22 @@ export default function SplitQuestionEditor({ question, teacherId, onChange }: S
 
   return (
     <div className="space-y-2">
-      <div className="rounded-[6px] border border-white/[0.04] bg-[#121722] p-3 text-sm leading-relaxed">
+      <div className="rounded-[6px] border border-[#1D2129]/[0.04] bg-[#F5F7FA] p-3 text-sm leading-relaxed">
         <MathRenderer text={question.content || ''} />
       </div>
 
       {(question.answer || question.analysis) && (
-        <div className="space-y-1 text-xs text-[#8A94A9]">
+        <div className="space-y-1 text-xs text-[#4E5969]">
           {question.answer && (
-            <p><span className="text-emerald-400/80">答案：</span><MathRenderer text={question.answer} className="inline text-sm" /></p>
+            <p><span className="text-[#00A870]/80">答案：</span><MathRenderer text={question.answer} className="inline text-sm" /></p>
           )}
           {question.analysis && (
-            <p><span className="text-sky-400/80">解析：</span><MathRenderer text={question.analysis} className="inline text-sm" /></p>
+            <p><span className="text-[#0A9FCF]/80">解析：</span><MathRenderer text={question.analysis} className="inline text-sm" /></p>
           )}
         </div>
       )}
 
-      <details className="text-xs text-[#8A94A9]">
+      <details className="text-xs text-[#4E5969]">
         <summary className="cursor-pointer hover:text-[#C5D0E6]">编辑原始文本（公式 / 图片 / 作图）</summary>
         <div className="mt-2 space-y-2">
           <div className="flex flex-wrap gap-2">
@@ -118,7 +118,7 @@ export default function SplitQuestionEditor({ question, teacherId, onChange }: S
             <button type="button" className={`${btnSecondary} text-xs px-2 py-1`} onClick={() => setLatexOpen(true)}>∑ 快捷符号</button>
             <FormulaEditButton
               onInsert={(wrapped) => getRef(activeField).current?.insertText(wrapped)}
-              className={`${btnSecondary} text-xs px-2 py-1 !text-emerald-300`}
+              className={`${btnSecondary} text-xs px-2 py-1 !text-[#00A870]`}
               label="∑ 公式编辑器"
             />
             <button type="button" className={`${btnSecondary} text-xs px-2 py-1`} onClick={() => setGeoOpen(true)} disabled={activeField === 'analysis'}>📐 作图</button>
@@ -139,7 +139,7 @@ export default function SplitQuestionEditor({ question, teacherId, onChange }: S
             </label>
             )}
           </div>
-          {error && <p className="text-red-300">{error}</p>}
+          {error && <p className="text-[#F53F3F]">{error}</p>}
           {activeField === 'content' && (
             <QuestionRichTextEditor
               ref={contentRef}

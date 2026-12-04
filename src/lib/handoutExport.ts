@@ -1,5 +1,6 @@
 import type { ExportMode, HandoutContent, HandoutModule } from '../types/teacher'
 import { countMissingAnswers } from './handoutImportUtils'
+import { renderLatexText } from '../components/common/MathRenderer'
 
 export interface HandoutExportOptions {
   mode?: ExportMode
@@ -16,7 +17,7 @@ function escapeHtml(text: string): string {
 
 function moduleStyle(m: HandoutModule): string {
   const size = m.style?.fontSize ?? 14
-  const color = m.style?.color ?? '#111827'
+  const color = m.style?.color ?? '#1D2129'
   const family = m.style?.fontFamily ?? 'Microsoft YaHei, SimSun, serif'
   return `font-size:${size}px;color:${color};font-family:${family};`
 }
@@ -26,7 +27,7 @@ function modeCss(mode: ExportMode): string {
     return `
 @page { margin: 1.5cm 1.2cm; }
 body { font-family: "Microsoft YaHei", SimSun, serif; color: #111; line-height: 1.65; }
-a { color: #2563eb; text-decoration: none; }
+a { color: #165DFF; text-decoration: none; }
 .handout-module h2 a { color: inherit; }
 `
   }
@@ -41,15 +42,18 @@ const BASE_CSS = `
 .handout-cover { page-break-after: always; text-align: center; padding: 80px 40px; min-height: 70vh; display:flex; flex-direction:column; justify-content:center; }
 .handout-cover h1 { font-size: 28px; margin: 0 0 16px; }
 .handout-cover .subtitle { font-size: 18px; color: #374151; margin-bottom: 24px; }
-.handout-cover .meta { font-size: 14px; color: #6b7280; }
+.handout-cover .meta { font-size: 14px; color: #86909C; }
 .handout-toc { page-break-after: always; padding: 40px 20px; }
 .handout-toc h2 { font-size: 20px; border-bottom: 2px solid #333; padding-bottom: 8px; }
 .handout-toc ol { margin-top: 16px; padding-left: 24px; }
 .handout-toc li { margin: 8px 0; }
 .handout-module { margin-bottom: 24px; }
-.handout-module h2 { border-left: 4px solid #2563eb; padding-left: 8px; margin: 0 0 12px; }
-.handout-doc-header { border-bottom: 1px solid #d1d5db; padding-bottom: 8px; margin-bottom: 20px; font-size: 12px; color: #6b7280; text-align: center; }
-.handout-doc-footer { border-top: 1px solid #d1d5db; padding-top: 8px; margin-top: 32px; font-size: 12px; color: #6b7280; text-align: center; }
+.handout-module h2 { border-left: 4px solid #165DFF; padding-left: 8px; margin: 0 0 12px; }
+.handout-module-content { line-height: 1.75; word-break: break-word; }
+.handout-module-content .katex { font-size: 1.05em; }
+.handout-module-content .katex-display { margin: 0.6em 0; overflow-x: auto; }
+.handout-doc-header { border-bottom: 1px solid #d1d5db; padding-bottom: 8px; margin-bottom: 20px; font-size: 12px; color: #86909C; text-align: center; }
+.handout-doc-footer { border-top: 1px solid #d1d5db; padding-top: 8px; margin-top: 32px; font-size: 12px; color: #86909C; text-align: center; }
 .missing-answer-badge { display:inline-block;background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:12px;margin-left:8px; }
 .missing-answer-notice { background:#fffbeb;border:1px solid #fcd34d;padding:12px 16px;margin:16px 0;border-radius:6px;font-size:13px;color:#92400e; }
 `
@@ -93,7 +97,7 @@ export function handoutToExportHtml(content: HandoutContent, options: HandoutExp
     body += `<h2 style="${moduleStyle(m)}">${escapeHtml(m.title)}`
     if (m.missingAnswer) body += `<span class="missing-answer-badge">答案待补充</span>`
     body += `</h2>`
-    body += `<div style="${moduleStyle(m)}">${escapeHtml(m.content).replace(/\n/g, '<br/>')}</div>`
+    body += `<div class="handout-module-content" style="${moduleStyle(m)}">${renderLatexText(m.content)}</div>`
     body += `</div>`
   })
 

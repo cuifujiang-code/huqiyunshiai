@@ -26,3 +26,25 @@ dist-ssr
 
 .vercel
 .env*
+
+# ===== round3 baseline (2026-12-04, A0) =====
+# 构建产物 / 本地输出
+dist_*/
+_backups/
+_temp/
+_server_download/
+*.tar.gz
+# 密钥与本机凭据（绝不入库）
+云师ai密钥.xlsx
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+# 本地环境 / 运行时缓存
+.venv/
+**/.venv/
+_reports/
+teacher-api/storage/
+.workbuddy/
+storage/

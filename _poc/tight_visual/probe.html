@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>GGB XML Camera Probe</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; }
+  #ggb { width: 800px; height: 600px; }
+</style>
+</head>
+<body>
+<div id="ggb"></div>
+<script src="/deployggb.js"></script>
+<script>
+  window.__ready = false;
+  window.__err = '';
+  window.api = null;
+
+  // 由 puppeteer 调用：cfg 可含 ggbBase64 / appName / 各种开关
+  window.boot = function (cfg) {
+    window.__ready = false;
+    window.__err = '';
+    window.api = null;
+    var host = document.getElementById('ggb');
+    host.innerHTML = '';
+    var params = {
+      appName: '3d',
+      width: 800,
+      height: 600,
+      showToolBar: false,
+      showMenuBar: false,
+      showAlgebraInput: false,
+      showResetIcon: false,
+      enableLabelDrags: false,
+      enableShiftDragZoom: false,
+      showZoomButtons: false,
+      showAxes: true,
+      capturingThreshold: 1,
+      appletOnLoad: function (api) {
+        window.api = api;
+        window.__ready = true;
+      }
+    };
+    Object.keys(cfg || {}).forEach(function (k) { params[k] = cfg[k]; });
+    try {
+      new GGBApplet(params, true).inject('ggb');
+    } catch (e) {
+      window.__err = String(e);
+    }
+  };
+</script>
+</body>
+</html>

@@ -8,6 +8,15 @@ function nowIso() {
   return new Date().toISOString()
 }
 
+// 兼容层可能把 JSONB result 作为字符串返回，统一解析为对象
+function normalizeTaskResult(task) {
+  if (!task) return task
+  if (typeof task.result === 'string') {
+    try { task.result = JSON.parse(task.result) } catch { /* 保留原值 */ }
+  }
+  return task
+}
+
 export async function createDecomposeTask({ taskId, teacherId, payload }) {
   const admin = getSupabaseAdmin()
   const { data, error } = await admin
@@ -36,7 +45,7 @@ export async function getDecomposeTaskByTaskId(taskId) {
     .maybeSingle()
 
   if (error) throw new Error(error.message || '查询拆题任务失败')
-  return data
+  return normalizeTaskResult(data)
 }
 
 export async function markDecomposeTaskCompleted(taskId, questions) {
@@ -79,7 +88,7 @@ export async function listDecomposeTasksByTeacher(teacherId, limit = 50) {
     .limit(limit)
 
   if (error) throw new Error(error.message || '查询拆题任务列表失败')
-  return data ?? []
+  return (data ?? []).map(normalizeTaskResult)
 }
 
 export function formatDecomposeTaskSummary(task) {
@@ -140,8 +149,8 @@ export async function resetDecomposeTaskForRetry(taskId) {
       error_message: null,
       result: {
         payload,
-        parsedText: task.result?.parsedText ?? null,
-        meta: task.result?.meta ?? null,
+        parsedText: null,
+        meta: null,
         questions: [],
         batchProgress: null,
       },

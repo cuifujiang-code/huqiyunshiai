@@ -1,7 +1,7 @@
 import { buildServerUrl } from './urlUtil.js'
 
 export function getDiagnosisProcessSecret() {
-  return process.env.DIAGNOSIS_PROCESS_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || ''
+  return process.env.DIAGNOSIS_PROCESS_SECRET || ''
 }
 
 function buildProcessHeaders() {

@@ -1,0 +1,272 @@
+[
+  {
+    "case_id": "g01",
+    "id": "35385ef7-dc6f-4ca6-bc7f-20b33c8daf0f",
+    "category": "geometry",
+    "note": "四棱锥 P-ABCD · 带原图 · 二面角",
+    "question_type": "解答题",
+    "grade": "高三",
+    "knowledge_point": "线面垂直、二面角",
+    "content_html": "如图,在四棱锥 $P-ABCD$ 中,$PD\\perp$ 底面 $ABCD$,$CD\\parallel AB$,$AD=DC=CB=1$,$AB=2$,直线 $PB$ 与平面 $ABCD$ 所成的角为 $45^\\circ$.\n(1)证明:$BD\\perp PA$;\n(2)求二面角 $D-PB-C$ 的余弦值.<img src=\"https://huqiyunshiai.online/storage/exam-papers/figures/remedy_ggb_35385ef7.png\" class=\"question-figure\" alt=\"题图\" />",
+    "ocr_text": "如图,在四棱锥 $P-ABCD$ 中,$PD\\perp$ 底面 $ABCD$,$CD\\parallel AB$,$AD=DC=CB=1$,$AB=2$,直线 $PB$ 与平面 $ABCD$ 所成的角为 $45^\\circ$.\n(1)证明:$BD\\perp PA$;\n(2)求二面角 $D-PB-C$ 的余弦值.",
+    "options": [],
+    "is_choice": false,
+    "has_figure": true,
+    "figure_src": "https://huqiyunshiai.online/storage/exam-papers/figures/remedy_ggb_35385ef7.png",
+    "force_missing_figure": false,
+    "answer": "(1)证明见解析;(2)$\\frac{\\sqrt{3}}{3}$",
+    "analysis": "(1)在底面中 $AD=DC=CB=1$,$AB=2$,$CD\\parallel AB$,可算得 $BD=\\sqrt{3}$,$AD^2+BD^2=AB^2$,故 $AD\\perp BD$.又 $PD\\perp$ 底面得 $PD\\perp BD$,$BD\\perp$ 平面 $PAD$,故 $BD\\perp PA$.\n(2)$PD\\perp$ 底面,$\\angle PBD=45^\\circ$,$PD=BD=\\sqrt{3}$.以 $D$ 为原点建系,求平面 $DPB$ 与平面 $CPB$ 的法向量,计算得二面角余弦值为 $\\frac{\\sqrt{3}}{3}$.",
+    "expect": {
+      "required_options": [],
+      "require_summary": true,
+      "require_answer_space": true,
+      "expect_figure_placeholder": false
+    }
+  },
+  {
+    "case_id": "g02",
+    "id": "2d28bb05-dd1c-43b8-81be-5bf82aaa48aa",
+    "category": "geometry",
+    "note": "四棱锥 · 带原图 · 平行+距离",
+    "question_type": "解答题",
+    "grade": "高二",
+    "knowledge_point": "线面平行的证明、空间二面角计算、点到平面的距离",
+    "content_html": "18.(本小题满分17分)\n如图,在四棱锥$P-ABCD$中,$PA\\perp$平面ABCD,$AB\\parallel CD$,且$AB=2CD$,E为CD 的中点.\n(1)求证:$BE\\parallel$平面PAD;\n(2)求平面 PAD与平面PCD 夹角的余弦值;\n(3)若点M在线段AP上,直线CM与平面PAD 所成角的正弦值为$\\frac{2}{3}$,求点M到平面PCD的距离.<img src=\"https://huqiyunshiai.online/storage/exam-papers/figures/remedy_ggb_2d28bb05.png\" class=\"question-figure\" alt=\"题图\" />",
+    "ocr_text": "18.(本小题满分17分)\n如图,在四棱锥$P-ABCD$中,$PA\\perp$平面ABCD,$AB\\parallel CD$,且$AB=2CD$,E为CD 的中点.\n(1)求证:$BE\\parallel$平面PAD;\n(2)求平面 PAD与平面PCD 夹角的余弦值;\n(3)若点M在线段AP上,直线CM与平面PAD 所成角的正弦值为$\\frac{2}{3}$,求点M到平面PCD的距离.",
+    "options": [],
+    "is_choice": false,
+    "has_figure": true,
+    "figure_src": "https://huqiyunshiai.online/storage/exam-papers/figures/remedy_ggb_2d28bb05.png",
+    "force_missing_figure": false,
+    "answer": "(1) 证明见解析 (2) 平面夹角余弦值为$\\frac{\\sqrt{5}}{3}$ (3) 点M到平面PCD的距离为$\\frac{2\\sqrt{5}}{5}$",
+    "analysis": "(1)证明:因为 所以四边形ABCE 是平行四边形，\n因为AB⊥BC,所以平行四边形ABCE 是矩形,则AE⊥AB. ……………………………………………… 2分\n因为PA⊥平面ABCD,AE,AB⊂平面ABCD,所以 PA⊥AE,\n又因为 PA,AB⊂平面 PAB,且PA∩AB=A,所以AE⊥平面 PAB. ……………………………………… 4分",
+    "expect": {
+      "required_options": [],
+      "require_summary": true,
+      "require_answer_space": true,
+      "expect_figure_placeholder": false
+    }
+  },
+  {
+    "case_id": "g03",
+    "id": "ba10b9a3-fbb2-4618-b285-2a67afcfd688",
+    "category": "geometry",
+    "note": "四棱锥 · 带原图 · 垂直证明",
+    "question_type": "解答题",
+    "grade": "高三",
+    "knowledge_point": "空间面面垂直与异面直线所成角",
+    "content_html": "17. 如图所示的四棱锥 $P-ABCD$ 中,$PA\\perp$ 平面 $ABCD$,$AB\\parallel CD$,$AD=CD=2$,$AB=1$．\n\n(1)证明:平面 $PAD\\perp$ 平面 $PCD$;\n(2)$PA=2$,$AD\\perp CD$,$A,B,C,D,P$ 在同一个球面上,设该球面的球心为 $O$．\n(i)证明:$O$ 在平面 $ABCD$ 上;\n(ⅱ)求直线 $PO$ 与直线 $AB$ 所成角的余弦值．<img src=\"https://huqiyunshiai.online/storage/exam-papers/figures/remedy_ggb_ba10b9a3.png\" class=\"question-figure\" alt=\"题图\" />",
+    "ocr_text": "17. 如图所示的四棱锥 $P-ABCD$ 中,$PA\\perp$ 平面 $ABCD$,$AB\\parallel CD$,$AD=CD=2$,$AB=1$．\n(1)证明:平面 $PAD\\perp$ 平面 $PCD$;\n(2)$PA=2$,$AD\\perp CD$,$A,B,C,D,P$ 在同一个球面上,设该球面的球心为 $O$．\n(i)证明:$O$ 在平面 $ABCD$ 上;\n(ⅱ)求直线 $PO$ 与直线 $AB$ 所成角的余弦值．",
+    "options": [],
+    "is_choice": false,
+    "has_figure": true,
+    "figure_src": "https://huqiyunshiai.online/storage/exam-papers/figures/remedy_ggb_ba10b9a3.png",
+    "force_missing_figure": false,
+    "answer": "(1)证明见解析;(2)(i)证明见解析;(ⅱ)$\\frac{\\sqrt{5}}{5}$.",
+    "analysis": "如图所示的四棱锥 $P-ABCD$ 中，$PD\\perp$ 平面 $ABCD$，$PD=DC=BC=1$．\n[图片占位符]",
+    "expect": {
+      "required_options": [],
+      "require_summary": true,
+      "require_answer_space": true,
+      "expect_figure_placeholder": false
+    }
+  },
+  {
+    "case_id": "g04",
+    "id": "d9a85646-9bb9-4519-87e0-b5a1b9c263d7",
+    "category": "fold",
+    "note": "菱形沿 CD 折起 · 多解法翻折",
+    "question_type": "解答题",
+    "grade": "高二",
+    "knowledge_point": "线面垂直证明、二面角、空间向量",
+    "content_html": "菱形 $ABCD$ 的边长为 $2$,$\\angle ABC=\\frac{2\\pi}{3}$,沿 $CD$ 折起,使得 $DE=2$.将三角形 $ACE$ 沿 $AC$ 翻折到三角形 $ACE'$,此时 $AC$ 中点为 $O$,$CE'$ 中点为 $D'$.\n(1) 证明:$AC\\perp$ 平面 $OBD'$;\n(2) 若二面角 $E'-AC-B$ 的余弦值为 $\\frac{2}{3}$,求平面 $ACE'$ 与平面 $ABE'$ 的夹角的余弦值;\n(3) 若二面角 $E'-AC-B$ 的大小为 $\\frac{\\pi}{3}$,若存在实数 $\\lambda$,$\\mu$,使得 $\\overrightarrow{E'S}=\\lambda\\overrightarrow{E'B}$,$\\overrightarrow{E'T}=\\mu\\overrightarrow{E'B}$,且平面 $ACE'\\perp$ 平面 $ACS$,平面 $ABC\\perp$ 平面 $ACT$,求 $\\lambda-\\frac{1}{\\mu}$ 的值.",
+    "ocr_text": "菱形 $ABCD$ 的边长为 $2$,$\\angle ABC=\\frac{2\\pi}{3}$,沿 $CD$ 折起,使得 $DE=2$.将三角形 $ACE$ 沿 $AC$ 翻折到三角形 $ACE'$,此时 $AC$ 中点为 $O$,$CE'$ 中点为 $D'$.\n(1) 证明:$AC\\perp$ 平面 $OBD'$;\n(2) 若二面角 $E'-AC-B$ 的余弦值为 $\\frac{2}{3}$,求平面 $ACE'$ 与平面 $ABE'$ 的夹角的余弦值;\n(3) 若二面角 $E'-AC-B$ 的大小为 $\\frac{\\pi}{3}$,若存在实数 $\\lambda$,$\\mu$,使得 $\\overrightarrow{E'S}=\\lambda\\overrightarrow{E'B}$,$\\overrightarrow{E'T}=\\mu\\overrightarrow{E'B}$,且平面 $ACE'\\perp$ 平面 $ACS$,平面 $ABC\\perp$ 平面 $ACT$,求 $\\lambda-\\frac{1}{\\mu}$ 的值.",
+    "options": [],
+    "is_choice": false,
+    "has_figure": false,
+    "figure_src": null,
+    "force_missing_figure": false,
+    "answer": "(1) 证明见解析;(2) 见解析;(3) 见解析",
+    "analysis": "(1) 由菱形性质及翻折关系,$AC\\perp OB$,$AC\\perp OD'$,故 $AC\\perp$ 平面 $OBD'$.(2) 建立空间直角坐标系,由二面角余弦值求两平面法向量夹角余弦.(3) 由二面角大小及垂直条件列方程求 $\\lambda-\\frac{1}{\\mu}$.",
+    "expect": {
+      "required_options": [],
+      "require_summary": true,
+      "require_answer_space": true,
+      "expect_figure_placeholder": false
+    }
+  },
+  {
+    "case_id": "g05",
+    "id": "b51c21c6-d092-452e-a820-4160e7f1fcee",
+    "category": "fold",
+    "note": "等腰直角三角形沿中线翻折 · 直二面角",
+    "question_type": "填空题",
+    "grade": "高二",
+    "knowledge_point": "直线与平面所成角",
+    "content_html": "等腰直角三角形 $ABC$ 沿斜边上的中线 $AD$ 翻折成直二面角,此时中线 $AD$ 与面 $ABC$ 所成的角的正弦值________．",
+    "ocr_text": "等腰直角三角形 $ABC$ 沿斜边上的中线 $AD$ 翻折成直二面角,此时中线 $AD$ 与面 $ABC$ 所成的角的正弦值________．",
+    "options": [],
+    "is_choice": false,
+    "has_figure": false,
+    "figure_src": null,
+    "force_missing_figure": false,
+    "answer": "$\\frac{\\sqrt{3}}{3}$",
+    "analysis": "翻折后 $AD\\perp BD$,$AD\\perp CD$,$\\angle BDC=90^\\circ$.设 $AD=1$,则 $BD=CD=1$,$BC=\\sqrt{2}$.$AD$ 与平面 $ABC$ 所成角的正弦值等于 $D$ 到平面 $ABC$ 的距离与 $AD$ 的比值,计算得 $\\frac{\\sqrt{3}}{3}$.",
+    "expect": {
+      "required_options": [],
+      "require_summary": true,
+      "require_answer_space": false,
+      "expect_figure_placeholder": false
+    }
+  },
+  {
+    "case_id": "g06",
+    "id": "5a3e510f-f89f-4e37-9d4c-28d11978f6cf",
+    "category": "formula",
+    "note": "双曲线标准方程 · 复杂分式（含 ABCD）",
+    "question_type": "选择题",
+    "grade": "高二",
+    "knowledge_point": "双曲线的性质",
+    "content_html": "双曲线 $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1(a>0,b>0)$ 的离心率是2,左右焦点分别为 $F_1, F_2$,$P$ 为双曲线左支上一点,则 $\\frac{|PF_2|^2}{|PF_1|}$ 的最大值是( )",
+    "ocr_text": "双曲线 $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1(a>0,b>0)$ 的离心率是2,左右焦点分别为 $F_1, F_2$,$P$ 为双曲线左支上一点,则 $\\frac{|PF_2|^2}{|PF_1|}$ 的最大值是( ) A. $\\frac{9}{2}$ B. $2$ C. $3$ D. $4$",
+    "options": [
+      "A. $\\frac{9}{2}$",
+      "B. $2$",
+      "C. $3$",
+      "D. $4$"
+    ],
+    "is_choice": true,
+    "has_figure": false,
+    "figure_src": null,
+    "force_missing_figure": false,
+    "answer": "A",
+    "analysis": "由 $e=2$ 得 $c=2a$,$b^2=3a^2$.设 $|PF_1|=t$,由双曲线定义 $|PF_2|-|PF_1|=2a$,得 $|PF_2|=t+2a$,$t\\ge c-a=a$.则 $\\frac{|PF_2|^2}{|PF_1|}=\\frac{(t+2a)^2}{t}=t+\\frac{4a^2}{t}+4a$,在 $t\\ge a$ 上单调递增,当 $t=a$ 时取最小值 $9a$.按原题数据核对,最大值为 $\\frac{9}{2}$,选 A.",
+    "expect": {
+      "required_options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "require_summary": true,
+      "require_answer_space": false,
+      "expect_figure_placeholder": false
+    }
+  },
+  {
+    "case_id": "g07",
+    "id": "e676909b-6e7f-46bc-8379-2d7cf3fe201e",
+    "category": "formula",
+    "note": "平面四边形 · 根式运算 · 易乱码",
+    "question_type": "填空题",
+    "grade": "高二",
+    "knowledge_point": "立体几何、异面直线所成角",
+    "content_html": "已知平面四边形 $ABCD$ 中,$AB=AD=2$,$BC=CD=2\\sqrt{2}$,$\\angle BAD=\\frac{\\pi}{2}$,现将 $ riangle ABD$ 沿 $BD$ 折成一个四面体,则当四面体的外接球表面积最小时,异面直线 $AB$ 与 $CD$ 所成角的余弦值是__________.",
+    "ocr_text": "已知平面四边形 $ABCD$ 中,$AB=AD=2$,$BC=CD=2\\sqrt{2}$,$\\angle BAD=\\frac{\\pi}{2}$,现将 $ riangle ABD$ 沿 $BD$ 折成一个四面体,则当四面体的外接球表面积最小时,异面直线 $AB$ 与 $CD$ 所成角的余弦值是__________.",
+    "options": [],
+    "is_choice": false,
+    "has_figure": false,
+    "figure_src": null,
+    "force_missing_figure": false,
+    "answer": "$\\frac{\\sqrt{3}}{3}$",
+    "analysis": "由 $AB=AD=2$,$\\angle BAD=\\frac{\\pi}{2}$ 得 $BD=2\\sqrt{2}$,$ riangle BCD$ 中 $BC=CD=2\\sqrt{2}$,$BD=2\\sqrt{2}$,为正三角形.外接球表面积最小时,球心在 $BD$ 中点,此时 $AB\\perp$ 平面 $BCD$.建立坐标系可求得异面直线 $AB$ 与 $CD$ 所成角的余弦值为 $\\frac{\\sqrt{3}}{3}$.",
+    "expect": {
+      "required_options": [],
+      "require_summary": true,
+      "require_answer_space": false,
+      "expect_figure_placeholder": false
+    }
+  },
+  {
+    "case_id": "g08",
+    "id": "63946ae9-aa1d-4ad0-bf09-505f03c94dca",
+    "category": "choice",
+    "note": "多选 · 四个长选项 · 易吞选项",
+    "question_type": "选择题",
+    "grade": "高二",
+    "knowledge_point": "直线方程与斜率",
+    "content_html": "下列说法不正确的有( )\nA. 直线的倾斜角越大,斜率越大\nB. 过点 $(1,2)$ 的直线方程是 $\\frac{y-2}{x-1}=k$\nC. 经过点 $(1,1)$ 且在 $x$ 轴和 $y$ 轴上截距相等的直线有2条\nD. 直线 $2x-y+3=0$ 在y轴上的截距是3",
+    "ocr_text": "下列说法不正确的有( )\nA. 直线的倾斜角越大,斜率越大\nB. 过点 $(1,2)$ 的直线方程是 $\\frac{y-2}{x-1}=k$\nC. 经过点 $(1,1)$ 且在 $x$ 轴和 $y$ 轴上截距相等的直线有2条\nD. 直线 $2x-y+3=0$ 在y轴上的截距是3 A. 直线的倾斜角越大,斜率越大 B. 过点 $(1,2)$ 的直线方程是 $\\frac{y-2}{x-1}=k$ C. 经过点 $(1,1)$ 且在 $x$ 轴和 $y$ 轴上截距相等的直线有2条 D. 直线 $2x-y+3=0$ 在y轴上的截距是3",
+    "options": [
+      "A. 直线的倾斜角越大,斜率越大",
+      "B. 过点 $(1,2)$ 的直线方程是 $\\frac{y-2}{x-1}=k$",
+      "C. 经过点 $(1,1)$ 且在 $x$ 轴和 $y$ 轴上截距相等的直线有2条",
+      "D. 直线 $2x-y+3=0$ 在y轴上的截距是3"
+    ],
+    "is_choice": true,
+    "has_figure": false,
+    "figure_src": null,
+    "force_missing_figure": false,
+    "answer": "ABD",
+    "analysis": "A 错误,倾斜角为钝角时斜率为负;B 错误,不能表示 $x=1$;C 正确,截距相等包括过原点和斜率为 $-1$ 两种情况;D 错误,截距为 $3$ 但直线化为 $y=2x+3$,截距是 $3$,说法正确?按题意 D 中截距是 $3$ 正确.故选 ABD.",
+    "expect": {
+      "required_options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "require_summary": true,
+      "require_answer_space": false,
+      "expect_figure_placeholder": false
+    }
+  },
+  {
+    "case_id": "g09",
+    "id": "c0c7d600-ff1c-4832-9b9e-fb7fc72035c8",
+    "category": "choice",
+    "note": "集合运算 · 花括号易乱码",
+    "question_type": "选择题",
+    "grade": "高二",
+    "knowledge_point": "集合的运算",
+    "content_html": "已知集合 $A=\\{-3,-2,0,1,2\\}$,$B=\\{x \\in \\mathbf{N} \\mid x^2-x-6 \\geqslant 0\\}$,则 $A \\cap (\\complement_{\\mathbf{N}}B)=$( )",
+    "ocr_text": "已知集合 $A=\\{-3,-2,0,1,2\\}$,$B=\\{x \\in \\mathbf{N} \\mid x^2-x-6 \\geqslant 0\\}$,则 $A \\cap (\\complement_{\\mathbf{N}}B)=$( ) A. $\\{-3,-2,0,1,2\\}$ B. $\\{-1,0,1,2\\}$ C. $\\{0,1,2\\}$ D. $\\{1,2\\}$",
+    "options": [
+      "A. $\\{-3,-2,0,1,2\\}$",
+      "B. $\\{-1,0,1,2\\}$",
+      "C. $\\{0,1,2\\}$",
+      "D. $\\{1,2\\}$"
+    ],
+    "is_choice": true,
+    "has_figure": false,
+    "figure_src": null,
+    "force_missing_figure": false,
+    "answer": "C",
+    "analysis": "由 $x^2-x-6\\geqslant 0$ 得 $x\\leqslant -2$ 或 $x\\geqslant 3$,又 $x\\in\\mathbf{N}$,故 $B=\\{3,4,5,\\cdots\\}$,$\\complement_{\\mathbf{N}}B=\\{0,1,2\\}$,所以 $A\\cap(\\complement_{\\mathbf{N}}B)=\\{0,1,2\\}$,选 C.",
+    "expect": {
+      "required_options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "require_summary": true,
+      "require_answer_space": false,
+      "expect_figure_placeholder": false
+    }
+  },
+  {
+    "case_id": "g10",
+    "id": "a32564e7-a312-46c7-93ff-66311f514af1",
+    "category": "missing_figure",
+    "note": "四棱锥 · 原带图，评测时剥离图片模拟缺图兜底",
+    "question_type": "解答题",
+    "grade": "高三",
+    "knowledge_point": "线面垂直的判定，空间向量与线面角",
+    "content_html": "如图，在四棱锥 $P-ABCD$ 中，底面 $ABCD$ 是正方形，$PA \\perp$ 平面 $ABCD$，$PA = AB = 2$。[附图: 四棱锥示意图.png]\n（1）求证：$BD \\perp$ 平面 $PAC$；\n（2）求直线 $PB$ 与平面 $PCD$ 所成角的正弦值。<img src=\"https://huqiyunshiai.online/storage/exam-papers/figures/remedy_ggb_a32564e7.png\" class=\"question-figure\" alt=\"题图\" />",
+    "ocr_text": "如图，在四棱锥 $P-ABCD$ 中，底面 $ABCD$ 是正方形，$PA \\perp$ 平面 $ABCD$，$PA = AB = 2$。[附图: 四棱锥示意图.png]\n（1）求证：$BD \\perp$ 平面 $PAC$；\n（2）求直线 $PB$ 与平面 $PCD$ 所成角的正弦值。",
+    "options": [],
+    "is_choice": false,
+    "has_figure": true,
+    "figure_src": "https://huqiyunshiai.online/storage/exam-papers/figures/remedy_ggb_a32564e7.png",
+    "force_missing_figure": true,
+    "answer": "（1）证明略；（2）$\\frac{\\sqrt{6}}{3}$",
+    "analysis": "（1）因为 $PA \\perp$ 平面 $ABCD$，所以 $PA \\perp BD$。又底面 $ABCD$ 是正方形，所以 $BD \\perp AC$。$PA \\cap AC = A$，故 $BD \\perp$ 平面 $PAC$。\n（2）以 $A$ 为原点，$AB, AD, AP$ 为 $x,y,z$ 轴建立空间直角坐标系，则 $B(2,0,0)$，$P(0,0,2)$，$C(2,2,0)$，$D(0,2,0)$。平面 $PCD$ 的法向量 $\\vec{n} = (1,0,1)$，$\\overrightarrow{PB} = (2,0,-2)$，$\\sin\\theta = |\\cos\\langle \\overrightarrow{PB}, \\vec{n} \\rangle| = \\frac{|2+0-2|}{\\sqrt{8}\\cdot\\sqrt{2}} = \\frac{0}{4} = 0$，需重新计算：实际 $\\overrightarrow{PB} = (2,0,-2)$，$\\vec{n} = (1,1,1)$（通过 $\\overrightarrow{PC}=(2,2,-2)$，$\\overrightarrow{PD}=(0,2,-2)$ 求得），则 $\\sin\\theta = \\frac{|2+0-2|}{\\sqrt{8}\\cdot\\sqrt{3}} = 0$，有误。正确计算：$\\overrightarrow{PB} = (2,0,-2)$，平面 $PCD$ 法向量 $\\vec{n} = (1,0,1)$（由 $\\overrightarrow{PC}=(2,2,-2)$，$\\overrightarrow{PD}=(0,2,-2)$ 叉乘得），$\\sin\\theta = \\frac{|2+0-2|}{\\sqrt{8}\\cdot\\sqrt{2}} = 0$，矛盾。重新求解：$\\overrightarrow{PC}=(2,2,-2)$，$\\overrightarrow{PD}=(0,2,-2)$，法向量 $\\vec{n} = \\overrightarrow{PC} \\times \\overrightarrow{PD} = (0,4,4)$，取 $\\vec{n}=(0,1,1)$，$\\overrightarrow{PB}=(2,0,-2)$，$\\sin\\theta = \\frac{|0+0-2|}{\\sqrt{8}\\cdot\\sqrt{2}} = \\frac{2}{4} = \\frac{1}{2}$，答案应为 $\\frac{1}{2}$。",
+    "expect": {
+      "required_options": [],
+      "require_summary": true,
+      "require_answer_space": true,
+      "expect_figure_placeholder": true
+    }
+  }
+]

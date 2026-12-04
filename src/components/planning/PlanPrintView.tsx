@@ -28,7 +28,7 @@ function guessRouteName(record: SavedPlanningRecord): string {
 
 /** 从阶段任务构建甘特图数据 */
 function buildGanttFromPhases(phaseTasks: PhaseTaskGroup[]): GanttTask[] {
-  const colors = ['#1e40af', '#7e22ce', '#be185d', '#047857', '#b45309', '#2563eb']
+  const colors = ['#165DFF', '#7e22ce', '#be185d', '#047857', '#b45309', '#165DFF']
   const now = new Date()
   const tasks: GanttTask[] = []
   phaseTasks.forEach((phase, pi) => {
@@ -117,56 +117,56 @@ export function printPlanningReport(record: SavedPlanningRecord, checklistProgre
 <head><meta charset="UTF-8"><title>${planTitle} - 规划报告</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: "PingFang SC","Microsoft YaHei","SimHei",sans-serif; color: #1a1a2e; line-height: 1.7; font-size: 11pt; }
+  body { font-family: "PingFang SC","Microsoft YaHei","SimHei",sans-serif; color: #F5F7FA; line-height: 1.7; font-size: 11pt; }
   @page { size: A4; margin: 15mm 12mm; }
   @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 
-  .report-header { text-align: center; border-bottom: 3px solid #1e3a5f; padding-bottom: 16px; margin-bottom: 24px; }
-  .report-header h1 { font-size: 22pt; color: #1e3a5f; margin-bottom: 6px; letter-spacing: 2px; }
-  .report-header .meta { font-size: 10pt; color: #64748b; }
+  .report-header { text-align: center; border-bottom: 3px solid #E8F3FF; padding-bottom: 16px; margin-bottom: 24px; }
+  .report-header h1 { font-size: 22pt; color: #E8F3FF; margin-bottom: 6px; letter-spacing: 2px; }
+  .report-header .meta { font-size: 10pt; color: #86909C; }
   .report-header .meta span { margin: 0 10px; }
 
   .section { margin-bottom: 20px; page-break-inside: avoid; }
-  .section-title { font-size: 14pt; font-weight: 700; color: #1e3a5f; border-left: 4px solid #2563eb; padding-left: 10px; margin-bottom: 10px; }
+  .section-title { font-size: 14pt; font-weight: 700; color: #E8F3FF; border-left: 4px solid #165DFF; padding-left: 10px; margin-bottom: 10px; }
 
   .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
   .info-item { display: flex; }
-  .info-label { color: #64748b; min-width: 60px; font-size: 10pt; }
-  .info-value { color: #1a1a2e; font-weight: 500; }
+  .info-label { color: #86909C; min-width: 60px; font-size: 10pt; }
+  .info-value { color: #F5F7FA; font-weight: 500; }
 
   .stats-row { display: flex; gap: 12px; margin-bottom: 12px; }
-  .stat-card { flex: 1; text-align: center; padding: 12px 8px; border-radius: 8px; background: #f1f5f9; border: 1px solid #e2e8f0; }
+  .stat-card { flex: 1; text-align: center; padding: 12px 8px; border-radius: 8px; background: #f1f5f9; border: 1px solid #E5E6EB; }
   .stat-card .number { font-size: 22pt; font-weight: 800; }
-  .stat-card .label { font-size: 9pt; color: #64748b; margin-top: 2px; }
-  .stat-card.green .number { color: #16a34a; }
-  .stat-card.blue .number { color: #2563eb; }
+  .stat-card .label { font-size: 9pt; color: #86909C; margin-top: 2px; }
+  .stat-card.green .number { color: #00A870; }
+  .stat-card.blue .number { color: #165DFF; }
   .stat-card.amber .number { color: #d97706; }
 
-  .progress-bar-wrap { height: 10px; background: #e2e8f0; border-radius: 5px; overflow: hidden; margin: 8px 0; }
+  .progress-bar-wrap { height: 10px; background: #E5E6EB; border-radius: 5px; overflow: hidden; margin: 8px 0; }
   .progress-bar-fill { height: 100%; border-radius: 5px; transition: width 0.3s; }
 
   table { width: 100%; border-collapse: collapse; font-size: 10pt; }
-  th { background: #1e3a5f; color: #fff; padding: 6px 8px; text-align: left; font-weight: 600; }
-  td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
-  tr:nth-child(even) td { background: #f8fafc; }
+  th { background: #E8F3FF; color: #fff; padding: 6px 8px; text-align: left; font-weight: 600; }
+  td { padding: 6px 8px; border-bottom: 1px solid #E5E6EB; }
+  tr:nth-child(even) td { background: #1D2129; }
 
-  .phase-block { margin-bottom: 14px; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; }
-  .phase-header { background: #f1f5f9; padding: 8px 12px; font-weight: 700; font-size: 11pt; color: #1e3a5f; }
+  .phase-block { margin-bottom: 14px; border: 1px solid #E5E6EB; border-radius: 8px; overflow: hidden; }
+  .phase-header { background: #f1f5f9; padding: 8px 12px; font-weight: 700; font-size: 11pt; color: #E8F3FF; }
   .phase-body { padding: 6px 12px; }
-  .task-row { display: flex; align-items: center; padding: 4px 0; border-bottom: 1px dotted #e2e8f0; gap: 8px; }
+  .task-row { display: flex; align-items: center; padding: 4px 0; border-bottom: 1px dotted #E5E6EB; gap: 8px; }
   .task-row:last-child { border-bottom: none; }
-  .task-check { width: 14px; height: 14px; border: 2px solid #94a3b8; border-radius: 3px; flex-shrink: 0; }
-  .task-check.done { background: #16a34a; border-color: #16a34a; position: relative; }
+  .task-check { width: 14px; height: 14px; border: 2px solid #4E5969; border-radius: 3px; flex-shrink: 0; }
+  .task-check.done { background: #00A870; border-color: #00A870; position: relative; }
   .task-check.done::after { content: '✓'; color: #fff; font-size: 9px; position: absolute; top: -2px; left: 1px; }
 
   .gantt-chart { position: relative; }
   .gantt-bar { position: relative; height: 22px; border-radius: 4px; margin-bottom: 3px; display: flex; align-items: center; padding: 0 6px; font-size: 8pt; color: #fff; white-space: nowrap; overflow: hidden; }
-  .gantt-labels { display: flex; font-size: 8pt; color: #64748b; margin-bottom: 4px; }
+  .gantt-labels { display: flex; font-size: 8pt; color: #86909C; margin-bottom: 4px; }
   .gantt-labels span { flex: 1; text-align: center; }
 
   .milestone-table td:first-child { white-space: nowrap; font-weight: 500; }
 
-  .footer { margin-top: 30px; text-align: center; font-size: 9pt; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 12px; }
+  .footer { margin-top: 30px; text-align: center; font-size: 9pt; color: #4E5969; border-top: 1px solid #E5E6EB; padding-top: 12px; }
 </style></head>
 <body>
 <div class="report-header">
@@ -195,10 +195,10 @@ export function printPlanningReport(record: SavedPlanningRecord, checklistProgre
   <div class="stats-row">
     <div class="stat-card blue"><div class="number">${totalTasks}</div><div class="label">任务总数</div></div>
     <div class="stat-card green"><div class="number">${completedTasks}</div><div class="label">已完成</div></div>
-    <div class="stat-card ${rate >= 60 ? 'green' : rate >= 30 ? 'amber' : ''}"><div class="number" style="color:${rate >= 60 ? '#16a34a' : rate >= 30 ? '#d97706' : '#dc2626'}">${rate}%</div><div class="label">完成率</div></div>
+    <div class="stat-card ${rate >= 60 ? 'green' : rate >= 30 ? 'amber' : ''}"><div class="number" style="color:${rate >= 60 ? '#00A870' : rate >= 30 ? '#d97706' : '#dc2626'}">${rate}%</div><div class="label">完成率</div></div>
   </div>
   <div class="progress-bar-wrap">
-    <div class="progress-bar-fill" style="width:${rate}%;background:${rate >= 60 ? '#16a34a' : rate >= 30 ? '#d97706' : '#dc2626'}"></div>
+    <div class="progress-bar-fill" style="width:${rate}%;background:${rate >= 60 ? '#00A870' : rate >= 30 ? '#d97706' : '#dc2626'}"></div>
   </div>
 </div>
 
@@ -214,7 +214,7 @@ export function printPlanningReport(record: SavedPlanningRecord, checklistProgre
         return `<div class="task-row">
           <div class="task-check ${isComplete ? 'done' : ''}"></div>
           <span>${name}</span>
-          ${typeof t !== 'string' && t.criteria ? `<span style="color:#64748b;font-size:9pt">— ${t.criteria}</span>` : ''}
+          ${typeof t !== 'string' && t.criteria ? `<span style="color:#86909C;font-size:9pt">— ${t.criteria}</span>` : ''}
         </div>`
       }).join('')}
     </div>

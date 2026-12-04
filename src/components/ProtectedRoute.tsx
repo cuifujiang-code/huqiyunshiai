@@ -38,7 +38,7 @@ export default function ProtectedRoute({ children, requiredRole }: ProtectedRout
 
 function LoadingSpinner() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-950">
+    <div className="flex min-h-screen items-center justify-center bg-white">
       <div className="h-10 w-10 animate-spin rounded-full border-2 border-blue-400 border-t-transparent" />
     </div>
   )

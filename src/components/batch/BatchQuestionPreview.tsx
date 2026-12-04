@@ -21,9 +21,9 @@ function sortQuestions(questions: BatchQuestion[]) {
 
 /** 难度颜色映射 */
 const DIFFICULTY_STYLES: Record<string, string> = {
-  '基础': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  '中等': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-  '拔高': 'bg-red-500/15 text-red-300 border-red-500/30',
+  '基础': 'bg-emerald-500/15 text-[#00A870] border-emerald-500/30',
+  '中等': 'bg-amber-500/15 text-[#D97706] border-amber-500/30',
+  '拔高': 'bg-red-500/15 text-[#F53F3F] border-red-500/30',
 }
 
 /** 难度系数（模拟组卷网的 0.82 等） */
@@ -35,11 +35,11 @@ const DIFFICULTY_COEFF: Record<string, string> = {
 
 /** 题型标签颜色 */
 const TYPE_COLORS: Record<string, string> = {
-  '选择题': 'bg-blue-500/15 text-blue-300 border-blue-500/30',
-  '填空题': 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+  '选择题': 'bg-blue-500/15 text-[#165DFF] border-blue-500/30',
+  '填空题': 'bg-purple-500/15 text-[#722ED1] border-purple-500/30',
   '计算题': 'bg-orange-500/15 text-orange-300 border-orange-500/30',
-  '证明题': 'bg-pink-500/15 text-pink-300 border-pink-500/30',
-  '应用题': 'bg-teal-500/15 text-teal-300 border-teal-500/30',
+  '证明题': 'bg-pink-500/15 text-[#F53F3F] border-pink-500/30',
+  '应用题': 'bg-teal-500/15 text-[#0A9FCF] border-teal-500/30',
   '实验题': 'bg-lime-500/15 text-lime-300 border-lime-500/30',
 }
 
@@ -76,7 +76,7 @@ function QuestionCard({ question, index }: { question: BatchQuestion; index: num
   })
 
   return (
-    <article className="rounded-xl border border-slate-700/60 bg-slate-900/60 p-5 transition-colors hover:border-slate-600/80">
+    <article className="rounded-xl border border-[#E5E6EB]/60 bg-white/60 p-5 transition-colors hover:border-[#E5E6EB]/80">
       {/* 题号 + 类型标签 */}
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 text-xs font-bold text-white shadow-sm">
@@ -85,14 +85,14 @@ function QuestionCard({ question, index }: { question: BatchQuestion; index: num
 
         {/* 题型 */}
         {question.question_type && (
-          <span className={`rounded-md border px-2 py-0.5 text-xs font-medium ${TYPE_COLORS[question.question_type] || 'bg-slate-800 text-slate-300 border-slate-700'}`}>
+          <span className={`rounded-md border px-2 py-0.5 text-xs font-medium ${TYPE_COLORS[question.question_type] || 'bg-white text-[#4E5969] border-[#E5E6EB]'}`}>
             {question.question_type}
           </span>
         )}
 
         {/* 难度 */}
         {question.difficulty && (
-          <span className={`rounded-md border px-2 py-0.5 text-xs ${DIFFICULTY_STYLES[question.difficulty] || 'bg-slate-800 text-slate-400 border-slate-700'}`}>
+          <span className={`rounded-md border px-2 py-0.5 text-xs ${DIFFICULTY_STYLES[question.difficulty] || 'bg-white text-[#4E5969] border-[#E5E6EB]'}`}>
             {question.difficulty}
             {DIFFICULTY_COEFF[question.difficulty] && (
               <span className="ml-1 opacity-60">({DIFFICULTY_COEFF[question.difficulty]})</span>
@@ -102,30 +102,30 @@ function QuestionCard({ question, index }: { question: BatchQuestion; index: num
 
         {/* 知识点 */}
         {showKnowledge && (
-          <span className="rounded-md border border-violet-500/20 bg-violet-500/10 px-2 py-0.5 text-xs text-violet-300">
+          <span className="rounded-md border border-violet-500/20 bg-violet-500/10 px-2 py-0.5 text-xs text-[#722ED1]">
             {question.knowledge_point}
           </span>
         )}
 
         {hasImagePlaceholder && (
-          <span className="rounded-md border border-rose-500/40 bg-rose-500/15 px-2 py-0.5 text-xs font-medium text-rose-300">
+          <span className="rounded-md border border-rose-500/40 bg-rose-500/15 px-2 py-0.5 text-xs font-medium text-[#F53F3F]">
             含图片 · 需手动补图
           </span>
         )}
 
         {mathStats.renderedFormulas > 0 && (
-          <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-300">
+          <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs text-[#00A870]">
             公式已渲染 ×{mathStats.renderedFormulas}
           </span>
         )}
         {mathStats.hasUnrendered && (
-          <span className="rounded-md border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 text-xs text-amber-300">
+          <span className="rounded-md border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 text-xs text-[#D97706]">
             含未识别公式
           </span>
         )}
 
         {/* 学科/年级 */}
-        <span className="text-xs text-slate-500">
+        <span className="text-xs text-[#86909C]">
           {question.subject} · {question.grade}
         </span>
       </div>
@@ -133,16 +133,16 @@ function QuestionCard({ question, index }: { question: BatchQuestion; index: num
       {/* 题目内容（LaTeX 渲染） */}
       {hasImagePlaceholder && (
         <div className="mb-3 flex items-start gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2">
-          <svg className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <svg className="mt-0.5 h-4 w-4 shrink-0 text-[#F53F3F]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
-          <p className="text-xs leading-relaxed text-rose-200/90">
-            题干中含 <strong className="text-rose-300">[图片占位符]</strong>，原文图片未自动提取，请手动上传或替换图片后使用。
+          <p className="text-xs leading-relaxed text-[#F53F3F]/90">
+            题干中含 <strong className="text-[#F53F3F]">[图片占位符]</strong>，原文图片未自动提取，请手动上传或替换图片后使用。
           </p>
         </div>
       )}
-      <div className="mb-4 text-sm leading-relaxed text-slate-100">
-        <MathRenderer text={question.content} latexBlocks={question.latex_blocks} className="text-slate-100" />
+      <div className="mb-4 text-sm leading-relaxed text-[#1D2129]">
+        <MathRenderer text={question.content} latexBlocks={question.latex_blocks} className="text-[#1D2129]" />
       </div>
 
       {/* 选项（组卷网风格：两列网格） */}
@@ -151,12 +151,12 @@ function QuestionCard({ question, index }: { question: BatchQuestion; index: num
           {cleanOptions.map((opt, oi) => (
             <div
               key={oi}
-              className="group flex items-start gap-2 rounded-lg border border-slate-700/50 bg-slate-800/40 px-3 py-2.5 text-sm text-slate-200 transition-all hover:border-cyan-500/40 hover:bg-slate-800/80"
+              className="group flex items-start gap-2 rounded-lg border border-[#E5E6EB]/50 bg-white/40 px-3 py-2.5 text-sm text-[#1D2129] transition-all hover:border-cyan-500/40 hover:bg-white/80"
             >
-              <span className="mt-px shrink-0 flex h-5 w-5 items-center justify-center rounded border border-slate-600 text-xs font-medium text-slate-400 group-hover:border-cyan-500/50 group-hover:text-cyan-400">
+              <span className="mt-px shrink-0 flex h-5 w-5 items-center justify-center rounded border border-[#E5E6EB] text-xs font-medium text-[#4E5969] group-hover:border-cyan-500/50 group-hover:text-[#0A9FCF]">
                 {OPTION_LABELS[oi]}
               </span>
-              <MathRenderer text={opt.replace(/^[A-F][.、)\s]+/, '')} latexBlocks={question.latex_blocks} className="text-slate-200" />
+              <MathRenderer text={opt.replace(/^[A-F][.、)\s]+/, '')} latexBlocks={question.latex_blocks} className="text-[#1D2129]" />
             </div>
           ))}
         </div>
@@ -165,8 +165,8 @@ function QuestionCard({ question, index }: { question: BatchQuestion; index: num
       {/* 图形描述 */}
       {question.geometry_desc && (
         <div className="mb-4 rounded-lg border border-amber-500/20 bg-amber-500/5 px-3 py-2">
-          <span className="text-xs font-medium text-amber-400">图形描述</span>
-          <p className="mt-1 text-xs text-amber-200/80">{question.geometry_desc}</p>
+          <span className="text-xs font-medium text-[#D97706]">图形描述</span>
+          <p className="mt-1 text-xs text-[#D97706]/80">{question.geometry_desc}</p>
         </div>
       )}
 
@@ -176,7 +176,7 @@ function QuestionCard({ question, index }: { question: BatchQuestion; index: num
           <button
             type="button"
             onClick={() => setExpanded(!expanded)}
-            className="flex items-center gap-1.5 text-sm font-medium text-cyan-400 transition-colors hover:text-cyan-300"
+            className="flex items-center gap-1.5 text-sm font-medium text-[#0A9FCF] transition-colors hover:text-[#0A9FCF]"
           >
             <svg
               className={`h-4 w-4 transition-transform ${expanded ? 'rotate-90' : ''}`}
@@ -187,19 +187,19 @@ function QuestionCard({ question, index }: { question: BatchQuestion; index: num
             {expanded ? '收起答案与解析' : '查看答案与解析'}
           </button>
           {expanded && (
-            <div className="mt-3 space-y-3 rounded-xl border border-slate-700/60 bg-slate-950/60 p-4">
+            <div className="mt-3 space-y-3 rounded-xl border border-[#E5E6EB]/60 bg-white/60 p-4">
               {question.answer && question.answer !== '暂无' && (
                 <div>
-                  <span className="mb-1.5 block text-xs font-semibold text-emerald-400">正确答案</span>
-                  <div className="text-sm text-slate-200">
+                  <span className="mb-1.5 block text-xs font-semibold text-[#00A870]">正确答案</span>
+                  <div className="text-sm text-[#1D2129]">
                     <MathRenderer text={question.answer} latexBlocks={question.latex_blocks} />
                   </div>
                 </div>
               )}
               {question.analysis && question.analysis !== '暂无' && (
                 <div>
-                  <span className="mb-1.5 block text-xs font-semibold text-slate-400">解析</span>
-                  <div className="text-sm leading-relaxed text-slate-300">
+                  <span className="mb-1.5 block text-xs font-semibold text-[#4E5969]">解析</span>
+                  <div className="text-sm leading-relaxed text-[#4E5969]">
                     <MathRenderer text={question.analysis} latexBlocks={question.latex_blocks} />
                   </div>
                 </div>
@@ -210,31 +210,31 @@ function QuestionCard({ question, index }: { question: BatchQuestion; index: num
       ) : null}
 
       {/* 底部操作栏（对标组卷网：相似题、纠错、详情、收藏、加入试题篮） */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E6EB] pt-3">
         <div className="flex flex-wrap items-center gap-1">
           <button
             type="button"
-            className="rounded-lg px-2.5 py-1 text-xs text-slate-500 transition-colors hover:bg-slate-800 hover:text-slate-300"
+            className="rounded-lg px-2.5 py-1 text-xs text-[#86909C] transition-colors hover:bg-white hover:text-[#4E5969]"
             title="查看相似题"
           >
             相似题
           </button>
           <button
             type="button"
-            className="rounded-lg px-2.5 py-1 text-xs text-slate-500 transition-colors hover:bg-slate-800 hover:text-amber-400"
+            className="rounded-lg px-2.5 py-1 text-xs text-[#86909C] transition-colors hover:bg-white hover:text-[#D97706]"
             title="纠错"
           >
             纠错
           </button>
           <button
             type="button"
-            className="rounded-lg px-2.5 py-1 text-xs text-slate-500 transition-colors hover:bg-slate-800 hover:text-slate-300"
+            className="rounded-lg px-2.5 py-1 text-xs text-[#86909C] transition-colors hover:bg-white hover:text-[#4E5969]"
             title="收藏"
           >
             收藏
           </button>
-          <span className="mx-1 text-slate-700">|</span>
-          <span className="text-xs text-slate-600">题目来源：AI拆题</span>
+          <span className="mx-1 text-[#1D2129]">|</span>
+          <span className="text-xs text-[#4E5969]">试题来源：AI拆题</span>
         </div>
 
         {/* 加入试题篮按钮 */}
@@ -243,8 +243,8 @@ function QuestionCard({ question, index }: { question: BatchQuestion; index: num
           onClick={handleToggleBasket}
           className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
             inBasket
-              ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 hover:bg-red-500/20 hover:text-red-300 hover:border-red-500/30'
-              : 'border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20'
+              ? 'bg-cyan-500/20 text-[#0A9FCF] border border-cyan-500/30 hover:bg-red-500/20 hover:text-[#F53F3F] hover:border-red-500/30'
+              : 'border border-cyan-500/30 bg-cyan-500/10 text-[#0A9FCF] hover:bg-cyan-500/20'
           }`}
         >
           {inBasket ? (
@@ -291,17 +291,17 @@ export default function BatchQuestionPreview({ questions, title, onClose }: Batc
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-      <div className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl">
+      <div className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#E5E6EB] bg-white shadow-2xl">
         {/* 头部 */}
-        <div className="flex items-start justify-between gap-4 border-b border-slate-700/80 px-6 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#E5E6EB]/80 px-6 py-4">
           <div>
-            <h3 className="text-lg font-semibold text-white">{heading}</h3>
+            <h3 className="text-lg font-semibold text-[#1D2129]">{heading}</h3>
             <div className="mt-1.5 flex flex-wrap items-center gap-2">
-              <span className="text-xs text-slate-400">
-                共 <strong className="text-slate-200">{sorted.length}</strong> 题
+              <span className="text-xs text-[#4E5969]">
+                共 <strong className="text-[#1D2129]">{sorted.length}</strong> 题
               </span>
               {Object.entries(typeStats).map(([type, count]) => (
-                <span key={type} className="rounded bg-slate-800 px-2 py-0.5 text-xs text-slate-400">
+                <span key={type} className="rounded bg-white px-2 py-0.5 text-xs text-[#4E5969]">
                   {type} ×{count}
                 </span>
               ))}
@@ -309,13 +309,13 @@ export default function BatchQuestionPreview({ questions, title, onClose }: Batc
           </div>
           <div className="flex items-center gap-2">
             {count > 0 && (
-              <span className="rounded-full bg-cyan-500/20 px-2.5 py-1 text-xs font-medium text-cyan-300">
+              <span className="rounded-full bg-cyan-500/20 px-2.5 py-1 text-xs font-medium text-[#0A9FCF]">
                 试题篮 {count} 题
               </span>
             )}
             <button
               type="button"
-              className="rounded-lg px-3 py-1.5 text-sm text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
+              className="rounded-lg px-3 py-1.5 text-sm text-[#4E5969] transition-colors hover:bg-white hover:text-[#165DFF]"
               onClick={onClose}
             >
               关闭
@@ -333,14 +333,14 @@ export default function BatchQuestionPreview({ questions, title, onClose }: Batc
         </div>
 
         {/* 底部操作栏 */}
-        <div className="flex items-center justify-between border-t border-slate-700/80 px-6 py-3">
-          <span className="text-xs text-slate-500">
+        <div className="flex items-center justify-between border-t border-[#E5E6EB]/80 px-6 py-3">
+          <span className="text-xs text-[#86909C]">
             已自动入库 · 可在题库中搜索使用
           </span>
           <div className="flex gap-2">
             <button
               type="button"
-              className="rounded-lg border border-slate-600 px-3 py-1.5 text-xs text-slate-400 transition-colors hover:border-slate-500 hover:text-slate-200"
+              className="rounded-lg border border-[#E5E6EB] px-3 py-1.5 text-xs text-[#4E5969] transition-colors hover:border-[#E5E6EB] hover:text-[#1D2129]"
               onClick={onClose}
             >
               返回列表

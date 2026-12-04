@@ -1,4 +1,5 @@
-import { createClient } from '@supabase/supabase-js'
+// 合规：统一走本地 PostgreSQL（supabaseAdmin → supabaseLocal → pg）
+import { getSupabaseAdmin } from './supabaseAdmin.js'
 
 const TABLE = 'diagnosis_tasks'
 
@@ -10,29 +11,12 @@ const TASK_UPDATE_FAILED_COLUMNS = ['status', 'error_message', 'updated_at']
 const TASK_SELECT_COLUMNS =
   'id, task_id, user_id, status, result, ocr_result, error_message, created_at, updated_at'
 
-function getSupabaseUrl() {
-  return process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || ''
-}
-
-function getServiceRoleKey() {
-  return process.env.SUPABASE_SERVICE_ROLE_KEY || ''
-}
-
 export function isDiagnosisTaskStoreConfigured() {
-  return Boolean(getSupabaseUrl() && getServiceRoleKey())
+  return true
 }
 
 function getAdminClient() {
-  const url = getSupabaseUrl()
-  const key = getServiceRoleKey()
-  if (!url || !key) {
-    throw new Error(
-      'Supabase 未配置：请在环境变量中设置 VITE_SUPABASE_URL 与 SUPABASE_SERVICE_ROLE_KEY',
-    )
-  }
-  return createClient(url, key, {
-    auth: { autoRefreshToken: false, persistSession: false },
-  })
+  return getSupabaseAdmin()
 }
 
 function pickColumns(source, allowedKeys) {

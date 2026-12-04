@@ -10,11 +10,49 @@ import type {
 } from '../types/teacher'
 import { buildTeacherApiUrl, buildTeacherDecomposeApiUrl, buildTeacherRootApiUrl } from './apiBase'
 import { fileToBase64 } from './fileBase64'
+import { cleanDisplayOptions, cleanQuestionRichText } from './questionHtmlCleaner'
 import { postApiJson } from './postApiJson'
 
 /** 教师业务 API（题库/组卷/讲义/辅导书等）→ /api/teacher/* */
 function teacherApiUrl(path: string) {
   return buildTeacherApiUrl(path)
+}
+
+/**
+ * 题库行数据规整：后端导入/AI 拆题写入的 options/tags/latex_blocks 可能是
+ * 字符串、null 或数组，组件里直接 .map/.join 会抛错导致详情展开白屏。
+ * 统一在 API 入口收敛为稳定结构，所有下游页面共享。
+ */
+export function normalizeBankQuestion(raw: Partial<BankQuestion> | null | undefined): BankQuestion {
+  const r = raw ?? {}
+  const toLines = (v: unknown): string[] => {
+    if (Array.isArray(v)) return v.map((x) => String(x ?? '')).filter((s) => s.length > 0)
+    if (typeof v === 'string') return v.split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
+    return []
+  }
+  return {
+    ...(r as BankQuestion),
+    // 展示层兜底：即使数据库里残留裸 <p>/截断 <img>，用户也永远看不到
+    content: cleanQuestionRichText(r.content),
+    answer: cleanQuestionRichText(r.answer),
+    analysis: cleanQuestionRichText(r.analysis),
+    options: cleanDisplayOptions(r.options),
+    tags: toLines(r.tags),
+    latex_blocks: Array.isArray(r.latex_blocks)
+      ? r.latex_blocks.map((x) => String(x ?? ''))
+      : [],
+    knowledge_point: String(r.knowledge_point ?? ''),
+    question_type: String(r.question_type ?? ''),
+    difficulty: String(r.difficulty ?? ''),
+    subject: String(r.subject ?? ''),
+    grade: String(r.grade ?? ''),
+    source: String(r.source ?? ''),
+    intent_tags: Array.isArray(r.intent_tags)
+      ? r.intent_tags.map((x) => String(x ?? '').trim()).filter(Boolean).slice(0, 3)
+      : String(r.intent_tag ?? '').trim()
+        ? [String(r.intent_tag ?? '').trim()]
+        : [],
+  } as BankQuestion
 }
 
 /** 拆题：主站 /api/teacher/decompose-*，独立 API 域 /api/decompose-* */
@@ -40,11 +78,58 @@ export async function fetchQuestions(
     '题库列表',
     { method: 'GET', timeoutMs: 30000 },
   )
-  if (r.kind === 'success' && r.data.success && Array.isArray(r.data.items)) return r.data
+  if (r.kind === 'success' && r.data.success && Array.isArray(r.data.items)) {
+    return { ...r.data, items: r.data.items.map(normalizeBankQuestion) }
+  }
   if (r.kind === 'success' && !r.data.success) {
     throw new Error((r.data as { message?: string }).message || `题库 API 响应异常: ${JSON.stringify(r.data).slice(0, 200)}`)
   }
   throw new Error(r.kind === 'fallback' ? r.reason : '加载题库失败')
+}
+
+/** 学科网式真实深筛：走 /api/teacher/questions/search（本地 PG 7.9 万题库） */
+export async function fetchQuestionsDeep(
+  teacherId: string,
+  filters: Record<string, string | number | string[]> = {},
+) {
+  const params = new URLSearchParams({ teacherId, page: String(filters.page ?? 1), pageSize: String(filters.pageSize ?? 12) })
+  for (const [key, value] of Object.entries(filters)) {
+    if (key === 'page' || key === 'pageSize' || key === 'teacherId') continue
+    if (value == null || value === '') continue
+    params.set(key, Array.isArray(value) ? value.join(',') : String(value))
+  }
+  const url = `${teacherApiUrl('questions/search')}?${params}`
+  const r = await postApiJson<{ success: boolean; items: BankQuestion[]; total: number; page: number; pageSize: number }>(
+    url, null, '题库深筛', { method: 'GET', timeoutMs: 30000 },
+  )
+  if (r.kind === 'success' && r.data.success && Array.isArray(r.data.items)) {
+    return { ...r.data, items: r.data.items.map(normalizeBankQuestion) }
+  }
+  if (r.kind === 'success' && !r.data.success) {
+    throw new Error((r.data as { message?: string }).message || '题库深筛响应异常')
+  }
+  throw new Error(r.kind === 'fallback' ? r.reason : '题库深筛失败')
+}
+
+export interface QuestionFilterOptions {
+  types: { value: string; count: number }[]
+  difficulties: { value: string; count: number }[]
+  sources: { value: string; count: number }[]
+  years: { value: string; count: number }[]
+  regions: { value: string; count: number }[]
+  examTags: { value: string; count: number }[]
+  topicTags: { value: string; count: number }[]
+  kpTree: { chapter: string; count: number; nodes: { value: string; count: number }[] }[]
+  total: number
+}
+
+/** 筛选项来自数据库真实聚合，不再写死 */
+export async function fetchQuestionFilterOptions(): Promise<QuestionFilterOptions | null> {
+  const r = await postApiJson<{ success: boolean; options: QuestionFilterOptions }>(
+    teacherApiUrl('questions/filter-options'), null, '筛选项', { method: 'GET', timeoutMs: 30000 },
+  )
+  if (r.kind === 'success' && r.data.success && r.data.options) return r.data.options
+  return null
 }
 
 export async function createQuestion(teacherId: string, question: Partial<BankQuestion>) {
@@ -161,12 +246,14 @@ export async function batchUpdateVisibility(teacherId: string, ids: string[], vi
 }
 
 export async function batchImportQuestions(teacherId: string, questions: Partial<BankQuestion>[]) {
-  const r = await postApiJson<{ success: boolean; questions: BankQuestion[] }>(
+  const r = await postApiJson<{ success: boolean; questions: BankQuestion[]; topicTagging?: { matched: number; fallback: number; total: number } }>(
     teacherApiUrl('questions/batch'),
     { teacherId, questions },
     '批量入库',
   )
-  if (r.kind === 'success' && r.data.success) return r.data.questions
+  if (r.kind === 'success' && r.data.success) {
+    return { questions: r.data.questions, topicTagging: r.data.topicTagging }
+  }
   throw new Error(r.kind === 'fallback' ? r.reason : '入库失败')
 }
 
@@ -311,15 +398,32 @@ export async function splitExamPaper(
   throw new Error(r.kind === 'fallback' ? r.reason : '拆题失败')
 }
 
-export async function fetchTopics(teacherId: string, subject?: string) {
+export async function fetchTopics(teacherId: string, subject?: string, grade?: string): Promise<import('../types/teacher').TopicsResponse> {
   const params = new URLSearchParams({ teacherId })
   if (subject) params.set('subject', subject)
+  if (grade) params.set('grade', grade)
   const url = `${teacherApiUrl('questions/topics')}?${params}`
-  const r = await postApiJson<{ success: boolean; topics: Record<string, { topic: string; count: number }[]> }>(
+  const r = await postApiJson<{ success: boolean; grouped?: boolean; groups?: unknown; topics?: unknown; subject?: string; total?: number }>(
     url, null, '专题列表',
     { method: 'GET', timeoutMs: 15000 },
   )
-  if (r.kind === 'success' && r.data.success) return r.data.topics
+  if (r.kind === 'success' && r.data.success) {
+    const payload = r.data
+    // 新接口：{ grouped: true, groups: [...] }
+    if (payload.grouped === true && Array.isArray(payload.groups)) {
+      return payload as import('../types/teacher').TopicsGroupedResponse
+    }
+    // 旧 handler 曾把 grouped 结果包在 topics 里
+    const nested = payload.topics as { grouped?: boolean; groups?: unknown[]; subject?: string; total?: number } | Record<string, { topic: string; count: number }[]>
+    if (nested && typeof nested === 'object' && !Array.isArray(nested) && nested.grouped === true && Array.isArray(nested.groups)) {
+      return nested as import('../types/teacher').TopicsGroupedResponse
+    }
+    // 旧平铺：{ topics: { 数学: [...] } }
+    if (nested && typeof nested === 'object' && !('grouped' in nested)) {
+      return { grouped: false, topics: nested as Record<string, { topic: string; count: number }[]> }
+    }
+    return { grouped: false, topics: {} }
+  }
   throw new Error(r.kind === 'fallback' ? r.reason : '加载专题失败')
 }
 
@@ -463,6 +567,35 @@ export async function buildExam(teacherId: string, config: Record<string, unknow
   )
   if (r.kind === 'success' && r.data.success) return r.data.exam
   throw new Error(r.kind === 'fallback' ? r.reason : '组卷失败')
+}
+
+/** 换一题：从题库按同题型/同难度重新抽一题，排除当前卷已用题 */
+export async function replaceExamQuestion(
+  teacherId: string,
+  config: Record<string, unknown>,
+  opts: { question_type: string; difficulty?: string; excludeIds: string[] },
+) {
+  const r = await postApiJson<{ success: boolean; question: BankQuestion | null }>(
+    teacherApiUrl('exam-builder/replace'),
+    { teacherId, config, ...opts },
+    '换一题',
+    { timeoutMs: 30000 },
+  )
+  if (r.kind === 'success' && r.data.success) return r.data.question
+  throw new Error(r.kind === 'fallback' ? r.reason : '换一题失败')
+}
+
+/** 考察意图标签列表（供「按考察意图组卷」筛选） */
+export interface IntentTag { method: string; count: number; depth: number; tier: string }
+export async function fetchIntentTags(): Promise<IntentTag[]> {
+  const r = await postApiJson<{ success: boolean; tags: IntentTag[] }>(
+    `${teacherApiUrl('intent-tags')}?teacherId=intent`,
+    null,
+    '考察意图标签',
+    { method: 'GET', timeoutMs: 30000 },
+  )
+  if (r.kind === 'success' && r.data.success) return r.data.tags || []
+  return []
 }
 
 export async function fetchLessonPlans(teacherId: string) {

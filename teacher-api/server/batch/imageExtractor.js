@@ -229,7 +229,12 @@ export function buildImageTag(img, { inline = false, kind = 'image' } = {}) {
   const b64 = img.png_base64 || img.base64
   if (!b64) return kind === 'formula' ? '【公式待补】' : '[图片占位符]'
 
+  const fmt = String(img.format || '').toLowerCase()
   const mime = img.mime || mimeFromPath(`x.${img.format || 'png'}`)
+  // 浏览器无法显示 WMF/EMF，公式类保留占位符供二次视觉修复转 LaTeX
+  if (kind === 'formula' && (fmt === 'wmf' || fmt === 'emf' || /wmf|emf/i.test(mime))) {
+    return '【公式】'
+  }
   const w = img.width || 'auto'
   const h = img.height || 'auto'
   return `<img src="data:${mime};base64,${b64}" alt="${alt}" style="${style}" width="${w}" height="${h}" />`

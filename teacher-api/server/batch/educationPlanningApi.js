@@ -21,15 +21,10 @@
  *   GET  /api/parent/student-view          — 家长端查看学生数据
  */
 
-import { createClient } from '@supabase/supabase-js'
+import { getSupabaseAdmin } from '../supabaseAdmin.js'
 
 function getSupabase() {
-  const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || ''
-  const key =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.SUPABASE_SERVICE_KEY ||
-    ''
-  return createClient(url, key, { auth: { persistSession: false } })
+  return getSupabaseAdmin()
 }
 
 async function getBody(req) {

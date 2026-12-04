@@ -82,7 +82,7 @@ export default function QuestionAiPanel({ teacherId, question, onSavedVariant }:
   return (
     <div className="rounded-[10px] border border-violet-500/20 bg-violet-500/5 p-4 space-y-3">
       <div className="flex items-center gap-2 flex-wrap">
-        <span className="text-sm font-medium text-violet-300">AI 辅助</span>
+        <span className="text-sm font-medium text-[#722ED1]">AI 辅助</span>
         <button
           type="button"
           className={btnSecondary}
@@ -112,12 +112,12 @@ export default function QuestionAiPanel({ teacherId, question, onSavedVariant }:
         </button>
       </div>
 
-      {message && <p className="text-xs text-amber-300">{message}</p>}
+      {message && <p className="text-xs text-[#D97706]">{message}</p>}
 
       {variant && (
-        <div className="rounded-[8px] border border-white/[0.08] bg-[#1C2332] p-3 space-y-2">
+        <div className="rounded-[8px] border border-[#1D2129]/[0.08] bg-[#FFFFFF] p-3 space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-medium text-[#5C9DFF]">变式题预览</span>
+            <span className="text-xs font-medium text-[#165DFF]">变式题预览</span>
             <button
               type="button"
               className={btnPrimary}
@@ -132,36 +132,36 @@ export default function QuestionAiPanel({ teacherId, question, onSavedVariant }:
           {variant.options && variant.options.length > 0 && (
             <div className="grid grid-cols-2 gap-1 text-xs">
               {variant.options.map((opt, i) => (
-                <div key={i} className="rounded bg-white/[0.03] px-2 py-1">
+                <div key={i} className="rounded bg-[#1D2129]/[0.03] px-2 py-1">
                   <MathRenderer text={opt} />
                 </div>
               ))}
             </div>
           )}
-          <p className="text-xs text-emerald-400">答案：<MathRenderer text={variant.answer ?? ''} className="inline" /></p>
+          <p className="text-xs text-[#00A870]">答案：<MathRenderer text={variant.answer ?? ''} className="inline" /></p>
         </div>
       )}
 
       {similar.length > 0 && (
         <div className="space-y-2">
-          <span className="text-xs font-medium text-[#8A94A9]">同类题推荐（{similar.length}）</span>
+          <span className="text-xs font-medium text-[#4E5969]">同类题推荐（{similar.length}）</span>
           {similar.map((q) => (
-            <div key={q.id} className="rounded-[8px] border border-white/[0.06] bg-[#1C2332] px-3 py-2 text-xs">
-              <div className="mb-1 flex gap-2 text-[#6B7394]">
+            <div key={q.id} className="rounded-[8px] border border-[#1D2129]/[0.06] bg-[#FFFFFF] px-3 py-2 text-xs">
+              <div className="mb-1 flex gap-2 text-[#86909C]">
                 <span>{q.question_type}</span>
                 <span>{q.difficulty}</span>
                 {q.knowledge_point && <span className="truncate">{q.knowledge_point}</span>}
               </div>
-              <MathRenderer text={(q.content ?? '').slice(0, 200)} className="text-[#C8CFDF]" />
+              <MathRenderer text={(q.content ?? '').slice(0, 200)} className="text-[#4E5969]" />
             </div>
           ))}
         </div>
       )}
 
       {explanation && (
-        <div className="rounded-[8px] border border-white/[0.08] bg-[#1C2332] p-3">
-          <span className="mb-2 block text-xs font-medium text-[#5C9DFF]">错题讲解</span>
-          <MathRenderer text={explanation} className="text-sm leading-relaxed text-[#C8CFDF]" />
+        <div className="rounded-[8px] border border-[#1D2129]/[0.08] bg-[#FFFFFF] p-3">
+          <span className="mb-2 block text-xs font-medium text-[#165DFF]">错题讲解</span>
+          <MathRenderer text={explanation} className="text-sm leading-relaxed text-[#4E5969]" />
         </div>
       )}
     </div>

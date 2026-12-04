@@ -1,0 +1,78 @@
+{
+  "vertices": [
+    {
+      "x": 218.84,
+      "y": 62.58,
+      "support": 10,
+      "members": 34
+    },
+    {
+      "x": 161.13,
+      "y": 272.39,
+      "support": 9,
+      "members": 37
+    },
+    {
+      "x": 23.07,
+      "y": 224.86,
+      "support": 7,
+      "members": 16
+    },
+    {
+      "x": 279.18,
+      "y": 16.52,
+      "support": 6,
+      "members": 9
+    },
+    {
+      "x": 219.04,
+      "y": 224.87,
+      "support": 5,
+      "members": 6
+    },
+    {
+      "x": 83.2,
+      "y": 16.26,
+      "support": 3,
+      "members": 13
+    }
+  ],
+  "all_clusters": [
+    {
+      "x": 279.18,
+      "y": 16.52,
+      "support": 6,
+      "members": 9
+    },
+    {
+      "x": 219.04,
+      "y": 224.87,
+      "support": 5,
+      "members": 6
+    },
+    {
+      "x": 161.13,
+      "y": 272.39,
+      "support": 9,
+      "members": 37
+    },
+    {
+      "x": 23.07,
+      "y": 224.86,
+      "support": 7,
+      "members": 16
+    },
+    {
+      "x": 83.2,
+      "y": 16.26,
+      "support": 3,
+      "members": 13
+    },
+    {
+      "x": 218.84,
+      "y": 62.58,
+      "support": 10,
+      "members": 34
+    }
+  ]
+}

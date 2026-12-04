@@ -26,7 +26,7 @@ const defaultForm: DiagnosisFormData = {
 export default function StudentDiagnosisPage() {
   const navigate = useNavigate()
   const { user } = useAuth()
-  const { checkDiagnosis, deductDiagnosisCredit } = useMembership()
+  const { checkDiagnosis, deductDiagnosisCredit, refundCredit } = useMembership()
   const reportRef = useRef<HTMLDivElement>(null)
 
   const [step, setStep] = useState<Step>('input')
@@ -34,6 +34,8 @@ export default function StudentDiagnosisPage() {
   const [report, setReport] = useState<DiagnosisReport | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [analyzingMessage, setAnalyzingMessage] = useState('')
+  // 异步任务阶段/进度，驱动进度条（后端未部署异步时保持 null，只显示转圈）
+  const [analyzingStage, setAnalyzingStage] = useState<{ stage: string; progress: number } | null>(null)
   const [exporting, setExporting] = useState(false)
   const [planTasks, setPlanTasks] = useState<Record<string, boolean>>({})
   const [notice, setNotice] = useState<string | null>(null)
@@ -89,7 +91,10 @@ export default function StudentDiagnosisPage() {
     setNoticeWarning(false)
     setStep('analyzing')
     setAnalyzingMessage('正在提交诊断任务...')
+    setAnalyzingStage(null)
 
+    const creditRef = `diagnosis:${Date.now()}:${Math.random().toString(36).slice(2, 10)}`
+    let charged = false
     try {
       const data = await runSequentialDiagnosis(
         {
@@ -108,7 +113,10 @@ export default function StudentDiagnosisPage() {
             mimeType: img.mimeType,
           })),
         },
-        { onProgress: (msg) => setAnalyzingMessage(msg) },
+        {
+          onProgress: (msg) => setAnalyzingMessage(msg),
+          onStage: (info) => setAnalyzingStage({ stage: info.stage, progress: info.progress }),
+        },
       )
 
       if (!data.success || !data.report) {
@@ -118,12 +126,21 @@ export default function StudentDiagnosisPage() {
         return
       }
 
-      deductDiagnosisCredit()
+      // ★ 生成失败必退款：降级/兜底的演示报告不作为服务交付，不扣诊断额度
+      if (data.isMockFallback) {
+        setNotice('本次诊断因服务不可用未能生成真实报告，未消耗您的诊断次数，请稍后重试')
+        setNoticeWarning(true)
+        setStep('input')
+        return
+      }
+
+      charged = await deductDiagnosisCredit(creditRef)
       setReport(data.report)
       setNotice(data.message ?? null)
       setNoticeWarning(!!data.isMockFallback)
       setStep('report')
     } catch (err) {
+      if (charged) await refundCredit(creditRef, '诊断异常 · 额度原路返还')
       console.error('[诊断页面] 异步诊断失败', err)
       setNotice(err instanceof Error ? err.message : '处理失败，请重试')
       setNoticeWarning(true)
@@ -144,7 +161,7 @@ export default function StudentDiagnosisPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-[#F5F7FA] text-[#1D2129]">
       <DashboardHeader title="AI学习诊断" backTo="/student/dashboard" backLabel="返回学习中心" featureNavRole="student" />
 
       <main className="mx-auto max-w-4xl px-4 py-6 sm:py-8">
@@ -154,7 +171,7 @@ export default function StudentDiagnosisPage() {
             <button
               type="button"
               onClick={() => navigate('/member-center')}
-              className="rounded-lg bg-amber-500/20 px-3 py-1 text-xs text-amber-200 hover:bg-amber-500/30"
+              className="rounded-lg bg-amber-500/20 px-3 py-1 text-xs text-[#D97706] hover:bg-amber-500/30"
             >
               前往会员中心
             </button>
@@ -164,8 +181,8 @@ export default function StudentDiagnosisPage() {
           <div
             className={`mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm ${
               noticeWarning
-                ? 'border-amber-500/40 bg-amber-500/15 text-amber-200'
-                : 'border-blue-500/30 bg-blue-500/10 text-blue-200'
+                ? 'border-amber-500/40 bg-amber-500/15 text-[#D97706]'
+                : 'border-blue-500/30 bg-blue-500/10 text-[#165DFF]'
             }`}
           >
             <span>{notice}</span>
@@ -173,7 +190,7 @@ export default function StudentDiagnosisPage() {
               <button
                 type="button"
                 onClick={handleRetry}
-                className="shrink-0 rounded-lg bg-amber-500/20 px-3 py-1 text-xs text-amber-200 hover:bg-amber-500/30"
+                className="shrink-0 rounded-lg bg-amber-500/20 px-3 py-1 text-xs text-[#D97706] hover:bg-amber-500/30"
               >
                 重新提交
               </button>
@@ -189,6 +206,8 @@ export default function StudentDiagnosisPage() {
             message={analyzingMessage}
             hasImage
             mode="async"
+            stage={analyzingStage?.stage}
+            progress={analyzingStage?.progress}
           />
         )}
         {step === 'report' && report && (
@@ -207,7 +226,6 @@ export default function StudentDiagnosisPage() {
                 setExporting(false)
               }
             }}
-            onShare={() => alert('诊断报告链接已复制（演示）')}
             onBackHome={() => {
               cleanup()
               navigate('/student/dashboard')

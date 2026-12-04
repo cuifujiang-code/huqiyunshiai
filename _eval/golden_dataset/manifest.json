@@ -1,0 +1,118 @@
+{
+  "version": "1.0",
+  "created_at": "2026-12-03T01:57:49.363Z",
+  "purpose": "自愈式多智能体质检 · 第一阶段黄金测试集",
+  "total": 10,
+  "categories": {
+    "geometry": "带复杂几何图的真题（验证绘图智能体原图比例与视觉质检）",
+    "fold": "多解法翻折题（验证 GGB 拓扑与解析双解法）",
+    "formula": "易乱码复杂公式（验证 LaTeX 保真）",
+    "choice": "四长选项选择题（验证 ABCD 完整性，最易吞选项）",
+    "missing_figure": "缺图需兜底（验证占位符不阻断、不错位）"
+  },
+  "assertions": {
+    "parse": {
+      "owner": "解析智能体",
+      "rules": [
+        "选择题 Markdown 必须包含完整 A/B/C/D 选项，缺任一即判 0 分",
+        "每道题必须生成 summary（点睛评析），且 ≤50 字"
+      ]
+    },
+    "draw": {
+      "owner": "绘图智能体",
+      "rules": [
+        "原图提取输出的图片宽高比与原图误差 < 2%",
+        "GGB 生成图必须通过 Vision 模型拓扑审查（checkGgbStructureSanity=PASS）"
+      ]
+    },
+    "layout": {
+      "owner": "排版智能体",
+      "rules": [
+        "生成的 HTML/PDF 正文中裸奔源码（未渲染的 $...$ 或 <img> 文本）必须为 0 处",
+        "解答题必须留出答题空白区（.answer-space）"
+      ]
+    }
+  },
+  "items": [
+    {
+      "case_id": "g01",
+      "id": "35385ef7-dc6f-4ca6-bc7f-20b33c8daf0f",
+      "category": "geometry",
+      "note": "四棱锥 P-ABCD · 带原图 · 二面角",
+      "is_choice": false,
+      "has_figure": true
+    },
+    {
+      "case_id": "g02",
+      "id": "2d28bb05-dd1c-43b8-81be-5bf82aaa48aa",
+      "category": "geometry",
+      "note": "四棱锥 · 带原图 · 平行+距离",
+      "is_choice": false,
+      "has_figure": true
+    },
+    {
+      "case_id": "g03",
+      "id": "ba10b9a3-fbb2-4618-b285-2a67afcfd688",
+      "category": "geometry",
+      "note": "四棱锥 · 带原图 · 垂直证明",
+      "is_choice": false,
+      "has_figure": true
+    },
+    {
+      "case_id": "g04",
+      "id": "d9a85646-9bb9-4519-87e0-b5a1b9c263d7",
+      "category": "fold",
+      "note": "菱形沿 CD 折起 · 多解法翻折",
+      "is_choice": false,
+      "has_figure": false
+    },
+    {
+      "case_id": "g05",
+      "id": "b51c21c6-d092-452e-a820-4160e7f1fcee",
+      "category": "fold",
+      "note": "等腰直角三角形沿中线翻折 · 直二面角",
+      "is_choice": false,
+      "has_figure": false
+    },
+    {
+      "case_id": "g06",
+      "id": "5a3e510f-f89f-4e37-9d4c-28d11978f6cf",
+      "category": "formula",
+      "note": "双曲线标准方程 · 复杂分式（含 ABCD）",
+      "is_choice": true,
+      "has_figure": false
+    },
+    {
+      "case_id": "g07",
+      "id": "e676909b-6e7f-46bc-8379-2d7cf3fe201e",
+      "category": "formula",
+      "note": "平面四边形 · 根式运算 · 易乱码",
+      "is_choice": false,
+      "has_figure": false
+    },
+    {
+      "case_id": "g08",
+      "id": "63946ae9-aa1d-4ad0-bf09-505f03c94dca",
+      "category": "choice",
+      "note": "多选 · 四个长选项 · 易吞选项",
+      "is_choice": true,
+      "has_figure": false
+    },
+    {
+      "case_id": "g09",
+      "id": "c0c7d600-ff1c-4832-9b9e-fb7fc72035c8",
+      "category": "choice",
+      "note": "集合运算 · 花括号易乱码",
+      "is_choice": true,
+      "has_figure": false
+    },
+    {
+      "case_id": "g10",
+      "id": "a32564e7-a312-46c7-93ff-66311f514af1",
+      "category": "missing_figure",
+      "note": "四棱锥 · 原带图，评测时剥离图片模拟缺图兜底",
+      "is_choice": false,
+      "has_figure": true
+    }
+  ]
+}

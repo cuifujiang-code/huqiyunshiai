@@ -1,30 +1,14 @@
-import { createClient } from '@supabase/supabase-js'
+// 合规：统一走本地 PostgreSQL（supabaseAdmin → supabaseLocal → pg）
+import { getSupabaseAdmin } from '../supabaseAdmin.js'
 
 const TABLE = 'student_photo_search_history'
 
-function getSupabaseUrl() {
-  return process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || ''
-}
-
-function getServiceRoleKey() {
-  return process.env.SUPABASE_SERVICE_ROLE_KEY || ''
-}
-
 export function isPhotoSearchStoreConfigured() {
-  return Boolean(getSupabaseUrl() && getServiceRoleKey())
+  return true
 }
 
 function getAdminClient() {
-  const url = getSupabaseUrl()
-  const key = getServiceRoleKey()
-  if (!url || !key) {
-    throw new Error(
-      'Supabase 未配置：请在环境变量中设置 VITE_SUPABASE_URL 与 SUPABASE_SERVICE_ROLE_KEY',
-    )
-  }
-  return createClient(url, key, {
-    auth: { autoRefreshToken: false, persistSession: false },
-  })
+  return getSupabaseAdmin()
 }
 
 export async function insertPhotoSearchRecord(row) {

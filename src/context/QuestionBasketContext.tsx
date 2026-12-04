@@ -45,6 +45,8 @@ interface QuestionBasketContextValue {
   isInBasket: (sourceId: string) => boolean
   /** 清空试题篮 */
   clearBasket: () => void
+  /** 上下移动题目（组卷抽屉内排序） */
+  moveItem: (basketId: string, direction: -1 | 1) => void
   /** 按类型分组 */
   groupedByType: Record<string, BasketQuestion[]>
 }
@@ -148,6 +150,17 @@ export function QuestionBasketProvider({ children }: { children: React.ReactNode
     setItems([])
   }, [])
 
+  const moveItem = useCallback((basketId: string, direction: -1 | 1) => {
+    setItems((prev) => {
+      const i = prev.findIndex((item) => item.basketId === basketId)
+      const j = i + direction
+      if (i < 0 || j < 0 || j >= prev.length) return prev
+      const next = [...prev]
+      ;[next[i], next[j]] = [next[j], next[i]]
+      return next
+    })
+  }, [])
+
   const groupedByType = useMemo(() => {
     const groups: Record<string, BasketQuestion[]> = {}
     for (const item of items) {
@@ -165,8 +178,9 @@ export function QuestionBasketProvider({ children }: { children: React.ReactNode
     removeItem,
     isInBasket,
     clearBasket,
+    moveItem,
     groupedByType,
-  }), [items, addItem, removeItem, isInBasket, clearBasket, groupedByType])
+  }), [items, addItem, removeItem, isInBasket, clearBasket, moveItem, groupedByType])
 
   return (
     <QuestionBasketContext.Provider value={value}>

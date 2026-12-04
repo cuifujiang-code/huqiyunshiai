@@ -1,7 +1,7 @@
-﻿import { buildServerUrl } from '../urlUtil.js'
+import { buildServerUrl } from '../urlUtil.js'
 
 export function getBatchWorkerSecret() {
-  return process.env.BATCH_WORKER_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || ''
+  return process.env.BATCH_WORKER_SECRET || ''
 }
 
 export function verifyBatchWorkerSecret(req) {

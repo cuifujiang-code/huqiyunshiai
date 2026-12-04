@@ -27,7 +27,7 @@ export default function Logo({ size = 'lg' }: LogoProps) {
         </svg>
       </div>
       {isLarge && (
-        <p className="text-xs tracking-widest text-blue-300/70 uppercase">Logo 占位区</p>
+        <p className="text-xs tracking-widest text-[#165DFF]/70 uppercase">Logo 占位区</p>
       )}
     </div>
   )

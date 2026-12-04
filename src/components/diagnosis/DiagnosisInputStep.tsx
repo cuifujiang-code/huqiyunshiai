@@ -23,7 +23,7 @@ interface Props {
 }
 
 const inputClass =
-  'w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-white outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30'
+  'w-full rounded-xl border border-[#E5E6EB] bg-white/80 px-4 py-3 text-[#1D2129] outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30'
 
 const MAX_EXAM_FILE_BYTES = 6 * 1024 * 1024
 
@@ -197,22 +197,22 @@ export default function DiagnosisInputStep({ form, onChange, onProceed, loading 
   return (
     <div className="mx-auto max-w-2xl opacity-0 animate-[fadeIn_0.5s_ease_forwards]">
       <div className="mb-8 text-center">
-        <h1 className="text-2xl font-bold text-blue-100 sm:text-3xl">AI 精准对比诊断</h1>
-        <p className="mt-2 text-sm text-slate-400">
+        <h1 className="text-2xl font-bold text-[#1D2129] sm:text-3xl">AI 精准对比诊断</h1>
+        <p className="mt-2 text-sm text-[#4E5969]">
           上传标准试卷（Word/PDF）+ 学生手写答题卡，AI 将逐题对比分析
         </p>
       </div>
 
-      <div className="space-y-5 rounded-2xl border border-blue-500/20 bg-slate-900/60 p-5 sm:p-6">
+      <div className="space-y-5 rounded-2xl border border-blue-500/20 bg-white/60 p-5 sm:p-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-sm text-slate-300">考试类型</label>
+            <label className="mb-1.5 block text-sm text-[#4E5969]">考试类型</label>
             <select value={form.examType} onChange={(e) => update('examType', e.target.value as ExamType)} className={inputClass}>
               {EXAM_TYPES.map((t) => (<option key={t} value={t}>{t}</option>))}
             </select>
           </div>
           <div>
-            <label className="mb-1.5 block text-sm text-slate-300">学科</label>
+            <label className="mb-1.5 block text-sm text-[#4E5969]">学科</label>
             <select value={form.subject} onChange={(e) => update('subject', e.target.value as DiagnosisSubject)} className={inputClass}>
               {DIAGNOSIS_SUBJECTS.map((s) => (<option key={s} value={s}>{s}</option>))}
             </select>
@@ -221,39 +221,39 @@ export default function DiagnosisInputStep({ form, onChange, onProceed, loading 
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <label className="mb-1.5 block text-sm text-slate-300">考试分数</label>
+            <label className="mb-1.5 block text-sm text-[#4E5969]">考试分数</label>
             <input type="number" min={0} max={form.fullScore} value={form.score} onChange={(e) => update('score', Number(e.target.value))} className={inputClass} />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm text-slate-300">满分</label>
+            <label className="mb-1.5 block text-sm text-[#4E5969]">满分</label>
             <input type="number" min={1} value={form.fullScore} onChange={(e) => update('fullScore', Number(e.target.value))} className={inputClass} />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm text-slate-300">年级排名（选填）</label>
+            <label className="mb-1.5 block text-sm text-[#4E5969]">年级排名（选填）</label>
             <input type="number" min={1} value={form.gradeRank ?? ''} onChange={(e) => update('gradeRank', e.target.value ? Number(e.target.value) : undefined)} placeholder="如：128" className={`${inputClass} placeholder-slate-500`} />
           </div>
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm text-slate-300">考试困惑（选填）</label>
+          <label className="mb-1.5 block text-sm text-[#4E5969]">考试困惑（选填）</label>
           <textarea value={form.confusion} onChange={(e) => update('confusion', e.target.value)} rows={3} className={`${inputClass} resize-y placeholder-slate-500`} placeholder="描述本次考试的困惑..." />
         </div>
 
         {/* 标准试卷 */}
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-blue-200">① 标准试卷（Word / PDF）</label>
+          <label className="mb-1.5 block text-sm font-medium text-[#165DFF]">① 标准试卷（Word / PDF）</label>
           <div
             onDragOver={(e) => { e.preventDefault(); setExamDragOver(true) }}
             onDragLeave={() => setExamDragOver(false)}
             onDrop={onExamDrop}
             className={`rounded-xl border border-dashed px-4 py-6 text-center text-sm transition ${
-              examDragOver ? 'border-blue-400 bg-blue-500/10 text-blue-200' : 'border-slate-600 bg-slate-800/50 text-slate-400'
+              examDragOver ? 'border-blue-400 bg-blue-500/10 text-[#165DFF]' : 'border-[#E5E6EB] bg-white/50 text-[#4E5969]'
             }`}
           >
             <input type="file" accept=".docx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="hidden" id="exam-file-input" disabled={isBusy} onChange={handleExamInput} />
             <label htmlFor="exam-file-input" className="cursor-pointer">
               {form.examFile ? (
-                <span className="text-slate-200">
+                <span className="text-[#1D2129]">
                   已选择：{form.examFile.name}（{formatFileSize(form.examFile.sizeBytes)}）
                 </span>
               ) : (
@@ -263,14 +263,14 @@ export default function DiagnosisInputStep({ form, onChange, onProceed, loading 
           </div>
           {form.examFile && (
             <div className="mt-2 flex items-center justify-between">
-              <button type="button" onClick={() => setExamPreviewOpen(!examPreviewOpen)} className="text-xs text-blue-300 hover:text-blue-200">
+              <button type="button" onClick={() => setExamPreviewOpen(!examPreviewOpen)} className="text-xs text-[#165DFF] hover:text-[#165DFF]">
                 {examPreviewOpen ? '收起' : '展开'}本地预览说明
               </button>
-              <button type="button" onClick={clearExam} className="text-xs text-slate-400 hover:text-red-300">移除试卷</button>
+              <button type="button" onClick={clearExam} className="text-xs text-[#4E5969] hover:text-[#F53F3F]">移除试卷</button>
             </div>
           )}
           {examPreviewOpen && form.examFile && (
-            <p className="mt-2 rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-2 text-xs text-slate-500">
+            <p className="mt-2 rounded-lg border border-[#E5E6EB] bg-white/80 px-3 py-2 text-xs text-[#86909C]">
               上传后将由服务端解析为纯文本，作为「参考答案」与答题卡 OCR 结果对比。
             </p>
           )}
@@ -278,7 +278,7 @@ export default function DiagnosisInputStep({ form, onChange, onProceed, loading 
 
         {/* 答题卡 */}
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-cyan-200">
+          <label className="mb-1.5 block text-sm font-medium text-[#0A9FCF]">
             ② 学生手写答题卡（图片，最多 {MAX_ANSWER_SHEET_COUNT} 张）
           </label>
           <div
@@ -286,7 +286,7 @@ export default function DiagnosisInputStep({ form, onChange, onProceed, loading 
             onDragLeave={() => setSheetDragOver(false)}
             onDrop={onSheetDrop}
             className={`rounded-xl border border-dashed px-4 py-6 text-center text-sm transition ${
-              sheetDragOver ? 'border-cyan-400 bg-cyan-500/10 text-cyan-200' : 'border-slate-600 bg-slate-800/50 text-slate-400'
+              sheetDragOver ? 'border-cyan-400 bg-cyan-500/10 text-[#0A9FCF]' : 'border-[#E5E6EB] bg-white/50 text-[#4E5969]'
             } ${answerImages.length >= MAX_ANSWER_SHEET_COUNT ? 'opacity-50' : ''}`}
           >
             <input
@@ -312,17 +312,17 @@ export default function DiagnosisInputStep({ form, onChange, onProceed, loading 
           {hasSheets && (
             <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {answerImages.map((img, i) => (
-                <div key={img.id} className="group relative overflow-hidden rounded-xl border border-slate-700">
+                <div key={img.id} className="group relative overflow-hidden rounded-xl border border-[#E5E6EB]">
                   <img src={img.previewUrl} alt={`答题卡${i + 1}`} className="h-28 w-full object-cover" />
-                  <button type="button" onClick={() => removeAnswerImage(img.id)} className="absolute right-1 top-1 rounded bg-black/70 px-1.5 py-0.5 text-[10px] text-red-300 opacity-0 group-hover:opacity-100">删除</button>
-                  <p className="truncate px-2 py-1 text-[10px] text-slate-500">第{i + 1}张 · {formatFileSize(img.sizeBytes)}</p>
+                  <button type="button" onClick={() => removeAnswerImage(img.id)} className="absolute right-1 top-1 rounded bg-black/70 px-1.5 py-0.5 text-[10px] text-[#F53F3F] opacity-0 group-hover:opacity-100">删除</button>
+                  <p className="truncate px-2 py-1 text-[10px] text-[#86909C]">第{i + 1}张 · {formatFileSize(img.sizeBytes)}</p>
                 </div>
               ))}
             </div>
           )}
         </div>
 
-        {uploadError && <p className="text-sm text-red-300">{uploadError}</p>}
+        {uploadError && <p className="text-sm text-[#F53F3F]">{uploadError}</p>}
 
         <button
           type="button"
@@ -333,7 +333,7 @@ export default function DiagnosisInputStep({ form, onChange, onProceed, loading 
           {loading ? '处理中...' : uploading ? '上传处理中...' : '开始对比诊断'}
         </button>
         {!canProceed && !isBusy && (
-          <p className="text-center text-xs text-slate-500">请同时上传标准试卷和至少一张答题卡</p>
+          <p className="text-center text-xs text-[#86909C]">请同时上传标准试卷和至少一张答题卡</p>
         )}
       </div>
     </div>

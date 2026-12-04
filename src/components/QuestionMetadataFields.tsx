@@ -1,12 +1,13 @@
 import type { BankQuestion } from '../types/teacher'
 import {
   ABILITY_DIMENSIONS,
-  DIFFICULTIES,
   QUESTION_SOURCE_EXAMPLES,
   SUITABLE_STAGES,
+  TEXTBOOK_VERSIONS,
   inputClass,
 } from '../types/teacher'
 import KnowledgePointTreeSelector from './knowledge/KnowledgePointTreeSelector'
+import QuestionTopicFields from './questionBank/QuestionTopicFields'
 
 interface Props {
   draft: BankQuestion
@@ -19,7 +20,7 @@ export default function QuestionMetadataFields({ draft, onChange, disabled }: Pr
     <div className="space-y-3">
       <div className="grid grid-cols-2 gap-3">
         <label className="block">
-          <span className="mb-1 block text-xs text-[#8A94A9]">题源/出处</span>
+          <span className="mb-1 block text-xs text-[#4E5969]">题源/出处</span>
           <input
             className={inputClass}
             list="question-source-examples"
@@ -35,7 +36,7 @@ export default function QuestionMetadataFields({ draft, onChange, disabled }: Pr
           </datalist>
         </label>
         <label className="block">
-          <span className="mb-1 block text-xs text-[#8A94A9]">能力维度</span>
+          <span className="mb-1 block text-xs text-[#4E5969]">能力维度</span>
           <select
             className={inputClass}
             value={draft.ability_dimension ?? ''}
@@ -49,7 +50,7 @@ export default function QuestionMetadataFields({ draft, onChange, disabled }: Pr
           </select>
         </label>
         <label className="block">
-          <span className="mb-1 block text-xs text-[#8A94A9]">教材版本</span>
+          <span className="mb-1 block text-xs text-[#4E5969]">教材版本</span>
           <select
             className={inputClass}
             value={draft.textbook_version ?? ''}
@@ -63,7 +64,7 @@ export default function QuestionMetadataFields({ draft, onChange, disabled }: Pr
           </select>
         </label>
         <label className="block">
-          <span className="mb-1 block text-xs text-[#8A94A9]">适用阶段</span>
+          <span className="mb-1 block text-xs text-[#4E5969]">适用阶段</span>
           <select
             className={inputClass}
             value={draft.suitable_stage ?? ''}
@@ -77,7 +78,7 @@ export default function QuestionMetadataFields({ draft, onChange, disabled }: Pr
           </select>
         </label>
         <label className="block">
-          <span className="mb-1 block text-xs text-[#8A94A9]">预估答题时间（秒）</span>
+          <span className="mb-1 block text-xs text-[#4E5969]">预估答题时间（秒）</span>
           <input
             type="number"
             min={0}
@@ -91,6 +92,8 @@ export default function QuestionMetadataFields({ draft, onChange, disabled }: Pr
           />
         </label>
       </div>
+
+      <QuestionTopicFields draft={draft} onChange={onChange} disabled={disabled} />
 
       <KnowledgePointTreeSelector
         subject={draft.subject}

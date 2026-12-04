@@ -34,20 +34,20 @@ export default function SubscribedStatusPanel({
   return (
     <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-6 sm:p-8">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-medium text-emerald-300">
+        <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-medium text-[#00A870]">
           已订阅
         </span>
         <h2 className="text-xl font-semibold text-emerald-100">{statusLabel}</h2>
       </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-xl border border-slate-700/80 bg-slate-900/50 p-4">
-          <p className="text-xs text-slate-500">会员到期时间</p>
-          <p className="mt-1 text-lg font-medium text-white">{expiresText}</p>
+        <div className="rounded-xl border border-[#E5E6EB]/80 bg-white/50 p-4">
+          <p className="text-xs text-[#86909C]">会员到期时间</p>
+          <p className="mt-1 text-lg font-medium text-[#1D2129]">{expiresText}</p>
         </div>
-        <div className="rounded-xl border border-slate-700/80 bg-slate-900/50 p-4">
-          <p className="text-xs text-slate-500">功能使用情况</p>
-          <p className="mt-1 text-lg font-medium text-white">
+        <div className="rounded-xl border border-[#E5E6EB]/80 bg-white/50 p-4">
+          <p className="text-xs text-[#86909C]">功能使用情况</p>
+          <p className="mt-1 text-lg font-medium text-[#1D2129]">
             {usage.unlimited
               ? `${usage.label}：无限次（本月已用 ${usage.used} 次）`
               : usage.label === '诊断次数'
@@ -58,7 +58,7 @@ export default function SubscribedStatusPanel({
       </div>
 
       {membership.subscriptionStart && (
-        <p className="mt-4 text-sm text-slate-500">
+        <p className="mt-4 text-sm text-[#86909C]">
           订阅开始：{new Date(membership.subscriptionStart).toLocaleDateString('zh-CN')}
         </p>
       )}
@@ -67,21 +67,21 @@ export default function SubscribedStatusPanel({
         <button
           type="button"
           onClick={onRenew}
-          className="flex-1 rounded-xl border border-emerald-500/40 bg-emerald-500/10 py-2.5 text-sm font-medium text-emerald-200 transition hover:bg-emerald-500/20"
+          className="flex-1 rounded-xl border border-emerald-500/40 bg-emerald-500/10 py-2.5 text-sm font-medium text-[#00A870] transition hover:bg-emerald-500/20"
         >
           续费
         </button>
         <button
           type="button"
           onClick={onUpgrade}
-          className="flex-1 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 py-2.5 text-sm font-semibold text-slate-900 transition hover:from-amber-400 hover:to-yellow-300"
+          className="flex-1 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 py-2.5 text-sm font-semibold text-[#1D2129] transition hover:from-amber-400 hover:to-yellow-300"
         >
           升级
         </button>
         <button
           type="button"
           onClick={() => navigate(role === 'teacher' ? '/teacher/dashboard' : '/student/dashboard')}
-          className="flex-1 rounded-xl border border-slate-600 py-2.5 text-sm text-slate-300 transition hover:border-blue-500/50"
+          className="flex-1 rounded-xl border border-[#E5E6EB] py-2.5 text-sm text-[#4E5969] transition hover:border-blue-500/50"
         >
           返回工作台
         </button>

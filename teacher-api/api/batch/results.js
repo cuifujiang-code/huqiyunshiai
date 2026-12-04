@@ -1,131 +1,177 @@
 // api/batch/results.js
-// 获取任务分解结果，返回标准题库格式供导出
+// 获取批量拆题任务结果：从 batch_question_bank 读取已入库题目
+// 支持 GET（JSON / CSV 导出）和 DELETE（清理任务）
+// 统一走 batchTaskStore / supabaseLocal 兼容层（腾讯云 PostgreSQL）
+import '../../server/applyUrlShim.js'
+import { applyApiHeaders, handleOptions } from '../../server/apiResponse.js'
+import { getBatchTask, countBatchQuestionsInBank } from '../../server/batch/batchTaskStore.js'
+import { getSupabaseAdmin } from '../../server/supabaseLocal.js'
 
-const { getSupabase } = require('../../server/supabaseClient');
+const BANK = 'batch_question_bank'
 
-module.exports = async function(req, res) {
-  // 支持 GET（查询）和 DELETE（清理）
-  if (req.method === 'GET') {
-    return await getResults(req, res);
-  }
-  if (req.method === 'DELETE') {
-    return await deleteTask(req, res);
-  }
-  return res.status(405).json({ error: 'Method not allowed' });
-};
+const QUESTION_FIELDS = [
+  'id', 'batch_id', 'teacher_id', 'item_id', 'subject', 'grade',
+  'knowledge_point', 'question_type', 'difficulty', 'content',
+  'options', 'answer', 'analysis', 'geometry_desc', 'latex_blocks',
+  'source', 'tags', 'sort_order', 'question_number', 'created_at',
+].join(', ')
 
-async function getResults(req, res) {
-  const { taskId, format } = req.query;
-  if (!taskId) {
-    return res.status(400).json({ error: 'taskId required' });
-  }
+/** 按批次读取已入库题目（支持分页） */
+async function fetchBankQuestions(batchId, { limit = 500, offset = 0 } = {}) {
+  const admin = getSupabaseAdmin()
+  const { data, error } = await admin
+    .from(BANK)
+    .select(QUESTION_FIELDS)
+    .eq('batch_id', batchId)
+    .order('sort_order', { ascending: true })
+    .order('question_number', { ascending: true })
+    .range(offset, offset + limit - 1)
+  if (error) throw new Error(error.message)
+  return data ?? []
+}
 
-  const supabase = getSupabase();
-  
-  // 1. 获取任务信息
-  const { data: task, error: taskError } = await supabase
-    .from('batch_decompose_tasks')
-    .select('id, status, meta, file_name, created_at, updated_at')
-    .eq('id', taskId)
-    .single();
-    
-  if (taskError || !task) {
-    return res.status(404).json({ error: 'Task not found', details: taskError?.message });
+/** 解析 options 字段（兼容字符串 JSON / 数组 / 对象三种形态） */
+function normalizeOptions(raw) {
+  if (Array.isArray(raw)) return raw
+  if (raw && typeof raw === 'object') {
+    // {A: '..', B: '..'} → [{label:'A', text:'..'}, ...]
+    return Object.entries(raw).map(([label, text]) => ({ label, text: String(text) }))
   }
-  
-  // 2. 从 meta 中提取题目
-  const questions = extractQuestionsFromMeta(task.meta);
-  
-  // 3. 如果要求Excel格式，生成并下载
-  if (format === 'excel') {
-    const ExcelJS = require('exceljs');
-    const wb = new ExcelJS.Workbook();
-    const ws = wb.addWorksheet('题目导入');
-    
-    // 表头
-    ws.addRow([
-      'content', 'answer', 'analysis', 'question_type', 'difficulty',
-      'subject', 'grade', 'knowledge_point', 'source',
-      'ability_dimension', 'suitable_stage', 'estimated_time',
-      '选项A', '选项B', '选项C', '选项D'
-    ]);
-    
-    // 数据行
-    for (const q of questions) {
-      const opts = q.options || {};
-      ws.addRow([
-        q.content || '',
-        q.answer || '',
-        q.analysis || '',
-        q.question_type || '',
-        q.difficulty || '基础',
-        q.subject || '',
-        q.grade || '',
-        q.knowledge_point || '',
-        q.source || task.file_name || '',
-        q.ability_dimension || '',
-        q.suitable_stage || '',
-        q.estimated_time || '',
-        opts.A || '',
-        opts.B || '',
-        opts.C || '',
-        opts.D || '',
-      ]);
+  if (typeof raw === 'string' && raw.trim()) {
+    try {
+      const parsed = JSON.parse(raw)
+      return normalizeOptions(parsed)
+    } catch {
+      return []
     }
-    
-    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-    res.setHeader('Content-Disposition', `attachment; filename="task_${taskId}_questions.xlsx"`);
-    await wb.xlsx.write(res);
-    return;
   }
-  
-  // 4. 默认返回JSON
-  res.json({
-    taskId: task.id,
+  return []
+}
+
+function toQuestionView(row) {
+  return {
+    id: row.id,
+    question_number: row.question_number ?? '',
+    subject: row.subject ?? '数学',
+    grade: row.grade ?? '',
+    knowledge_point: row.knowledge_point ?? '未分类',
+    question_type: row.question_type ?? '解答题',
+    difficulty: row.difficulty ?? '中等',
+    content: row.content ?? '',
+    options: normalizeOptions(row.options),
+    answer: row.answer ?? '暂无',
+    analysis: row.analysis ?? '暂无',
+    latex_blocks: Array.isArray(row.latex_blocks) ? row.latex_blocks : [],
+    source: row.source ?? '批量拆题',
+    tags: Array.isArray(row.tags) ? row.tags : [],
+  }
+}
+
+function csvEscape(value) {
+  const s = String(value ?? '').replace(/"/g, '""')
+  return `"${s}"`
+}
+
+/** GET /api/batch/results?taskId=xxx&format=csv */
+async function getResults(req, res) {
+  const { taskId, format, teacherId } = req.query
+  if (!taskId) {
+    return res.status(400).json({ success: false, error: '缺少 taskId 参数', questions: [] })
+  }
+
+  // 1. 任务信息（对外 taskId = batch_id）
+  const task = await getBatchTask(taskId).catch((err) => {
+    console.error('[batch/results] getBatchTask 失败', { taskId, msg: err.message })
+    return null
+  })
+  if (!task) {
+    return res.status(404).json({ success: false, error: '任务不存在', taskId, questions: [] })
+  }
+
+  // 2. 权限校验：有 teacherId 时校验归属
+  if (teacherId && task.teacher_id && String(task.teacher_id) !== String(teacherId)) {
+    return res.status(403).json({ success: false, error: '无权访问该任务', questions: [] })
+  }
+
+  // 3. 统计 + 读取题目
+  let questionCount = 0
+  try {
+    questionCount = await countBatchQuestionsInBank(taskId)
+  } catch (err) {
+    console.warn('[batch/results] 统计题目数失败', { taskId, msg: err.message })
+  }
+
+  let questions = []
+  try {
+    questions = (await fetchBankQuestions(taskId, { limit: 1000 })).map(toQuestionView)
+  } catch (err) {
+    console.error('[batch/results] 读取题目失败', { taskId, msg: err.message })
+  }
+
+  // 4. CSV 导出（UTF-8 BOM，Excel 可直接打开）
+  if (format === 'csv' || format === 'excel') {
+    const header = [
+      '题号', '题型', '难度', '知识点', '题干', '选项',
+      '答案', '解析', '来源', '标签',
+    ]
+    const rows = questions.map((q) => [
+      q.question_number,
+      q.question_type,
+      q.difficulty,
+      q.knowledge_point,
+      q.content,
+      q.options.map((o) => `${o.label ?? ''}.${o.text ?? ''}`).join(' | '),
+      q.answer,
+      q.analysis,
+      q.source,
+      q.tags.join(', '),
+    ])
+    const csv =
+      '\uFEFF' +
+      [header, ...rows].map((r) => r.map(csvEscape).join(',')).join('\r\n')
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8')
+    res.setHeader('Content-Disposition', `attachment; filename="task_${taskId}_questions.csv"`)
+    return res.send(csv)
+  }
+
+  // 5. 默认返回 JSON
+  return res.json({
+    success: true,
+    taskId: task.batch_id ?? task.id,
     status: task.status,
-    fileName: task.file_name,
-    questionCount: questions.length,
-    questions: questions,
-  });
+    fileName: task.file_name ?? '',
+    questionCount,
+    questions,
+  })
 }
 
-function extractQuestionsFromMeta(meta) {
-  if (!meta) return [];
-  
-  // meta 可能是数组，也可能是对象
-  let raw = meta;
-  
-  // 如果 meta 是字符串，尝试解析
-  if (typeof raw === 'string') {
-    try { raw = JSON.parse(raw); } catch(e) { return []; }
-  }
-  
-  // 如果是数组，直接返回
-  if (Array.isArray(raw)) return raw;
-  
-  // 如果是对象，尝试提取 questions 字段
-  if (raw.questions) return extractQuestionsFromMeta(raw.questions);
-  if (raw.result) return extractQuestionsFromMeta(raw.result);
-  if (raw.data) return extractQuestionsFromMeta(raw.data);
-  
-  // 如果是对象数组包裹
-  if (raw.results && Array.isArray(raw.results)) return raw.results;
-  
-  return [];
-}
-
+/** DELETE /api/batch/results?taskId=xxx — 清理任务数据 */
 async function deleteTask(req, res) {
-  const { taskId } = req.query;
-  if (!taskId) return res.status(400).json({ error: 'taskId required' });
-  
-  const supabase = getSupabase();
-  const { error } = await supabase
-    .from('batch_decompose_tasks')
-    .delete()
-    .eq('id', taskId);
-    
+  const { taskId } = req.query
+  if (!taskId) return res.status(400).json({ success: false, error: '缺少 taskId 参数' })
+
+  const admin = getSupabaseAdmin()
+  const { error } = await admin.from(BANK).delete().eq('batch_id', taskId)
   if (error) {
-    return res.status(500).json({ error: error.message });
+    console.error('[batch/results] 清理题目失败', { taskId, msg: error.message })
+    return res.status(500).json({ success: false, error: error.message })
   }
-  res.json({ success: true, message: 'Task deleted' });
+  return res.json({ success: true, message: '任务题目已清理' })
+}
+
+export default async function handler(req, res) {
+  if (handleOptions(req, res)) return
+  applyApiHeaders(req, res)
+  try {
+    if (req.method === 'GET') return await getResults(req, res)
+    if (req.method === 'DELETE') return await deleteTask(req, res)
+    return res.status(405).json({ success: false, error: 'Method not allowed' })
+  } catch (err) {
+    console.error('[batch/results] 处理异常', err)
+    return res.status(500).json({
+      success: false,
+      error: err instanceof Error ? err.message : '服务器内部错误',
+      questions: [],
+    })
+  }
 }

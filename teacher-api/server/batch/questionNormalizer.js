@@ -228,23 +228,48 @@ function replaceFormulaPlaceholders(text, formulaImages, startIndex = 0) {
  */
 function replaceImagePlaceholders(text, images, startIndex = 0) {
   if (!images || !images.length) return { text, replacedCount: 0, nextIndex: startIndex }
-  if (!text || !text.includes('[图片占位符]')) return { text, replacedCount: 0, nextIndex: startIndex }
+  if (!text || !/(?:\[图片占位符\]|【图片】|【图片占位符】|\[图片[:：]?\d+\])/.test(text)) {
+    return { text, replacedCount: 0, nextIndex: startIndex }
+  }
 
   const MAX_IMG_PER_QUESTION = 20
   let replaced = 0
   let idx = startIndex
 
-  text = text.replace(/\[图片占位符\]/g, () => {
+  /** 按编号精确取图：解析层写入的 [图片:N] 与 images[].index 一一对应 */
+  const pickByNumber = (n) => {
+    const byIndex = images.find((im) => im && Number(im.index) === n)
+    if (byIndex) return byIndex
+    return images[n]
+  }
+
+  const replaceOne = () => {
     if (idx >= images.length) return '[图片占位符]'
-    if (replaced >= MAX_IMG_PER_QUESTION) return '[图片占位符]' // 超出限制
+    if (replaced >= MAX_IMG_PER_QUESTION) return '[图片占位符]'
     const img = images[idx]
     idx++
-    if (img && (img.url || img.base64)) {
+    if (img && (img.url || img.base64 || img.png_base64)) {
+      replaced++
+      return buildImageTag(img, { inline: false, kind: 'image' })
+    }
+    return '[图片占位符]'
+  }
+
+  // 1) 先处理带编号的标记 —— 精确匹配，不会错配
+  text = text.replace(/\[图片[:：](\d+)\]/g, (full, num) => {
+    const n = Number(num)
+    if (!Number.isFinite(n)) return full
+    if (replaced >= MAX_IMG_PER_QUESTION) return '[图片占位符]'
+    const img = pickByNumber(n)
+    if (img && (img.url || img.base64 || img.png_base64)) {
       replaced++
       return buildImageTag(img, { inline: false, kind: 'image' })
     }
     return '[图片占位符]'
   })
+
+  // 2) 再处理无编号的标记 —— 顺序兜底（老逻辑）
+  text = text.replace(/\[图片占位符\]|【图片】|【图片占位符】/g, replaceOne)
 
   return { text, replacedCount: replaced, nextIndex: idx }
 }

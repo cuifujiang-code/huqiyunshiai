@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import Logo from '../components/Logo'
 import { useAuth } from '../context/AuthContext'
+import { useWallet } from '../context/WalletContext'
 import {
   authenticateWithPhone,
   formatPhoneE164,
@@ -31,6 +32,7 @@ export default function LoginPage() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const { profile, ensureProfile, applyLocalMockProfile, isAuthenticated } = useAuth()
+  const { showBonus } = useWallet()
 
   const [phone, setPhone] = useState('')
   const [password, setPassword] = useState('')
@@ -42,6 +44,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const [welcomeBonus, setWelcomeBonus] = useState(0)
 
   useEffect(() => {
     const roleParam = searchParams.get('role')
@@ -87,7 +90,8 @@ export default function LoginPage() {
 
     setLoading(true)
     try {
-      await sendPhoneOtp(formattedPhone, password, role)
+      const bonus = await sendPhoneOtp(formattedPhone, password, role)
+      if (bonus > 0) setWelcomeBonus(bonus)
       setOtpSent(true)
       setCountdown(60)
       setMessage(
@@ -144,6 +148,9 @@ export default function LoginPage() {
         setMessage(result.notice)
       }
 
+      // 首次注册：弹出「赠送 100 积分」并引导完善角色资料
+      if (welcomeBonus > 0) showBonus(welcomeBonus)
+
       if (result.mode === 'local') {
         applyLocalMockProfile(result.profile)
         navigate(resolveRedirect(result.profile.role, searchParams.get('redirect')), { replace: true })
@@ -176,7 +183,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-4 py-10">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-white px-4 py-10">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl" />
         <div className="absolute -right-32 -bottom-32 h-96 w-96 rounded-full bg-cyan-500/15 blur-3xl" />
@@ -188,15 +195,15 @@ export default function LoginPage() {
           <h1 className="mt-6 bg-gradient-to-r from-blue-300 via-cyan-200 to-blue-400 bg-clip-text text-3xl font-bold tracking-wide text-transparent sm:text-4xl">
             华祺云师AI
           </h1>
-          <p className="mt-2 text-sm text-slate-400">手机号 + 密码登录 · Supabase 认证</p>
-          <Link to="/" className="mt-3 inline-block text-xs text-blue-400 hover:underline">
+          <p className="mt-2 text-sm text-[#4E5969]">手机号 + 密码登录 · Supabase 认证</p>
+          <Link to="/" className="mt-3 inline-block text-xs text-[#165DFF] hover:underline">
             ← 返回首页
           </Link>
         </div>
-        <div className="rounded-2xl border border-blue-500/20 bg-slate-900/80 p-6 shadow-2xl shadow-blue-900/20 backdrop-blur-sm sm:p-8">
+        <div className="rounded-2xl border border-blue-500/20 bg-white/80 p-6 shadow-2xl shadow-blue-900/20 backdrop-blur-sm sm:p-8">
           <div className="space-y-5">
             <div>
-              <label htmlFor="phone" className="mb-1.5 block text-sm font-medium text-slate-300">
+              <label htmlFor="phone" className="mb-1.5 block text-sm font-medium text-[#4E5969]">
                 手机号
               </label>
               <input
@@ -205,18 +212,18 @@ export default function LoginPage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="请输入 11 位手机号"
-                className="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
+                className="w-full rounded-xl border border-[#E5E6EB] bg-white/80 px-4 py-3 text-[#1D2129] placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
               />
             </div>
             <div>
-              <label htmlFor="role" className="mb-1.5 block text-sm font-medium text-slate-300">
+              <label htmlFor="role" className="mb-1.5 block text-sm font-medium text-[#4E5969]">
                 身份角色
               </label>
               <select
                 id="role"
                 value={role}
                 onChange={(e) => setRole(e.target.value as UserRole)}
-                className="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-white outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
+                className="w-full rounded-xl border border-[#E5E6EB] bg-white/80 px-4 py-3 text-[#1D2129] outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
               >
                 <option value="student">学生</option>
                 <option value="teacher">教师</option>
@@ -225,7 +232,7 @@ export default function LoginPage() {
             </div>
             {role === 'parent' && (
               <div>
-                <label htmlFor="inviteCode" className="mb-1.5 block text-sm font-medium text-slate-300">
+                <label htmlFor="inviteCode" className="mb-1.5 block text-sm font-medium text-[#4E5969]">
                   学生邀请码
                 </label>
                 <input
@@ -235,13 +242,13 @@ export default function LoginPage() {
                   onChange={(e) => setInviteCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
                   placeholder="请输入孩子分享的 8 位邀请码"
                   maxLength={12}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3 font-mono tracking-widest text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
+                  className="w-full rounded-xl border border-[#E5E6EB] bg-white/80 px-4 py-3 font-mono tracking-widest text-[#1D2129] placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
                 />
-                <p className="mt-1 text-xs text-slate-500">新家长注册必填；已注册家长可在家长中心继续绑定</p>
+                <p className="mt-1 text-xs text-[#86909C]">新家长注册必填；已注册家长可在家长中心继续绑定</p>
               </div>
             )}
             <div>
-              <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-slate-300">
+              <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-[#4E5969]">
                 密码
               </label>
               <input
@@ -252,12 +259,12 @@ export default function LoginPage() {
                 placeholder="至少 6 位，请自行设置"
                 minLength={6}
                 autoComplete="new-password"
-                className="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
+                className="w-full rounded-xl border border-[#E5E6EB] bg-white/80 px-4 py-3 text-[#1D2129] placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
               />
             </div>
             {otpSent && (
               <div>
-                <label htmlFor="otp" className="mb-1.5 block text-sm font-medium text-slate-300">
+                <label htmlFor="otp" className="mb-1.5 block text-sm font-medium text-[#4E5969]">
                   验证码
                 </label>
                 <input
@@ -268,17 +275,17 @@ export default function LoginPage() {
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
                   placeholder="Supabase 测试验证码（如 123456）"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
+                  className="w-full rounded-xl border border-[#E5E6EB] bg-white/80 px-4 py-3 text-[#1D2129] placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
                 />
               </div>
             )}
             {error && (
-              <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">
+              <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-[#F53F3F]">
                 {error}
               </p>
             )}
             {message && (
-              <p className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300">
+              <p className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-[#00A870]">
                 {message}
               </p>
             )}
@@ -287,7 +294,7 @@ export default function LoginPage() {
                 type="button"
                 onClick={handleSendOtp}
                 disabled={loading || countdown > 0 || password.length < 6}
-                className="flex-1 rounded-xl border border-blue-500/40 bg-blue-500/10 px-4 py-3 text-sm font-medium text-blue-200 transition hover:bg-blue-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex-1 rounded-xl border border-blue-500/40 bg-blue-500/10 px-4 py-3 text-sm font-medium text-[#165DFF] transition hover:bg-blue-500/20 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {countdown > 0 ? `${countdown}s 后重发` : '发送验证码'}
               </button>
@@ -300,7 +307,7 @@ export default function LoginPage() {
                 {loading ? '登录中...' : '确认登录'}
               </button>
             </div>
-            <p className="text-center text-xs text-slate-500">
+            <p className="text-center text-xs text-[#86909C]">
               新用户：发送验证码 → 输入测试 OTP → 确认登录即完成注册
             </p>
           </div>

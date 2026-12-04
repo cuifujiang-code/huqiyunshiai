@@ -27,6 +27,28 @@ export interface MembershipState {
   lastUsageResetMonth: string
 }
 
+/**
+ * 后端 /api/membership/status 返回的权威会员状态。
+ * 注意：这是服务端从本地 PostgreSQL 读出的结果，前端只能展示，不能改写。
+ */
+export interface MembershipStatus {
+  userId: string
+  role: string
+  membershipType: MembershipType
+  subscriptionStart: string | null
+  expiresAt: string | null
+  isPaid: boolean
+  statusLabel: string
+  /** 与 MembershipState 同形的展示快照，全部字段来自数据库 */
+  membership: MembershipState
+  quota: {
+    exam: PermissionCheckResult
+    diagnosis: PermissionCheckResult
+  }
+  source: string
+  fetchedAt: string
+}
+
 export interface SubscriptionPlan {
   id: PlanId
   name: string

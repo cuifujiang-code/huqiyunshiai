@@ -1,7 +1,7 @@
 import '../../server/applyUrlShim.js'
 import { applyApiHeaders, handleOptions } from '../../server/apiResponse.js'
 import { verifyBatchWorkerSecret } from '../../server/batch/batchTrigger.js'
-import { getSupabaseAdmin, getServiceRoleKey } from '../../server/supabaseAdmin.js'
+import { getSupabaseAdmin, getSupabaseUrl } from '../../server/supabaseAdmin.js'
 
 export default async function handler(req, res) {
   if (handleOptions(req, res)) return
@@ -14,19 +14,7 @@ export default async function handler(req, res) {
   try {
     const admin = getSupabaseAdmin()
 
-    const url = process.env.SUPABASE_URL || ''
-    const key = getServiceRoleKey()
-    const keyInfo = key ? `SET (len=${key.length})` : 'NOT SET'
-
-    let jwtInfo = {}
-    try {
-      const parts = key.split('.')
-      const payload = JSON.parse(Buffer.from(parts[1], 'base64').toString('utf8'))
-      jwtInfo = { role: payload.role, exp: payload.exp ? new Date(payload.exp * 1000).toISOString() : 'N/A' }
-    } catch (e) {
-      jwtInfo = { error: e.message }
-    }
-
+    const url = getSupabaseUrl()
     const { count: bankCount, error: bankCountErr } = await admin
       .from('batch_question_bank')
       .select('id', { count: 'exact', head: true })
@@ -80,9 +68,9 @@ export default async function handler(req, res) {
     return res.status(200).json({
       success: true,
       env: {
-        supabaseUrl: url ? url.slice(0, 30) + '...' : 'NOT SET',
-        serviceRoleKey: keyInfo,
-        jwt: jwtInfo,
+        backend: 'local-postgresql',
+        databaseUrl: url,
+        cloudCredentials: 'NOT USED',
       },
       database: {
         batch_question_bank_count: bankCount,

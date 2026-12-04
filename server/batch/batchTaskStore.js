@@ -1,5 +1,7 @@
 import { getSupabaseAdmin, isSupabaseAdminConfigured } from '../supabaseAdmin.js'
 import { sanitizeAnalysisText } from './questionContentSanitizer.js'
+import { buildQuestionSearchText } from '../teacher/questionSearch.js'
+import { filterCompliantRows } from './questionComplianceGuard.js'
 
 const TASKS = 'batch_decompose_tasks'
 const ITEMS = 'batch_decompose_items'
@@ -156,16 +158,32 @@ export async function resetStuckProcessingItems(batchId, staleMinutes = 10) {
   return data?.length ?? 0
 }
 
+/**
+ * 教师的任务列表
+ *
+ * ⚠️ 两点必须注意：
+ *   1. **不返回 meta 列** —— meta 里可能存着辅导书导入的完整 chapters（几百 KB），
+ *      列表接口拉全量会把响应撑爆、拖慢页面。
+ *   2. **过滤掉非拆题任务** —— 辅导书导入任务也复用本表（meta.task_kind 区分），
+ *      不该出现在批量拆题的列表里。
+ */
+const TASK_LIST_COLUMNS = [
+  'batch_id', 'teacher_id', 'file_name', 'subject', 'grade', 'status',
+  'total_items', 'completed_items', 'total_questions', 'imported_questions',
+  'error_message', 'created_at', 'updated_at',
+].join(', ')
+
 export async function listBatchTasksByTeacher(teacherId, limit = 30) {
   const admin = getSupabaseAdmin()
   const { data, error } = await admin
     .from(TASKS)
-    .select('*')
+    .select(TASK_LIST_COLUMNS)
     .eq('teacher_id', teacherId)
     .order('created_at', { ascending: false })
     .limit(limit)
   if (error) throw new Error(error.message)
-  return data ?? []
+  // 排除辅导书导入等其它任务类型（它们复用本表但不属于批量拆题）
+  return (data ?? []).filter((t) => t.subject !== '辅导书')
 }
 
 export async function markBatchRunning(batchId) {
@@ -315,7 +333,11 @@ export async function insertBatchQuestions(batchId, teacherId, itemId, questions
     return failBatchInsert(batchId, itemId, 'Supabase 客户端初始化失败', detail)
   }
 
-  const rows = questions.map((q, i) => normalizeBankInsertRow(q, batchId, teacherId, itemId, i))
+  const normalizedRows = questions.map((q, i) => normalizeBankInsertRow(q, batchId, teacherId, itemId, i))
+  // 合规底线：入库前扫描 content/options/analysis，含 supabase 旧链接或半成品直接丢弃
+  const guarded = filterCompliantRows(normalizedRows, { entry: 'insertBatchQuestions', batchId, itemId })
+  const rows = guarded.rows
+  if (!rows.length) return { success: true, count: 0, rejected: guarded.rejected }
 
   const { error } = await admin.from(BANK).insert(rows)
   if (error) {
@@ -350,6 +372,13 @@ export async function insertBatchQuestions(batchId, teacherId, itemId, questions
         analysis: q.analysis,
         source: '批量拆题',
         tags: q.tags,
+        // 与 questionBankStore 保持同一口径，避免公域题库全文搜索漏题
+        search_text: buildQuestionSearchText({
+          content: q.content,
+          options: q.options,
+          answer: q.answer,
+          analysis: q.analysis,
+        }),
         updated_at: nowIso(),
       }))
       const { error: tqbErr } = await admin.from('teacher_question_bank').insert(tqbRows)

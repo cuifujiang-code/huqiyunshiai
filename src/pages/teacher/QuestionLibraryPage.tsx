@@ -82,9 +82,9 @@ function CatalogInputDialog({
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl" role="dialog" aria-modal="true">
-        <h3 className="text-lg font-semibold text-white">{title}</h3>
-        <label className="mt-4 block text-sm text-slate-400">{label}</label>
+      <div className="w-full max-w-md rounded-2xl border border-[#E5E6EB] bg-white p-6 shadow-2xl" role="dialog" aria-modal="true">
+        <h3 className="text-lg font-semibold text-[#1D2129]">{title}</h3>
+        <label className="mt-4 block text-sm text-[#4E5969]">{label}</label>
         <input
           ref={inputRef}
           className={`${inputClass} mt-2 text-sm`}
@@ -119,9 +119,9 @@ function CatalogConfirmDialog({
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-2xl border border-red-500/30 bg-slate-900 p-6 shadow-2xl" role="dialog" aria-modal="true">
-        <h3 className="text-lg font-semibold text-white">{title}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-slate-300">{label}</p>
+      <div className="w-full max-w-md rounded-2xl border border-red-500/30 bg-white p-6 shadow-2xl" role="dialog" aria-modal="true">
+        <h3 className="text-lg font-semibold text-[#1D2129]">{title}</h3>
+        <p className="mt-3 text-sm leading-relaxed text-[#4E5969]">{label}</p>
         <div className="mt-5 flex justify-end gap-2">
           <button type="button" className={btnSecondary} onClick={onCancel}>取消</button>
           <button
@@ -412,12 +412,12 @@ export default function QuestionLibraryPage() {
   const isDragging = Boolean(dragQuestionId)
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-[#F5F7FA] text-[#1D2129]">
       <DashboardHeader title="题库中心" backTo="/teacher/dashboard" backLabel="返回工作台" featureNavRole="teacher" />
 
       {toast && (
         <div className="pointer-events-none fixed left-1/2 top-20 z-[60] -translate-x-1/2">
-          <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-5 py-2.5 text-sm font-medium text-emerald-200 shadow-lg backdrop-blur-sm">
+          <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-5 py-2.5 text-sm font-medium text-[#00A870] shadow-lg backdrop-blur-sm">
             {toast}
           </div>
         </div>
@@ -425,8 +425,8 @@ export default function QuestionLibraryPage() {
 
       <main className="mx-auto flex h-[calc(100vh-4rem)] max-w-[1400px] gap-0 px-4 py-4">
         {/* 左侧目录树 30% */}
-        <aside className="flex w-[30%] min-w-[240px] flex-col rounded-xl border border-slate-700 bg-slate-900/50">
-          <div className="space-y-2 border-b border-slate-700 p-3">
+        <aside className="flex w-[30%] min-w-[240px] flex-col rounded-xl border border-[#E5E6EB] bg-white/50">
+          <div className="space-y-2 border-b border-[#E5E6EB] p-3">
             <button
               type="button"
               className={`${btnPrimary} w-full text-sm`}
@@ -444,7 +444,7 @@ export default function QuestionLibraryPage() {
 
           <div className="flex-1 overflow-y-auto p-2">
             {visibleTree.length === 0 ? (
-              <p className="p-4 text-center text-xs text-slate-500">
+              <p className="p-4 text-center text-xs text-[#86909C]">
                 {searchLower ? '无匹配目录' : '暂无目录，点击上方创建'}
               </p>
             ) : visibleTree.map(({ group, items, expanded }) => {
@@ -457,7 +457,7 @@ export default function QuestionLibraryPage() {
                     className={`group flex items-center gap-1 rounded-lg px-2 py-2 transition ${
                       groupDisabled
                         ? 'cursor-not-allowed opacity-40'
-                        : 'cursor-pointer hover:bg-slate-800/80'
+                        : 'cursor-pointer hover:bg-white/80'
                     }`}
                     onMouseEnter={() => setHoverGroupId(group.id)}
                     onMouseLeave={() => setHoverGroupId(null)}
@@ -472,14 +472,14 @@ export default function QuestionLibraryPage() {
                       })
                     }}
                   >
-                    <span className="text-xs text-slate-500">{expanded ? '▼' : '▶'}</span>
-                    <span className="flex-1 truncate text-sm font-medium text-blue-100">
+                    <span className="text-xs text-[#86909C]">{expanded ? '▼' : '▶'}</span>
+                    <span className="flex-1 truncate text-sm font-medium text-[#1D2129]">
                       {catalogLabel(group.name, groupCount)}
                     </span>
                     {!groupDisabled && (hoverGroupId === group.id || expanded) && (
                       <button
                         type="button"
-                        className="shrink-0 rounded px-1.5 text-xs text-slate-400 opacity-0 transition hover:bg-slate-700 hover:text-cyan-300 group-hover:opacity-100"
+                        className="shrink-0 rounded px-1.5 text-xs text-[#4E5969] opacity-0 transition hover:bg-[#F2F3F5] hover:text-[#0A9FCF] group-hover:opacity-100"
                         title="新建子目录"
                         onClick={(e) => {
                           e.stopPropagation()
@@ -492,7 +492,7 @@ export default function QuestionLibraryPage() {
                   </div>
 
                   {expanded && (
-                    <div className="ml-4 border-l border-slate-700 pl-2">
+                    <div className="ml-4 border-l border-[#E5E6EB] pl-2">
                       {items.map((item) => {
                         const isDropTarget = isDragging && dropTargetId === item.id
                         const isSelected = selectedCatalogId === item.id
@@ -541,10 +541,10 @@ export default function QuestionLibraryPage() {
                               isDropTarget
                                 ? 'border border-emerald-400/60 bg-emerald-500/25 text-emerald-100 ring-2 ring-emerald-400/40'
                                 : isSelected
-                                  ? 'bg-cyan-500/15 text-cyan-200'
+                                  ? 'bg-cyan-500/15 text-[#0A9FCF]'
                                   : isDragging
-                                    ? 'border border-dashed border-slate-600 text-slate-300 hover:border-emerald-500/50 hover:bg-emerald-500/10'
-                                    : 'text-slate-300 hover:bg-slate-800/60'
+                                    ? 'border border-dashed border-[#E5E6EB] text-[#4E5969] hover:border-emerald-500/50 hover:bg-emerald-500/10'
+                                    : 'text-[#4E5969] hover:bg-white/60'
                             }`}
                           >
                             <span className="truncate">📁 {catalogLabel(item.name, item.question_count ?? 0)}</span>
@@ -552,7 +552,7 @@ export default function QuestionLibraryPage() {
                         )
                       })}
                       {items.length === 0 && (
-                        <p className="py-2 text-xs text-slate-600">暂无子目录</p>
+                        <p className="py-2 text-xs text-[#4E5969]">暂无子目录</p>
                       )}
                     </div>
                   )}
@@ -562,7 +562,7 @@ export default function QuestionLibraryPage() {
           </div>
 
           {isDragging && (
-            <div className="border-t border-slate-700 px-3 py-2 text-xs text-emerald-300/90">
+            <div className="border-t border-[#E5E6EB] px-3 py-2 text-xs text-[#00A870]/90">
               拖拽题目到二级目录完成归类
             </div>
           )}
@@ -571,7 +571,7 @@ export default function QuestionLibraryPage() {
         {/* 右侧题目列表 70% */}
         <section className="flex w-[70%] flex-col pl-4">
           {message && (
-            <p className="mb-3 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm text-blue-200">{message}</p>
+            <p className="mb-3 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm text-[#165DFF]">{message}</p>
           )}
 
           <div className="mb-3 flex flex-wrap gap-2">
@@ -607,9 +607,9 @@ export default function QuestionLibraryPage() {
 
           <div className="flex-1 overflow-y-auto">
             {loading ? (
-              <p className="py-12 text-center text-slate-500">加载中...</p>
+              <p className="py-12 text-center text-[#86909C]">加载中...</p>
             ) : questions.length === 0 ? (
-              <p className="py-12 text-center text-slate-500">暂无题目</p>
+              <p className="py-12 text-center text-[#86909C]">暂无题目</p>
             ) : (
               <div className="space-y-4 pr-1">
                 {questions.map((q, idx) => (
@@ -627,7 +627,7 @@ export default function QuestionLibraryPage() {
             )}
           </div>
 
-          <div className="mt-3 flex items-center justify-between border-t border-slate-800 pt-3 text-sm text-slate-400">
+          <div className="mt-3 flex items-center justify-between border-t border-[#E5E6EB] pt-3 text-sm text-[#4E5969]">
             <span>共 {total} 题</span>
             <div className="flex items-center gap-2">
               <button type="button" disabled={page <= 1} className={btnSecondary} onClick={() => setPage((p) => p - 1)}>上一页</button>
@@ -641,12 +641,12 @@ export default function QuestionLibraryPage() {
       {contextMenu && (
         <div
           ref={menuRef}
-          className="fixed z-50 min-w-[120px] rounded-lg border border-slate-600 bg-slate-900 py-1 shadow-xl"
+          className="fixed z-50 min-w-[120px] rounded-lg border border-[#E5E6EB] bg-white py-1 shadow-xl"
           style={{ left: contextMenu.x, top: contextMenu.y }}
         >
           <button
             type="button"
-            className="block w-full px-4 py-2 text-left text-sm hover:bg-slate-800"
+            className="block w-full px-4 py-2 text-left text-sm hover:bg-white"
             onClick={() => {
               setDialog({ kind: 'rename', target: contextMenu.target })
               setContextMenu(null)
@@ -656,7 +656,7 @@ export default function QuestionLibraryPage() {
           </button>
           <button
             type="button"
-            className="block w-full px-4 py-2 text-left text-sm text-red-400 hover:bg-slate-800"
+            className="block w-full px-4 py-2 text-left text-sm text-[#F53F3F] hover:bg-white"
             onClick={() => {
               setDialog({ kind: 'delete', target: contextMenu.target })
               setContextMenu(null)

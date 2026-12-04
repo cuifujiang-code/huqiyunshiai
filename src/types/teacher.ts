@@ -37,19 +37,20 @@ export const TEXTBOOK_VERSIONS = [
 
 /** 每科专属题型 */
 export const SUBJECT_QUESTION_TYPES: Record<string, readonly string[]> = {
-  '语文':   ['选择题', '填空题', '阅读理解', '文言文阅读', '古诗词鉴赏', '语言运用', '默写', '作文', '解答题'],
-  '数学':   ['选择题', '填空题', '计算题', '证明题', '解答题', '应用题', '作图题'],
-  '英语':   ['选择题', '完形填空', '阅读理解', '七选五', '语法填空', '短文改错', '书面表达', '听力'],
-  '物理':   ['选择题', '填空题', '实验题', '计算题', '解答题', '作图题'],
-  '化学':   ['选择题', '填空题', '实验题', '计算题', '推断题', '解答题'],
-  '生物':   ['选择题', '填空题', '实验题', '解答题', '识图题'],
-  '历史':   ['选择题', '材料分析题', '论述题', '解答题'],
-  '地理':   ['选择题', '综合题', '解答题', '读图题'],
+  '语文':   ['单选题', '多选题', '选择题', '填空题', '阅读理解', '文言文阅读', '古诗词鉴赏', '语言运用', '默写', '作文', '解答题'],
+  '数学':   ['单选题', '多选题', '选择题', '填空题', '计算题', '证明题', '解答题', '应用题', '作图题'],
+  '英语':   ['单选题', '多选题', '选择题', '完形填空', '阅读理解', '七选五', '语法填空', '短文改错', '书面表达', '听力'],
+  '物理':   ['单选题', '多选题', '选择题', '填空题', '实验题', '计算题', '解答题', '作图题'],
+  '化学':   ['单选题', '多选题', '选择题', '填空题', '实验题', '计算题', '推断题', '解答题'],
+  '生物':   ['单选题', '多选题', '选择题', '填空题', '实验题', '解答题', '识图题'],
+  '历史':   ['单选题', '多选题', '选择题', '材料分析题', '论述题', '解答题'],
+  '地理':   ['单选题', '多选题', '选择题', '综合题', '解答题', '读图题'],
 } as const
 
 /** 全部科目+题型通用列表 */
 export const ALL_QUESTION_TYPES = [
-  '选择题', '填空题', '计算题', '证明题', '解答题', '应用题', '实验题',
+  '单选题', '多选题', '选择题',
+  '填空题', '计算题', '证明题', '解答题', '应用题', '实验题',
   '作图题', '识图题', '推断题',
   '阅读理解', '文言文阅读', '古诗词鉴赏', '语言运用', '默写', '作文',
   '完形填空', '七选五', '语法填空', '短文改错', '书面表达', '听力',
@@ -85,6 +86,34 @@ export interface QuestionStats {
   updated_at?: string
 }
 
+export interface MathTopicTag {
+  tag: string
+  count: number
+}
+
+export interface MathTopicGroup {
+  group: string
+  count: number
+  tags: MathTopicTag[]
+}
+
+export type TopicGroup = MathTopicGroup
+
+export interface TopicsGroupedResponse {
+  grouped: true
+  subject: string
+  grade?: string
+  groups: MathTopicGroup[]
+  total: number
+}
+
+export interface TopicsFlatResponse {
+  grouped: false
+  topics: Record<string, { topic: string; count: number }[]>
+}
+
+export type TopicsResponse = TopicsGroupedResponse | TopicsFlatResponse
+
 export interface BankQuestion {
   id?: string
   teacher_id?: string
@@ -104,10 +133,23 @@ export interface BankQuestion {
   ability_dimension?: string
   suitable_stage?: string
   textbook_version?: string
+  topic_group?: string
+  topic_tag?: string
+  latex_blocks?: string[]
   estimated_time?: number
   tags: string[]
   visibility?: 'personal' | 'public'
   stats?: QuestionStats | null
+  /** 主脑考察意图细粒度标签（由意图库按 md5 回填） */
+  intent_tag?: string
+  intent_detail?: string
+  intent_depth?: number
+  /** 层级标签：[知识点, 意图方法1, 意图方法2] */
+  intent_tags?: string[]
+  /** 依赖图形但源图丢失（前端兜底标记，见 questionVisualGuard.ts） */
+  needs_figure?: boolean
+  /** 题干内容解析异常（乱码），应从组卷/展示中隐藏 */
+  is_dirty?: boolean
   created_at?: string
   updated_at?: string
 }
@@ -141,6 +183,16 @@ export interface BuiltExam {
   totalScore: number
   sections: BuiltExamSection[]
   generatedAt: string
+  /** 按考察意图组卷时命中的标签 */
+  intentFilter?: string
+}
+
+/** 题目上的主脑考察意图标签（清洗产物） */
+export interface IntentTagInfo {
+  intent_tag?: string
+  intent_detail?: string
+  intent_depth?: number
+  intent_source?: string
 }
 
 export type HandoutMode = 'school' | 'tutoring' | 'targeted' | 'custom'
@@ -205,9 +257,11 @@ export interface HandoutRecord {
 
 export interface BookBlock {
   id: string
-  type: 'knowledge' | 'example' | 'exercise' | 'summary'
+  type: 'knowledge' | 'example' | 'exercise' | 'summary' | 'handwriting'
   title: string
   content: string
+  /** 与 content 中【嵌入图形】占位符按序对应的 img 标签（导入 Word 时分离存储） */
+  figures?: string[]
   questionId?: string
   missingAnswer?: boolean
   style?: HandoutModuleStyle
@@ -280,36 +334,36 @@ export interface BookRecord {
 
 /* ============================================================
    华祺云师AI · 全局样式常量 (Design System)
-   主色：#2584FF｜页面底色：#121722｜卡片底色：#1C2332
-   正文#E8ECF3｜辅助灰#8A94A9｜卡片圆角：12px｜按钮圆角：8px
+   主色：#165DFF｜页面底色：#F5F7FA｜卡片底色：#FFFFFF
+   正文#1D2129｜辅助灰#4E5969｜卡片圆角：12px｜按钮圆角：8px
    ============================================================ */
 
 /** 标准输入框 — 圆角8px，深色卡片底，聚焦蓝色描边 */
 export const inputClass =
-  'w-full rounded-[8px] border border-white/10 bg-[#1C2332] px-4 py-2.5 text-[#E8ECF3] placeholder-[#8A94A9] outline-none transition focus:border-[#2584FF] focus:ring-[3px] focus:ring-[#2584FF]/15 text-sm'
+  'w-full rounded-[8px] border border-[#E5E6EB] bg-[#FFFFFF] px-4 py-2.5 text-[#1D2129] placeholder-[#4E5969] outline-none transition focus:border-[#165DFF] focus:ring-[3px] focus:ring-[#165DFF]/15 text-sm'
 
 /** 标准下拉框 */
 export const selectClass =
-  'rounded-[8px] border border-white/10 bg-[#1C2332] text-[#E8ECF3] px-4 py-2.5 text-sm outline-none cursor-pointer transition focus:border-[#2584FF] appearance-none bg-no-repeat bg-[right_12px_center] pr-8'
+  'rounded-[8px] border border-[#E5E6EB] bg-[#FFFFFF] text-[#1D2129] px-4 py-2.5 text-sm outline-none cursor-pointer transition focus:border-[#165DFF] appearance-none bg-no-repeat bg-[right_12px_center] pr-8'
 
-/** 主按钮 — 圆角8px，品牌蓝 #2584FF，hover #0F70E8 */
+/** 主按钮 — 圆角8px，品牌蓝 #165DFF，hover #165DFF */
 export const btnPrimary =
-  'inline-flex items-center justify-center gap-1.5 rounded-[8px] bg-[#2584FF] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0F70E8] active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed'
+  'inline-flex items-center justify-center gap-1.5 rounded-[8px] bg-[#165DFF] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#165DFF] active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed'
 
 /** 次按钮 — 透明底白色边框 */
 export const btnSecondary =
-  'inline-flex items-center justify-center gap-1.5 rounded-[8px] border border-white/10 bg-transparent px-5 py-2.5 text-sm font-medium text-[#E8ECF3] transition hover:border-[#2584FF] hover:text-[#5C9DFF]'
+  'inline-flex items-center justify-center gap-1.5 rounded-[8px] border border-[#E5E6EB] bg-transparent px-5 py-2.5 text-sm font-medium text-[#1D2129] transition hover:border-[#165DFF] hover:text-[#165DFF]'
 
 /** 金色边框按钮（会员中心等） */
 export const btnGold =
-  'inline-flex items-center gap-1 rounded-[8px] border border-amber-500/50 bg-transparent px-4 py-1.5 text-[13px] font-medium text-amber-400 transition hover:bg-amber-500/10'
+  'inline-flex items-center gap-1 rounded-[8px] border border-amber-500/50 bg-transparent px-4 py-1.5 text-[13px] font-medium text-[#D97706] transition hover:bg-amber-500/10'
 
 /** 卡片 hover 上浮效果 — 组合 class */
 export const cardLift =
-  'rounded-[12px] bg-[#1C2332] border border-white/[0.06] transition-all duration-200 hover:-translate-y-[3px] hover:bg-[#222B3E] hover:shadow-lg hover:shadow-black/30'
+  'rounded-[12px] bg-[#FFFFFF] border border-[#1D2129]/[0.06] transition-all duration-200 hover:-translate-y-[3px] hover:bg-[#F7F9FC] hover:shadow-lg hover:shadow-black/30'
 
 /** 页面标题 */
-export const pageTitleClass = 'text-xl font-bold text-[#E8ECF3]'
+export const pageTitleClass = 'text-xl font-bold text-[#1D2129]'
 
 /** 辅助描述文字 */
-export const mutedTextClass = 'text-sm text-[#8A94A9]'
+export const mutedTextClass = 'text-sm text-[#4E5969]'

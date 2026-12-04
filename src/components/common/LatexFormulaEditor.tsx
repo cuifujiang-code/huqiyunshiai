@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback, useMemo } from 'react'
-import katex from 'katex'
 import 'katex/dist/katex.min.css'
+import { renderLatexText } from './MathRenderer'
+import FormulaEditButton from './FormulaEditButton'
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
@@ -126,72 +127,9 @@ const TOOLBAR_GROUPS: ToolbarGroup[] = [
 /*  渲染函数                                                            */
 /* ------------------------------------------------------------------ */
 
-/** 将含 $...$ / $$...$$ 的文本拆分渲染为 HTML */
 function renderPreview(text: string): string {
   if (!text.trim()) return ''
-
-  const parts: string[] = []
-  let remaining = text
-  // 先匹配块级 $$...$$
-  const blockRe = /\$\$([\s\S]*?)\$\$/g
-  let lastIndex = 0
-  let match: RegExpExecArray | null
-
-  while ((match = blockRe.exec(remaining)) !== null) {
-    // 块级之前的文本 → 处理行内
-    const before = remaining.slice(lastIndex, match.index)
-    if (before) parts.push(renderInlineSegments(before))
-    // 渲染块级公式
-    const latex = match[1].trim()
-    if (latex) {
-      try {
-        parts.push(
-          `<div class="my-3 flex justify-center overflow-x-auto">${katex.renderToString(latex, {
-            displayMode: true,
-            throwOnError: false,
-            trust: true,
-          })}</div>`,
-        )
-      } catch {
-        parts.push(`<pre class="my-2 p-2 rounded bg-red-900/30 text-red-300 text-xs font-mono">[渲染失败] ${escapeHtml(latex)}</pre>`)
-      }
-    }
-    lastIndex = match.index + match[0].length
-  }
-
-  const after = remaining.slice(lastIndex)
-  if (after) parts.push(renderInlineSegments(after))
-
-  return parts.join('')
-}
-
-function renderInlineSegments(text: string): string {
-  if (!text) return ''
-  const parts: string[] = []
-  const re = /\$([^$\n]+?)\$/g
-  let lastIndex = 0
-  let match: RegExpExecArray | null
-
-  while ((match = re.exec(text)) !== null) {
-    const before = text.slice(lastIndex, match.index)
-    if (before) parts.push(escapeHtml(before).replace(/\n/g, '<br/>'))
-    const latex = match[1].trim()
-    try {
-      parts.push(katex.renderToString(latex, { displayMode: false, throwOnError: false, trust: true }))
-    } catch {
-      parts.push(`<span class="text-red-400">$${escapeHtml(latex)}$</span>`)
-    }
-    lastIndex = match.index + match[0].length
-  }
-
-  const rest = text.slice(lastIndex)
-  if (rest) parts.push(escapeHtml(rest).replace(/\n/g, '<br/>'))
-
-  return parts.join('')
-}
-
-function escapeHtml(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  return renderLatexText(text)
 }
 
 /* ------------------------------------------------------------------ */
@@ -267,9 +205,9 @@ export default function LatexFormulaEditor({
   )
 
   return (
-    <div className={`latex-formula-editor rounded-lg overflow-hidden border border-slate-700/60 bg-[#1C2332] ${className}`}>
+    <div className={`latex-formula-editor rounded-lg overflow-hidden border border-[#E5E6EB]/60 bg-[#FFFFFF] ${className}`}>
       {/* ---- 顶栏：切换按钮 + 标题提示 ---- */}
-      <div className="flex items-center justify-between px-3 py-2 bg-[#151B28] border-b border-slate-700/40">
+      <div className="flex items-center justify-between px-3 py-2 bg-[#F7F9FC] border-b border-[#E5E6EB]/40">
         <button
           type="button"
           onClick={() => setToolbarOpen((v) => !v)}
@@ -278,8 +216,8 @@ export default function LatexFormulaEditor({
             transition-colors duration-150 select-none
             ${
               toolbarOpen
-                ? 'bg-[#2584FF] text-white shadow-md shadow-[#2584FF]/20'
-                : 'bg-slate-700/50 text-[#E8ECF3] hover:bg-slate-600/50'
+                ? 'bg-[#165DFF] text-white shadow-md shadow-[#165DFF]/20'
+                : 'bg-[#F2F3F5]/50 text-[#1D2129] hover:bg-[#E5E6EB]/50'
             }
           `}
           aria-pressed={toolbarOpen}
@@ -288,7 +226,7 @@ export default function LatexFormulaEditor({
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M2 14L6 2l3 9 3-7 2 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          插入公式
+          快捷符号
           <svg
             width="12"
             height="12"
@@ -301,12 +239,23 @@ export default function LatexFormulaEditor({
           </svg>
         </button>
 
+        <FormulaEditButton
+          getInsertContext={() => {
+            const ta = textareaRef.current
+            if (!ta) return { text: value, start: value.length, end: value.length }
+            return { text: value, start: ta.selectionStart, end: ta.selectionEnd }
+          }}
+          onInsert={(wrapped) => insertAtCursor(wrapped)}
+          className="inline-flex items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-medium text-[#00A870] hover:bg-emerald-500/20"
+          label="∑ 公式编辑器"
+        />
+
         {!value.trim() && (
-          <span className="text-xs text-slate-500">支持 $行内$ 和 $$块级$$ 公式 · Ctrl+B 快速包裹</span>
+          <span className="text-xs text-[#86909C]">支持 $行内$ 和 $$块级$$ 公式 · Ctrl+B 快速包裹</span>
         )}
 
         {value && (
-          <span className="text-xs text-slate-500 truncate max-w-[200px]">
+          <span className="text-xs text-[#86909C] truncate max-w-[200px]">
             {value.length} 字符
           </span>
         )}
@@ -314,10 +263,10 @@ export default function LatexFormulaEditor({
 
       {/* ---- 可折叠工具栏 ---- */}
       {toolbarOpen && (
-        <div className="border-b border-slate-700/40 bg-[#181F2E] max-h-[280px] overflow-y-auto scrollbar-thin">
+        <div className="border-b border-[#E5E6EB]/40 bg-[#181F2E] max-h-[280px] overflow-y-auto scrollbar-thin">
           {TOOLBAR_GROUPS.map((group) => (
-            <div key={group.title} className="px-3 py-2 border-b border-slate-800/50 last:border-b-0">
-              <div className="text-[11px] uppercase tracking-wider text-slate-500 mb-1.5 font-medium">
+            <div key={group.title} className="px-3 py-2 border-b border-[#E5E6EB]/50 last:border-b-0">
+              <div className="text-[11px] uppercase tracking-wider text-[#86909C] mb-1.5 font-medium">
                 {group.title}
               </div>
               <div className="flex flex-wrap gap-1">
@@ -330,9 +279,9 @@ export default function LatexFormulaEditor({
                     className="
                       inline-flex items-center justify-center min-w-[32px] h-7 px-2
                       rounded text-sm
-                      bg-slate-800/80 text-[#E8ECF3]
-                      border border-slate-700/50
-                      hover:bg-[#2584FF]/20 hover:border-[#2584FF]/40 hover:text-white
+                      bg-white/80 text-[#1D2129]
+                      border border-[#E5E6EB]/50
+                      hover:bg-[#165DFF]/20 hover:border-[#165DFF]/40 hover:text-[#165DFF]
                       active:scale-95 transition-all duration-100
                       font-mono leading-none select-none
                     "
@@ -345,9 +294,9 @@ export default function LatexFormulaEditor({
           ))}
 
           {/* 快捷键提示 */}
-          <div className="px-3 py-1.5 bg-[#151B28]/50 flex gap-x-4 text-[11px] text-slate-500">
-            <span><kbd className="px-1 py-px rounded bg-slate-700 text-slate-400 text-[10px]">Ctrl</kbd>+<kbd className="px-1 py-px rounded bg-slate-700 text-slate-400 text-[10px]">B</kbd> 行内</span>
-            <span><kbd className="px-1 py-px rounded bg-slate-700 text-slate-400 text-[10px]">Ctrl</kbd>+<kbd className="px-1 py-px rounded bg-slate-700 text-slate-400 text-[10px]">Enter</kbd> 块级</span>
+          <div className="px-3 py-1.5 bg-[#F7F9FC]/50 flex gap-x-4 text-[11px] text-[#86909C]">
+            <span><kbd className="px-1 py-px rounded bg-[#F2F3F5] text-[#4E5969] text-[10px]">Ctrl</kbd>+<kbd className="px-1 py-px rounded bg-[#F2F3F5] text-[#4E5969] text-[10px]">B</kbd> 行内</span>
+            <span><kbd className="px-1 py-px rounded bg-[#F2F3F5] text-[#4E5969] text-[10px]">Ctrl</kbd>+<kbd className="px-1 py-px rounded bg-[#F2F3F5] text-[#4E5969] text-[10px]">Enter</kbd> 块级</span>
           </div>
         </div>
       )}
@@ -366,37 +315,37 @@ export default function LatexFormulaEditor({
             rows={5}
             className="
               w-full min-h-[160px] p-3 resize-y
-              bg-transparent text-[#E8ECF3]
-              placeholder:text-slate-600
+              bg-transparent text-[#1D2129]
+              placeholder:text-[#4E5969]
               outline-none font-mono text-sm leading-relaxed
               [&::-webkit-scrollbar]:w-2
               [&::-webkit-scrollbar-track]:transparent
               [&::-webkit-scrollbar-thumb]:rounded-full
-              [&::-webkit-scrollbar-thumb]:bg-slate-600/50
+              [&::-webkit-scrollbar-thumb]:bg-[#E5E6EB]/50
             "
           />
           {/* 输入区底部渐变遮罩——当内容多时提示可滚动 */}
           <div
             className="absolute bottom-0 left-0 right-0 h-4 pointer-events-none
-                       bg-gradient-to-t from-[#1C2332] to-transparent opacity-0 peer-data-[scrollable=true]:opacity-100 transition-opacity"
+                       bg-gradient-to-t from-[#FFFFFF] to-transparent opacity-0 peer-data-[scrollable=true]:opacity-100 transition-opacity"
             style={{ display: 'none' }}
             aria-hidden="true"
           />
         </div>
 
         {/* 分割线 */}
-        <div className="hidden md:block w-px bg-slate-700/50" aria-hidden="true" />
+        <div className="hidden md:block w-px bg-[#F2F3F5]/50" aria-hidden="true" />
 
         {/* 右侧：预览区 */}
         <div
           className="
             flex-1 min-h-[120px] md:min-h-0 max-h-[320px] md:max-h-none
-            p-3 overflow-auto text-[#E8ECF3] text-sm
-            border-t border-slate-700/40 md:border-t-0
+            p-3 overflow-auto text-[#1D2129] text-sm
+            border-t border-[#E5E6EB]/40 md:border-t-0
             [&::-webkit-scrollbar]:w-2
             [&::-webkit-scrollbar-track]:transparent
             [&::-webkit-scrollbar-thumb]:rounded-full
-            [&::-webkit-scrollbar-thumb]:bg-slate-600/50
+            [&::-webkit-scrollbar-thumb]:bg-[#E5E6EB]/50
           "
         >
           {previewHtml ? (
@@ -405,7 +354,7 @@ export default function LatexFormulaEditor({
               dangerouslySetInnerHTML={{ __html: previewHtml }}
             />
           ) : (
-            <div className="h-full flex items-center justify-center text-slate-600 text-sm italic select-none">
+            <div className="h-full flex items-center justify-center text-[#4E5969] text-sm italic select-none">
               预览区域
             </div>
           )}
@@ -413,7 +362,7 @@ export default function LatexFormulaEditor({
       </div>
 
       {/* ---- 底部状态栏 ---- */}
-      <div className="flex items-center justify-between px-3 py-1.5 bg-[#151B28]/60 border-t border-slate-700/30 text-[11px] text-slate-500">
+      <div className="flex items-center justify-between px-3 py-1.5 bg-[#F7F9FC]/60 border-t border-[#E5E6EB]/30 text-[11px] text-[#86909C]">
         <span>LaTeX · KaTeX</span>
         <span className="flex items-center gap-3">
           {(value.match(/\$\$/g)?.length ?? 0) > 0 && (

@@ -1,0 +1,412 @@
+{
+  "generated_at": "2026-12-03T02:02:18.436Z",
+  "total_cases": 10,
+  "parse": {
+    "pass": 7,
+    "total": 10,
+    "pct": 70
+  },
+  "layout": {
+    "pass": 10,
+    "total": 10,
+    "pct": 100
+  },
+  "draw": {
+    "pass": 3,
+    "total": 5,
+    "pct": 60
+  },
+  "overall_pass": 5,
+  "rows": [
+    {
+      "case_id": "g01",
+      "category": "geometry",
+      "parse": true,
+      "layout": true,
+      "draw": true,
+      "parse_checks": [
+        {
+          "key": "options_complete",
+          "label": "选项完整",
+          "pass": true,
+          "detail": "非选择题，跳过"
+        },
+        {
+          "key": "summary",
+          "label": "点睛评析≤50字",
+          "pass": true,
+          "detail": "49 字：核心是建系求二面角，易错在未证BD⊥平面PAD或坐标系建错，注意PB与底面成45"
+        }
+      ],
+      "layout_checks": [
+        {
+          "key": "no_bare_source",
+          "label": "无裸奔源码",
+          "pass": true,
+          "detail": "公式0 图片0 占位0"
+        },
+        {
+          "key": "answer_space",
+          "label": "解答题留白",
+          "pass": true,
+          "detail": "有答题区"
+        }
+      ],
+      "draw_checks": [
+        {
+          "key": "aspect",
+          "label": "宽高比误差<2%",
+          "pass": true,
+          "detail": "原 964x1476(0.653) → 出 964x1476(0.653)，误差 0.00%"
+        }
+      ]
+    },
+    {
+      "case_id": "g02",
+      "category": "geometry",
+      "parse": false,
+      "layout": true,
+      "draw": true,
+      "parse_checks": [
+        {
+          "key": "options_complete",
+          "label": "选项完整",
+          "pass": true,
+          "detail": "非选择题，跳过"
+        },
+        {
+          "key": "summary",
+          "label": "点睛评析≤50字",
+          "pass": false,
+          "detail": "57 字：核心是建系用向量法：证线面平行需方向向量与法向量垂直，二面角与线面角注意正弦余弦"
+        }
+      ],
+      "layout_checks": [
+        {
+          "key": "no_bare_source",
+          "label": "无裸奔源码",
+          "pass": true,
+          "detail": "公式0 图片0 占位0"
+        },
+        {
+          "key": "answer_space",
+          "label": "解答题留白",
+          "pass": true,
+          "detail": "有答题区"
+        }
+      ],
+      "draw_checks": [
+        {
+          "key": "aspect",
+          "label": "宽高比误差<2%",
+          "pass": true,
+          "detail": "原 964x1476(0.653) → 出 964x1476(0.653)，误差 0.00%"
+        }
+      ]
+    },
+    {
+      "case_id": "g03",
+      "category": "geometry",
+      "parse": true,
+      "layout": true,
+      "draw": true,
+      "parse_checks": [
+        {
+          "key": "options_complete",
+          "label": "选项完整",
+          "pass": true,
+          "detail": "非选择题，跳过"
+        },
+        {
+          "key": "summary",
+          "label": "点睛评析≤50字",
+          "pass": true,
+          "detail": "46 字：核心考点是线面垂直证面面垂直及外接球球心定位，易错在忽略AD⊥CD条件导致球心位"
+        }
+      ],
+      "layout_checks": [
+        {
+          "key": "no_bare_source",
+          "label": "无裸奔源码",
+          "pass": true,
+          "detail": "公式0 图片0 占位0"
+        },
+        {
+          "key": "answer_space",
+          "label": "解答题留白",
+          "pass": true,
+          "detail": "有答题区"
+        }
+      ],
+      "draw_checks": [
+        {
+          "key": "aspect",
+          "label": "宽高比误差<2%",
+          "pass": true,
+          "detail": "原 964x1476(0.653) → 出 964x1476(0.653)，误差 0.00%"
+        }
+      ]
+    },
+    {
+      "case_id": "g04",
+      "category": "fold",
+      "parse": true,
+      "layout": true,
+      "draw": false,
+      "parse_checks": [
+        {
+          "key": "options_complete",
+          "label": "选项完整",
+          "pass": true,
+          "detail": "非选择题，跳过"
+        },
+        {
+          "key": "summary",
+          "label": "点睛评析≤50字",
+          "pass": true,
+          "detail": "42 字：核心是折叠中垂直关系的证明与二面角的向量计算，易错在翻折后点的位置关系及法向量选"
+        }
+      ],
+      "layout_checks": [
+        {
+          "key": "no_bare_source",
+          "label": "无裸奔源码",
+          "pass": true,
+          "detail": "公式0 图片0 占位0"
+        },
+        {
+          "key": "answer_space",
+          "label": "解答题留白",
+          "pass": true,
+          "detail": "有答题区"
+        }
+      ],
+      "draw_checks": [
+        {
+          "key": "ggb_vision",
+          "label": "GGB 拓扑审查",
+          "pass": false,
+          "detail": "REJECT｜缺失题干关键顶点E'、O、D'等，几何体不匹配｜仅呈现部分菱形顶点与旋转标记，未体现完整翻折立体结构"
+        }
+      ]
+    },
+    {
+      "case_id": "g05",
+      "category": "fold",
+      "parse": true,
+      "layout": true,
+      "draw": false,
+      "parse_checks": [
+        {
+          "key": "options_complete",
+          "label": "选项完整",
+          "pass": true,
+          "detail": "非选择题，跳过"
+        },
+        {
+          "key": "summary",
+          "label": "点睛评析≤50字",
+          "pass": true,
+          "detail": "43 字：翻折后需重新确定面ABC的法向量，易误用原平面；核心是二面角为直角时建系求线面角"
+        }
+      ],
+      "layout_checks": [
+        {
+          "key": "no_bare_source",
+          "label": "无裸奔源码",
+          "pass": true,
+          "detail": "公式0 图片0 占位0"
+        },
+        {
+          "key": "answer_space",
+          "label": "解答题留白",
+          "pass": true,
+          "detail": "非解答题跳过"
+        }
+      ],
+      "draw_checks": [
+        {
+          "key": "ggb_vision",
+          "label": "GGB 拓扑审查",
+          "pass": false,
+          "detail": "REJECT｜顶点标注错误，出现多余DRot且翻折结构失真｜图中存在错误顶点DRot，翻折几何结构不符合题干要求"
+        }
+      ]
+    },
+    {
+      "case_id": "g06",
+      "category": "formula",
+      "parse": false,
+      "layout": true,
+      "draw": "skip",
+      "parse_checks": [
+        {
+          "key": "options_complete",
+          "label": "选项完整",
+          "pass": true,
+          "detail": "需 ABCD｜找到 ABCD"
+        },
+        {
+          "key": "summary",
+          "label": "点睛评析≤50字",
+          "pass": false,
+          "detail": "51 字：利用双曲线定义设|PF1|=t，将目标化为t的表达式，注意左支上t≥c-a的范围"
+        }
+      ],
+      "layout_checks": [
+        {
+          "key": "no_bare_source",
+          "label": "无裸奔源码",
+          "pass": true,
+          "detail": "公式0 图片0 占位0"
+        },
+        {
+          "key": "answer_space",
+          "label": "解答题留白",
+          "pass": true,
+          "detail": "非解答题跳过"
+        }
+      ]
+    },
+    {
+      "case_id": "g07",
+      "category": "formula",
+      "parse": true,
+      "layout": true,
+      "draw": "skip",
+      "parse_checks": [
+        {
+          "key": "options_complete",
+          "label": "选项完整",
+          "pass": true,
+          "detail": "非选择题，跳过"
+        },
+        {
+          "key": "summary",
+          "label": "点睛评析≤50字",
+          "pass": true,
+          "detail": "49 字：折叠中抓住外接球球心在BD垂直平分面上的轨迹，用二面角表示球半径，求最值后建系算"
+        }
+      ],
+      "layout_checks": [
+        {
+          "key": "no_bare_source",
+          "label": "无裸奔源码",
+          "pass": true,
+          "detail": "公式0 图片0 占位0"
+        },
+        {
+          "key": "answer_space",
+          "label": "解答题留白",
+          "pass": true,
+          "detail": "非解答题跳过"
+        }
+      ]
+    },
+    {
+      "case_id": "g08",
+      "category": "choice",
+      "parse": true,
+      "layout": true,
+      "draw": "skip",
+      "parse_checks": [
+        {
+          "key": "options_complete",
+          "label": "选项完整",
+          "pass": true,
+          "detail": "需 ABCD｜找到 ABCD"
+        },
+        {
+          "key": "summary",
+          "label": "点睛评析≤50字",
+          "pass": true,
+          "detail": "40 字：辨析倾斜角与斜率关系、点斜式及截距式适用条件，注意截距相等含零截距情形，易漏解。"
+        }
+      ],
+      "layout_checks": [
+        {
+          "key": "no_bare_source",
+          "label": "无裸奔源码",
+          "pass": true,
+          "detail": "公式0 图片0 占位0"
+        },
+        {
+          "key": "answer_space",
+          "label": "解答题留白",
+          "pass": true,
+          "detail": "非解答题跳过"
+        }
+      ]
+    },
+    {
+      "case_id": "g09",
+      "category": "choice",
+      "parse": false,
+      "layout": true,
+      "draw": "skip",
+      "parse_checks": [
+        {
+          "key": "options_complete",
+          "label": "选项完整",
+          "pass": true,
+          "detail": "需 ABCD｜找到 ABCD"
+        },
+        {
+          "key": "summary",
+          "label": "点睛评析≤50字",
+          "pass": false,
+          "detail": "55 字：先解不等式并注意N含0，求出B={x∈N|x≥3}，补集为{0,1,2}，再与A"
+        }
+      ],
+      "layout_checks": [
+        {
+          "key": "no_bare_source",
+          "label": "无裸奔源码",
+          "pass": true,
+          "detail": "公式0 图片0 占位0"
+        },
+        {
+          "key": "answer_space",
+          "label": "解答题留白",
+          "pass": true,
+          "detail": "非解答题跳过"
+        }
+      ]
+    },
+    {
+      "case_id": "g10",
+      "category": "missing_figure",
+      "parse": true,
+      "layout": true,
+      "draw": "skip",
+      "parse_checks": [
+        {
+          "key": "options_complete",
+          "label": "选项完整",
+          "pass": true,
+          "detail": "非选择题，跳过"
+        },
+        {
+          "key": "summary",
+          "label": "点睛评析≤50字",
+          "pass": true,
+          "detail": "43 字：核心考点是线面垂直判定与线面角向量法，易错在坐标系建错或法向量与斜向量夹角误当线"
+        }
+      ],
+      "layout_checks": [
+        {
+          "key": "no_bare_source",
+          "label": "无裸奔源码",
+          "pass": true,
+          "detail": "公式0 图片0 占位0"
+        },
+        {
+          "key": "answer_space",
+          "label": "解答题留白",
+          "pass": true,
+          "detail": "有答题区"
+        }
+      ]
+    }
+  ]
+}

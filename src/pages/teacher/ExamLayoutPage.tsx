@@ -30,7 +30,7 @@ type LocationState = { exam?: BuiltExam }
 /* ---------- 子组件 ---------- */
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#8A94A9]">{children}</h3>
+  return <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#4E5969]">{children}</h3>
 }
 
 function ToggleGroup<T extends string>({
@@ -46,7 +46,7 @@ function ToggleGroup<T extends string>({
 }) {
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-medium text-[#8A94A9]">{label}</label>
+      <label className="mb-1.5 block text-xs font-medium text-[#4E5969]">{label}</label>
       <div className="flex flex-wrap gap-1">
         {options.map((opt) => (
           <button
@@ -55,8 +55,8 @@ function ToggleGroup<T extends string>({
             onClick={() => onChange(opt.id)}
             className={`rounded-lg px-2.5 py-1.5 text-xs transition ${
               value === opt.id
-                ? 'bg-[#2584FF]/20 text-[#5C9DFF] ring-1 ring-[#2584FF]/40'
-                : 'bg-[#1C2332] text-[#8A94A9] hover:bg-[#222B3E] hover:text-[#E8ECF3]'
+                ? 'bg-[#165DFF]/20 text-[#165DFF] ring-1 ring-[#165DFF]/40'
+                : 'bg-[#FFFFFF] text-[#4E5969] hover:bg-[#F7F9FC] hover:text-[#1D2129]'
             }`}
           >
             {opt.label}
@@ -78,9 +78,9 @@ function MarginSlider({
 }) {
   return (
     <div>
-      <div className="mb-1 flex items-center justify-between text-xs text-[#8A94A9]">
+      <div className="mb-1 flex items-center justify-between text-xs text-[#4E5969]">
         <span>{label}</span>
-        <span className="text-[#E8ECF3]">{value}px</span>
+        <span className="text-[#1D2129]">{value}px</span>
       </div>
       <input
         type="range"
@@ -89,7 +89,7 @@ function MarginSlider({
         step={4}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full accent-[#2584FF]"
+        className="w-full accent-[#165DFF]"
       />
     </div>
   )
@@ -105,15 +105,15 @@ function HeaderFooterControl({
   onChange: (next: ExamLayoutConfig['header']) => void
 }) {
   return (
-    <div className="rounded-[12px] border border-white/[0.06] bg-[#1C2332] p-3">
+    <div className="rounded-[12px] border border-[#1D2129]/[0.06] bg-[#FFFFFF] p-3">
       <div className="mb-2 flex items-center justify-between">
-        <span className="text-xs font-medium text-[#E8ECF3]">{title}</span>
-        <label className="flex items-center gap-1.5 text-xs text-[#8A94A9]">
+        <span className="text-xs font-medium text-[#1D2129]">{title}</span>
+        <label className="flex items-center gap-1.5 text-xs text-[#4E5969]">
           <input
             type="checkbox"
             checked={config.visible}
             onChange={(e) => onChange({ ...config, visible: e.target.checked })}
-            className="accent-[#2584FF]"
+            className="accent-[#165DFF]"
           />
           显示
         </label>
@@ -134,8 +134,8 @@ function HeaderFooterControl({
             onClick={() => onChange({ ...config, align })}
             className={`flex-1 rounded py-1 text-xs transition ${
               config.align === align
-                ? 'bg-[#2584FF]/20 text-[#5C9DFF]'
-                : 'bg-[#222B3E] text-[#8A94A9]'
+                ? 'bg-[#165DFF]/20 text-[#165DFF]'
+                : 'bg-[#F7F9FC] text-[#4E5969]'
             } disabled:opacity-40`}
           >
             {align === 'left' ? '居左' : align === 'center' ? '居中' : '居右'}
@@ -241,21 +241,21 @@ export default function ExamLayoutPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#121722] text-[#E8ECF3]">
+    <div className="flex min-h-screen flex-col bg-[#F5F7FA] text-[#1D2129]">
       <DashboardHeader title="组卷排版" backTo="/teacher/exam-builder" backLabel="返回组卷" featureNavRole="teacher" />
 
       {message && (
-        <p className="mx-4 mt-3 shrink-0 rounded-[8px] border border-[#2584FF]/30 bg-[#2584FF]/10 px-3 py-2 text-sm text-[#5C9DFF]">
+        <p className="mx-4 mt-3 shrink-0 rounded-[8px] border border-[#165DFF]/30 bg-[#165DFF]/10 px-3 py-2 text-sm text-[#165DFF]">
           {message}
         </p>
       )}
 
       <main className="mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 gap-0 px-4 py-4">
         {/* 左侧参数面板 35% */}
-        <aside className="flex w-[35%] min-w-[300px] flex-col rounded-[12px] border border-white/[0.06] bg-[#1C2332]">
-          <div className="border-b border-white/[0.06] px-4 py-3">
-            <h2 className="font-semibold text-[#E8ECF3]">排版参数</h2>
-            <p className="mt-1 text-xs text-[#8A94A9]">修改后右侧实时刷新</p>
+        <aside className="flex w-[35%] min-w-[300px] flex-col rounded-[12px] border border-[#1D2129]/[0.06] bg-[#FFFFFF]">
+          <div className="border-b border-[#1D2129]/[0.06] px-4 py-3">
+            <h2 className="font-semibold text-[#1D2129]">排版参数</h2>
+            <p className="mt-1 text-xs text-[#4E5969]">修改后右侧实时刷新</p>
           </div>
 
           <div className="flex-1 space-y-4 overflow-y-auto p-4">
@@ -264,7 +264,7 @@ export default function ExamLayoutPage() {
               <SectionTitle>字体 & 字号设置</SectionTitle>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#8A94A9]">字体类型</label>
+                  <label className="mb-1.5 block text-xs font-medium text-[#4E5969]">字体类型</label>
                   <select
                     className={`${inputClass} py-2 text-sm`}
                     value={layout.fontFamily}
@@ -276,7 +276,7 @@ export default function ExamLayoutPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#8A94A9]">字体大小</label>
+                  <label className="mb-1.5 block text-xs font-medium text-[#4E5969]">字体大小</label>
                   <select
                     className={`${inputClass} py-2 text-sm`}
                     value={layout.fontSize}
@@ -294,9 +294,9 @@ export default function ExamLayoutPage() {
             <section>
               <SectionTitle>页边距 & 行距</SectionTitle>
               <div>
-                <div className="mb-1 flex items-center justify-between text-xs text-[#8A94A9]">
+                <div className="mb-1 flex items-center justify-between text-xs text-[#4E5969]">
                   <span>全局行距</span>
-                  <span className="text-[#E8ECF3]">{layout.lineHeight} 倍</span>
+                  <span className="text-[#1D2129]">{layout.lineHeight} 倍</span>
                 </div>
                 <input
                   type="range"
@@ -305,16 +305,16 @@ export default function ExamLayoutPage() {
                   step={1}
                   value={Math.max(0, EXAM_LINE_HEIGHTS.findIndex((lh) => lh === layout.lineHeight))}
                   onChange={(e) => patchLayout({ lineHeight: EXAM_LINE_HEIGHTS[Number(e.target.value)] })}
-                  className="w-full accent-[#2584FF]"
+                  className="w-full accent-[#165DFF]"
                 />
-                <div className="mt-1 flex justify-between text-[10px] text-[#8A94A9]">
+                <div className="mt-1 flex justify-between text-[10px] text-[#4E5969]">
                   {EXAM_LINE_HEIGHTS.map((lh) => (
                     <span key={lh}>{lh}</span>
                   ))}
                 </div>
               </div>
 
-              <label className="mb-2 mt-4 block text-xs font-medium text-[#8A94A9]">页边距（像素）</label>
+              <label className="mb-2 mt-4 block text-xs font-medium text-[#4E5969]">页边距（像素）</label>
               <div className="grid grid-cols-2 gap-3">
                 <MarginSlider label="上" value={layout.margins.top} onChange={(v) => patchMargins('top', v)} />
                 <MarginSlider label="下" value={layout.margins.bottom} onChange={(v) => patchMargins('bottom', v)} />
@@ -391,21 +391,21 @@ export default function ExamLayoutPage() {
         {/* 右侧预览 65% */}
         <section className="relative flex w-[65%] flex-col pl-4">
           <div className="mb-2 flex items-center justify-between">
-            <h2 className="text-sm font-medium text-[#E8ECF3]">实时预览</h2>
+            <h2 className="text-sm font-medium text-[#1D2129]">实时预览</h2>
             {exam && (
-              <span className="text-xs text-[#8A94A9]">
+              <span className="text-xs text-[#4E5969]">
                 {exam.sections.reduce((n, s) => n + s.questions.length, 0)} 题 · {exam.title}
               </span>
             )}
           </div>
 
-          <div ref={previewRef} className="min-h-0 flex-1 rounded-[12px] border border-white/[0.06] bg-[#1C2332] p-4">
+          <div ref={previewRef} className="min-h-0 flex-1 rounded-[12px] border border-[#1D2129]/[0.06] bg-[#FFFFFF] p-4">
             {!exam ? (
               <div className="flex h-full min-h-[400px] flex-col items-center justify-center text-center">
-                <p className="text-[#8A94A9]">暂无试卷数据</p>
-                <p className="mt-2 text-sm text-[#8A94A9]">
+                <p className="text-[#4E5969]">暂无试卷数据</p>
+                <p className="mt-2 text-sm text-[#4E5969]">
                   请先在
-                  <Link to="/teacher/exam-builder" className="mx-1 text-[#2584FF] hover:underline">智能组卷</Link>
+                  <Link to="/teacher/exam-builder" className="mx-1 text-[#165DFF] hover:underline">智能组卷</Link>
                   生成试卷，或将题目加入试题篮
                 </p>
                 <button
@@ -425,7 +425,7 @@ export default function ExamLayoutPage() {
           {exam && (
             <div className="absolute bottom-5 right-5">
               {showExportMenu && (
-                <div className="mb-2 flex flex-col gap-2 rounded-[12px] border border-white/[0.06] bg-[#1C2332] p-3 shadow-lg shadow-black/40">
+                <div className="mb-2 flex flex-col gap-2 rounded-[12px] border border-[#1D2129]/[0.06] bg-[#FFFFFF] p-3 shadow-lg shadow-black/40">
                   <button
                     type="button"
                     className={`${btnSecondary} w-full text-xs`}
@@ -447,7 +447,7 @@ export default function ExamLayoutPage() {
               <button
                 type="button"
                 onClick={() => setShowExportMenu(!showExportMenu)}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-[#2584FF] text-lg text-white shadow-lg shadow-[#2584FF]/30 transition hover:bg-[#0F70E8] hover:scale-110"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-[#165DFF] text-lg text-white shadow-lg shadow-[#165DFF]/30 transition hover:bg-[#165DFF] hover:scale-110"
                 title="导出"
               >
                 {showExportMenu ? '✕' : '⬇'}

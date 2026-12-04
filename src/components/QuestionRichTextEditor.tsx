@@ -10,6 +10,7 @@ import { extractLatexFromClipboard, joinLatexParts } from '../lib/mathtypePaste'
 import { inputClass } from '../types/teacher'
 
 const MD_IMAGE_RE = /!\[([^\]]*)\]\(([^)]+)\)/g
+const HTML_IMG_RE = /<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*\/?>/gi
 
 export interface QuestionRichTextEditorHandle {
   focus: () => void
@@ -36,18 +37,28 @@ function plainToDoc(text: string) {
     type: 'doc',
     content: lines.map((line) => {
       const content: { type: string; text?: string; attrs?: Record<string, string> }[] = []
-      let last = 0
+      const tokens: { index: number; len: number; src: string; alt: string }[] = []
       MD_IMAGE_RE.lastIndex = 0
+      HTML_IMG_RE.lastIndex = 0
       let m: RegExpExecArray | null
       while ((m = MD_IMAGE_RE.exec(line)) !== null) {
-        if (m.index > last) {
-          content.push({ type: 'text', text: line.slice(last, m.index) })
+        tokens.push({ index: m.index, len: m[0].length, src: m[2], alt: m[1] || '题目图片' })
+      }
+      while ((m = HTML_IMG_RE.exec(line)) !== null) {
+        const altMatch = m[0].match(/alt=["']([^"']*)["']/i)
+        tokens.push({ index: m.index, len: m[0].length, src: m[1], alt: altMatch?.[1] || '题目图片' })
+      }
+      tokens.sort((a, b) => a.index - b.index)
+      let last = 0
+      for (const tok of tokens) {
+        if (tok.index > last) {
+          content.push({ type: 'text', text: line.slice(last, tok.index) })
         }
         content.push({
           type: 'image',
-          attrs: { src: m[2], alt: m[1] || '题目图片', title: m[1] || '题目图片' },
+          attrs: { src: tok.src, alt: tok.alt, title: tok.alt },
         })
-        last = m.index + m[0].length
+        last = tok.index + tok.len
       }
       if (last < line.length) {
         content.push({ type: 'text', text: line.slice(last) })
@@ -65,10 +76,14 @@ function docToPlain(editor: Editor): string {
     node.forEach((child) => {
       if (child.isText) {
         line += child.text ?? ''
-      } else if (child.type.name === 'image') {
+      } else       if (child.type.name === 'image') {
         const alt = String(child.attrs.alt ?? '题目图片')
         const src = String(child.attrs.src ?? '')
-        if (src) line += `![${alt}](${src})`
+        if (src) {
+          line += src.startsWith('data:') || src.startsWith('http')
+            ? `<img src="${src}" alt="${alt}" style="max-width:100%;height:auto;" />`
+            : `![${alt}](${src})`
+        }
       } else if (child.type.name === 'hardBreak') {
         line += '\n'
       }
@@ -149,8 +164,8 @@ function ToolbarButton({
       onClick={onClick}
       className={`rounded px-2 py-1 text-xs font-medium transition ${
         active
-          ? 'bg-cyan-600/30 text-cyan-200'
-          : 'text-slate-300 hover:bg-slate-700 hover:text-white'
+          ? 'bg-cyan-600/30 text-[#0A9FCF]'
+          : 'text-[#4E5969] hover:bg-[#F2F3F5] hover:text-[#165DFF]'
       }`}
     >
       {children}
@@ -171,7 +186,9 @@ const QuestionRichTextEditor = forwardRef<QuestionRichTextEditorHandle, Question
     const pasteExtension = useRef(createPasteExtension(() => onPasteImageRef.current)).current
 
     const editor = useEditor({
-      extensions: [
+      // @tiptap/starter-kit 内嵌了独立 @tiptap/core，其 Extension 类型与顶层版本结构不兼容，
+      // 但运行时完全正常。此处对整个 extensions 数组断言以绕过类型分裂，不改行为。
+      extensions: ([
         StarterKit.configure({
           heading: false,
           codeBlock: false,
@@ -181,12 +198,12 @@ const QuestionRichTextEditor = forwardRef<QuestionRichTextEditorHandle, Question
         Underline,
         Image.configure({ inline: false, allowBase64: false }),
         pasteExtension,
-      ],
+      ] as any),
       content: plainToDoc(value),
       editable: !disabled,
       editorProps: {
         attributes: {
-          class: 'prose prose-invert max-w-none focus:outline-none text-sm text-slate-100',
+          class: 'prose prose-invert max-w-none focus:outline-none text-sm text-[#1D2129]',
           'data-placeholder': placeholder ?? '',
         },
       },
@@ -224,19 +241,19 @@ const QuestionRichTextEditor = forwardRef<QuestionRichTextEditorHandle, Question
     const minH = `${minRows * 1.5}rem`
 
     return (
-      <div className={`question-rich-editor rounded-lg border border-slate-600 bg-slate-800/80 ${disabled ? 'opacity-60' : ''}`}>
-        <div className="flex flex-wrap gap-0.5 border-b border-slate-600/80 px-2 py-1.5">
+      <div className={`question-rich-editor rounded-lg border border-[#E5E6EB] bg-white/80 ${disabled ? 'opacity-60' : ''}`}>
+        <div className="flex flex-wrap gap-0.5 border-b border-[#E5E6EB]/80 px-2 py-1.5">
           <ToolbarButton
             title="加粗"
             active={editor.isActive('bold')}
-            onClick={() => editor.chain().focus().toggleBold().run()}
+            onClick={() => (editor.chain().focus() as any).toggleBold().run()}
           >
             <strong>B</strong>
           </ToolbarButton>
           <ToolbarButton
             title="斜体"
             active={editor.isActive('italic')}
-            onClick={() => editor.chain().focus().toggleItalic().run()}
+            onClick={() => (editor.chain().focus() as any).toggleItalic().run()}
           >
             <em>I</em>
           </ToolbarButton>
@@ -247,25 +264,25 @@ const QuestionRichTextEditor = forwardRef<QuestionRichTextEditorHandle, Question
           >
             <span className="underline">U</span>
           </ToolbarButton>
-          <span className="mx-1 w-px self-stretch bg-slate-600" />
+          <span className="mx-1 w-px self-stretch bg-[#E5E6EB]" />
           <ToolbarButton
             title="无序列表"
             active={editor.isActive('bulletList')}
-            onClick={() => editor.chain().focus().toggleBulletList().run()}
+            onClick={() => (editor.chain().focus() as any).toggleBulletList().run()}
           >
             • 列表
           </ToolbarButton>
           <ToolbarButton
             title="有序列表"
             active={editor.isActive('orderedList')}
-            onClick={() => editor.chain().focus().toggleOrderedList().run()}
+            onClick={() => (editor.chain().focus() as any).toggleOrderedList().run()}
           >
             1. 列表
           </ToolbarButton>
           <ToolbarButton
             title="引用"
             active={editor.isActive('blockquote')}
-            onClick={() => editor.chain().focus().toggleBlockquote().run()}
+            onClick={() => (editor.chain().focus() as any).toggleBlockquote().run()}
           >
             “ 引用
           </ToolbarButton>

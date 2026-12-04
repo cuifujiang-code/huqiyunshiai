@@ -1,0 +1,306 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "title": "导数专题精讲·高三一轮复习",
+    "grade": "高三",
+    "subject": "数学",
+    "level": "提高",
+    "teacherId": "",
+    "source": {
+      "fileName": "导数专题讲义.md",
+      "importedAt": "2026-11-20T13:55:46.759Z"
+    },
+    "cover": {
+      "subtitle": "高三 · 专题讲义"
+    },
+    "layoutTemplate": "knowledge-example"
+  },
+  "preface": "",
+  "chapters": [
+    {
+      "id": "ch_01",
+      "title": "第一章 导数的概念与应用",
+      "summary": "",
+      "sections": [
+        {
+          "id": "sec_01_01",
+          "title": "第一节 利用导数研究单调性",
+          "topics": [
+            {
+              "id": "tp_01_01_01",
+              "title": "专题一 单调区间的求解",
+              "children": [],
+              "blocks": [
+                {
+                  "id": "blk_01_01_01_01",
+                  "type": "knowledge",
+                  "markdown": "设函数 $y=f(x)$ 在区间 $I$ 内可导。若对任意 $x \\in I$ 有 $f'(x)>0$，则 $f(x)$ 在 $I$ 上单调递增；若 $f'(x)<0$，则单调递减。\n\n求单调区间的一般步骤：\n1. 求函数的定义域；\n2. 求导函数 $f'(x)$；\n3. 解不等式 $f'(x)>0$ 或 $f'(x)<0$；\n4. 写出单调区间（注意区间之间用\"和\"连接，不要用并集符号）。"
+                },
+                {
+                  "id": "blk_01_01_01_02",
+                  "type": "example",
+                  "question": {
+                    "id": "q_ex_001",
+                    "stem": "已知函数 $f(x)=x^{3}-3x$，求函数 $f(x)$ 的单调递增区间。",
+                    "qtype": "solution",
+                    "options": [],
+                    "answer": "$(-\\infty,-1)$ 和 $(1,+\\infty)$",
+                    "analysis": "定义域为 $\\mathbb{R}$。$f'(x)=3x^{2}-3=3(x-1)(x+1)$。令 $f'(x)>0$，解得 $x<-1$ 或 $x>1$。\n所以 $f(x)$ 的单调递增区间为 $(-\\infty,-1)$ 和 $(1,+\\infty)$。",
+                    "knowledgePoints": [
+                      "利用导数求单调区间"
+                    ],
+                    "tags": [
+                      "单调性",
+                      "三次函数"
+                    ],
+                    "difficulty": 2,
+                    "missingAnswer": false
+                  }
+                },
+                {
+                  "id": "blk_01_01_01_03",
+                  "type": "example",
+                  "question": {
+                    "id": "q_ex_002",
+                    "stem": "求函数 $f(x)=x^{2}-2\\ln x$ 的单调区间。",
+                    "qtype": "solution",
+                    "options": [],
+                    "answer": "增区间 $(1,+\\infty)$，减区间 $(0,1)$",
+                    "analysis": "定义域 $x>0$，$f'(x)=2x-\\dfrac{2}{x}=\\dfrac{2(x^{2}-1)}{x}$。\n令 $f'(x)>0$ 得 $x>1$；令 $f'(x)<0$ 得 $0<x<1$。\n故增区间 $(1,+\\infty)$，减区间 $(0,1)$。",
+                    "knowledgePoints": [
+                      "利用导数求单调区间",
+                      "对数函数定义域"
+                    ],
+                    "tags": [
+                      "单调性",
+                      "对数函数"
+                    ],
+                    "difficulty": 2,
+                    "missingAnswer": false
+                  }
+                }
+              ]
+            },
+            {
+              "id": "tp_01_01_02",
+              "title": "专题二 含参函数的单调性讨论",
+              "children": [],
+              "blocks": [
+                {
+                  "id": "blk_01_01_02_01",
+                  "type": "knowledge",
+                  "markdown": "对含参函数，需对参数分类讨论。核心是判断导函数零点是否在定义域内，以及两个零点的大小关系。"
+                },
+                {
+                  "id": "blk_01_01_02_02",
+                  "type": "example",
+                  "question": {
+                    "id": "q_ex_003",
+                    "stem": "讨论 $f(x)=x^{3}-ax^{2}+1$（$a \\in \\mathbb{R}$）的单调性。",
+                    "qtype": "solution",
+                    "options": [],
+                    "answer": "",
+                    "analysis": "$f'(x)=3x^{2}-2ax=x(3x-2a)$，零点为 $x=0$ 与 $x=\\dfrac{2a}{3}$。\n当 $a>0$ 时，$\\dfrac{2a}{3}>0$；当 $a<0$ 时，$\\dfrac{2a}{3}<0$；当 $a=0$ 时，只有一个零点。\n（详细分类讨论略，请同学们自行完成）",
+                    "knowledgePoints": [
+                      "含参函数单调性讨论",
+                      "分类讨论思想"
+                    ],
+                    "tags": [
+                      "含参讨论",
+                      "单调性"
+                    ],
+                    "difficulty": 4,
+                    "missingAnswer": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sec_01_02",
+          "title": "第二节 导数的几何意义",
+          "topics": [
+            {
+              "id": "tp_01_02_01",
+              "title": "导数的几何意义",
+              "children": [],
+              "blocks": [
+                {
+                  "id": "blk_01_02_01_01",
+                  "type": "knowledge",
+                  "markdown": "函数 $y=f(x)$ 在点 $x_0$ 处的导数 $f'(x_0)$ 是曲线在该点处切线的斜率。切线方程为 $y-y_0=f'(x_0)(x-x_0)$。"
+                },
+                {
+                  "id": "blk_01_02_01_02",
+                  "type": "example",
+                  "question": {
+                    "id": "q_ex_004",
+                    "stem": "求曲线 $y=x^{3}$ 在点 $(1,1)$ 处的切线方程。",
+                    "qtype": "solution",
+                    "options": [],
+                    "answer": "$y=3x-2$",
+                    "analysis": "$y'=3x^{2}$，$k=y'|_{x=1}=3$。切线方程 $y-1=3(x-1)$，即 $y=3x-2$。",
+                    "knowledgePoints": [
+                      "导数的几何意义",
+                      "切线方程"
+                    ],
+                    "tags": [
+                      "切线",
+                      "导数几何意义"
+                    ],
+                    "difficulty": 2,
+                    "missingAnswer": false
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch_02",
+      "title": "第二章 导数与极值最值",
+      "summary": "",
+      "sections": [
+        {
+          "id": "sec_02_01",
+          "title": "第一节 函数的极值",
+          "topics": [
+            {
+              "id": "tp_02_01_01",
+              "title": "函数的极值",
+              "children": [],
+              "blocks": [
+                {
+                  "id": "blk_02_01_01_01",
+                  "type": "knowledge",
+                  "markdown": "若在 $x_0$ 附近 $f'(x)$ 由正变负，则 $f(x_0)$ 为极大值；由负变正则为极小值。"
+                },
+                {
+                  "id": "blk_02_01_01_02",
+                  "type": "example",
+                  "question": {
+                    "id": "q_ex_005",
+                    "stem": "求 $f(x)=x^{3}-3x^{2}-9x+5$ 的极值。",
+                    "qtype": "solution",
+                    "options": [],
+                    "answer": "极大值 $f(-1)=10$，极小值 $f(3)=-22$",
+                    "analysis": "$f'(x)=3x^{2}-6x-9=3(x+1)(x-3)$。\n驻点 $x=-1$ 与 $x=3$。经判断，$x=-1$ 取极大值 $f(-1)=10$，$x=3$ 取极小值 $f(3)=-22$。",
+                    "knowledgePoints": [
+                      "利用导数求极值"
+                    ],
+                    "tags": [
+                      "极值",
+                      "三次函数"
+                    ],
+                    "difficulty": 3,
+                    "missingAnswer": false
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q_ex_101",
+      "stem": "函数 $f(x)=x^{2}-2\\ln x$ 的单调递减区间是（  ）",
+      "qtype": "single",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(0,1)$"
+        },
+        {
+          "key": "B",
+          "text": "$(1,+\\infty)$"
+        },
+        {
+          "key": "C",
+          "text": "$(0,2)$"
+        },
+        {
+          "key": "D",
+          "text": "$(2,+\\infty)$"
+        }
+      ],
+      "answer": "A",
+      "analysis": "定义域 $x>0$，$f'(x)=2x-\\dfrac{2}{x}=\\dfrac{2(x^{2}-1)}{x}$。令 $f'(x)<0$ 得 $0<x<1$，故单调递减区间为 $(0,1)$。",
+      "knowledgePoints": [
+        "利用导数求单调区间"
+      ],
+      "tags": [
+        "单调性",
+        "选择题"
+      ],
+      "difficulty": 2,
+      "missingAnswer": false
+    },
+    {
+      "id": "q_ex_102",
+      "stem": "曲线 $y=x^{3}-2x$ 在点 $(1,-1)$ 处的切线斜率为____。",
+      "qtype": "blank",
+      "options": [],
+      "answer": "1",
+      "analysis": "$y'=3x^{2}-2$，$k=y'|_{x=1}=3-2=1$。",
+      "knowledgePoints": [
+        "导数的几何意义",
+        "切线斜率"
+      ],
+      "tags": [
+        "切线",
+        "填空题"
+      ],
+      "difficulty": 2,
+      "missingAnswer": false
+    },
+    {
+      "id": "q_ex_103",
+      "stem": "求函数 $f(x)=2x^{3}-6x^{2}-18x+7$ 的极值。",
+      "qtype": "solution",
+      "options": [],
+      "answer": "",
+      "analysis": "",
+      "knowledgePoints": [
+        "利用导数求极值"
+      ],
+      "tags": [
+        "极值",
+        "解答题"
+      ],
+      "difficulty": 3,
+      "missingAnswer": true
+    },
+    {
+      "id": "q_ex_104",
+      "stem": "已知函数 $f(x)=\\dfrac{1}{3}x^{3}-x^{2}+1$，求 its 单调区间并画出大致图像。",
+      "qtype": "solution",
+      "options": [],
+      "answer": "",
+      "analysis": "",
+      "knowledgePoints": [
+        "利用导数求单调区间",
+        "函数图像"
+      ],
+      "tags": [
+        "单调性",
+        "图像"
+      ],
+      "difficulty": 3,
+      "missingAnswer": true
+    }
+  ],
+  "answerKey": [],
+  "build": {
+    "stages": [
+      "parse",
+      "extract"
+    ],
+    "completedAt": "2026-11-20T13:55:46.761Z"
+  }
+}

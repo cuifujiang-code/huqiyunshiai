@@ -55,7 +55,7 @@ export default function StudentParentBindPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-[#F5F7FA] text-[#1D2129]">
       <DashboardHeader
         title="家长绑定"
         backTo="/student/dashboard"
@@ -64,7 +64,7 @@ export default function StudentParentBindPage() {
       />
 
       <main className="mx-auto max-w-lg px-4 py-8 sm:px-6">
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-[#4E5969]">
           生成邀请码并分享给家长。家长注册时选择「家长」身份并填写邀请码即可完成绑定。一名学生可绑定多名家长。
         </p>
 
@@ -79,17 +79,17 @@ export default function StudentParentBindPage() {
 
         {inviteCode && (
           <div className="mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-center">
-            <p className="text-xs text-emerald-200/80">邀请码（分享给家长）</p>
+            <p className="text-xs text-[#00A870]/80">邀请码（分享给家长）</p>
             <p className="mt-2 font-mono text-3xl font-bold tracking-widest text-emerald-100">{inviteCode}</p>
             {expiresAt && (
-              <p className="mt-2 text-xs text-slate-400">
+              <p className="mt-2 text-xs text-[#4E5969]">
                 有效期至 {new Date(expiresAt).toLocaleString('zh-CN')}
               </p>
             )}
             <button
               type="button"
               onClick={() => void copyCode()}
-              className="mt-4 rounded-lg border border-emerald-400/40 px-4 py-2 text-sm text-emerald-200 hover:bg-emerald-500/20"
+              className="mt-4 rounded-lg border border-emerald-400/40 px-4 py-2 text-sm text-[#00A870] hover:bg-emerald-500/20"
             >
               复制邀请码
             </button>
@@ -97,25 +97,25 @@ export default function StudentParentBindPage() {
         )}
 
         {error && (
-          <p className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>
+          <p className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-[#F53F3F]">{error}</p>
         )}
         {notice && (
-          <p className="mt-4 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm text-blue-200">{notice}</p>
+          <p className="mt-4 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm text-[#165DFF]">{notice}</p>
         )}
 
         <section className="mt-10">
-          <h2 className="text-sm font-medium text-slate-300">已绑定家长（{parents.length}）</h2>
+          <h2 className="text-sm font-medium text-[#4E5969]">已绑定家长（{parents.length}）</h2>
           {parents.length === 0 ? (
-            <p className="mt-3 text-sm text-slate-500">暂无绑定，请将邀请码发给家长完成注册</p>
+            <p className="mt-3 text-sm text-[#86909C]">暂无绑定，请将邀请码发给家长完成注册</p>
           ) : (
             <ul className="mt-3 space-y-2">
               {parents.map((p) => (
                 <li
                   key={p.id}
-                  className="flex items-center justify-between rounded-xl border border-slate-700 bg-slate-900/60 px-4 py-3 text-sm"
+                  className="flex items-center justify-between rounded-xl border border-[#E5E6EB] bg-white/60 px-4 py-3 text-sm"
                 >
                   <span>家长 {p.parent_user_id.slice(-6)}</span>
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-[#86909C]">
                     {p.bound_at ? new Date(p.bound_at).toLocaleDateString('zh-CN') : '—'}
                   </span>
                 </li>

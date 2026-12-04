@@ -1,3 +1,4 @@
+import { globalIdentityGuard } from './teacher/identityMiddleware.js'
 import batchRouter from '../api/batch/[...path].js'
 import catalogRouter from '../api/catalog/[...path].js'
 import { handleTeacherApi } from '../api/teacherApiHandler.js'
@@ -51,6 +52,13 @@ function ensureBatchPathQuery(req) {
 export async function dispatchApiRequest(req, res) {
   const pathname = getRequestPathname(req)
   console.log('[apiRouter] 分发请求', { pathname, method: req.method, url: req.url })
+
+  // Vercel 是第三条入口，不走 Express app.use；在这里显式执行同一套身份收口。
+  if (!req.__identityChecked) {
+    req.__identityChecked = true
+    await new Promise((resolve) => globalIdentityGuard(req, res, resolve))
+    if (res.writableEnded || res.headersSent) return
+  }
 
   if (pathname.startsWith('/api/batch')) {
     ensureBatchPathQuery(req)

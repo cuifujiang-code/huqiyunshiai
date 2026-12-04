@@ -17,30 +17,30 @@ export default function PaymentModal({ plan, open, onClose, onConfirm }: Props) 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
       <div
-        className="w-full max-w-md rounded-2xl border border-blue-500/30 bg-slate-900 p-6 shadow-2xl"
+        className="w-full max-w-md rounded-2xl border border-blue-500/30 bg-white p-6 shadow-2xl"
         role="dialog"
         aria-modal="true"
       >
         <div className="flex items-start justify-between">
-          <h3 className="text-lg font-semibold text-blue-100">确认订单</h3>
+          <h3 className="text-lg font-semibold text-[#1D2129]">确认订单</h3>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+            className="rounded-lg p-1 text-[#4E5969] hover:bg-white hover:text-[#165DFF]"
             aria-label="关闭"
           >
             ✕
           </button>
         </div>
 
-        <div className="mt-4 rounded-xl border border-slate-700/80 bg-slate-800/50 p-4">
-          <p className="text-sm text-slate-400">方案名称</p>
-          <p className="mt-1 font-medium text-white">{plan.name}</p>
-          <p className="mt-3 text-sm text-slate-400">支付金额</p>
-          <p className="mt-1 text-2xl font-bold text-cyan-300">￥{plan.price}</p>
+        <div className="mt-4 rounded-xl border border-[#E5E6EB]/80 bg-white/50 p-4">
+          <p className="text-sm text-[#4E5969]">方案名称</p>
+          <p className="mt-1 font-medium text-[#1D2129]">{plan.name}</p>
+          <p className="mt-3 text-sm text-[#4E5969]">支付金额</p>
+          <p className="mt-1 text-2xl font-bold text-[#0A9FCF]">￥{plan.price}</p>
         </div>
 
-        <p className="mt-5 text-sm font-medium text-slate-300">选择支付方式</p>
+        <p className="mt-5 text-sm font-medium text-[#4E5969]">选择支付方式</p>
         <div className="mt-3 grid grid-cols-2 gap-3">
           <button
             type="button"
@@ -48,13 +48,13 @@ export default function PaymentModal({ plan, open, onClose, onConfirm }: Props) 
             className={`flex flex-col items-center gap-2 rounded-xl border p-4 transition ${
               method === 'wechat'
                 ? 'border-emerald-500/60 bg-emerald-500/10 ring-2 ring-emerald-500/40'
-                : 'border-slate-700 hover:border-slate-500'
+                : 'border-[#E5E6EB] hover:border-[#E5E6EB]'
             }`}
           >
             <span className="text-3xl" aria-hidden>
               💬
             </span>
-            <span className="text-sm font-medium text-slate-200">微信支付</span>
+            <span className="text-sm font-medium text-[#1D2129]">微信支付</span>
           </button>
           <button
             type="button"
@@ -62,13 +62,13 @@ export default function PaymentModal({ plan, open, onClose, onConfirm }: Props) 
             className={`flex flex-col items-center gap-2 rounded-xl border p-4 transition ${
               method === 'alipay'
                 ? 'border-blue-500/60 bg-blue-500/10 ring-2 ring-blue-500/40'
-                : 'border-slate-700 hover:border-slate-500'
+                : 'border-[#E5E6EB] hover:border-[#E5E6EB]'
             }`}
           >
             <span className="text-3xl" aria-hidden>
               💳
             </span>
-            <span className="text-sm font-medium text-slate-200">支付宝</span>
+            <span className="text-sm font-medium text-[#1D2129]">支付宝</span>
           </button>
         </div>
 
@@ -79,7 +79,9 @@ export default function PaymentModal({ plan, open, onClose, onConfirm }: Props) 
         >
           确认支付
         </button>
-        <p className="mt-3 text-center text-xs text-slate-500">模拟支付，不会产生真实扣款</p>
+        <p className="mt-3 text-center text-xs text-[#86909C]">
+          将创建真实订单并进入支付流程（当前为接口骨架阶段，暂不产生真实扣款）
+        </p>
       </div>
     </div>
   )

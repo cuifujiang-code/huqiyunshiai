@@ -23,7 +23,7 @@ export function registerDiagnosisAsyncRoutes(app) {
     if (!isDiagnosisTaskStoreConfigured()) {
       return res.status(503).json({
         success: false,
-        message: '请在 .env 配置 VITE_SUPABASE_URL 与 SUPABASE_SERVICE_ROLE_KEY',
+        message: '本地数据库不可用，请检查 PostgreSQL 服务',
       })
     }
 

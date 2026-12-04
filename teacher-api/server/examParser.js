@@ -434,16 +434,21 @@ function preprocessDocxXml(buffer) {
       if (match.includes('imagedata') || match.includes('image')) {
         modifications++
         // 提取图片
+        let imgIndex = imageIdx
         const rIdMatch = match.match(/r:id="(rId\d+)"/)
         if (rIdMatch && relsMap[rIdMatch[1]]) {
           const b64 = readZipFileBase64(zip, relsMap[rIdMatch[1]])
           if (b64) {
             const p = relsMap[rIdMatch[1]]
-            images.push({ index: imageIdx, base64: b64, mime: p.endsWith('.png') ? 'image/png' : p.endsWith('.jpg') ? 'image/jpeg' : 'image/' + p.split('.').pop(), size: b64.length })
+            images.push({ index: imgIndex, base64: b64, mime: p.endsWith('.png') ? 'image/png' : p.endsWith('.jpg') ? 'image/jpeg' : 'image/' + p.split('.').pop(), size: b64.length })
           }
         }
         imageIdx++
-        return '<w:r><w:t xml:space="preserve">[图片占位符]</w:t></w:r>'
+        // ★ 关键修复：占位符带上图片编号。
+        //   之前是统一的 [图片占位符]，AI 拆题后无法还原对应关系，
+        //   后处理只能按顺序消耗 images 数组 → 图片与题目错配/丢失。
+        //   带编号后，后处理可按 index 精确取图。
+        return `<w:r><w:t xml:space="preserve">[图片:${imgIndex}]</w:t></w:r>`
       }
       return match
     })
@@ -452,8 +457,10 @@ function preprocessDocxXml(buffer) {
     const drawingRe = /<w:drawing[\s\S]*?<\/w:drawing>/g
     xml = xml.replace(drawingRe, (match) => {
       modifications++
+      const imgIndex = imageIdx
       extractDrawingImage(match, imageIdx++)
-      return '<w:r><w:t xml:space="preserve">[图片占位符]</w:t></w:r>'
+      // ★ 同上：占位符带编号，供后处理精确取图
+      return `<w:r><w:t xml:space="preserve">[图片:${imgIndex}]</w:t></w:r>`
     })
 
     // 4. 处理独立的 OLEObject
@@ -659,8 +666,13 @@ async function parsePdfWithMinerU(buffer, fileName) {
   }
 }
 
-/** 解析 .pdf（含扫描版 PDF 检测 + MinerU OCR 回退） */
-async function parsePdf(buffer, fileName) {
+/** 扫描版 PDF 服务端回退（当前由前端转 PNG；此处保留扩展点） */
+async function parsePdfWithVisionFallback(_buffer, _fileName, _meta = {}) {
+  return null
+}
+
+/** 解析 .pdf（含扫描版 PDF 检测 + MinerU / Vision 回退） */
+async function parsePdf(buffer, fileName, meta = {}) {
   console.log('[试卷解析] 开始 PDF', { fileName, bytes: buffer.length })
   const pdfParse = getPdfParse()
   const data = await pdfParse(buffer)
@@ -674,16 +686,25 @@ async function parsePdf(buffer, fileName) {
     pdfImages: pdfImages.length,
   })
 
-  // 文字层内容过少 → 判定为扫描版 PDF → 调用 MinerU OCR
+  // 文字层内容过少 → 判定为扫描版 PDF → MinerU / DeepSeek Vision 回退
   if (!text || text.length < 100) {
-    console.warn('[examParser] PDF 文字层内容过少，判定为扫描版 PDF，尝试 MinerU OCR')
+    console.warn('[examParser] PDF 文字层内容过少，判定为扫描版 PDF')
     const mineruUrl = process.env.MINERU_API_URL
-    if (!mineruUrl) {
-      throw new Error(
-        '检测到扫描版 PDF（无文字层），且 MinerU OCR 服务未配置。请将 PDF 导出为图片后上传，或联系管理员开启 OCR 服务。',
-      )
+    if (mineruUrl) {
+      return await parsePdfWithMinerU(buffer, fileName)
     }
-    return await parsePdfWithMinerU(buffer, fileName)
+    const visionResult = await parsePdfWithVisionFallback(buffer, fileName, meta).catch((err) => {
+      console.warn('[examParser] PDF Vision 回退失败', {
+        message: err instanceof Error ? err.message : String(err),
+      })
+      return null
+    })
+    if (visionResult?.text?.trim()) {
+      return visionResult
+    }
+    throw new Error(
+      '检测到扫描版 PDF（无文字层）。请重新上传该文件（系统会自动转为图片 OCR），或改用 Word(.docx) 格式。',
+    )
   }
 
   return { text, type: 'pdf', ...(pdfImages.length ? { images: pdfImages } : {}) }
@@ -728,7 +749,7 @@ export async function parseExamFile(buffer, fileName, meta = {}) {
 
     // .pdf → pdf-parse；结果为空则判定为扫描版 PDF
     if (lower.endsWith('.pdf')) {
-      return await parsePdf(buffer, fileName)
+      return await parsePdf(buffer, fileName, meta)
     }
 
     throw new Error('标准试卷仅支持 .docx、.pdf、.wps 格式和图片（.png/.jpg/.jpeg/.bmp/.webp/.gif）')

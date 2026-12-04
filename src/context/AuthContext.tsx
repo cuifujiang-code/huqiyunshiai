@@ -7,14 +7,13 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import type { Session, User } from '@supabase/supabase-js'
 import {
   clearLocalSession,
   getLocalProfile,
   getLocalSession,
   isLocalMockActive,
 } from '../lib/localMockAuth'
-import { supabase, type Profile, type UserRole } from '../lib/supabase'
+import { supabase, type Profile, type UserRole, type Session, type User } from '../lib/supabase'
 
 interface AuthContextValue {
   session: Session | null

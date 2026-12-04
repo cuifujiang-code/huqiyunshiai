@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import type { ExamLayoutConfig, ExamTextAlign } from '../types/examLayout'
 import { FONT_FAMILY_CSS, FONT_SIZE_PT } from '../types/examLayout'
 
-export function alignToCss(align: ExamTextAlign): string {
+export function alignToCss(align: ExamTextAlign): 'left' | 'right' | 'center' {
   if (align === 'left') return 'left'
   if (align === 'right') return 'right'
   return 'center'

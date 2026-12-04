@@ -1,0 +1,93 @@
+{
+  "version": "1.0",
+  "type": "plane",
+  "title": "正六边形 ABCDEF 与外接圆",
+  "view": {
+    "xlim": [
+      -3,
+      3
+    ],
+    "ylim": [
+      -3,
+      3
+    ],
+    "axes": {
+      "show": true,
+      "arrow": true,
+      "xlabel": "x",
+      "ylabel": "y",
+      "origin": "O",
+      "ticks": [
+        -2,
+        -1,
+        1,
+        2
+      ]
+    },
+    "grid": false
+  },
+  "constructs": [
+    {
+      "id": "hex",
+      "kind": "regular_polygon",
+      "sides": 6,
+      "center": [
+        0,
+        0
+      ],
+      "radius": 2,
+      "rotation_deg": 0,
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "closed": true
+    },
+    {
+      "kind": "circumcircle",
+      "of": "hex"
+    }
+  ],
+  "points": {},
+  "segments": [
+    {
+      "from": "A",
+      "to": "D",
+      "style": "solid",
+      "label": "AD"
+    },
+    {
+      "from": "O",
+      "to": "A",
+      "style": "solid"
+    },
+    {
+      "from": "O",
+      "to": "B",
+      "style": "solid"
+    }
+  ],
+  "marks": [
+    {
+      "kind": "angle",
+      "center": "O",
+      "p1": "A",
+      "p2": "B",
+      "label": "60°"
+    }
+  ],
+  "annotations": [
+    {
+      "text": "正六边形 ABCDEF，外接圆半径 2，AD 为直径",
+      "at": [
+        0,
+        -2.6
+      ],
+      "ha": "center"
+    }
+  ]
+}

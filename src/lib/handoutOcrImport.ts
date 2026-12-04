@@ -1,7 +1,7 @@
-import { countMissingAnswersOnClient } from './handoutImportUtils'
+import { countMissingAnswers as countMissingAnswersImpl } from './handoutImportUtils'
 
-export { parseWorkbuddyJson, detectMissingAnswersOnClient, pdfFileToPageImages } from './handoutImportUtils'
+export { parseWorkbuddyJson, pdfFileToPageImages } from './handoutImportUtils'
 
 export function countMissingAnswers(modules: { missingAnswer?: boolean }[]): number {
-  return countMissingAnswersOnClient(modules as import('../types/teacher').HandoutModule[])
+  return countMissingAnswersImpl(modules as import('../types/teacher').HandoutModule[])
 }

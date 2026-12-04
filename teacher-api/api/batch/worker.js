@@ -14,8 +14,6 @@ function resolveBatchId(req) {
 
 function getEnvSummary() {
   const vars = {
-    SUPABASE_URL: process.env.SUPABASE_URL,
-    SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY ? '***configured***' : null,
     DEEPSEEK_API_KEY: process.env.DEEPSEEK_API_KEY ? '***configured***' : null,
     BATCH_WORKER_SECRET: process.env.BATCH_WORKER_SECRET ? '***configured***' : null,
     TEACHER_API_URL: process.env.TEACHER_API_URL || process.env.VITE_TEACHER_API_URL || '(not set)',

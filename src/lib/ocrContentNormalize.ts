@@ -3,7 +3,7 @@
  */
 
 const LATEX_CMD =
-  'frac|sqrt|begin|end|left|right|overrightarrow|overline|triangle|times|leq|geq|le|ge|vec|lambda|mu|in|subseteq|Rightarrow|Leftrightarrow|cdot|infty|to|sum|int|alpha|beta|gamma|pi|Delta|Omega|pm|text|mathrm|mathbf|cases|aligned|gather|matrix|pmatrix|bmatrix|array|displaystyle'
+  'frac|dfrac|tfrac|sqrt|begin|end|left|right|overrightarrow|overline|triangle|times|leq|geq|le|ge|vec|lambda|mu|in|subseteq|Rightarrow|Leftrightarrow|cdot|infty|to|sum|int|alpha|beta|gamma|delta|epsilon|theta|sigma|omega|tan|cot|sin|cos|ln|lg|log|lim|angle|circ|parallel|perp|text|mathrm|mathbf|cases|aligned|gather|matrix|pmatrix|bmatrix|array|displaystyle'
 
 const LATEX_HINT = new RegExp(`\\\\(?:${LATEX_CMD})`)
 
@@ -50,6 +50,10 @@ export function repairMissingBackslashes(text: string): string {
     [/(?<![\\a-zA-Z])vec(?=\{)/g, '\\vec'],
     [/(?<![\\a-zA-Z])in(?=[\[(\s,;]|$)/g, '\\in'],
     [/(?<![\\a-zA-Z])to(?![a-zA-Z])/g, '\\to'],
+    // OCR 吞掉 \theta 的前导反斜杠后只剩 "heta"（数学环境内常见）
+    [/(?<![\\a-zA-Z])heta\b/g, '\\theta'],
+    // \tan 被吞成 " an"（前导反斜杠变空格）
+    [/(?<![\\a-zA-Z]) an(?=\s*(?:[^(]|$))/g, ' \\tan'],
     [/(?<![a-zA-Z\\])riangleq/g, '\\triangleq'],
     [/(?<![\\a-zA-Z])riangle(?!q)/g, '\\triangle'],
   ]
@@ -110,10 +114,15 @@ export function wrapDisplayEnvironments(text: string): string {
   return result
 }
 
-/** 行内 $ 中的 cases/矩阵等块级环境 → 提升为 $$ */
+/**
+ * 行内 $ 中的 cases/矩阵等块级环境 → 提升为 $$
+ * 关键：cases 环境内天然含换行（每行一个分支），旧正则 /\$([^$\n]+)\$/g
+ * 禁止换行导致这类公式无法提升为块级，KaTeX 行内模式下 \begin{cases} 裸奔。
+ * 新正则用 (?:\\.|[^$])+ 允许换行与转义 \$，且不会跨越 $$ 定界符。
+ */
 export function promoteInlineDisplayEnvironments(text: string): string {
   const hasDisplayEnv = new RegExp(`\\\\begin\\{(${DISPLAY_ENVS})\\}`)
-  return text.replace(/\$([^$\n]+)\$/g, (full, inner) => {
+  return text.replace(/\$((?:\\.|[^$])+)\$/g, (full, inner) => {
     if (hasDisplayEnv.test(inner)) {
       return `\n$$\n${inner.trim()}\n$$\n`
     }
@@ -121,23 +130,55 @@ export function promoteInlineDisplayEnvironments(text: string): string {
   })
 }
 
+/**
+ * cases 环境内的行分隔符修复。
+ * OCR/入库数据里行分隔符常被写成单个 '\'，需要补成 '\\'；但此前用
+ * "反斜杠后跟字母就补" 的规则会把 \leqslant / \dfrac / \begin 等合法命令
+ * 误伤成 \\leqslant（KaTeX 报错 → 源码裸奔）。
+ * 新规则：扫描每个 '\'，只有确认它「不是合法命令」时才补成 '\\'：
+ *   - 后跟英文字母 → 合法命令（\leqslant、\dfrac、\lg…），保留
+ *   - 后跟 { } [ ] ( ) → 字面量/分组命令，保留
+ *   - 后跟 , ; : ! | → 合法间距命令（\, \; \: \! \|），保留
+ *   - 后跟 \ → 已经是行分隔符，保留
+ *   - 其余（空白、换行、数字、+-=<>^_& 等运算符）→ 行分隔符，补 '\\'
+ */
+function fixCasesSeparators(body: string): string {
+  let out = ''
+  for (let i = 0; i < body.length; i += 1) {
+    const ch = body[i]
+    if (ch !== '\\') {
+      out += ch
+      continue
+    }
+    const next = body[i + 1]
+    if (next === undefined || next === '\\') {
+      out += next === '\\' ? '\\\\' : ch
+      if (next === '\\') i += 1
+      continue
+    }
+    if (/[A-Za-z]/.test(next) || '{}[]()|,;:!'.includes(next)) {
+      out += ch
+      continue
+    }
+    // 空白/换行/数字/运算符 → OCR 丢失了一个反斜杠的行分隔符
+    out += '\\\\'
+  }
+  return out
+}
+
 /** 对单行/片段做 KaTeX 渲染前最后一轮修复 */
 export function repairLatexSnippet(latex: string): string {
   let s = latex.trim()
   s = repairMissingBackslashes(s)
   s = fixDoubleEscapedCommands(s)
-  s = s.replace(/\\begin\{cases\}([\s\S]*?)\\end\{cases\}/g, (_, body) => {
-    const fixed = body
-      .replace(/([^\\])\s\\(?!\\)(?=\s*[a-zA-Z])/g, '$1\\\\')
-      .replace(/^\s\\(?!\\)(?=\s*[a-zA-Z])/gm, '\\\\')
-    return `\\begin{cases}${fixed}\\end{cases}`
-  })
+  s = s.replace(/\\begin\{cases\}([\s\S]*?)\\end\{cases\}/g, (_, body) =>
+    `\\begin{cases}${fixCasesSeparators(body)}\\end{cases}`)
   return s
 }
 
-/** 检测文本是否含有已正确格式化的 LaTeX 定界符 */
+/** 检测文本是否含有已正确格式化的 LaTeX 定界符（含换行的 cases 也算） */
 function hasProperLatex(text: string): boolean {
-  return /\$\$[\s\S]*?\$\$/.test(text) || /\$[^$\n]+?\$/.test(text)
+  return /\$\$[\s\S]*?\$\$/.test(text) || /\$((?:\\.|[^$])+)\$/.test(text)
 }
 
 /** 完整渲染前预处理管线 */

@@ -31,10 +31,30 @@ export const LATEX_STRICT_RULE = `【LaTeX 公式 - 极其严格】
 - 禁止用 $...$ 或 {...} 作为公式占位符`
 
 export const IMAGE_PLACEHOLDER_RULE = `【图片占位 - 必须遵守】
-对于题目中你无法识别或未提供的图片/图表/函数图像：
+图片分四种情况处理：
+
+A. 题干里带有 [图片:N] 形式的标记（N 是图片编号）
+- 必须**原样保留**该标记（连编号一起），放在 content 中图片所在的确切位置
+- 禁止删除、禁止改成 ${IMAGE_PLACEHOLDER}、禁止合并多个标记、禁止改写编号
+- 编号用于后端精确配图，改了就找不到对应图片
+
+B. 题干里带有 <img ...> 标签（原文自带的插图）
+- 必须**原样保留**该 <img> 标签，src 一个字符都不要改
+- 禁止删除、禁止改写成 ${IMAGE_PLACEHOLDER}、禁止用文字描述代替
+
+C. 原卷有几何图，但裁切质量极差 / 被手写覆盖 / 完全无法还原
+- **禁止生图、禁止输出图片或 Base64**。改为在 content 中该图位置输出一行拓扑 DSL：
+  [[DSL: {"version":"1.0","type":"plane","constructs":[{"id":"g","kind":"regular_polygon","sides":6,"center":[0,0],"radius":2,"rotation_deg":0,"labels":["A","B","C"]}],"segments":[{"from":"A","to":"B","style":"solid"}]}]]
+  空间建系题用 type="3d_coord" + origin/axes/points；辅助线写进 segments（solid/dashed/unknown）。
+  规则图形只写 sides/radius/center/rotation_deg 等约束，禁止逐点编造顶点坐标——后端代码用三角函数精算。
+  DSL 必须是合法 JSON（双引号、无注释、无尾逗号），后端 Matplotlib 引擎会精确渲染成图。
+
+D. 原文确实没有图片、但题目提到「如图」等
 - 在 content 字段中该图片位置插入标准占位符 ${IMAGE_PLACEHOLDER}
 - 在 analysis 字段中说明「此题包含图片，需手动处理」
 - 同时在 geometry_desc 中用文字描述图形要点（若可推断）
+
+共同要求：
 - 禁止省略图片占位符，禁止将图片描述为文字内容`
 
 export const JSON_EXAMPLE_WITH_LATEX = `[

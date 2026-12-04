@@ -1,0 +1,1 @@
+SELECT count(*) FROM teacher_question_bank t JOIN qa_dead_ids d ON d.id=t.id;

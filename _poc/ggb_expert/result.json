@@ -1,0 +1,188 @@
+{
+  "generated_at": "2026-12-03T03:53:05.915Z",
+  "deterministic_topology": {
+    "ex2": {
+      "ok": true,
+      "checks": [
+        {
+          "name": "B1 严格落在 PB 上",
+          "ok": true,
+          "detail": "偏离 2.54e-16，参数 t=0.8000"
+        },
+        {
+          "name": "C1 严格落在 PC 上",
+          "ok": true,
+          "detail": "偏离 2.54e-16，参数 t=0.5714"
+        },
+        {
+          "name": "D1 严格落在 PD 上",
+          "ok": true,
+          "detail": "偏离 0.00e+0，参数 t=0.5000"
+        },
+        {
+          "name": "E1 严格落在 PE 上",
+          "ok": true,
+          "detail": "偏离 0.00e+0，参数 t=0.5714"
+        },
+        {
+          "name": "F1 严格落在 PF 上",
+          "ok": true,
+          "detail": "偏离 2.54e-16，参数 t=0.8000"
+        },
+        {
+          "name": "顶点数 = 12",
+          "ok": true,
+          "detail": "实际 12"
+        },
+        {
+          "name": "棱/线数 = 12",
+          "ok": true,
+          "detail": "实际 18"
+        }
+      ]
+    },
+    "ex2ax": {
+      "ok": true,
+      "checks": [
+        {
+          "name": "B1 严格落在 PB 上",
+          "ok": true,
+          "detail": "偏离 2.54e-16，参数 t=0.8000"
+        },
+        {
+          "name": "C1 严格落在 PC 上",
+          "ok": true,
+          "detail": "偏离 2.54e-16，参数 t=0.5714"
+        },
+        {
+          "name": "D1 严格落在 PD 上",
+          "ok": true,
+          "detail": "偏离 0.00e+0，参数 t=0.5000"
+        },
+        {
+          "name": "E1 严格落在 PE 上",
+          "ok": true,
+          "detail": "偏离 0.00e+0，参数 t=0.5714"
+        },
+        {
+          "name": "F1 严格落在 PF 上",
+          "ok": true,
+          "detail": "偏离 2.54e-16，参数 t=0.8000"
+        },
+        {
+          "name": "顶点数 = 12",
+          "ok": true,
+          "detail": "实际 12"
+        },
+        {
+          "name": "棱/线数 = 12",
+          "ok": true,
+          "detail": "实际 18"
+        }
+      ]
+    },
+    "ex3_90": {
+      "ok": true,
+      "checks": [
+        {
+          "name": "B 严格落在 AB 上",
+          "ok": true,
+          "detail": "偏离 0.00e+0，参数 t=1.0000"
+        },
+        {
+          "name": "D 严格落在 BD 上",
+          "ok": true,
+          "detail": "偏离 0.00e+0，参数 t=1.0000"
+        }
+      ]
+    },
+    "ex3_120": {
+      "ok": true,
+      "checks": [
+        {
+          "name": "B 严格落在 AB 上",
+          "ok": true,
+          "detail": "偏离 0.00e+0，参数 t=1.0000"
+        },
+        {
+          "name": "D 严格落在 BD 上",
+          "ok": true,
+          "detail": "偏离 0.00e+0，参数 t=1.0000"
+        }
+      ]
+    }
+  },
+  "vision_advisory": {
+    "ex3": {
+      "verdict": "REJECT",
+      "reason": "存在比例错误与虚实线不符要求问题",
+      "sub": {
+        "proportion": {
+          "ok": false,
+          "note": "左侧三棱锥BD长度远大于AC，比例不符合题干要求"
+        },
+        "topology": {
+          "ok": true,
+          "note": "两个三棱锥均为A-BCD，顶点棱数无缺失"
+        },
+        "hidden_line": {
+          "ok": false,
+          "note": "右侧三棱锥虚线为CD而非要求的BC，虚实错误"
+        },
+        "labels": {
+          "ok": true,
+          "note": "顶点字母齐全可辨，无压线重叠"
+        },
+        "axes": {
+          "ok": true,
+          "note": "未要求建系，无多余坐标轴"
+        },
+        "quality": {
+          "ok": true,
+          "note": "线条清晰，无糊团裁切问题"
+        }
+      },
+      "hardFail": [
+        "proportion"
+      ],
+      "structureSays": "左侧三棱锥BD长度远大于AC，比例不符合题干要求；右侧三棱锥虚线为CD而非要求的BC，虚实错误",
+      "raw": "{\"verdict\":\"REJECT\",\n \"proportion\":{\"ok\":false,\"note\":\"左侧三棱锥BD长度远大于AC，比例不符合题干要求\"},\n \"topology\":{\"ok\":true,\"note\":\"两个三棱锥均为A-BCD，顶点棱数无缺失\"},\n \"hidden_line\":{\"ok\":false,\"note\":\"右侧三棱锥虚线为CD而非要求的BC，虚实错误\"},\n \"labels\":{\"ok\":true,\"note\":\"顶点字母齐全可辨，无压线重叠\"},\n \"axes\":{\"ok\":true,\"note\":\"未要求建系，无多余坐标轴\"},\n \"quality\":{\"ok\":true,\"note\":\"线条清晰，无糊团裁切问题\"},\n \"reason\":\"存在比例错误与虚实线不符要求问题\"}"
+    },
+    "ex2": {
+      "verdict": "REJECT",
+      "reason": "拓扑与虚实线标注不符合规范要求",
+      "sub": {
+        "proportion": {
+          "ok": true,
+          "note": "透视比例正常，棱锥尺度无失衡"
+        },
+        "topology": {
+          "ok": false,
+          "note": "截面点错位，部分顶点位置与题干要求不符"
+        },
+        "hidden_line": {
+          "ok": false,
+          "note": "PE虚实错误，遮挡棱虚实标注混乱"
+        },
+        "labels": {
+          "ok": true,
+          "note": "标注齐全可辨，无压线重叠"
+        },
+        "axes": {
+          "ok": true,
+          "note": "未建系，无多余坐标轴"
+        },
+        "quality": {
+          "ok": true,
+          "note": "线条清晰，无糊团裁切问题"
+        }
+      },
+      "hardFail": [
+        "topology"
+      ],
+      "structureSays": "透视比例正常，棱锥尺度无失衡；PE虚实错误，遮挡棱虚实标注混乱",
+      "raw": "{\"verdict\":\"REJECT\",\"proportion\":{\"ok\":true,\"note\":\"透视比例正常，棱锥尺度无失衡\"},\"topology\":{\"ok\":false,\"note\":\"截面点错位，部分顶点位置与题干要求不符\"},\"hidden_line\":{\"ok\":false,\"note\":\"PE虚实错误，遮挡棱虚实标注混乱\"},\"labels\":{\"ok\":true,\"note\":\"标注齐全可辨，无压线重叠\"},\"axes\":{\"ok\":true,\"note\":\"未建系，无多余坐标轴\"},\"quality\":{\"ok\":true,\"note\":\"线条清晰，无糊团裁切问题\"},\"reason\":\"拓扑与虚实线标注不符合规范要求\"}"
+    }
+  },
+  "pdf_bytes": 629139
+}

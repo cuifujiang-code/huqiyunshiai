@@ -102,20 +102,20 @@ const CLICK_THRESHOLD = 5; // pixels — below this is a click, above is a drag
 // Dark theme palette
 const THEME = {
   overlay: 'rgba(0, 0, 0, 0.65)',
-  panelBg: '#0D1117',
-  panelBorder: '#1C2332',
-  canvasBg: '#121722',
-  gridLine: '#1C2332',
-  toolbarBg: '#1C2332',
-  brandBlue: '#2584FF',
+  panelBg: '#F5F7FA',
+  panelBorder: '#FFFFFF',
+  canvasBg: '#F5F7FA',
+  gridLine: '#FFFFFF',
+  toolbarBg: '#FFFFFF',
+  brandBlue: '#165DFF',
   brandBlueHover: '#1A6BE0',
   textPrimary: '#E6EDF3',
   textSecondary: '#8B949E',
   textMuted: '#484F58',
   buttonBg: '#161B22',
-  buttonHover: '#1C2332',
+  buttonHover: '#FFFFFF',
   activeBg: '#1F6FEB33',
-  inputBg: '#0D1117',
+  inputBg: '#F5F7FA',
   inputBorder: '#30363D',
   dangerRed: '#F85149',
   dangerRedHover: '#DA3633',
@@ -362,7 +362,7 @@ export default function GeometryBoard({ onSave, onClose }: GeometryBoardProps) {
   // ---- UI state -----------------------------------------------------------
   const [isOpen, setIsOpen] = useState(false);
   const [tool, setTool] = useState<ToolType>('line');
-  const [color, setColor] = useState('#2584FF');
+  const [color, setColor] = useState('#165DFF');
   const [lineWidth, setLineWidth] = useState(DEFAULT_LINE_WIDTH);
   const [showGrid, setShowGrid] = useState(false);
   const [snapToGrid, setSnapToGrid] = useState(false);

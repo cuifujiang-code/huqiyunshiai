@@ -59,17 +59,17 @@ export default function ParentDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-[#F5F7FA] text-[#1D2129]">
       <DashboardHeader title="家长中心 · 学习监控" featureNavRole="student" />
 
       <main className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6 sm:py-8">
         {/* 绑定提示 */}
         {bindings.length === 0 && (
           <div className="mx-auto max-w-md space-y-6">
-            <div className="rounded-2xl border border-blue-500/20 bg-slate-900/60 p-8 text-center">
+            <div className="rounded-2xl border border-blue-500/20 bg-white/60 p-8 text-center">
               <div className="mb-4 text-4xl">👨‍👩‍👧</div>
-              <h2 className="mb-2 text-lg font-semibold text-blue-100">欢迎使用家校互联</h2>
-              <p className="mb-4 text-sm text-slate-400">
+              <h2 className="mb-2 text-lg font-semibold text-[#1D2129]">欢迎使用家校互联</h2>
+              <p className="mb-4 text-sm text-[#4E5969]">
                 绑定学生账号后，即可查看学习进展、规划执行情况和学习报表
               </p>
             </div>
@@ -87,8 +87,8 @@ export default function ParentDashboardPage() {
                   onClick={() => handleSelectStudent(b.student_user_id)}
                   className={`rounded-xl px-4 py-2 text-sm font-medium transition ${
                     selectedStudentId === b.student_user_id
-                      ? 'bg-blue-500/20 text-cyan-300'
-                      : 'bg-slate-800/60 text-slate-400 hover:text-blue-200'
+                      ? 'bg-blue-500/20 text-[#0A9FCF]'
+                      : 'bg-white/60 text-[#4E5969] hover:text-[#165DFF]'
                   }`}>
                   学生 {b.student_user_id.slice(-6)}
                 </button>
@@ -96,7 +96,7 @@ export default function ParentDashboardPage() {
               <button
                 type="button"
                 onClick={() => setSelectedStudentId(null)}
-                className="rounded-xl px-4 py-2 text-sm text-slate-500 hover:text-blue-200"
+                className="rounded-xl px-4 py-2 text-sm text-[#86909C] hover:text-[#165DFF]"
               >
                 + 绑定更多
               </button>
@@ -113,26 +113,26 @@ export default function ParentDashboardPage() {
             {selectedStudentId && (
               <div className="space-y-6">
                 {loading ? (
-                  <div className="rounded-2xl border border-blue-500/20 bg-slate-900/60 p-8 text-center text-sm text-slate-500">
+                  <div className="rounded-2xl border border-blue-500/20 bg-white/60 p-8 text-center text-sm text-[#86909C]">
                     加载中…
                   </div>
                 ) : (
                   <>
                     {/* 规划概览 */}
                     {plans.length > 0 && (
-                      <div className="rounded-2xl border border-blue-500/20 bg-slate-900/60 p-5">
-                        <h3 className="mb-3 text-sm font-semibold text-blue-100">当前规划</h3>
+                      <div className="rounded-2xl border border-blue-500/20 bg-white/60 p-5">
+                        <h3 className="mb-3 text-sm font-semibold text-[#1D2129]">当前规划</h3>
                         {plans.map((p) => (
-                          <div key={p.plan_id} className="mb-2 rounded-lg bg-slate-800/40 p-3">
+                          <div key={p.plan_id} className="mb-2 rounded-lg bg-white/40 p-3">
                             <div className="flex items-center justify-between">
                               <div>
-                                <p className="text-sm text-slate-200">{p.plan_title}</p>
-                                <p className="text-xs text-slate-500">
+                                <p className="text-sm text-[#1D2129]">{p.plan_title}</p>
+                                <p className="text-xs text-[#86909C]">
                                   {p.plan_start_date} ~ {p.plan_end_date || '进行中'}
                                 </p>
                               </div>
                               {p.stats && (
-                                <span className="rounded-full bg-blue-500/15 px-3 py-1 text-xs text-blue-200">
+                                <span className="rounded-full bg-blue-500/15 px-3 py-1 text-xs text-[#165DFF]">
                                   进度 {p.stats.progressPercent}%
                                 </span>
                               )}
@@ -150,7 +150,7 @@ export default function ParentDashboardPage() {
                     {monthlyReport && <MonthlyReportCard report={monthlyReport} role="parent" />}
 
                     {!plans.length && !ganttData && (
-                      <div className="rounded-2xl border border-blue-500/20 bg-slate-900/60 p-8 text-center text-sm text-slate-500">
+                      <div className="rounded-2xl border border-blue-500/20 bg-white/60 p-8 text-center text-sm text-[#86909C]">
                         该学生暂无规划数据
                       </div>
                     )}
@@ -158,7 +158,7 @@ export default function ParentDashboardPage() {
                 )}
 
                 {/* 只读提示 */}
-                <p className="text-center text-[10px] text-slate-600">
+                <p className="text-center text-[10px] text-[#4E5969]">
                   家长端仅可查看学习数据，不可修改规划。如需调整学习计划，请联系授课老师。
                 </p>
               </div>

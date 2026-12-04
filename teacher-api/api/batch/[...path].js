@@ -6,6 +6,7 @@ import progressHandler from './progress.js'
 import healthHandler from './health.js'
 import workerHandler from './worker.js'
 import autoRetryHandler from './auto-retry.js'
+import resultsHandler from './results.js'
 
 import debugHandler from './debug.js'
 
@@ -16,6 +17,7 @@ const ROUTES = {
   health: healthHandler,
   worker: workerHandler,
   'auto-retry': autoRetryHandler,
+  results: resultsHandler,
   debug: debugHandler,
 }
 

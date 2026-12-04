@@ -112,18 +112,18 @@ export default function TeacherStudentProgressPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-[#F5F7FA] text-[#1D2129]">
       <DashboardHeader title="学生进度与报表" featureNavRole="teacher" />
 
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-[#4E5969]">
           选择学生后生成周报或月报，支持导出 PDF。周报含任务完成与薄弱预警；月报含进步趋势与下月建议。
         </p>
 
         <section className="mt-6">
-          <h2 className="text-sm font-medium text-slate-300">学生列表</h2>
+          <h2 className="text-sm font-medium text-[#4E5969]">学生列表</h2>
           {students.length === 0 ? (
-            <p className="mt-3 text-sm text-slate-500">暂无学生规划数据，请先在教育规划中为学生创建规划</p>
+            <p className="mt-3 text-sm text-[#86909C]">暂无学生规划数据，请先在教育规划中为学生创建规划</p>
           ) : (
             <div className="mt-3 flex flex-wrap gap-2">
               {students.map((s) => (
@@ -139,8 +139,8 @@ export default function TeacherStudentProgressPage() {
                   }}
                   className={`rounded-xl px-4 py-2 text-sm transition ${
                     selected?.planId === s.planId
-                      ? 'bg-blue-500/25 text-cyan-200 ring-1 ring-blue-400/50'
-                      : 'bg-slate-800/60 text-slate-400 hover:text-blue-200'
+                      ? 'bg-blue-500/25 text-[#0A9FCF] ring-1 ring-blue-400/50'
+                      : 'bg-white/60 text-[#4E5969] hover:text-[#165DFF]'
                   }`}
                 >
                   {s.studentName}
@@ -152,27 +152,27 @@ export default function TeacherStudentProgressPage() {
         </section>
 
         {selected && (
-          <section className="mt-8 rounded-2xl border border-blue-500/20 bg-slate-900/50 p-5">
-            <h2 className="text-lg font-semibold text-blue-100">{selected.studentName}</h2>
-            <p className="text-xs text-slate-500">{selected.planTitle} · 进度 {selected.progressPercent}%</p>
+          <section className="mt-8 rounded-2xl border border-blue-500/20 bg-white/50 p-5">
+            <h2 className="text-lg font-semibold text-[#1D2129]">{selected.studentName}</h2>
+            <p className="text-xs text-[#86909C]">{selected.planTitle} · 进度 {selected.progressPercent}%</p>
 
             <div className="mt-4 flex flex-wrap gap-4">
-              <label className="text-sm text-slate-400">
+              <label className="text-sm text-[#4E5969]">
                 周起始（周一）
                 <input
                   type="date"
                   value={weekStart}
                   onChange={(e) => setWeekStart(e.target.value)}
-                  className="mt-1 block rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white"
+                  className="mt-1 block rounded-lg border border-[#E5E6EB] bg-white px-3 py-2 text-[#1D2129]"
                 />
               </label>
-              <label className="text-sm text-slate-400">
+              <label className="text-sm text-[#4E5969]">
                 月份
                 <input
                   type="month"
                   value={month}
                   onChange={(e) => setMonth(e.target.value)}
-                  className="mt-1 block rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white"
+                  className="mt-1 block rounded-lg border border-[#E5E6EB] bg-white px-3 py-2 text-[#1D2129]"
                 />
               </label>
             </div>
@@ -199,7 +199,7 @@ export default function TeacherStudentProgressPage() {
                   type="button"
                   disabled={exporting}
                   onClick={() => void handleExportPdf('weekly')}
-                  className="rounded-xl border border-slate-600 px-4 py-2.5 text-sm text-slate-300"
+                  className="rounded-xl border border-[#E5E6EB] px-4 py-2.5 text-sm text-[#4E5969]"
                 >
                   导出周报 PDF
                 </button>
@@ -209,7 +209,7 @@ export default function TeacherStudentProgressPage() {
                   type="button"
                   disabled={exporting}
                   onClick={() => void handleExportPdf('monthly')}
-                  className="rounded-xl border border-slate-600 px-4 py-2.5 text-sm text-slate-300"
+                  className="rounded-xl border border-[#E5E6EB] px-4 py-2.5 text-sm text-[#4E5969]"
                 >
                   导出月报 PDF
                 </button>
@@ -217,22 +217,22 @@ export default function TeacherStudentProgressPage() {
             </div>
 
             {error && (
-              <p className="mt-3 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">
+              <p className="mt-3 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-[#F53F3F]">
                 {error}
               </p>
             )}
             {message && (
-              <p className="mt-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300">
+              <p className="mt-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-[#00A870]">
                 {message}
               </p>
             )}
           </section>
         )}
 
-        <div ref={reportRef} className="mt-8 space-y-6 bg-white p-6 text-slate-900 rounded-2xl">
+        <div ref={reportRef} className="mt-8 space-y-6 bg-white p-6 text-[#1D2129] rounded-2xl">
           {weeklyReport && (
             <div>
-              <p className="mb-2 text-sm font-semibold text-slate-700">
+              <p className="mb-2 text-sm font-semibold text-[#1D2129]">
                 {selected?.studentName} · 学习周报
               </p>
               <WeeklyReportCard report={weeklyReport} role="teacher" />
@@ -240,14 +240,14 @@ export default function TeacherStudentProgressPage() {
           )}
           {monthlyReport && (
             <div>
-              <p className="mb-2 text-sm font-semibold text-slate-700">
+              <p className="mb-2 text-sm font-semibold text-[#1D2129]">
                 {selected?.studentName} · 学习月报
               </p>
               <MonthlyReportCard report={monthlyReport} role="teacher" />
             </div>
           )}
           {!weeklyReport && !monthlyReport && (
-            <p className="text-center text-sm text-slate-500 py-8">选择学生并点击生成周报或月报</p>
+            <p className="text-center text-sm text-[#86909C] py-8">选择学生并点击生成周报或月报</p>
           )}
         </div>
       </main>

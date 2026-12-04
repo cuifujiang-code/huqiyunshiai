@@ -89,9 +89,20 @@ export async function batchGenerateAnalysis(teacherId, questionIds = []) {
 题干：${q.content}
 答案：${q.answer}
 选项：${JSON.stringify(q.options ?? [])}`
-      const analysis = await callDeepSeekAI('只输出解析正文，不要 JSON', prompt, { temperature: 0.4, maxTokens: 2048 })
-      const updated = await questionBank.updateQuestion(teacherId, id, { ...q, analysis: analysis.trim() })
-      results.push({ id, success: true, question: updated })
+      let analysis = String(await callDeepSeekAI('只输出解析正文，不要 JSON', prompt, { temperature: 0.4, maxTokens: 2048 })).trim()
+      // 【主脑接入】高难题由主脑复核，前置考察意图，挡住误导性浅层解析。
+      // 软接入：桥接模块缺失或异常时静默降级，不影响批量生成主流程。
+      let brainReviewed = false
+      try {
+        const { guardAnalysis } = await import('../../agent/business-bridge.js')
+        const guarded = await guardAnalysis(q, analysis)
+        analysis = guarded.analysis
+        brainReviewed = Boolean(guarded.reviewed)
+      } catch (e) {
+        console.warn('[questionAi] 主脑复核跳过:', e?.message || e)
+      }
+      const updated = await questionBank.updateQuestion(teacherId, id, { ...q, analysis, brainReviewed })
+      results.push({ id, success: true, question: updated, brainReviewed })
     } catch (err) {
       results.push({ id, success: false, message: err.message })
     }

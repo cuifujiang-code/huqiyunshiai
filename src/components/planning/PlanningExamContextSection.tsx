@@ -6,11 +6,11 @@ import {
 } from '../../data/provinceExamProfiles'
 import { examTypeFromGrade } from '../../lib/examDataApi'
 
-const sectionTitleClass = 'flex items-center gap-2 text-sm font-semibold text-[#E8ECF3]'
-const sectionDescClass = 'text-xs text-[#6B7588]'
-const labelClass = 'mb-1.5 block text-sm font-medium text-[#B0B9C8]'
+const sectionTitleClass = 'flex items-center gap-2 text-sm font-semibold text-[#1D2129]'
+const sectionDescClass = 'text-xs text-[#86909C]'
+const labelClass = 'mb-1.5 block text-sm font-medium text-[#86909C]'
 const selectClass =
-  'w-full rounded-xl border border-[#2A3444] bg-[#151C28] px-4 py-2.5 text-sm text-[#E8ECF3] outline-none transition focus:border-[#2584FF] focus:ring-2 focus:ring-[#2584FF]/20'
+  'w-full rounded-xl border border-[#E5E6EB] bg-[#F7F9FC] px-4 py-2.5 text-sm text-[#1D2129] outline-none transition focus:border-[#165DFF] focus:ring-2 focus:ring-[#165DFF]/20'
 
 interface Props {
   form: EnhancedPlanningFormData
@@ -39,8 +39,8 @@ export default function PlanningExamContextSection({ form, onChange }: Props) {
   }
 
   return (
-    <div className="rounded-xl border border-white/[0.04] bg-[#161D2B]/60 p-4">
-      <div className="mb-3 flex flex-col gap-0.5 border-b border-white/[0.05] pb-2.5">
+    <div className="rounded-xl border border-[#1D2129]/[0.04] bg-[#F7F9FC]/60 p-4">
+      <div className="mb-3 flex flex-col gap-0.5 border-b border-[#1D2129]/[0.05] pb-2.5">
         <div className={sectionTitleClass}>
           <span>📅</span>
           <span>考试制度与学期</span>
@@ -67,7 +67,7 @@ export default function PlanningExamContextSection({ form, onChange }: Props) {
         </div>
         <div className="sm:col-span-2">
           <label className={labelClass}>本省高考模式</label>
-          <p className="rounded-xl border border-[#2A3444] bg-[#151C28] px-4 py-2.5 text-xs text-[#8A94A9]">
+          <p className="rounded-xl border border-[#E5E6EB] bg-[#F7F9FC] px-4 py-2.5 text-xs text-[#4E5969]">
             {profile.gaokaoMode}
             {profile.electiveRule ? ` · ${profile.electiveRule}` : ''}
           </p>
@@ -90,8 +90,8 @@ export default function PlanningExamContextSection({ form, onChange }: Props) {
                   onClick={() => toggleElective(subj)}
                   className={`rounded-full px-3 py-1 text-xs transition ${
                     active
-                      ? 'bg-[#2584FF]/25 text-[#93C5FD] ring-1 ring-[#2584FF]/40'
-                      : 'bg-[#151C28] text-[#8A94A9] hover:text-[#E8ECF3]'
+                      ? 'bg-[#165DFF]/25 text-[#165DFF] ring-1 ring-[#165DFF]/40'
+                      : 'bg-[#F7F9FC] text-[#4E5969] hover:text-[#1D2129]'
                   }`}
                 >
                   {subj}
@@ -108,12 +108,12 @@ export default function PlanningExamContextSection({ form, onChange }: Props) {
           {profile.timeline.slice(0, 6).map((node) => (
             <div
               key={`${node.month}-${node.event}`}
-              className="flex items-start gap-2 rounded-lg bg-[#151C28] px-3 py-2 text-xs"
+              className="flex items-start gap-2 rounded-lg bg-[#F7F9FC] px-3 py-2 text-xs"
             >
-              <span className="shrink-0 font-medium text-[#2584FF]">{node.month}</span>
-              <span className="text-[#B0B9C8]">
+              <span className="shrink-0 font-medium text-[#165DFF]">{node.month}</span>
+              <span className="text-[#86909C]">
                 {node.event}
-                {node.note ? <span className="text-[#6B7588]"> — {node.note}</span> : null}
+                {node.note ? <span className="text-[#86909C]"> — {node.note}</span> : null}
               </span>
             </div>
           ))}

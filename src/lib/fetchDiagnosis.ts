@@ -5,6 +5,8 @@ import { postApiJson } from './postApiJson'
 export const DIAGNOSIS_SUBMIT_PATH = '/api/diagnosis/submit'
 export const DIAGNOSIS_RUN_OCR_PATH = '/api/diagnosis/run-ocr'
 export const DIAGNOSIS_RUN_ANALYSIS_PATH = '/api/diagnosis/run-analysis'
+export const DIAGNOSIS_RUN_ASYNC_PATH = '/api/diagnosis/run-async'
+export const DIAGNOSIS_STATUS_PATH = '/api/diagnosis/status'
 
 /** @deprecated 同步诊断 API */
 export const DIAGNOSIS_API_PATH = '/api/diagnosis/generate'
@@ -92,8 +94,67 @@ export interface DiagnosisRunAnalysisResponse {
   errorDetail?: unknown
 }
 
+export interface DiagnosisStageInfo {
+  /** queued | ocr | analysis | done | failed */
+  stage: string
+  progress: number
+  message: string
+}
+
 export interface FetchDiagnosisOptions {
   onProgress?: (message: string) => void
+  /** 异步任务模式下回调阶段与百分比，驱动进度条 */
+  onStage?: (info: DiagnosisStageInfo) => void
+}
+
+export interface DiagnosisStatusResponse {
+  success: boolean
+  taskId?: string
+  status: 'pending' | 'processing' | 'success' | 'failed' | 'expired' | string
+  stage?: string
+  progress?: number
+  message?: string
+  report?: DiagnosisReport
+  error?: string
+}
+
+const ASYNC_POLL_TIMEOUT_MS = 15_000
+const ASYNC_MAX_WAIT_MS = 10 * 60 * 1000 // 最长等 10 分钟（比 AI 实际耗时留足余量）
+
+function sleep(ms: number) {
+  return new Promise((r) => setTimeout(r, ms))
+}
+
+/** 启动异步分析：立即返回，AI 在后台跑 */
+export async function runDiagnosisAsync(
+  taskId: string,
+): Promise<{ ok: boolean; notSupported?: boolean; pollIntervalMs?: number; message?: string }> {
+  const result = await postApiJson<{ success: boolean; message?: string; pollIntervalMs?: number }>(
+    DIAGNOSIS_RUN_ASYNC_PATH,
+    { taskId },
+    '异步诊断',
+    { timeoutMs: 20_000 },
+  )
+  if (result.kind === 'success') {
+    return { ok: true, pollIntervalMs: result.data?.pollIntervalMs || 3000 }
+  }
+  // 404 = 后端尚未部署异步路由 → 调用方降级为三步串行
+  return { ok: false, notSupported: result.status === 404, message: result.reason }
+}
+
+/** 轮询任务状态 */
+export async function pollDiagnosisStatus(taskId: string): Promise<DiagnosisStatusResponse> {
+  const url = `${DIAGNOSIS_STATUS_PATH}?taskId=${encodeURIComponent(taskId)}`
+  const result = await postApiJson<DiagnosisStatusResponse>(url, null, '诊断进度', {
+    method: 'GET',
+    timeoutMs: ASYNC_POLL_TIMEOUT_MS,
+  })
+  if (result.kind === 'success') return result.data
+  return {
+    success: false,
+    status: result.status === 404 ? 'expired' : 'processing',
+    message: result.reason,
+  }
 }
 
 export async function submitDiagnosisTask(
@@ -167,7 +228,9 @@ export async function runDiagnosisAnalysis(taskId: string): Promise<DiagnosisRes
 }
 
 /**
- * 前端顺序调用：submit → run-ocr → run-analysis
+ * 诊断主流程：submit → 异步分析（轮询进度）
+ * 若后端尚未部署 /run-async（旧版），自动降级为原三步串行（submit → run-ocr → run-analysis），
+ * 保证前后端版本不一致时前端不白屏。
  */
 export async function runSequentialDiagnosis(
   input: SubmitDiagnosisInput,
@@ -186,18 +249,61 @@ export async function runSequentialDiagnosis(
 
   const taskId = submit.taskId
 
-  options?.onProgress?.('正在识别答题卡...')
-  const ocr = await runDiagnosisOcr(taskId)
-  if (!ocr.success) {
-    return {
-      success: false,
-      message: ocr.message || 'OCR 识别失败',
-      isMockFallback: false,
+  // 1) 优先异步：立即返回，后台跑 AI，前端轮询
+  const started = await runDiagnosisAsync(taskId)
+
+  if (started.notSupported) {
+    // 旧后端降级：三步串行
+    options?.onProgress?.('正在识别答题卡...')
+    options?.onStage?.({ stage: 'ocr', progress: 15, message: '正在识别答题卡...' })
+    const ocr = await runDiagnosisOcr(taskId)
+    if (!ocr.success) {
+      return { success: false, message: ocr.message || 'OCR 识别失败', isMockFallback: false }
+    }
+    options?.onProgress?.('答题卡识别完成，正在进行AI分析...')
+    options?.onStage?.({ stage: 'analysis', progress: 55, message: 'AI 正在逐题对比诊断...' })
+    return runDiagnosisAnalysis(taskId)
+  }
+
+  if (!started.ok) {
+    return { success: false, message: started.message || '启动分析失败', isMockFallback: false }
+  }
+
+  // 2) 轮询进度直到终态
+  const pollMs = started.pollIntervalMs || 3000
+  const startedAt = Date.now()
+  options?.onStage?.({ stage: 'queued', progress: 3, message: '任务已提交，正在排队…' })
+
+  while (Date.now() - startedAt < ASYNC_MAX_WAIT_MS) {
+    await sleep(pollMs)
+    const s = await pollDiagnosisStatus(taskId)
+
+    if (s.status === 'expired') {
+      return { success: false, message: s.message || '任务已过期，请重新提交', isMockFallback: false }
+    }
+    if (s.stage || typeof s.progress === 'number') {
+      options?.onStage?.({
+        stage: s.stage || 'processing',
+        progress: typeof s.progress === 'number' ? s.progress : 50,
+        message: s.message || '正在分析…',
+      })
+    }
+    if (s.message) options?.onProgress?.(s.message)
+
+    if (s.status === 'success') {
+      if (s.report) return mapSuccessResponse({ report: s.report, message: s.message })
+      return { success: false, message: '分析完成但未返回报告', isMockFallback: false }
+    }
+    if (s.status === 'failed') {
+      return { success: false, message: s.error || s.message || '诊断失败', isMockFallback: false }
     }
   }
 
-  options?.onProgress?.('答题卡识别完成，正在进行AI分析...')
-  return runDiagnosisAnalysis(taskId)
+  return {
+    success: false,
+    message: '分析超时（超过 10 分钟），请稍后在历史记录中查看或重试',
+    isMockFallback: false,
+  }
 }
 
 export function buildFallbackDiagnosisResponse(form: DiagnosisFormData, reason: string): DiagnosisResponse {

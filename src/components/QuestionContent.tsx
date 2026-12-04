@@ -183,7 +183,7 @@ function ImagePlaceholderCard() {
       role="note"
     >
       <svg
-        className="h-4 w-4 shrink-0 text-amber-300"
+        className="h-4 w-4 shrink-0 text-[#D97706]"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"

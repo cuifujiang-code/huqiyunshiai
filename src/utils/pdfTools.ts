@@ -9,13 +9,68 @@
  *   const images = await pdfToImages(file, { scale: 2.0, format: 'png' })
  */
 
-import * as pdfjsLib from 'pdfjs-dist'
+import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs'
 
 // --------------- Worker 路径配置 ---------------
-// 使用 pdfjs-dist 内置 worker；Vite 会将 ?url 导入解析为静态资源路径
-import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
+// legacy 构建含 toHex 等 polyfill，兼容 Chrome 139 及以下
+//
+// 用 public/vendor 下的固定路径（不带内容 hash）：
+//   带 hash 的 worker 会在发版时被删除，而浏览器会把旧 bundle 缓存 30 天
+//   （immutable），缓存用户再去请求那个已删除的 hash 文件就 404，
+//   报 "Setting up fake worker failed"，PDF 预览整个不可用。
+//   固定路径永不失效，任何缓存版本都能加载。
+const PDF_WORKER_URL = '/vendor/pdf.worker.min.mjs'
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker
+pdfjsLib.GlobalWorkerOptions.workerSrc = PDF_WORKER_URL
+
+/**
+ * pdf.js 在不支持 module worker 的环境下会退化到 "fake worker"，
+ * 此时若 worker chunk 加载失败（如前端发版后旧 bundle 仍在浏览器缓存里，
+ * 而旧 chunk 已被删除），会直接抛 "Setting up fake worker failed"，
+ * 整个 PDF 预览不可用。
+ *
+ * 这里做两件事：
+ *   1) 强制使用真正的 module worker（避免走 fake worker 这条脆弱路径）
+ *   2) worker 脚本加载失败时，自动降级到 CDN 的同版本 worker
+ */
+export function ensurePdfWorker(): void {
+  // 优先真 module worker（pdf.js v4+ 默认）
+  try {
+    const w = pdfjsLib.GlobalWorkerOptions
+    if (!w.workerSrc || /pdf\.worker\.min-[A-Za-z0-9_-]+\.mjs/.test(w.workerSrc)) {
+      w.workerSrc = PDF_WORKER_URL
+    }
+  } catch {
+    /* ignore */
+  }
+}
+
+/** worker 脚本 URL 是否可访问；不可访问则回退 CDN */
+async function workerReachable(url: string): Promise<boolean> {
+  try {
+    const res = await fetch(url, { method: 'HEAD' })
+    return res.ok
+  } catch {
+    return false
+  }
+}
+
+/** CDN 兜底 worker（与本地 pdfjs-dist 版本一致） */
+const CDN_WORKER = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.0.227/legacy/build/pdf.worker.min.mjs'
+
+/** 在 getDocument 之前调用：确保 worker 可用 */
+export async function preparePdfWorker(): Promise<void> {
+  ensurePdfWorker()
+  const src = pdfjsLib.GlobalWorkerOptions.workerSrc
+  if (!src) return
+  // 同源资源直接信任；跨域才做探测
+  if (!src.startsWith('http') || src.startsWith(window.location.origin)) return
+  const ok = await workerReachable(src)
+  if (!ok) {
+    console.warn('[pdfTools] 本地 worker 不可达，回退 CDN：', src)
+    pdfjsLib.GlobalWorkerOptions.workerSrc = CDN_WORKER
+  }
+}
 
 // --------------- 类型定义 ---------------
 
@@ -86,6 +141,23 @@ const FORMAT_MIME: Record<ImageFormat, string> = {
   webp: 'image/webp',
 }
 
+/** pdfjs v6：PDFDocumentProxy 仅有 cleanup，完整释放需 loadingTask.destroy */
+async function releasePdfDocument(
+  pdf: { cleanup?: (keepLoadedFonts?: boolean) => unknown },
+  loadingTask?: { destroy?: () => Promise<void> },
+): Promise<void> {
+  try {
+    pdf.cleanup?.()
+  } catch {
+    /* ignore */
+  }
+  try {
+    await loadingTask?.destroy?.()
+  } catch {
+    /* ignore */
+  }
+}
+
 /**
  * PDF 文件转图片 Blob 数组
  *
@@ -125,67 +197,85 @@ export async function pdfToImages(
 
   const pdf = await loadingTask.promise
 
-  const totalPages = pdf.numPages
-  const startPage = Math.max(1, opts.startPage)
-  const endPage = Math.min(totalPages, opts.endPage, maxPages)
-  const pageCount = endPage - startPage + 1
+  try {
+    const totalPages = pdf.numPages
+    const startPage = Math.max(1, opts.startPage)
+    const endPage = Math.min(totalPages, opts.endPage, maxPages)
+    const pageCount = endPage - startPage + 1
 
-  const pages: PdfPageImage[] = []
+    const pages: PdfPageImage[] = []
 
-  for (let pageNum = startPage; pageNum <= endPage; pageNum++) {
-    // 检查取消
-    if (options.signal?.aborted) {
-      throw new DOMException('操作已取消', 'AbortError')
+    for (let pageNum = startPage; pageNum <= endPage; pageNum++) {
+      // 检查取消
+      if (options.signal?.aborted) {
+        throw new DOMException('操作已取消', 'AbortError')
+      }
+
+      const page = await pdf.getPage(pageNum)
+      const viewport = page.getViewport({ scale })
+
+      // 创建离屏 Canvas
+      const canvas = document.createElement('canvas')
+      const ctx = canvas.getContext('2d')!
+      canvas.width = Math.floor(viewport.width)
+      canvas.height = Math.floor(viewport.height)
+
+      ctx.fillStyle = '#ffffff'
+      ctx.fillRect(0, 0, canvas.width, canvas.height)
+
+      // 渲染页面到 Canvas（避免部分 PDF 色彩空间 toHex 报错）
+      try {
+        await page.render({
+          canvasContext: ctx,
+          viewport,
+          canvas,
+          intent: 'print',
+        }).promise
+      } catch (renderErr) {
+        console.warn(`[pdfTools] 第 ${pageNum} 页 print 渲染失败，尝试 display`, renderErr)
+        ctx.fillStyle = '#ffffff'
+        ctx.fillRect(0, 0, canvas.width, canvas.height)
+        await page.render({
+          canvasContext: ctx,
+          viewport,
+          canvas,
+          intent: 'display',
+        }).promise
+      }
+
+      // Canvas → Blob
+      const blob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob(
+          (b) => {
+            if (b) resolve(b)
+            else reject(new Error(`第 ${pageNum} 页转换失败`))
+          },
+          FORMAT_MIME[format],
+          quality,
+        )
+      })
+
+      const objectUrl = URL.createObjectURL(blob)
+
+      pages.push({
+        pageNumber: pageNum,
+        blob,
+        width: canvas.width,
+        height: canvas.height,
+        objectUrl,
+      })
+
+      // 清理 page 资源
+      page.cleanup()
+
+      // 进度回调
+      onProgress?.(pageNum - startPage + 1, pageCount)
     }
 
-    const page = await pdf.getPage(pageNum)
-    const viewport = page.getViewport({ scale })
-
-    // 创建离屏 Canvas
-    const canvas = document.createElement('canvas')
-    const ctx = canvas.getContext('2d')!
-    canvas.width = Math.floor(viewport.width)
-    canvas.height = Math.floor(viewport.height)
-
-    // 渲染页面到 Canvas
-    await page.render({
-      canvasContext: ctx,
-      viewport,
-    }).promise
-
-    // Canvas → Blob
-    const blob = await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob(
-        (b) => {
-          if (b) resolve(b)
-          else reject(new Error(`第 ${pageNum} 页转换失败`))
-        },
-        FORMAT_MIME[format],
-        quality,
-      )
-    })
-
-    const objectUrl = URL.createObjectURL(blob)
-
-    pages.push({
-      pageNumber: pageNum,
-      blob,
-      width: canvas.width,
-      height: canvas.height,
-      objectUrl,
-    })
-
-    // 清理 page 资源
-    page.cleanup()
-
-    // 进度回调
-    onProgress?.(pageNum - startPage + 1, pageCount)
+    return { pages, totalPages, format }
+  } finally {
+    await releasePdfDocument(pdf, loadingTask)
   }
-
-  // 清理 PDF 文档
-  pdf.destroy()
-
-  return { pages, totalPages, format }
 }
 
 /**
@@ -254,6 +344,34 @@ export async function pdfToSingleImage(
   })
 }
 
+/** 检测 PDF 是否含可提取文字层（用于区分扫描版） */
+export async function pdfHasExtractableText(file: File | Blob, minChars = 80): Promise<boolean> {
+  const arrayBuffer = await file.arrayBuffer()
+  const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer })
+  const pdf = await loadingTask.promise
+
+  try {
+    const samplePages = Math.min(pdf.numPages, 3)
+    let chars = 0
+
+    for (let p = 1; p <= samplePages; p++) {
+      const page = await pdf.getPage(p)
+      const content = await page.getTextContent()
+      for (const item of content.items) {
+        if ('str' in item && typeof item.str === 'string') {
+          chars += item.str.replace(/\s/g, '').length
+        }
+      }
+      page.cleanup()
+      if (chars >= minChars) break
+    }
+
+    return chars >= minChars
+  } finally {
+    await releasePdfDocument(pdf, loadingTask)
+  }
+}
+
 /**
  * 获取 PDF 信息（页数、是否加密等）
  */
@@ -263,14 +381,16 @@ export async function getPdfInfo(file: File): Promise<{
   fingerprint: string
 }> {
   const arrayBuffer = await file.arrayBuffer()
-  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise
+  const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer })
+  const pdf = await loadingTask.promise
 
-  const info = {
-    totalPages: pdf.numPages,
-    isEncrypted: false, // pdfjs-dist 会自动处理加密
-    fingerprint: pdf.fingerprints?.[0] ?? '',
+  try {
+    return {
+      totalPages: pdf.numPages,
+      isEncrypted: false, // pdfjs-dist 会自动处理加密
+      fingerprint: pdf.fingerprints?.[0] ?? '',
+    }
+  } finally {
+    await releasePdfDocument(pdf, loadingTask)
   }
-
-  pdf.destroy()
-  return info
 }

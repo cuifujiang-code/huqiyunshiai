@@ -1,0 +1,18 @@
+{
+  "method": "视觉大模型只做语义绑定：字母 -> CV 交点编号；不输出任何坐标",
+  "binding": {
+    "A": 2,
+    "B": 1,
+    "C": 4,
+    "A1": 5,
+    "B1": 0,
+    "C1": 3
+  },
+  "topology": {
+    "solid_edges": [["A1", "C1"], ["A1", "B1"], ["B1", "C1"], ["A", "A1"], ["A", "B"], ["B", "C"], ["C", "C1"], ["B", "B1"]],
+    "dashed_edges": [["A", "C"], ["A1", "C"], ["B", "B1"]],
+    "auxiliary": [["E", "F", "dashed"]],
+    "note": "E在AC上，F在A1B1上；EF为虚线辅助线"
+  },
+  "note": "编号来自 step4_cv_vertices.json 的 CV 自动检测顺序；字母位置从 task2_numbered2x.png 直接读出，字母紧贴编号点，无歧义"
+}

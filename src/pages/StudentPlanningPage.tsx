@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, useCallback, type ReactNode, useEffect } from 'react'
 import DashboardHeader from '../components/layout/DashboardHeader'
-import PlanningInputPanel from '../components/planning/PlanningInputPanel'
+import PlanningInputPanel, { defaultEnhancedForm } from '../components/planning/PlanningInputPanel'
 import PlanningPreviewPanel from '../components/planning/PlanningPreviewPanel'
 import PlanningReportView from '../components/planning/PlanningReportView'
 import GanttChart from '../components/planning/GanttChart'
@@ -12,6 +12,7 @@ import { printPlanningReport } from '../components/planning/PlanPrintView'
 import { useAuth } from '../context/AuthContext'
 import { exportPlanningReportPdf } from '../components/planning/PlanPrintView'
 import { fetchPlanningReport } from '../lib/fetchPlanning'
+import { inferProvinceFromCity, resolvePlanningTarget } from '../lib/planningTierUtils'
 import { getStudentPlanningRecords, savePlanningRecord } from '../lib/planningStorage'
 import {
   fetchPlanRoutes, fetchRouteDetail, fetchStudentPlans,
@@ -19,7 +20,7 @@ import {
   fetchWeeklyReport, fetchMonthlyReport, saveStudentPlan,
 } from '../lib/educationPlanning'
 import type {
-  PlanningFormData, PlanningReport, SavedPlanningRecord,
+  EnhancedPlanningFormData, PlanningReport, SavedPlanningRecord,
   GanttTask, PlanningTaskProgress, PlanRoute, RouteDetail,
   GanttData, WeeklyReport as WeeklyReportType, MonthlyReport as MonthlyReportType,
   PlanRouteCode,
@@ -28,24 +29,19 @@ import { getTeacherApiBase } from '../lib/apiBase'
 
 type Tab = 'create' | 'records' | 'reports' | 'binding'
 
-const defaultForm = (name: string): PlanningFormData => ({
+const defaultForm = (name: string): EnhancedPlanningFormData => ({
+  ...defaultEnhancedForm,
   studentName: name,
-  grade: '初二',
-  goalDirections: ['中考'],
-  scoreLevel: '良好',
-  interests: ['数学'],
-  parentExpectations: '',
-  specialNotes: '',
   createdByRole: 'student',
 })
 
 export default function StudentPlanningPage() {
-  const { profile } = useAuth()
+  const { profile, user } = useAuth()
   const reportRef = useRef<HTMLDivElement>(null)
   const displayName = profile?.phone?.slice(-4) ? `同学${profile.phone.slice(-4)}` : '我'
 
   const [tab, setTab] = useState<Tab>('create')
-  const [form, setForm] = useState<PlanningFormData>(() => defaultForm(displayName))
+  const [form, setForm] = useState<EnhancedPlanningFormData>(() => defaultForm(displayName))
   const [report, setReport] = useState<PlanningReport | null>(null)
   const [selectedRecord, setSelectedRecord] = useState<SavedPlanningRecord | null>(null)
   const [loading, setLoading] = useState(false)
@@ -77,7 +73,7 @@ export default function StudentPlanningPage() {
     const activeReport = selectedRecord?.report ?? report
     if (!activeReport?.phaseTasks?.length) return undefined
 
-    const colors = ['#22d3ee', '#a78bfa', '#f472b6', '#34d399', '#fbbf24', '#60a5fa']
+    const colors = ['#0A9FCF', '#a78bfa', '#f472b6', '#00B42A', '#D97706', '#165DFF']
     const now = new Date()
     const tasks: GanttTask[] = []
 
@@ -92,7 +88,7 @@ export default function StudentPlanningPage() {
         const key = `${pi}_${ti}`
         tasks.push({
           id: `${activeReport.title}_${key}`,
-          name: task,
+          name: typeof task === 'string' ? task : task.name,
           phase: phase.phase || `阶段${pi + 1}`,
           startDate: phaseStart.toISOString().split('T')[0],
           endDate: phaseEnd.toISOString().split('T')[0],
@@ -237,13 +233,29 @@ export default function StudentPlanningPage() {
     [form.studentName, displayName, profile?.id, report, selectedRecord],
   )
 
-  const handleGenerate = async () => {
+  const handleGenerate = async (finalForm?: EnhancedPlanningFormData) => {
     setLoading(true)
     setMessage(null)
     setIsWarning(false)
     setSelectedRecord(null)
     try {
-      const payload = { ...form, studentName: form.studentName || displayName, createdByRole: 'student' as const }
+      const activeForm = finalForm ?? form
+      if (finalForm) setForm(finalForm)
+      const payload = {
+        ...activeForm,
+        studentName: activeForm.studentName || displayName,
+        createdByRole: 'student' as const,
+        studentUserId: user?.id || profile?.id,
+        userId: user?.id || profile?.id,
+        targetUniversity: resolvePlanningTarget(activeForm),
+        targetMajor: activeForm.targetMajorIntent?.trim() || '通用',
+        schoolInfo: {
+          ...activeForm.schoolInfo,
+          province:
+            activeForm.schoolInfo.province?.trim() ||
+            inferProvinceFromCity(activeForm.city || activeForm.schoolInfo.city || ''),
+        },
+      }
       const data = await fetchPlanningReport(payload)
       setReport(data.report!)
       setIsWarning(!!data.isMockFallback)
@@ -283,7 +295,7 @@ export default function StudentPlanningPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-[#F5F7FA] text-[#1D2129]">
       <DashboardHeader title="AI教育规划" backTo="/student/dashboard" backLabel="返回学习中心" featureNavRole="student" />
 
       <main className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6 sm:py-8">
@@ -324,23 +336,23 @@ export default function StudentPlanningPage() {
         {tab === 'records' && (
           <div className="flex flex-col gap-6 lg:flex-row">
             <div className="w-full space-y-3 lg:w-[35%]">
-              <h2 className="text-sm font-medium text-slate-400">包含您自行创建及教师为您生成的方案</h2>
+              <h2 className="text-sm font-medium text-[#4E5969]">包含您自行创建及教师为您生成的方案</h2>
 
               {/* 7大路线快捷选择 */}
-              <div className="rounded-2xl border border-blue-500/20 bg-slate-900/60 p-4">
-                <h3 className="mb-2 text-xs font-semibold text-slate-400">升学路线模板</h3>
+              <div className="rounded-2xl border border-blue-500/20 bg-white/60 p-4">
+                <h3 className="mb-2 text-xs font-semibold text-[#4E5969]">升学路线模板</h3>
                 <div className="space-y-2">
                   {routes.map((route) => (
                     <div key={route.route_id} className="flex items-center justify-between">
                       <div className="min-w-0">
-                        <p className="text-xs text-slate-300">{route.route_name}</p>
-                        <p className="text-[10px] text-slate-600">{route.route_desc}</p>
+                        <p className="text-xs text-[#4E5969]">{route.route_name}</p>
+                        <p className="text-[10px] text-[#4E5969]">{route.route_desc}</p>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleSelectRoute(route.route_code as PlanRouteCode)}
                         disabled={loading}
-                        className="ml-2 shrink-0 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs text-blue-200 hover:bg-blue-500/20 disabled:opacity-50"
+                        className="ml-2 shrink-0 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs text-[#165DFF] hover:bg-blue-500/20 disabled:opacity-50"
                       >
                         选择
                       </button>
@@ -349,11 +361,11 @@ export default function StudentPlanningPage() {
                 </div>
                 {planStartDate && (
                   <div className="mt-3">
-                    <label className="text-[10px] text-slate-500">规划起始日期</label>
+                    <label className="text-[10px] text-[#86909C]">规划起始日期</label>
                     <input
                       type="date" value={planStartDate}
                       onChange={(e) => setPlanStartDate(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs text-white outline-none"
+                      className="mt-1 w-full rounded-lg border border-[#E5E6EB] bg-white/80 px-3 py-1.5 text-xs text-[#1D2129] outline-none"
                     />
                   </div>
                 )}
@@ -361,18 +373,18 @@ export default function StudentPlanningPage() {
 
               {/* 已有记录 */}
               {records.length === 0 ? (
-                <div className="rounded-2xl border border-blue-500/20 bg-slate-900/60 p-8 text-center text-sm text-slate-500">
+                <div className="rounded-2xl border border-blue-500/20 bg-white/60 p-8 text-center text-sm text-[#86909C]">
                   暂无规划记录，请先新建规划或请教师为您生成
                 </div>
               ) : (
                 records.map((r) => (
                   <div key={r.id}
                     className={`w-full rounded-xl border p-4 text-left transition ${
-                      selectedRecord?.id === r.id ? 'border-cyan-400/50 bg-cyan-500/10' : 'border-slate-700/50 bg-slate-900/60 hover:border-blue-500/30'
+                      selectedRecord?.id === r.id ? 'border-cyan-400/50 bg-cyan-500/10' : 'border-[#E5E6EB]/50 bg-white/60 hover:border-blue-500/30'
                     }`}>
                     <button type="button" onClick={() => viewRecord(r)} className="w-full text-left">
-                      <p className="font-medium text-blue-100">{r.report.title}</p>
-                      <p className="mt-1 text-xs text-slate-500">
+                      <p className="font-medium text-[#1D2129]">{r.report.title}</p>
+                      <p className="mt-1 text-xs text-[#86909C]">
                         {r.createdBy === 'teacher' ? '教师生成' : '自行创建'} · {new Date(r.createdAt).toLocaleDateString('zh-CN')}
                       </p>
                     </button>
@@ -380,14 +392,14 @@ export default function StudentPlanningPage() {
                       <button
                         type="button"
                         onClick={(e) => { e.stopPropagation(); viewRecord(r) }}
-                        className="flex-1 rounded-lg border border-cyan-500/20 px-2 py-1.5 text-xs text-cyan-200 hover:bg-cyan-500/10"
+                        className="flex-1 rounded-lg border border-cyan-500/20 px-2 py-1.5 text-xs text-[#0A9FCF] hover:bg-cyan-500/10"
                       >
                         查看详情
                       </button>
                       <button
                         type="button"
                         onClick={(e) => { e.stopPropagation(); printPlanningReport(r, checklistProgress) }}
-                        className="flex-1 rounded-lg bg-green-600/20 border border-green-500/30 px-2 py-1.5 text-xs text-green-200 hover:bg-green-600/30"
+                        className="flex-1 rounded-lg bg-green-600/20 border border-green-500/30 px-2 py-1.5 text-xs text-[#00A870] hover:bg-green-600/30"
                       >
                         导出PDF
                       </button>
@@ -398,11 +410,11 @@ export default function StudentPlanningPage() {
             </div>
             <div className="w-full lg:w-[65%]">
               {selectedRecord ? (
-                <div className="rounded-2xl border border-blue-500/20 bg-slate-900/60 p-5 sm:p-6">
+                <div className="rounded-2xl border border-blue-500/20 bg-white/60 p-5 sm:p-6">
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h2 className="text-lg font-semibold text-blue-100">{selectedRecord.report.title}</h2>
-                      <p className="text-xs text-slate-500">
+                      <h2 className="text-lg font-semibold text-[#1D2129]">{selectedRecord.report.title}</h2>
+                      <p className="text-xs text-[#86909C]">
                         {selectedRecord.createdBy === 'teacher' ? '教师为您生成' : '您自行创建'} · {new Date(selectedRecord.createdAt).toLocaleString('zh-CN')}
                       </p>
                     </div>
@@ -410,12 +422,12 @@ export default function StudentPlanningPage() {
                       <button
                         type="button"
                         onClick={() => { if (selectedRecord) printPlanningReport(selectedRecord, checklistProgress) }}
-                        className="rounded-lg bg-green-600/20 border border-green-500/30 px-3 py-1.5 text-xs text-green-200 hover:bg-green-600/30"
+                        className="rounded-lg bg-green-600/20 border border-green-500/30 px-3 py-1.5 text-xs text-[#00A870] hover:bg-green-600/30"
                       >
                         导出PDF
                       </button>
                       <button type="button" onClick={handleExportPdf} disabled={exporting}
-                        className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs text-cyan-200">
+                        className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs text-[#0A9FCF]">
                         {exporting ? '导出中…' : '截图导出'}
                       </button>
                     </div>
@@ -430,7 +442,7 @@ export default function StudentPlanningPage() {
                   </div>
                 </div>
               ) : (
-                <div className="flex min-h-[320px] items-center justify-center rounded-2xl border border-blue-500/20 bg-slate-900/60 p-8 text-center text-slate-500">
+                <div className="flex min-h-[320px] items-center justify-center rounded-2xl border border-blue-500/20 bg-white/60 p-8 text-center text-[#86909C]">
                   请从左侧选择一条规划记录查看，或选择升学路线模板快速创建
                 </div>
               )}
@@ -444,7 +456,7 @@ export default function StudentPlanningPage() {
             {weeklyReport ? (
               <WeeklyReportCard report={weeklyReport} role="student" />
             ) : (
-              <div className="rounded-2xl border border-blue-500/20 bg-slate-900/60 p-8 text-center text-sm text-slate-500">
+              <div className="rounded-2xl border border-blue-500/20 bg-white/60 p-8 text-center text-sm text-[#86909C]">
                 暂无周报数据。请先创建规划并开始执行任务，系统将自动生成每周报表。
               </div>
             )}
@@ -469,7 +481,7 @@ function TabButton({ active, onClick, children }: { active: boolean; onClick: ()
   return (
     <button type="button" onClick={onClick}
       className={`rounded-xl px-4 py-2 text-sm font-medium transition ${
-        active ? 'bg-blue-500/20 text-cyan-300' : 'bg-slate-800/60 text-slate-400 hover:text-blue-200'
+        active ? 'bg-blue-500/20 text-[#0A9FCF]' : 'bg-white/60 text-[#4E5969] hover:text-[#165DFF]'
       }`}>
       {children}
     </button>

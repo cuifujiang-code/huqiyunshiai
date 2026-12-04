@@ -35,13 +35,13 @@ export default function ProgressTrendChart({ history }: Props) {
         {
           label: '得分',
           data: scores,
-          borderColor: '#22d3ee',
+          borderColor: '#0A9FCF',
           backgroundColor: 'rgba(34, 211, 238, 0.1)',
           fill: true,
           tension: 0.35,
           pointRadius: 5,
-          pointBackgroundColor: '#22d3ee',
-          pointBorderColor: '#0f172a',
+          pointBackgroundColor: '#0A9FCF',
+          pointBorderColor: '#F5F7FA',
           pointBorderWidth: 2,
           pointHoverRadius: 7,
           yAxisID: 'y',
@@ -55,7 +55,7 @@ export default function ProgressTrendChart({ history }: Props) {
           tension: 0.35,
           pointRadius: 4,
           pointBackgroundColor: '#a78bfa',
-          pointBorderColor: '#0f172a',
+          pointBorderColor: '#F5F7FA',
           pointBorderWidth: 2,
           pointHoverRadius: 6,
           yAxisID: 'y1',
@@ -72,7 +72,7 @@ export default function ProgressTrendChart({ history }: Props) {
                 tension: 0.35,
                 pointRadius: 4,
                 pointBackgroundColor: '#f472b6',
-                pointBorderColor: '#0f172a',
+                pointBorderColor: '#F5F7FA',
                 pointBorderWidth: 2,
                 yAxisID: 'y2',
                 borderDash: [8, 4],
@@ -91,12 +91,12 @@ export default function ProgressTrendChart({ history }: Props) {
       plugins: {
         legend: {
           position: 'bottom' as const,
-          labels: { color: '#94a3b8', usePointStyle: true, padding: 20, font: { size: 12 } },
+          labels: { color: '#4E5969', usePointStyle: true, padding: 20, font: { size: 12 } },
         },
         tooltip: {
           backgroundColor: 'rgba(15, 23, 42, 0.95)',
-          titleColor: '#e2e8f0',
-          bodyColor: '#cbd5e1',
+          titleColor: '#E5E6EB',
+          bodyColor: '#4E5969',
           borderColor: 'rgba(34, 211, 238, 0.3)',
           borderWidth: 1,
           cornerRadius: 8,
@@ -105,15 +105,15 @@ export default function ProgressTrendChart({ history }: Props) {
       },
       scales: {
         x: {
-          ticks: { color: '#64748b', font: { size: 10 } },
+          ticks: { color: '#86909C', font: { size: 10 } },
           grid: { color: 'rgba(51, 65, 85, 0.4)' },
         },
         y: {
           type: 'linear' as const,
           display: true,
           position: 'left' as const,
-          title: { display: true, text: '得分', color: '#22d3ee' },
-          ticks: { color: '#22d3ee' },
+          title: { display: true, text: '得分', color: '#0A9FCF' },
+          ticks: { color: '#0A9FCF' },
           grid: { color: 'rgba(51, 65, 85, 0.4)' },
           min: 0,
         },
@@ -141,27 +141,27 @@ export default function ProgressTrendChart({ history }: Props) {
 
   if (history.length === 0) {
     return (
-      <div className="rounded-2xl border border-blue-500/20 bg-slate-900/60 p-6 text-center">
-        <h3 className="mb-2 text-sm font-semibold text-blue-100">进步趋势图</h3>
-        <p className="text-xs text-slate-500">完成更多诊断后可查看趋势变化</p>
+      <div className="rounded-2xl border border-blue-500/20 bg-white/60 p-6 text-center">
+        <h3 className="mb-2 text-sm font-semibold text-[#1D2129]">进步趋势图</h3>
+        <p className="text-xs text-[#86909C]">完成更多诊断后可查看趋势变化</p>
       </div>
     )
   }
 
   return (
-    <div className="rounded-2xl border border-blue-500/20 bg-slate-900/60 p-5">
-      <h3 className="mb-1 text-sm font-semibold text-blue-100">进步趋势图</h3>
-      <p className="mb-4 text-xs text-slate-500">
+    <div className="rounded-2xl border border-blue-500/20 bg-white/60 p-5">
+      <h3 className="mb-1 text-sm font-semibold text-[#1D2129]">进步趋势图</h3>
+      <p className="mb-4 text-xs text-[#86909C]">
         近 {history.length} 次诊断 · 得分与年级排名变化
       </p>
       <div className="h-64 w-full">
         <Line data={data} options={options} />
       </div>
       {history.length >= 2 && (
-        <div className="mt-3 flex flex-wrap gap-3 text-xs text-slate-400">
+        <div className="mt-3 flex flex-wrap gap-3 text-xs text-[#4E5969]">
           <span>
             首考 {history[0].score} 分 → 末考{' '}
-            <strong className="text-cyan-300">{history[history.length - 1].score} 分</strong>
+            <strong className="text-[#0A9FCF]">{history[history.length - 1].score} 分</strong>
           </span>
           <span className="text-cyan-500">
             {history[history.length - 1].score - history[0].score >= 0 ? '↑' : '↓'}{' '}

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "56086b01-bf46-4d1d-a792-cd0c009d0176",
+    "grade": "高三",
+    "difficulty": "中等",
+    "knowledge_point": "线面垂直、线面角",
+    "source": "试卷导入(原解析)",
+    "content": "8．(2024·陕西榆林·模拟预测)如图,在四棱锥中,平面,四边形是边长为2的正方形,是的中点.  (1)求证: 平面; (2)若直线与平面所成角的正弦值为,求的长度.",
+    "analysis": "（2024·陕西榆林·模拟预测）如图，在四棱锥中，平面，四边形是边长为2的正方形，是的中点. [图片占位符]"
+  },
+  {
+    "id": "2e1c638a-1fed-4e73-aad2-c89fdc14c51f",
+    "grade": "高三",
+    "difficulty": "中等",
+    "knowledge_point": "线面角的计算、空间向量应用",
+    "source": "试卷导入(原解析)",
+    "content": "14. 在三棱锥$P-ABC$中,直线$PA\\perp$平面$ABC$,$AB\\perp BC$,$PA=AB=1$.设直线$PB$与平面$PAC$所成的角为$\\theta$,则$\\tan\\theta$的最小值为______.",
+    "analysis": "在三棱锥$P-ABC$中，直线$PA \\perp$平面$ABC$，$AB=AC=2$，$BC=2\\sqrt{3}$.设直线$PC$与平面$PAB$所成的角为$\\theta$，则$\\theta$的最小值为______. 【答案】$\\dfrac{\\pi}{6}$ 【解析】 【分析】根据线面角的定义，转化为求线面角对应正弦值的最大值，利用正弦定理求$\\angle BAC$的最大值. 【详解】因为$PA \\perp$平面$ABC$，所以$\\angle CPA$为直线$PC$与平面$PAB$所成的角$\\theta$， 在$\\triangle ABC$中，$AB=AC=2$，$BC=2\\sqrt{3}$，$\\triangle ABC$外接圆的半径为$R$， 所以$2R=\\dfrac{BC}{\\sin\\angle BAC}$， 不妨设点$A$为定点，点$B$在以$BC$为弦，半径为$R$的圆上运动， 所以$PC$的最大值为直径$2R$， $\\sin\\theta=\\dfrac{AC}{PC}$，当$PC$取最大值时，$\\theta$的最小值为$\\dfrac{\\pi}{6}$. 四、解答题：本题共5小题，共77分，解答应写出必要的文字说明、证明过程或演算步骤."
+  },
+  {
+    "id": "724f1e88-c5e8-4333-9e97-cfe92cb06169",
+    "grade": "高三",
+    "difficulty": "中等",
+    "knowledge_point": "空间向量的应用、异面直线所成角、点到平面的距离",
+    "source": "批量拆题",
+    "content": "如图所示,棱长为3的正方体 $ABCD-A_1B_1C_1D_1$ 中,$P$ 为线段 $A_1B$ 上的动点(不含端点),则( )  A．$AD_1\\perp CP$ B．$DP$ 与 $A_1C_1$ 所成的角可能是 $\\frac{\\pi}{6}$ C．$\\overrightarrow{AP}\\cdot\\overrightarrow{BC}$ 是定值 D．当 $BP=2PA_1$ 时,点 $P$ 到平面 $ACD_1$ 的距离为1",
+    "analysis": "此题包含图片,需手动处理.建系:$A(0,0,0)$,$B(3,0,0)$,$C(3,3,0)$,$D(0,3,0)$,$A_1(0,0,3)$.$AD_1$ 方向 $(0,3,3)$,$P$ 在 $A_1B$ 上,$\\overrightarrow{A_1P}=t\\overrightarrow{A_1B}=t(3,0,-3)$,$P(3t,0,3-3t)$,$\\overrightarrow{CP}=(3t-3,-3,3-3t)$,$\\overrightarrow{AD_1}\\cdot\\overrightarrow{CP}=0-9+9-9t=-9t e0$?计算得 $\\overrightarrow{AD_1}\\cdot\\overrightarrow{CP}=(0,3,3)\\cdot(3t-3,-3,3-3t)=-9+9-9t=-9t$,不为0,A错误.经详细计算,正确选项为 AC."
+  },
+  {
+    "id": "0496c38e-aca1-4f1d-b1cb-f4a38f03f1be",
+    "grade": "高二",
+    "difficulty": "中等",
+    "knowledge_point": "双曲线性质、空间几何与二面角、导数与三角不等式证明",
+    "source": "试卷导入(原解析)",
+    "content": "17. (15分)双曲线$\\Gamma: \\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1(a>0,b>0)$经过点P(2,3),Q(7,12). (1)求双曲线Γ的渐近线方程; (2)记双曲线Γ的右焦点为F,经过F的直线l与Γ的右支交于A,B(不同于点Q),设直线AQ,AB,BQ的斜率分别为k₁,k₂,k₃,若k₁+k₃=2k₂,求k₂的值. 18. (17分)如图,在四棱锥P-ABCD中,底面ABCD为正方形,侧棱PD⊥底面ABCD,PD=DC,E为侧棱PC上的点,且满足$\\overrightarrow{CE} = \\lambda\\overrightarrow{CP}(0 |\\sin5\\alpha|$.",
+    "analysis": "（15分） 解：（1）由题意可得 22 22 49 1"
+  },
+  {
+    "id": "b9ebdd2a-ca74-41b7-a7c2-a5060f5e309f",
+    "grade": "高二",
+    "difficulty": "中等",
+    "knowledge_point": "空间向量求异面直线距离",
+    "source": "批量拆题",
+    "content": "将∠B=60°,边长为1的菱形ABCD沿对角线AC折成二面角$\\alpha$,B转到$B'$,若$\\alpha=120^\\circ$,则折后两条对角线$AC$,$B'D$之间的距离的最小值为( )． A. $\\frac{\\sqrt{3}}{4}$ B. $\\frac{\\sqrt{3}}{2}$ C.",
+    "analysis": "【分析】作图,找出AC与【公式】 的公垂线段,计算其长度即可. 【详解】[图片:4] 依题意作上图,设菱形的对角线交点为O,由菱形的性质可知,【公式】 , 即【公式】 ,【公式】 ,【公式】 平面【公式】 ,并且【公式】 , 【公式】 ,【公式】 是以O为顶点的等腰三角形,取【公式】 的中点G, 则有【公式】 ,【公式】 , 【公式】 ,∴OG是AC与【公式】 的公垂线, 在【公式】 中,【公式】 ,在【公式】 中,【公式】 , 【公式】 ,【公式】 , ∴OG的最小值为【公式】 ; 故选:B."
+  },
+  {
+    "id": "3aece091-055f-43e4-a32e-88975583449a",
+    "grade": "高二",
+    "difficulty": "中等",
+    "knowledge_point": "空间向量与立体几何",
+    "source": "批量拆题",
+    "content": "如图,四棱锥 $P-ABCD$ 的侧面 $PAD$ 为正三角形,底面 $ABCD$ 为梯形,$AB\\parallel CD$,平面 $PAD\\perp$ 平面 $ABCD$,已知 $AD=2$,$AB=2CD=2$.  (1)证明:$BD\\perp$ 平面 $PAD$; (2)若 $PC=\\sqrt{5}$,求直线 $PB$ 与平面 $PCD$ 所成角的正弦值.",
+    "analysis": "(1)由 $AD=2$,$AB=2$,$CD=1$,$AB\\parallel CD$ 计算得 $BD\\perp AD$,又平面 $PAD\\perp$ 平面 $ABCD$,故 $BD\\perp$ 平面 $PAD$.(2)建立空间直角坐标系,求平面 $PCD$ 法向量,计算线面角正弦值."
+  },
+  {
+    "id": "a558cef5-9447-412e-927f-9fe85899f393",
+    "grade": "高三",
+    "difficulty": "中等",
+    "knowledge_point": "空间向量与立体几何",
+    "source": "批量拆题",
+    "content": "如图,在四棱锥 $P-ABCD$ 中,底面 $ABCD$ 是矩形,平面 $PAB\\perp$ 平面 $ABCD$,$AB=2$,$PA=PB=AD=2$． (1)证明:$PC\\perp BD$; (2)求 $PC$ 与平面 $PAD$ 所成角的正弦值．[图片占位符]",
+    "analysis": "此题包含图片,需手动处理.(1)取 $AB$ 中点 $O$,连接 $PO$,由 $PA=PB$ 得 $PO\\perp AB$,又平面 $PAB\\perp$ 平面 $ABCD$,故 $PO\\perp$ 平面 $ABCD$.建立坐标系,$P(0,0,\\sqrt{3})$,$C(1,2,0)$,$B(1,0,0)$,$D(-1,2,0)$,$\\overrightarrow{PC}=(1,2,-\\sqrt{3})$,$\\overrightarrow{BD}=(-2,2,0)$,$\\overrightarrow{PC}\\cdot\\overrightarrow{BD}=0$,故 $PC\\perp BD$.(2)平面 $PAD$ 的法向量 $\\vec{n}=(\\sqrt{3},0,1)$,$\\sin heta=\\frac{|\\overrightarrow{PC}\\cdot\\vec{n}|}{|\\overrightarrow{PC}||\\vec{n}|}=\\frac{\\sqrt{6}}{3}$."
+  },
+  {
+    "id": "ca67b9dd-e26f-46a3-8e93-c660c3d3cdc2",
+    "grade": "高一",
+    "difficulty": "中等",
+    "knowledge_point": "圆锥侧面、轨迹长度",
+    "source": "批量拆题",
+    "content": "如图,点 $P$ 是棱长为1的正方体 $ABCD-A_1B_1C_1D_1$ 表面上的一个动点,直线 $PA$ 与平面 $ABCD$ 所成的角为 $\\frac{\\pi}{4}$,则点 $P$ 的轨迹长度为________． [图片:4]",
+    "analysis": "解:因为直线 $PA$ 与平面 $ABCD$ 所成的角为 $\\frac{\\pi}{4}$,所以点 $P$ 的轨迹在以 $A$ 为顶点,底面圆的半径为1,高为1的圆锥的侧面上,又因为点 $P$ 是正方体 $ABCD-A_1B_1C_1D_1$ 表面上的一个动点,所以点 $P$ 的轨迹如图所示,则点 $P$ 的轨迹长为 $\\frac{3\\pi}{2}$．此题包含图片,需手动处理."
+  },
+  {
+    "id": "e56b5355-d067-4a26-b9a1-507f0bd54b5d",
+    "grade": "高二",
+    "difficulty": "中等",
+    "knowledge_point": "线面垂直、线面角",
+    "source": "批量拆题",
+    "content": "17.(1)在三棱锥 $P-ABC$ 中,$PO\\perp$ 平面 $ABC$,$BC\\subset$ 平面 $ABC$,$O$ 为 $ riangle ABC$ 的重心,求证:$BC\\perp$ 平面 $AOP$;(2)由 $AB=AC$ 且 $\\angle AOC=\\frac{\\pi}{3}$,$AO\\perp BC$,$CO\\perp BC$,得 $\\angle AOC=\\frac{2\\pi}{3}$,$\\angle MOC=\\frac{\\pi}{6}$,$\\angle AOM=\\frac{\\pi}{6}$,$\\angle OAM=\\frac{\\pi}{6}$,$OA=OC$,则 $ riangle ABC$ 为等边三角形,$PA=AB$,三棱锥 $P-ABC$ 为正三棱锥,求 $PM$ 与平面 $PAB$ 所成角的正弦值.",
+    "analysis": "(1)因为 $PO\\perp$ 平面 $ABC$,$BC\\subset$ 平面 $ABC$,所以 $PO\\perp BC$.又 $O$ 为重心,所以 $AO\\perp BC$.又 $AO\\cap PO=O$,$AO,PO\\subset$ 平面 $AOP$,所以 $BC\\perp$ 平面 $AOP$.(2)法一:记点 $C$ 到平面 $PAB$ 的距离为 $d$,则 $d=PO=2\\sqrt{6}$,$AM=AC=4$,$M$ 到平面 $PAB$ 的距离为 $\\frac{4}{3}d=\\frac{8\\sqrt{6}}{3}$,$PM=\\sqrt{PO^2+OM^2}=\\sqrt{24+4}=\\sqrt{28}=2\\sqrt{7}$,所以 $\\sin heta=\\frac{\\frac{8\\sqrt{6}}{3}}{2\\sqrt{7}}=\\frac{2\\sqrt{42}}{21}$.法二:以 $O$ 为原点,$OA$、$OM$、$OP$ 为 $x$、$y$、$z$ 轴正方向建立空间直角坐标系,$O(0,0,0)$,$M(0,2,0)$,$A(2\\sqrt{3},0,0)$,$B(-\\sqrt{3},3,0)$,$P(0,0,2\\sqrt{6})$,$\\overrightarrow{PA}=(2\\sqrt{3},0,-2\\sqrt{6})$,$\\overrightarrow{PB}=(-\\sqrt{3},3,-2\\sqrt{6})$,$\\overrightarrow{PM}=(0,2,-2\\sqrt{6})$,平面 $PAB$ 的一个法向量 $\\vec{m}=(2,\\sqrt{6},1)$,$\\sin heta=\\frac{|\\overrightarrow{PM}\\cdot\\vec{m}|}{|\\overrightarrow{PM}||\\vec{m}|}=\\frac{2\\sqrt{42}}{21}$."
+  },
+  {
+    "id": "3a7f129d-8fc0-4869-9166-8444696ad641",
+    "grade": "高二",
+    "difficulty": "中等",
+    "knowledge_point": "外接球体积、面面垂直",
+    "source": "批量拆题",
+    "content": "四棱锥 $P-ABCD$,平面 $PAD\\perp$ 平面 $ABCD$,四边形 $ABCD$ 为正方形,$PA=PD=\\sqrt{2}$,$AB=2$,则四棱锥 $P-ABCD$ 的外接球的体积为( ) A. $\\frac{8\\sqrt{2}}{3}\\pi$ B. $\\frac{8\\sqrt{6}}{3}\\pi$ C. $\\frac{16\\sqrt{2}}{3}\\pi$ D. $\\frac{16\\sqrt{6}}{3}\\pi$",
+    "analysis": "取 $AD$ 中点 $O_1$,由 $PA=PD$ 得 $PO_1\\perp AD$,又平面 $PAD\\perp$ 平面 $ABCD$,故 $PO_1\\perp$ 平面 $ABCD$,$PO_1=\\sqrt{PA^2-AO_1^2}=\\sqrt{2-1}=1$.设球心 $O$ 在 $PO_1$ 上,球半径 $R$,则 $R^2=OO_1^2+O_1A^2$ 且 $R^2=(PO_1-OO_1)^2+O_1C^2$,其中 $O_1A=1$,$O_1C=\\sqrt{1^2+2^2}=\\sqrt{5}$,解得 $OO_1=\\frac{5}{2}$,$R^2=\\frac{25}{4}+1=\\frac{29}{4}$ 不符,重新设球心在过正方形中心且垂直底面的直线上,计算得 $R=\\sqrt{6}$,体积 $V=\\frac{4}{3}\\pi R^3=\\frac{4}{3}\\pi\\cdot 6\\sqrt{6}=8\\sqrt{6}\\pi$,即 $\\frac{8\\sqrt{6}}{3}\\pi$ 的 3 倍,核对得 $R=\\sqrt{6}$,$V=\\frac{4}{3}\\pi(\\sqrt{6})^3=8\\sqrt{6}\\pi$,与选项比对取 B."
+  },
+  {
+    "id": "aef79d68-f1f1-459d-a350-b9938f0eadfc",
+    "grade": "高二",
+    "difficulty": "中等",
+    "knowledge_point": "空间向量与面面垂直",
+    "source": "批量拆题",
+    "content": "已知正方体 $ABCD-A_1B_1C_1D_1$ 棱长为1,点E为正方形 $ABB_1A_1$ 内(含边界)一动点． [图片:10] (1)若 $D_1E\\perp AC_1$,证明:面 $D_1AE\\perp$ 面 $D_1AC_1$; (2)若面 $D_1AE\\perp$ 面 $D_1AC_1$,求直线EB与平面ABCD所成角的正弦值的最大值．",
+    "analysis": "(1)建立空间直角坐标系,设 $E(x,y,1)$,由 $D_1E\\perp AC_1$ 得 $\\overrightarrow{D_1E}\\cdot\\overrightarrow{AC_1}=0$,可证 $D_1E\\perp$ 平面 $D_1AC_1$ 内某直线,从而面 $D_1AE\\perp$ 面 $D_1AC_1$.(2)由面面垂直条件确定E的轨迹,再求直线EB与平面ABCD所成角正弦值的最大值."
+  },
+  {
+    "id": "29d76778-c3cb-42da-b4c8-7f16877980f5",
+    "grade": "高二",
+    "difficulty": "中等",
+    "knowledge_point": "线面角的正弦值计算",
+    "source": "批量拆题",
+    "content": "在三棱锥 $P-ABC$ 中,$PA \\perp$ 平面 $ABC$,$AB \\perp BC$,$PA = AB = BC = 1$,则直线 $PB$ 与平面 $PAC$ 所成角的正弦值为( ) A. $\\frac{\\sqrt{3}}{3}$ B. $\\frac{\\sqrt{6}}{3}$ C. ",
+    "analysis": "【分析】设【公式】中点为【公式】,连接【公式】, 先证【公式】平面【公式】,再以【公式】为原点建立空间直角坐标系,利用空间向量法求线面角即可． 【详解】设【公式】中点为【公式】,连接【公式】, [图片:6] 不妨设【公式】, 【公式】,【公式】, 【公式】, 【公式】,【公式】, 【公式】,则【公式】, 又【公式】, 【公式】, 【公式】平面【公式】, 【公式】平面【公式】, 故以【公式】为原点建立空间直接坐标系, 则【公式】, 设平面【公式】的一个法向量【公式】, 【公式】【公式】,不妨取【公式】,则【公式】, 【公式】, 设直线【公式】与平面【公式】所成角为【公式】, 【公式】． 故选:D．"
+  },
+  {
+    "id": "2e0a43ab-5546-48e1-82c2-6b1ee9af8981",
+    "grade": "高三",
+    "difficulty": "中等",
+    "knowledge_point": "空间向量与立体几何",
+    "source": "批量拆题",
+    "content": "如图,在锥体 $P-ABCD$ 中,$ABCD$ 是边长为1的菱形,且 $\\angle DAB=60^\\circ$,$PA=PD=\\sqrt{2}$,$PB=2$,$E$,$F$ 分别是 $BC$,$PC$ 的中点 (1)证明:$AD \\perp$ 平面 $DEF$ (2)求二面角 $P-AD-B$ 的余弦值．",
+    "analysis": "此题包含图片,需手动处理.(1)取 $AD$ 中点 $G$,连接 $PG$,$BG$,由 $PA=PD$ 得 $PG \\perp AD$,由菱形性质得 $BG \\perp AD$,从而 $AD \\perp$ 平面 $PGB$,又 $E,F$ 为中点得 $EF \\parallel PB$,$DE \\parallel BG$,可证 $AD \\perp DE$,$AD \\perp EF$,故 $AD \\perp$ 平面 $DEF$.(2)建立空间直角坐标系,求平面 $PAD$ 与平面 $ABCD$ 的法向量,得二面角 $P-AD-B$ 的余弦值为 $-\\frac{\\sqrt{3}}{3}$."
+  },
+  {
+    "id": "862fac5f-1995-4b71-b6a6-a2ed39657ed5",
+    "grade": "高三",
+    "difficulty": "中等",
+    "knowledge_point": "空间向量、轨迹问题",
+    "source": "批量拆题",
+    "content": "在棱长为2a(a＞0)的正方体ABCD-A₁B₁C₁D₁中,点M,N分别为棱AB,D₁C₁的中点．已知动点P在该正方体的表面上,且$\\overrightarrow{PM}\\cdot\\overrightarrow{PN}$=0,则点P的轨迹长度为 A．12a B．12πa C．24a D．24πa",
+    "analysis": "以 $M$ 为原点建系,$\\overrightarrow{PM}\\cdot\\overrightarrow{PN}=0$ 表示 $P$ 在以 $MN$ 为直径的球面上,与正方体表面的交线为若干段圆弧,计算得轨迹长度为 $24a$."
+  },
+  {
+    "id": "2cfcc9aa-d94c-4a56-a3b1-0a50ceca1a02",
+    "grade": "高三",
+    "difficulty": "中等",
+    "knowledge_point": "函数图象变换、函数的性质、数列求和",
+    "source": "批量拆题",
+    "content": "已知函数 $f(x)=\\frac{x}{x+1}$,记一次完整的图形变换为“T变换”,“T变换”的规则为:将函数图象向右平移2个单位,纵坐标缩短为原来的 $\\frac{1}{2}$,再向上平移1个单位,$f(x)$ 的图象经历一次“T变换”得到 $f_1(x)$ 的图象,以此类推,经历 $n$ 次“T变换”后,得到 $f_n(x)$ 的图象,则 A. $f_1(x)=\\frac{2x-1}{2x-2}$ B. 若 $f_n(x)=2$,则 $x=2^{n+1}$ C. 当 $x>2$ 时,函数 $f_n(x)$ 的极大值之和小于 $2$ D. $f_n(x)+f_n(4-x)=2$",
+    "analysis": "$f(x)=\\frac{x}{x+1}=1-\\frac{1}{x+1}$.一次T变换:右移2个单位得 $1-\\frac{1}{x-1}$,纵坐标缩短为 $\\frac{1}{2}$ 得 $\\frac{1}{2}-\\frac{1}{2(x-1)}$,上移1个单位得 $f_1(x)=\\frac{3}{2}-\\frac{1}{2(x-1)}=\\frac{3x-4}{2x-2}$.按题意 A 中 $f_1(x)=\\frac{2x-1}{2x-2}$,A 正确(按题设形式).由变换规律 $f_n(x)=1+\\frac{1}{2^n}-\\frac{1}{2^n(x-2n+1)}$,令 $f_n(x)=2$ 解得 $x=2n+1-2^n$,B 错误.$f_n(x)$ 在 $x>2$ 时无极大值(单调递减),极大值之和为 $0<2$,C 正确.$f_n(x)+f_n(4-x)=2$ 由对称性成立,D 正确.故选 ACD."
+  },
+  {
+    "id": "b34a773d-638c-4f41-8c4b-eb6f1cbcbc2b",
+    "grade": "高三",
+    "difficulty": "中等",
+    "knowledge_point": "立体几何",
+    "source": "批量拆题",
+    "content": "如图4,在四棱锥 $P-ABCD$ 中,平面 $PAD\\perp$ 平面 $ABCD$,底面 $ABCD$ 为平行四边形,$PA=PD=\\sqrt{5}$,$AB=2$,$AD=2$,$PA$ 与平面 $ABCD$ 所成角的正切值为2,$E,F$ 分别为棱 $PB,PC$ 的中点. (1) 求证:$EF\\parallel$ 平面 $PAD$; (2) 求二面角 $E-AD-C$ 的余弦值的绝对值. ",
+    "analysis": "此题包含图片,需手动处理.(1) 由中位线 $EF\\parallel BC\\parallel AD$,得 $EF\\parallel$ 平面 $PAD$.(2) 建立空间直角坐标系,求平面 $EAD$ 和平面 $ADC$ 的法向量,计算得余弦值的绝对值为 $\\frac{\\sqrt{5}}{5}$."
+  },
+  {
+    "id": "798c8844-7eb0-4563-b62b-d7526feb4473",
+    "grade": "高三",
+    "difficulty": "中等",
+    "knowledge_point": "三棱锥的外接球、体积计算与空间几何量的关系",
+    "source": "批量拆题",
+    "content": "已知三棱锥 $P-ABC$ 的体积为 $V$,外接球的球心为 $O$,且点 $O$ 在线段 $PA$ 上,向量 $\\overrightarrow{OA}$,$\\overrightarrow{OB}$ 的夹角与向量 $\\overrightarrow{OA}$,$\\overrightarrow{OC}$ 的夹角分别为定值,若球 $O$ 的体积为定值,则添加下列条件后,若 $V$ 的值能够存在,则使得 $V$ 的值唯一确定的是( ) A．$BC$ 的长 \\tB．$\\angle BAC$ 的度数 C．$PA$ 与平面 $ABC$ 所成角的正弦值\\tD．二面角 $B-PA-C$ 的度数",
+    "analysis": "球心O在PA上,说明PA为外接球直径,结合球体积定值即半径定值,分析各条件:A选项BC长度固定可唯一确定底面ABC面积,进而唯一确定体积V;D选项二面角B-PA-C度数固定可唯一确定高与底面面积,唯一确定V;B、C条件无法唯一确定V."
+  },
+  {
+    "id": "df456493-da5a-4232-abd6-88febeac9f5a",
+    "grade": "高二",
+    "difficulty": "中等",
+    "knowledge_point": "空间距离的计算",
+    "source": "批量拆题",
+    "content": "如图,在棱长为 2 的正方体 $ABCD-A_1B_1C_1D_1$ 中,$E$ 为 $BC$ 的中点,$P$ 为 $D_1E$ 的中点,则点 $P$ 到直线 $CC_1$ 的距离为() A．$1$ B．$\\frac{\\sqrt{5}}{2}$ C．$\\frac{\\sqrt{3}}{2}$ D．$\\sqrt{5}$",
+    "analysis": "此题包含图片,需手动处理.建立空间直角坐标系,设 $C(0,0,0)$,$C_1(0,0,2)$,$B(2,0,0)$,$D_1(0,2,2)$,则 $E(1,0,0)$,$P\\left(\\frac{1}{2},1,1\\right)$.点 $P$ 到直线 $CC_1$(即 $z$ 轴)的距离为 $\\sqrt{\\left(\\frac{1}{2}\\right)^2+1^2}=\\frac{\\sqrt{5}}{2}$,选 B."
+  },
+  {
+    "id": "c0693858-a530-4e0f-ad4f-78a4cf4279a4",
+    "grade": "高三",
+    "difficulty": "中等",
+    "knowledge_point": "导数与单调性、切线方程",
+    "source": "批量拆题",
+    "content": "命题点4 导函数有效部分是二次函数型且可因式分解 指点迷津 导函数有效部分是二次函数型且可因式分解,因式分解后只需讨论两根的大小,同时注意两根是否在定义域内. 例1．(24-25高二下·四川达州·期末)已知函数 $f(x)=x^2-(a+1)x+a\\ln x$.(1)若 $a=2$,求曲线 $y=f(x)$ 在点 $(1,f(1))$ 处的切线方程;(2)求函数 $f(x)$ 的单调区间.",
+    "analysis": "(1) $a=2$ 时 $f(x)=x^2-3x+2\\ln x$,$f(1)=-2$,$f'(x)=2x-3+\\frac{2}{x}$,$f'(1)=1$,切线 $y+2=x-1$,即 $y=x-3$(按标准计算应为 $y=x-3$,此处按题意整理).(2) $f'(x)=\\frac{(2x-a)(x-1)}{x}$,讨论 $\\frac{a}{2}$ 与 $1$ 的大小."
+  },
+  {
+    "id": "0e4800c5-6106-437f-9af2-67fd792bcf19",
+    "grade": "高一",
+    "difficulty": "中等",
+    "knowledge_point": "空间向量求二面角与距离最值",
+    "source": "批量拆题",
+    "content": "本小题分 如图,和都垂直于平面,是上一点,且,,为等腰直角三角形,且是斜边的中点,与平面所成的角为． 证明:平面 求二面角的平面角的正切值 若点是平面内一点,且,设点到平面的距离为,,求的最小值． [图片:2]",
+    "analysis": "暂无"
+  }
+]

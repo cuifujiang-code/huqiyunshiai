@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "type": "3d_coord",
+  "origin": "C",
+  "axes": [
+    "CB",
+    "CD",
+    "CP"
+  ],
+  "points": {
+    "A": [
+      1,
+      2,
+      3
+    ],
+    "B": [
+      2,
+      0,
+      0
+    ],
+    "D": [
+      0,
+      2,
+      0
+    ],
+    "P": [
+      0,
+      0,
+      2
+    ]
+  },
+  "segments": [
+    {
+      "from": "C",
+      "to": "A",
+      "style": "solid"
+    },
+    {
+      "from": "C",
+      "to": "B",
+      "style": "solid"
+    },
+    {
+      "from": "C",
+      "to": "D",
+      "style": "solid"
+    },
+    {
+      "from": "C",
+      "to": "P",
+      "style": "solid"
+    }
+  ],
+  "annotations": [
+    {
+      "text": "以 C 为原点建立空间直角坐标系，CA=(1,2,3)",
+      "at": [
+        0,
+        -1.5
+      ]
+    }
+  ]
+}

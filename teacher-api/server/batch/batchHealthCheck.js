@@ -102,7 +102,7 @@ export async function checkSupabaseConnection() {
     return {
       ok: false,
       configured: false,
-      error: 'Supabase 未配置：请设置 SUPABASE_URL 与 SUPABASE_SERVICE_ROLE_KEY',
+      error: '本地数据库不可用，请检查 PostgreSQL 服务',
     }
   }
   try {

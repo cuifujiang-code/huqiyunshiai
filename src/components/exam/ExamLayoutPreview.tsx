@@ -42,7 +42,7 @@ function renderAnswerBlock(answer: string, analysis: string) {
       <MathRenderer text={answer || '暂无'} className="text-[length:inherit]" />
       {analysis && analysis !== '暂无' && (
         <>
-          <div className="mt-1 font-semibold text-slate-600">解析</div>
+          <div className="mt-1 font-semibold text-[#4E5969]">解析</div>
           <MathRenderer text={analysis} className="text-[length:inherit]" />
         </>
       )}
@@ -73,7 +73,7 @@ export default function ExamLayoutPreview({
       >
         {layout.header.visible && layout.header.text.trim() && (
           <div
-            className="mb-4 border-b border-slate-200 pb-2 text-[0.9em] text-slate-600"
+            className="mb-4 border-b border-[#E5E6EB] pb-2 text-[0.9em] text-[#4E5969]"
             style={{ textAlign: alignToCss(layout.header.align) }}
           >
             {layout.header.text}
@@ -81,15 +81,15 @@ export default function ExamLayoutPreview({
         )}
 
         <h1 className="text-center text-[1.25em] font-bold">{exam.title}</h1>
-        <p className="mt-2 text-center text-[0.85em] text-slate-500">
+        <p className="mt-2 text-center text-[0.85em] text-[#86909C]">
           {exam.grade}{exam.subject} · 满分 {exam.totalScore} 分
         </p>
 
         {exam.sections.map((sec) => (
           <div key={sec.question_type} className="mt-5 break-inside-avoid">
-            <h2 className="mb-2 border-b border-slate-300 pb-1 text-[1em] font-semibold">
+            <h2 className="mb-2 border-b border-[#E5E6EB] pb-1 text-[1em] font-semibold">
               {sec.question_type}
-              <span className="ml-2 text-[0.85em] font-normal text-slate-500">
+              <span className="ml-2 text-[0.85em] font-normal text-[#86909C]">
                 （共 {sec.questions.length} 题）
               </span>
             </h2>
@@ -102,7 +102,7 @@ export default function ExamLayoutPreview({
                   </span>
                   <div className="min-w-0 flex-1">
                     {q.score != null && (
-                      <span className="mr-1 text-[0.85em] text-slate-500">（{q.score}分）</span>
+                      <span className="mr-1 text-[0.85em] text-[#86909C]">（{q.score}分）</span>
                     )}
                     <MathRenderer text={q.content} className="inline text-[length:inherit]" />
                     {renderOptions(q.options, layout)}
@@ -115,7 +115,7 @@ export default function ExamLayoutPreview({
         ))}
 
         {showEndAnswers && allQuestions.length > 0 && (
-          <div className="mt-8 break-before-page border-t-2 border-slate-400 pt-4">
+          <div className="mt-8 break-before-page border-t-2 border-[#E5E6EB] pt-4">
             <h2 className="mb-4 text-center text-[1.1em] font-bold">参考答案</h2>
             {allQuestions.map((q) => (
               <div key={`ans-${q.number}`} className="mb-3">
@@ -126,7 +126,7 @@ export default function ExamLayoutPreview({
                   <MathRenderer text={q.answer || '暂无'} className="inline text-[length:inherit]" />
                 </span>
                 {q.analysis && q.analysis !== '暂无' && (
-                  <div className="ml-6 mt-1 text-[0.92em] text-slate-600">
+                  <div className="ml-6 mt-1 text-[0.92em] text-[#4E5969]">
                     <span className="font-medium">解析：</span>
                     <MathRenderer text={q.analysis} className="inline text-[length:inherit]" />
                   </div>
@@ -138,7 +138,7 @@ export default function ExamLayoutPreview({
 
         {layout.footer.visible && layout.footer.text.trim() && (
           <div
-            className="mt-8 border-t border-slate-200 pt-2 text-[0.85em] text-slate-500"
+            className="mt-8 border-t border-[#E5E6EB] pt-2 text-[0.85em] text-[#86909C]"
             style={{ textAlign: alignToCss(layout.footer.align) }}
           >
             {layout.footer.text}

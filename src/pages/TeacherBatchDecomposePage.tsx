@@ -46,10 +46,10 @@ function statusLabel(status: BatchProgress['status']) {
 }
 
 function statusColor(status: BatchProgress['status']) {
-  if (status === 'completed') return 'text-emerald-400'
-  if (status === 'failed') return 'text-red-400'
-  if (status === 'partial') return 'text-amber-400'
-  return 'text-cyan-300'
+  if (status === 'completed') return 'text-[#00A870]'
+  if (status === 'failed') return 'text-[#F53F3F]'
+  if (status === 'partial') return 'text-[#D97706]'
+  return 'text-[#0A9FCF]'
 }
 
 export default function TeacherBatchDecomposePage() {
@@ -227,11 +227,11 @@ export default function TeacherBatchDecomposePage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-[#F5F7FA] text-[#1D2129]">
       <DashboardHeader title="大批量拆题" backTo="/teacher/question-bank" backLabel="返回题库" featureNavRole="teacher" />
       <main className="mx-auto max-w-5xl px-4 py-6">
-        <div className="mb-6 rounded-xl border border-slate-700 bg-slate-900/50 p-4">
-          <p className="mb-3 text-sm text-slate-400">
+        <div className="mb-6 rounded-xl border border-[#E5E6EB] bg-white/50 p-4">
+          <p className="mb-3 text-sm text-[#4E5969]">
             支持 100～1000 题级试卷批量拆题，LaTeX 公式与几何/空间图形描述，后台异步并发处理并自动入库。
           </p>
           <div className="mb-3 flex flex-wrap gap-3">
@@ -260,23 +260,23 @@ export default function TeacherBatchDecomposePage() {
               />
             </label>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#86909C]">
             也可前往
             {' '}
-            <Link to="/teacher/task-center" className="text-cyan-400 hover:underline">拆题任务中心</Link>
+            <Link to="/teacher/task-center" className="text-[#0A9FCF] hover:underline">拆题任务中心</Link>
             {' '}
             查看单卷拆题任务
             {basketCount > 0 && (
               <>
                 {' '}
-                | 试题篮已有 <Link to="/teacher/exam-builder" className="text-cyan-400 hover:underline font-medium">{basketCount} 题</Link>，可前往组卷
+                | 试题篮已有 <Link to="/teacher/exam-builder" className="text-[#0A9FCF] hover:underline font-medium">{basketCount} 题</Link>，可前往组卷
               </>
             )}
           </p>
         </div>
 
         {message && (
-          <p className="mb-4 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm text-blue-200">{message}</p>
+          <p className="mb-4 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm text-[#165DFF]">{message}</p>
         )}
 
         <div className="mb-3 flex items-center justify-between">
@@ -286,9 +286,9 @@ export default function TeacherBatchDecomposePage() {
           </button>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-700">
+        <div className="overflow-x-auto rounded-xl border border-[#E5E6EB]">
           <table className="w-full min-w-[800px] text-left text-sm">
-            <thead className="bg-slate-800/80 text-slate-400">
+            <thead className="bg-white/80 text-[#4E5969]">
               <tr>
                 <th className="p-3">文件名</th>
                 <th className="p-3">进度</th>
@@ -299,32 +299,32 @@ export default function TeacherBatchDecomposePage() {
             </thead>
             <tbody>
               {loading && tasks.length === 0 ? (
-                <tr><td colSpan={5} className="p-6 text-center text-slate-500">加载中...</td></tr>
+                <tr><td colSpan={5} className="p-6 text-center text-[#86909C]">加载中...</td></tr>
               ) : tasks.length === 0 ? (
-                <tr><td colSpan={5} className="p-6 text-center text-slate-500">暂无批量任务，请上传试卷</td></tr>
+                <tr><td colSpan={5} className="p-6 text-center text-[#86909C]">暂无批量任务，请上传试卷</td></tr>
               ) : (
                 tasks.map((task) => (
-                  <tr key={task.batchId} className="border-t border-slate-800 hover:bg-slate-900/50">
+                  <tr key={task.batchId} className="border-t border-[#E5E6EB] hover:bg-white/50">
                     <td className="p-3">
                       <div className="font-medium">{task.fileName}</div>
-                      <div className="text-xs text-slate-500">{task.subject} · {task.grade}</div>
-                      <div className="text-xs text-slate-600">{formatTime(task.createdAt)}</div>
+                      <div className="text-xs text-[#86909C]">{task.subject} · {task.grade}</div>
+                      <div className="text-xs text-[#4E5969]">{formatTime(task.createdAt)}</div>
                     </td>
                     <td className="p-3">
-                      <div className="mb-1 h-2 w-32 overflow-hidden rounded-full bg-slate-800">
+                      <div className="mb-1 h-2 w-32 overflow-hidden rounded-full bg-white">
                         <div
                           className="h-full bg-cyan-500 transition-all"
                           style={{ width: `${task.progressPercent}%` }}
                         />
                       </div>
-                      <span className="text-xs text-slate-400">
+                      <span className="text-xs text-[#4E5969]">
                         {task.progressPercent}% · {task.completedItems + task.failedItems}/{task.totalItems} 块
                       </span>
                     </td>
                     <td className={`p-3 ${statusColor(task.status)}`}>
                       {statusLabel(task.status)}
                       {task.errorMessage && (
-                        <div className="mt-1 text-xs text-red-300/80">{task.errorMessage}</div>
+                        <div className="mt-1 text-xs text-[#F53F3F]/80">{task.errorMessage}</div>
                       )}
                     </td>
                     <td className="p-3">
@@ -387,9 +387,9 @@ export default function TeacherBatchDecomposePage() {
 
       {previewEmpty && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-6 text-center">
-            <h3 className="mb-3 text-lg font-semibold text-amber-300">无法显示题目</h3>
-            <p className="mb-6 text-sm leading-relaxed text-slate-300">
+          <div className="w-full max-w-md rounded-2xl border border-[#E5E6EB] bg-white p-6 text-center">
+            <h3 className="mb-3 text-lg font-semibold text-[#D97706]">无法显示题目</h3>
+            <p className="mb-6 text-sm leading-relaxed text-[#4E5969]">
               {previewEmptyHint || '暂无题目记录，请稍后重试或重新上传试卷'}
             </p>
             <button type="button" className={btnSecondary} onClick={() => setPreviewEmpty(false)}>

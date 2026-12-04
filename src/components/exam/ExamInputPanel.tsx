@@ -15,7 +15,7 @@ interface ExamInputPanelProps {
 }
 
 const inputClass =
-  'w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-white outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30'
+  'w-full rounded-xl border border-[#E5E6EB] bg-white/80 px-4 py-3 text-[#1D2129] outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30'
 
 export default function ExamInputPanel({
   prompt,
@@ -30,29 +30,29 @@ export default function ExamInputPanel({
   onGenerate,
 }: ExamInputPanelProps) {
   return (
-    <div className="flex h-full flex-col rounded-2xl border border-blue-500/20 bg-slate-900/60 p-5 shadow-xl shadow-blue-900/10 sm:p-6">
-      <h2 className="text-xl font-bold text-blue-100 sm:text-2xl">AI智能出题</h2>
-      <p className="mt-2 text-sm text-slate-400">描述您的出题需求，AI 将为您生成完整试卷</p>
+    <div className="flex h-full flex-col rounded-2xl border border-blue-500/20 bg-white/60 p-5 shadow-xl shadow-blue-900/10 sm:p-6">
+      <h2 className="text-xl font-bold text-[#1D2129] sm:text-2xl">AI智能出题</h2>
+      <p className="mt-2 text-sm text-[#4E5969]">描述您的出题需求，AI 将为您生成完整试卷</p>
       <div className="mt-5 flex flex-1 flex-col gap-4">
         <div className="flex-1">
-          <label htmlFor="exam-prompt" className="mb-1.5 block text-sm font-medium text-slate-300">出题需求</label>
+          <label htmlFor="exam-prompt" className="mb-1.5 block text-sm font-medium text-[#4E5969]">出题需求</label>
           <textarea id="exam-prompt" value={prompt} onChange={(e) => onPromptChange(e.target.value)} placeholder="请描述您的出题需求，例如：八年级物理压强单元测试卷，选择题10道、填空题6道、计算题2道，整体难度中等偏上。" rows={8} className={`${inputClass} min-h-[160px] resize-y placeholder-slate-500`} />
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
-            <label htmlFor="subject" className="mb-1.5 block text-sm font-medium text-slate-300">学科</label>
+            <label htmlFor="subject" className="mb-1.5 block text-sm font-medium text-[#4E5969]">学科</label>
             <select id="subject" value={subject} onChange={(e) => onSubjectChange(e.target.value as Subject)} className={inputClass}>
               {SUBJECTS.map((s) => (<option key={s} value={s}>{s}</option>))}
             </select>
           </div>
           <div>
-            <label htmlFor="grade" className="mb-1.5 block text-sm font-medium text-slate-300">年级</label>
+            <label htmlFor="grade" className="mb-1.5 block text-sm font-medium text-[#4E5969]">年级</label>
             <select id="grade" value={grade} onChange={(e) => onGradeChange(e.target.value as Grade)} className={inputClass}>
               {GRADES.map((g) => (<option key={g} value={g}>{g}</option>))}
             </select>
           </div>
           <div>
-            <label htmlFor="difficulty" className="mb-1.5 block text-sm font-medium text-slate-300">试卷难度</label>
+            <label htmlFor="difficulty" className="mb-1.5 block text-sm font-medium text-[#4E5969]">试卷难度</label>
             <select id="difficulty" value={difficulty} onChange={(e) => onDifficultyChange(e.target.value as Difficulty)} className={inputClass}>
               {DIFFICULTIES.map((d) => (<option key={d} value={d}>{d}</option>))}
             </select>

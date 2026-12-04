@@ -142,11 +142,8 @@ export default async function handler(req, res) {
   }
 
   if (!isBatchStoreConfigured()) {
-    console.error('[batch/upload] Supabase 未配置', {
-      hasSupabaseUrl: Boolean(process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL),
-      hasServiceRoleKey: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
-    })
-    return res.status(503).json({ success: false, message: '请配置 SUPABASE_URL 与 SUPABASE_SERVICE_ROLE_KEY' })
+    console.error('[batch/upload] 本地数据库不可用')
+    return res.status(503).json({ success: false, message: '本地数据库不可用，请检查 PostgreSQL 服务' })
   }
 
   const body = req.body ?? {}

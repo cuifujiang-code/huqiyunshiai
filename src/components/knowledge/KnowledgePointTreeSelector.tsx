@@ -40,13 +40,13 @@ function TreeNodeRow({
   return (
     <div>
       <div
-        className="flex items-center gap-2 py-1 text-sm hover:bg-white/[0.04] rounded px-1"
+        className="flex items-center gap-2 py-1 text-sm hover:bg-[#1D2129]/[0.04] rounded px-1"
         style={{ paddingLeft: depth * 16 }}
       >
         {hasChildren ? (
           <button
             type="button"
-            className="w-5 shrink-0 text-[#8A94A9] hover:text-[#E8ECF3]"
+            className="w-5 shrink-0 text-[#4E5969] hover:text-[#1D2129]"
             onClick={() => onToggleExpand(node.id)}
             disabled={disabled}
           >
@@ -63,8 +63,8 @@ function TreeNodeRow({
               disabled={disabled}
               onChange={() => onToggleSelect(node)}
             />
-            <span className={isSelected ? 'text-cyan-300' : 'text-[#E8ECF3]'}>{node.name}</span>
-            <span className="text-[10px] text-[#6B7394]">
+            <span className={isSelected ? 'text-[#0A9FCF]' : 'text-[#1D2129]'}>{node.name}</span>
+            <span className="text-[10px] text-[#86909C]">
               {node.level === 'knowledge_point' ? '知识点' : '考点'}
             </span>
           </label>
@@ -76,7 +76,7 @@ function TreeNodeRow({
             disabled={disabled}
           >
             <span>{node.name}</span>
-            <span className="text-[10px] text-[#6B7394]">
+            <span className="text-[10px] text-[#86909C]">
               {node.level === 'grade' ? '年级' : '章节'}
             </span>
           </button>
@@ -141,13 +141,13 @@ export default function KnowledgePointTreeSelector({
     .filter(Boolean)
 
   return (
-    <div className={`rounded-lg border border-white/[0.08] bg-[#1C2332]/80 p-3 ${className}`}>
+    <div className={`rounded-lg border border-[#1D2129]/[0.08] bg-[#FFFFFF]/80 p-3 ${className}`}>
       <div className="mb-2 flex items-center justify-between">
-        <span className="text-xs font-medium text-[#8A94A9]">知识点树（可多选考点/知识点）</span>
+        <span className="text-xs font-medium text-[#4E5969]">知识点树（可多选考点/知识点）</span>
         {!disabled && value.length > 0 && (
           <button
             type="button"
-            className="text-xs text-red-400 hover:text-red-300"
+            className="text-xs text-[#F53F3F] hover:text-[#F53F3F]"
             onClick={() => onChange([])}
           >
             清空
@@ -159,7 +159,7 @@ export default function KnowledgePointTreeSelector({
           {selectedLabels.map((label) => (
             <span
               key={label}
-              className="rounded border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[11px] text-cyan-200"
+              className="rounded border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[11px] text-[#0A9FCF]"
             >
               {label}
             </span>
@@ -168,7 +168,7 @@ export default function KnowledgePointTreeSelector({
       )}
       <div className="max-h-48 overflow-y-auto">
         {tree.length === 0 ? (
-          <p className="text-xs text-[#6B7394]">当前学科/年级暂无知识树数据</p>
+          <p className="text-xs text-[#86909C]">当前学科/年级暂无知识树数据</p>
         ) : (
           tree.map((node) => (
             <TreeNodeRow

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import DashboardHeader from '../../components/layout/DashboardHeader'
 import { useAuth } from '../../context/AuthContext'
 import { fileToBase64 } from '../../lib/fileBase64'
@@ -41,10 +42,10 @@ function statusLabel(status: BatchProgress['status']) {
 }
 
 function statusColor(status: BatchProgress['status']) {
-  if (status === 'completed') return 'text-emerald-400'
-  if (status === 'failed') return 'text-red-400'
-  if (status === 'partial') return 'text-amber-400'
-  return 'text-cyan-300'
+  if (status === 'completed') return 'text-[#00A870]'
+  if (status === 'failed') return 'text-[#F53F3F]'
+  if (status === 'partial') return 'text-[#D97706]'
+  return 'text-[#0A9FCF]'
 }
 
 function isAcceptedFile(file: File) {
@@ -170,11 +171,11 @@ export default function BatchUploadPage() {
     }
   }
 
-  const handleStart = async (batchId: string) => {
+  const handleStart = async (batchId: string, options?: { rerun?: boolean }) => {
     if (!teacherId) return
     setStartingId(batchId)
     try {
-      const res = await startBatchTask(teacherId, batchId)
+      const res = await startBatchTask(teacherId, batchId, options)
       setMessage(res.message || '已启动批量拆题')
       await loadTasks()
     } catch (e) {
@@ -198,16 +199,20 @@ export default function BatchUploadPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-[#F5F7FA] text-[#1D2129]">
       <DashboardHeader title="批量录题" backTo="/teacher/dashboard" backLabel="返回工作台" featureNavRole="teacher" />
       <main className="mx-auto max-w-5xl px-4 py-6">
         <header className="mb-8 text-center">
-          <h1 className="text-2xl font-bold text-blue-100 sm:text-3xl">批量录题</h1>
-          <p className="mt-2 text-sm text-slate-400">上传 PDF/Word 试卷，AI 自动拆题入库</p>
+          <h1 className="text-2xl font-bold text-[#1D2129] sm:text-3xl">批量录题</h1>
+          <p className="mt-2 text-sm text-[#4E5969]">上传 PDF/Word 试卷，AI 自动拆题入库</p>
+          <p className="mt-2 text-xs text-[#86909C]">
+            查看历史 PDF 异步拆题任务请前往
+            <Link to="/teacher/task-center" className="mx-1 text-[#0A9FCF] hover:underline">拆题任务中心</Link>
+          </p>
         </header>
 
         {/* 上传区域 */}
-        <section className="mb-6 rounded-2xl border border-slate-700 bg-slate-900/50 p-6">
+        <section className="mb-6 rounded-2xl border border-[#E5E6EB] bg-white/50 p-6">
           <div
             role="button"
             tabIndex={0}
@@ -219,19 +224,19 @@ export default function BatchUploadPage() {
             className={`cursor-pointer rounded-xl border-2 border-dashed p-10 text-center transition ${
               dragOver
                 ? 'border-cyan-400 bg-cyan-500/10'
-                : 'border-slate-600 bg-slate-800/30 hover:border-slate-500 hover:bg-slate-800/50'
+                : 'border-[#E5E6EB] bg-white/30 hover:border-[#E5E6EB] hover:bg-white/50'
             }`}
           >
             <div className="text-4xl mb-3">📄</div>
-            <p className="text-base font-medium text-slate-200">
+            <p className="text-base font-medium text-[#1D2129]">
               {selectedFile ? selectedFile.name : '拖拽文件到此处，或点击选择'}
             </p>
             {selectedFile ? (
-              <p className="mt-2 text-sm text-cyan-300">
+              <p className="mt-2 text-sm text-[#0A9FCF]">
                 {formatFileSize(selectedFile.size)}
               </p>
             ) : (
-              <p className="mt-2 text-xs text-slate-500">支持 .pdf、.docx，最大 8MB</p>
+              <p className="mt-2 text-xs text-[#86909C]">支持 .pdf、.docx，最大 8MB</p>
             )}
             <input
               ref={fileInputRef}
@@ -248,7 +253,7 @@ export default function BatchUploadPage() {
           {/* 参数设置 */}
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="mb-1 block text-xs text-slate-400">学科</span>
+              <span className="mb-1 block text-xs text-[#4E5969]">学科</span>
               <select className={`${inputClass} w-full`} value={subject} onChange={(e) => setSubject(e.target.value)}>
                 {TEACHER_SUBJECTS.map((s) => (
                   <option key={s} value={s}>{s}</option>
@@ -256,7 +261,7 @@ export default function BatchUploadPage() {
               </select>
             </label>
             <label className="block">
-              <span className="mb-1 block text-xs text-slate-400">年级</span>
+              <span className="mb-1 block text-xs text-[#4E5969]">年级</span>
               <select className={`${inputClass} w-full`} value={grade} onChange={(e) => setGrade(e.target.value)}>
                 {TEACHER_GRADES.map((g) => (
                   <option key={g} value={g}>{g}</option>
@@ -264,7 +269,7 @@ export default function BatchUploadPage() {
               </select>
             </label>
             <label className="block sm:col-span-2">
-              <span className="mb-1 block text-xs text-slate-400">知识点标签（选填，逗号分隔）</span>
+              <span className="mb-1 block text-xs text-[#4E5969]">知识点标签（选填，逗号分隔）</span>
               <input
                 className={`${inputClass} w-full`}
                 placeholder="例如：一元二次方程, 函数图像, 几何证明"
@@ -285,7 +290,7 @@ export default function BatchUploadPage() {
         </section>
 
         {message && (
-          <p className="mb-4 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm text-blue-200">
+          <p className="mb-4 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm text-[#165DFF]">
             {message}
           </p>
         )}
@@ -293,15 +298,15 @@ export default function BatchUploadPage() {
         {/* 任务列表 */}
         <section>
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-blue-100">拆题任务</h2>
+            <h2 className="text-lg font-semibold text-[#1D2129]">拆题任务</h2>
             <button type="button" className={btnSecondary} onClick={loadTasks} disabled={loadingTasks}>
               {loadingTasks ? '刷新中...' : '刷新列表'}
             </button>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-700">
+          <div className="overflow-x-auto rounded-xl border border-[#E5E6EB]">
             <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="bg-slate-800/80 text-slate-400">
+              <thead className="bg-white/80 text-[#4E5969]">
                 <tr>
                   <th className="p-3">文件名</th>
                   <th className="p-3">状态</th>
@@ -312,34 +317,34 @@ export default function BatchUploadPage() {
               </thead>
               <tbody>
                 {loadingTasks && tasks.length === 0 ? (
-                  <tr><td colSpan={5} className="p-6 text-center text-slate-500">加载中...</td></tr>
+                  <tr><td colSpan={5} className="p-6 text-center text-[#86909C]">加载中...</td></tr>
                 ) : tasks.length === 0 ? (
-                  <tr><td colSpan={5} className="p-6 text-center text-slate-500">暂无任务，请上传试卷开始拆题</td></tr>
+                  <tr><td colSpan={5} className="p-6 text-center text-[#86909C]">暂无任务，请上传试卷开始拆题</td></tr>
                 ) : (
                   tasks.map((task) => (
-                    <tr key={task.batchId} className="border-t border-slate-800 hover:bg-slate-900/50">
+                    <tr key={task.batchId} className="border-t border-[#E5E6EB] hover:bg-white/50">
                       <td className="p-3">
                         <div className="font-medium">{task.fileName}</div>
-                        <div className="text-xs text-slate-500">{task.subject} · {task.grade}</div>
-                        <div className="text-xs text-slate-600">{formatTime(task.createdAt)}</div>
+                        <div className="text-xs text-[#86909C]">{task.subject} · {task.grade}</div>
+                        <div className="text-xs text-[#4E5969]">{formatTime(task.createdAt)}</div>
                       </td>
                       <td className={`p-3 ${statusColor(task.status)}`}>
                         {statusLabel(task.status)}
                         {task.errorMessage && (
-                          <div className="mt-1 max-w-xs text-xs text-red-300/80">{task.errorMessage}</div>
+                          <div className="mt-1 max-w-xs text-xs text-[#F53F3F]/80">{task.errorMessage}</div>
                         )}
                       </td>
                       <td className="p-3">
                         {task.importedQuestions > 0 ? task.importedQuestions : '—'}
                       </td>
                       <td className="p-3">
-                        <div className="mb-1 h-2 w-28 overflow-hidden rounded-full bg-slate-800">
+                        <div className="mb-1 h-2 w-28 overflow-hidden rounded-full bg-white">
                           <div
                             className="h-full bg-cyan-500 transition-all"
                             style={{ width: `${task.progressPercent}%` }}
                           />
                         </div>
-                        <span className="text-xs text-slate-400">{task.progressPercent}%</span>
+                        <span className="text-xs text-[#4E5969]">{task.progressPercent}%</span>
                       </td>
                       <td className="p-3 space-x-2 whitespace-nowrap">
                         {(task.status === 'pending' || task.status === 'failed') && (
@@ -347,9 +352,12 @@ export default function BatchUploadPage() {
                             type="button"
                             className={btnPrimary}
                             disabled={startingId === task.batchId}
-                            onClick={() => handleStart(task.batchId)}
+                            onClick={() => handleStart(
+                              task.batchId,
+                              task.status === 'failed' ? { rerun: true } : undefined,
+                            )}
                           >
-                            {startingId === task.batchId ? '启动中...' : '启动'}
+                            {startingId === task.batchId ? '启动中...' : task.status === 'failed' ? '重新拆题' : '启动'}
                           </button>
                         )}
                         {(task.status === 'running' || task.status === 'partial') && (

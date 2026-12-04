@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>GGB Host</title>
+<style>html,body{margin:0;padding:0;background:#fff}#ggb{width:100%;height:100%}</style>
+</head>
+<body>
+<div id="ggb"></div>
+<script src="/ggb/deployggb.js"></script>
+<script>
+  window.__ready = false;
+  window.__err = '';
+  // 由 Puppeteer 调用：传入 appName / 尺寸 / 是否显示工具栏
+  // 供工作台 iframe 调用：取当前画板的 PNG(base64) 与 XML（XML 用于二次编辑）
+  window.getBoardData = function (scale) {
+    try {
+      if (!window.api) return { error: 'applet 未就绪' };
+      var png = window.api.getPNGBase64(scale || 2, false, 300);
+      var xml = '';
+      try { xml = window.api.getXML() || ''; } catch (e) { xml = ''; }
+      return { png: png, xml: xml };
+    } catch (e) {
+      return { error: String(e) };
+    }
+  };
+  // 载入已有 XML（老师双击图片继续编辑）
+  window.loadBoardXml = function (xml) {
+    try {
+      if (!window.api || !xml) return false;
+      window.api.setXML(xml);
+      return true;
+    } catch (e) { return false; }
+  };
+
+  window.createGGB = function (opts) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var params = {
+          // 本地镜像：/var/www/huqiyunshiai/ggb/5.4.936.0/
+          codebase: '/ggb/5.4.936.0/',
+          appName: opts.appName || 'classic',
+          width: opts.width || 900,
+          height: opts.height || 700,
+          showToolBar: !!opts.showToolBar,
+          showMenuBar: false,
+          showAlgebraInput: false,
+          showResetIcon: false,
+          enableLabelDrags: false,
+          enableShiftDragZoom: false,
+          showZoomButtons: false,
+          showAxes: opts.showAxes !== false,
+          showGrid: !!opts.showGrid,
+          language: 'zh',
+          appletOnLoad: function (api) {
+            window.api = api;
+            window.__ready = true;
+            resolve(api);
+          }
+        };
+        new GGBApplet(params, true).inject('ggb');
+      } catch (e) {
+        window.__err = String(e);
+        reject(e);
+      }
+    });
+  };
+</script>
+</body>
+</html>

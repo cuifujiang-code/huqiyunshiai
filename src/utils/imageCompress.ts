@@ -154,12 +154,12 @@ export function compressImage(
       quality: options.quality ?? 0.85,
       maxWidth: options.maxWidth ?? 1920,
       maxHeight: options.maxHeight ?? 2560,
-      minWidth: options.minWidth ?? 0,
-      minHeight: options.minHeight ?? 0,
+      // compressorjs 不支持 minWidth/minHeight（传入触发 TS2353），
+      // 语义上默认 0 等于不设下限，直接省略即可。
       mimeType: options.format ? `image/${options.format}` : undefined,
       convertSize: 5_000_000, // 5MB 以上自动转 jpeg
       checkOrientation: options.checkOrientation ?? true,
-        retainExif: options.retainExif ?? false,
+      retainExif: options.retainExif ?? false,
 
       success(result: Blob) {
         const compressedSize = result.size

@@ -53,7 +53,7 @@ export default function RadarChart({ dimensions, size = 220 }: Props) {
       <path d={dataPath} fill="rgba(59,130,246,0.35)" stroke="rgb(96,165,250)" strokeWidth="2" />
 
       {dataPoints.map((p, i) => (
-        <circle key={dimensions[i].label} cx={p.x} cy={p.y} r="3.5" fill="#67e8f9" />
+        <circle key={dimensions[i].label} cx={p.x} cy={p.y} r="3.5" fill="#0A9FCF" />
       ))}
 
       {dimensions.map((d, i) => {

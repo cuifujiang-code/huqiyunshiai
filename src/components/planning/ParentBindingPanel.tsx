@@ -31,8 +31,8 @@ export default function ParentBindingPanel({ userId, role, onRefresh }: Props) {
   if (!loaded) {
     loadBindings()
     return (
-      <div className="rounded-2xl border border-blue-500/20 bg-slate-900/60 p-6 text-center">
-        <p className="text-xs text-slate-500">加载中…</p>
+      <div className="rounded-2xl border border-blue-500/20 bg-white/60 p-6 text-center">
+        <p className="text-xs text-[#86909C]">加载中…</p>
       </div>
     )
   }
@@ -115,9 +115,9 @@ export default function ParentBindingPanel({ userId, role, onRefresh }: Props) {
   }
 
   return (
-    <div className="rounded-2xl border border-blue-500/20 bg-slate-900/60 p-5">
-      <h3 className="mb-1 text-sm font-semibold text-blue-100">家校绑定</h3>
-      <p className="mb-4 text-xs text-slate-500">
+    <div className="rounded-2xl border border-blue-500/20 bg-white/60 p-5">
+      <h3 className="mb-1 text-sm font-semibold text-[#1D2129]">家校绑定</h3>
+      <p className="mb-4 text-xs text-[#86909C]">
         {role === 'student' ? '生成邀请码，让家长绑定查看你的学习数据' :
          role === 'parent' ? '输入学生邀请码，绑定查看学习数据' :
          '教师后台批量管理家长绑定'}
@@ -126,7 +126,7 @@ export default function ParentBindingPanel({ userId, role, onRefresh }: Props) {
       {/* 消息提示 */}
       {message && (
         <p className={`mb-3 rounded-lg border px-3 py-2 text-xs ${
-          isWarning ? 'border-amber-500/40 bg-amber-500/15 text-amber-200' : 'border-blue-500/30 bg-blue-500/10 text-blue-200'
+          isWarning ? 'border-amber-500/40 bg-amber-500/15 text-[#D97706]' : 'border-blue-500/30 bg-blue-500/10 text-[#165DFF]'
         }`}>
           {message}
         </p>
@@ -137,19 +137,19 @@ export default function ParentBindingPanel({ userId, role, onRefresh }: Props) {
         <div className="space-y-3">
           {inviteCode ? (
             <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/10 p-4">
-              <p className="text-xs text-slate-400">您的邀请码</p>
-              <p className="mt-1 font-mono text-2xl font-bold tracking-widest text-cyan-300">{inviteCode}</p>
-              <p className="mt-1 text-[10px] text-slate-500">有效期至：{expiresAt ? new Date(expiresAt).toLocaleString('zh-CN') : ''}</p>
+              <p className="text-xs text-[#4E5969]">您的邀请码</p>
+              <p className="mt-1 font-mono text-2xl font-bold tracking-widest text-[#0A9FCF]">{inviteCode}</p>
+              <p className="mt-1 text-[10px] text-[#86909C]">有效期至：{expiresAt ? new Date(expiresAt).toLocaleString('zh-CN') : ''}</p>
               <div className="mt-2 flex gap-2">
                 <button
                   type="button" onClick={copyCode}
-                  className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs text-cyan-200 hover:bg-cyan-500/20"
+                  className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs text-[#0A9FCF] hover:bg-cyan-500/20"
                 >
                   复制邀请码
                 </button>
                 <button
                   type="button" onClick={handleGenerateCode} disabled={loading}
-                  className="rounded-lg border border-slate-600 px-3 py-1 text-xs text-slate-400 hover:text-blue-200"
+                  className="rounded-lg border border-[#E5E6EB] px-3 py-1 text-xs text-[#4E5969] hover:text-[#165DFF]"
                 >
                   重新生成
                 </button>
@@ -167,13 +167,13 @@ export default function ParentBindingPanel({ userId, role, onRefresh }: Props) {
           {/* 已绑定的家长列表 */}
           {bindings.length > 0 && (
             <div>
-              <p className="mb-2 text-xs text-slate-400">已绑定的家长（{bindings.length}/3）</p>
+              <p className="mb-2 text-xs text-[#4E5969]">已绑定的家长（{bindings.length}/3）</p>
               {bindings.filter(b => b.status === 'active').map((b) => (
-                <div key={b.id} className="mb-1.5 flex items-center justify-between rounded-lg bg-slate-800/40 px-3 py-2">
-                  <span className="text-xs text-slate-300">家长 {b.parent_user_id?.slice(-6)}</span>
+                <div key={b.id} className="mb-1.5 flex items-center justify-between rounded-lg bg-white/40 px-3 py-2">
+                  <span className="text-xs text-[#4E5969]">家长 {b.parent_user_id?.slice(-6)}</span>
                   <button
                     type="button" onClick={() => handleUnbind(b.id)}
-                    className="rounded px-2 py-0.5 text-[10px] text-red-400 hover:bg-red-500/10"
+                    className="rounded px-2 py-0.5 text-[10px] text-[#F53F3F] hover:bg-red-500/10"
                   >
                     解绑
                   </button>
@@ -194,7 +194,7 @@ export default function ParentBindingPanel({ userId, role, onRefresh }: Props) {
               onChange={(e) => setInputCode(e.target.value)}
               placeholder="请输入6位数字邀请码"
               maxLength={6}
-              className="flex-1 rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-center font-mono text-lg tracking-widest text-white outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/30"
+              className="flex-1 rounded-xl border border-[#E5E6EB] bg-white/80 px-4 py-3 text-center font-mono text-lg tracking-widest text-[#1D2129] outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/30"
             />
             <button
               type="button" onClick={handleBind} disabled={loading}
@@ -203,18 +203,18 @@ export default function ParentBindingPanel({ userId, role, onRefresh }: Props) {
               {loading ? '绑定中…' : '绑定'}
             </button>
           </div>
-          <p className="text-[10px] text-slate-600">联系学生获取邀请码，每位家长最多绑定5名学生</p>
+          <p className="text-[10px] text-[#4E5969]">联系学生获取邀请码，每位家长最多绑定5名学生</p>
 
           {/* 已绑定的学生列表 */}
           {bindings.length > 0 && (
             <div>
-              <p className="mb-2 text-xs text-slate-400">已绑定的学生（{bindings.length}/5）</p>
+              <p className="mb-2 text-xs text-[#4E5969]">已绑定的学生（{bindings.length}/5）</p>
               {bindings.filter(b => b.status === 'active').map((b) => (
-                <div key={b.id} className="mb-1.5 flex items-center justify-between rounded-lg bg-slate-800/40 px-3 py-2">
-                  <span className="text-xs text-slate-300">学生 {b.student_user_id?.slice(-6)}</span>
+                <div key={b.id} className="mb-1.5 flex items-center justify-between rounded-lg bg-white/40 px-3 py-2">
+                  <span className="text-xs text-[#4E5969]">学生 {b.student_user_id?.slice(-6)}</span>
                   <button
                     type="button" onClick={() => handleUnbind(b.id)}
-                    className="rounded px-2 py-0.5 text-[10px] text-red-400 hover:bg-red-500/10"
+                    className="rounded px-2 py-0.5 text-[10px] text-[#F53F3F] hover:bg-red-500/10"
                   >
                     解绑
                   </button>
@@ -226,8 +226,8 @@ export default function ParentBindingPanel({ userId, role, onRefresh }: Props) {
       )}
 
       {/* 规则说明 */}
-      <div className="mt-4 rounded-lg border border-slate-700/40 p-3">
-        <p className="text-[10px] text-slate-500">
+      <div className="mt-4 rounded-lg border border-[#E5E6EB]/40 p-3">
+        <p className="text-[10px] text-[#86909C]">
           绑定规则：1名学生最多绑定3位家长 · 1位家长最多绑定5名学生 · 任意一方可发起解绑
           {role === 'parent' && ' · 家长端仅可查看，不能修改规划'}
         </p>

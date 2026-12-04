@@ -2,8 +2,8 @@
  * POST /api/teacher/book/smart-generate
  * 教辅书智能生成主端点（最强版）
  */
-import { smartGenerateBook } from '../../server/teacher/bookSmartGenerator.js'
-import { saveBook } from '../../server/teacher/bookStore.js'
+import { smartGenerateBook } from '../../../server/teacher/bookSmartGenerator.js'
+import { saveBook } from '../../../server/teacher/bookStore.js'
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -29,6 +29,11 @@ export default async function handler(req, res) {
   if (!title?.trim()) {
     return res.status(400).json({ success: false, message: '请提供书名（title）' })
   }
+
+  // 商业闭环：服务端扣 20 积分（Token 消耗最重），前端预检不可作为唯一防线；失败必退款
+  const { enforceCredits } = await import('../../../server/teacher/walletGuard.js')
+  const charge = await enforceCredits(req, res, 'book_smart_generate', teacherId)
+  if (!charge) return
 
   try {
     const result = await smartGenerateBook({
@@ -110,10 +115,20 @@ export default async function handler(req, res) {
       },
     })
   } catch (err) {
+    // ★ 生成失败必退款：Token 消耗失败不向用户收费
+    try {
+      const { refundByConsumeRef } = await import('../../../server/teacher/walletStore.js')
+      const r = await refundByConsumeRef({ userId: teacherId, consumeRefId: charge.refId })
+      console.log('[bookSmartGenerate] 生成失败退款完成', { teacherId, ok: r.ok, amount: r.refundedAmount })
+    } catch (refundErr) {
+      console.error('[bookSmartGenerate] ⚠️ 退款失败需人工介入:', refundErr?.message || refundErr)
+    }
     console.error('[bookSmartGenerate] 错误：', err)
     return res.status(500).json({
       success: false,
-      message: err instanceof Error ? err.message : '智能生成失败',
+      code: 'GENERATION_FAILED_REFUNDED',
+      message: err instanceof Error ? err.message : '智能生成失败，已退还积分',
+      refunded: true,
       stack: process.env.NODE_ENV === 'development' ? (err instanceof Error ? err.stack : '') : undefined,
     })
   }

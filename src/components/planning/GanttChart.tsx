@@ -9,7 +9,7 @@ interface Props {
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  unfinish: 'bg-slate-500/50',
+  unfinish: 'bg-[#C9CDD4]/50',
   doing: 'bg-blue-500/60',
   finish: 'bg-emerald-500/60',
   delay: 'bg-red-500/60',
@@ -49,9 +49,9 @@ export default function GanttChart({ ganttData, onTaskClick, readOnly }: Props) 
 
   if (!ganttData || !ganttData.taskList || ganttData.taskList.length === 0) {
     return (
-      <div className="rounded-2xl border border-blue-500/20 bg-slate-900/60 p-6 text-center">
-        <h3 className="mb-2 text-sm font-semibold text-blue-100">阶段任务甘特图</h3>
-        <p className="text-xs text-slate-500">暂无任务数据，请先生成规划</p>
+      <div className="rounded-2xl border border-blue-500/20 bg-white/60 p-6 text-center">
+        <h3 className="mb-2 text-sm font-semibold text-[#1D2129]">阶段任务甘特图</h3>
+        <p className="text-xs text-[#86909C]">暂无任务数据，请先生成规划</p>
       </div>
     )
   }
@@ -82,27 +82,27 @@ export default function GanttChart({ ganttData, onTaskClick, readOnly }: Props) 
   }
 
   return (
-    <div className="rounded-2xl border border-blue-500/20 bg-slate-900/60 p-5">
+    <div className="rounded-2xl border border-blue-500/20 bg-white/60 p-5">
       {/* Header */}
       <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-blue-100">{ganttData.planName} · 甘特图</h3>
-          <p className="text-xs text-slate-500">
+          <h3 className="text-sm font-semibold text-[#1D2129]">{ganttData.planName} · 甘特图</h3>
+          <p className="text-xs text-[#86909C]">
             {routeLabel} · {ganttData.planStartDate} ~ {ganttData.planEndDate || '进行中'}
           </p>
         </div>
         <div className="flex items-center gap-3 text-xs">
-          <span className="text-slate-400">
-            总计 <strong className="text-blue-200">{stats.total}</strong>
+          <span className="text-[#4E5969]">
+            总计 <strong className="text-[#165DFF]">{stats.total}</strong>
           </span>
-          <span className="text-emerald-400">
+          <span className="text-[#00A870]">
             完成 <strong>{stats.finished}</strong>
           </span>
-          <span className="text-blue-400">
+          <span className="text-[#165DFF]">
             进行中 <strong>{stats.doing}</strong>
           </span>
           {stats.delayed > 0 && (
-            <span className="text-red-400">
+            <span className="text-[#F53F3F]">
               延期 <strong>{stats.delayed}</strong>
             </span>
           )}
@@ -110,7 +110,7 @@ export default function GanttChart({ ganttData, onTaskClick, readOnly }: Props) 
       </div>
 
       {/* 状态图例 */}
-      <div className="mb-4 flex flex-wrap gap-3 text-[10px] text-slate-500">
+      <div className="mb-4 flex flex-wrap gap-3 text-[10px] text-[#86909C]">
         {Object.entries(STATUS_COLORS).map(([key, color]) => (
           <span key={key} className="flex items-center gap-1">
             <span className={`inline-block h-2.5 w-2.5 rounded-sm ${color}`} />
@@ -124,7 +124,7 @@ export default function GanttChart({ ganttData, onTaskClick, readOnly }: Props) 
           {/* 周标尺 */}
           <div className="mb-2 flex" style={{ paddingLeft: 150 }}>
             {Array.from({ length: Math.min(totalWeeks, 52) }).map((_, i) => (
-              <div key={i} className="flex-1 text-center text-[9px] text-slate-600">
+              <div key={i} className="flex-1 text-center text-[9px] text-[#4E5969]">
                 {i % 4 === 0 ? `第${i + 1}周` : ''}
               </div>
             ))}
@@ -135,8 +135,8 @@ export default function GanttChart({ ganttData, onTaskClick, readOnly }: Props) 
             <div key={stageName} className="mb-3">
               {/* 阶段标题 */}
               <div className={`mb-1 border-l-2 ${STAGE_COLORS[si % 3]} pl-2`}>
-                <span className="text-xs font-medium text-slate-300">{stageName}</span>
-                <span className="ml-2 text-[10px] text-slate-600">
+                <span className="text-xs font-medium text-[#4E5969]">{stageName}</span>
+                <span className="ml-2 text-[10px] text-[#4E5969]">
                   {stageTasks.length} 项 ·{' '}
                   {stageTasks.filter((t) => t.status === 'finish').length} 完成
                 </span>
@@ -155,10 +155,10 @@ export default function GanttChart({ ganttData, onTaskClick, readOnly }: Props) 
                     <span
                       className={`${
                         task.status === 'finish'
-                          ? 'text-emerald-400 line-through'
+                          ? 'text-[#00A870] line-through'
                           : task.status === 'delay'
-                            ? 'text-red-400'
-                            : 'text-slate-300'
+                            ? 'text-[#F53F3F]'
+                            : 'text-[#4E5969]'
                       } transition`}
                     >
                       {task.status === 'finish' && '✓ '}
@@ -174,7 +174,7 @@ export default function GanttChart({ ganttData, onTaskClick, readOnly }: Props) 
                         <div
                           key={i}
                           className={`flex-1 border-l ${
-                            i % 4 === 0 ? 'border-slate-700/40' : 'border-slate-800/30'
+                            i % 4 === 0 ? 'border-[#E5E6EB]/40' : 'border-[#E5E6EB]/30'
                           }`}
                         />
                       ))}
@@ -183,7 +183,7 @@ export default function GanttChart({ ganttData, onTaskClick, readOnly }: Props) 
                     {/* 进度条 */}
                     <div
                       className={`absolute top-1/2 -translate-y-1/2 rounded-full transition-all ${
-                        STATUS_COLORS[task.status] || 'bg-slate-500/50'
+                        STATUS_COLORS[task.status] || 'bg-[#C9CDD4]/50'
                       } ${!readOnly && onTaskClick ? 'cursor-pointer hover:brightness-125' : ''}`}
                       style={{
                         left: `${getLeftPct(task.startDate)}%`,
@@ -205,12 +205,12 @@ export default function GanttChart({ ganttData, onTaskClick, readOnly }: Props) 
                   </div>
 
                   {/* 进度百分比 */}
-                  <span className="ml-2 w-10 shrink-0 text-right text-[10px] text-slate-500">
+                  <span className="ml-2 w-10 shrink-0 text-right text-[10px] text-[#86909C]">
                     {task.completeRate}%
                   </span>
 
                   {/* 串行/并行标记 */}
-                  <span className="ml-1 shrink-0 text-[9px] text-slate-600" title={task.isParallel ? '并行任务' : '串行任务'}>
+                  <span className="ml-1 shrink-0 text-[9px] text-[#4E5969]" title={task.isParallel ? '并行任务' : '串行任务'}>
                     {task.isParallel ? '∥' : '→'}
                   </span>
                 </div>

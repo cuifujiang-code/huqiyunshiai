@@ -8,7 +8,7 @@ import {
 } from './adminStore.js'
 
 function notConfigured(res) {
-  return res.status(503).json({ success: false, message: '请配置 SUPABASE_URL 与 SUPABASE_SERVICE_ROLE_KEY' })
+  return res.status(503).json({ success: false, message: '本地数据库不可用，请检查 PostgreSQL 服务' })
 }
 
 export async function handleAdminApi(req, res, pathSegments = []) {

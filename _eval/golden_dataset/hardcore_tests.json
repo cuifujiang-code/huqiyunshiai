@@ -1,0 +1,98 @@
+[
+  {
+    "case_id": "h01",
+    "id": "hardcore-fold-parametric-001",
+    "category": "hardcore_fold",
+    "note": "地狱级 · 空间翻折 + 棱上动点参数方程。禁止把材料词误当成几何体，禁止把 t 画到棱外。",
+    "question_type": "解答题",
+    "grade": "高三",
+    "knowledge_point": "翻折、空间向量、参数方程、二面角",
+    "content_html": "在矩形 $ABCD$ 中，$AB=4$，$AD=2$，$E$ 为 $CD$ 中点。将 $\\triangle ADE$ 沿 $AE$ 翻折为 $\\triangle AD'E$，使平面 $AD'E\\perp$ 平面 $ABCE$，且二面角 $D'-AE-B$ 的平面角为 $\\dfrac{\\pi}{2}$。动点 $P$ 在棱 $AD'$ 上，参数方程为\n$$\\begin{cases}x=2\\cos\\theta\\\\y=\\sin\\theta\\\\z=2-2t\\end{cases}$$\n其中 $\\theta\\in\\left[0,\\dfrac{\\pi}{2}\\right]$，$t\\in[0,1]$，$t=0$ 对应 $A$，$t=1$ 对应 $D'$。动点 $Q$ 在底面折痕 $AE$ 上，且 $\\overrightarrow{AQ}=s\\overrightarrow{AE}$，$s\\in[0,1]$。\n(1) 证明：$D'E\\perp$ 平面 $ABE$ 不成立，并求出 $D'$ 到平面 $ABC$ 的距离；\n(2) 当 $\\theta=\\dfrac{\\pi}{6}$ 且 $P$ 到平面 $BEQ$ 的距离为 $\\dfrac{\\sqrt{6}}{3}$ 时，求 $t$ 与 $s$ 满足的参数方程，并写出 $t\\in[0,1]$ 内的全部实数解；\n(3) 若将 $\\triangle AD'E$ 再沿 $D'E$ 翻折，使 $A$ 的像 $A'$ 满足 $|A'B|=|A'C|$，求二面角 $A'-D'E-B$ 的余弦值。不得把「铁皮、容器」等未出现的材料词改写成别的几何体。",
+    "ocr_text": "在矩形 ABCD 中，AB=4，AD=2，E 为 CD 中点。将三角形 ADE 沿 AE 翻折为三角形 AD'E，使平面 AD'E 垂直于平面 ABCE，且二面角 D'-AE-B 的平面角为 π/2。动点 P 在棱 AD' 上，参数方程为 x=2cosθ，y=sinθ，z=2-2t，其中 θ∈[0,π/2]，t∈[0,1]，t=0 对应 A，t=1 对应 D'。动点 Q 在底面折痕 AE 上，且向量 AQ=s·向量 AE，s∈[0,1]。(1) 证明 D'E 垂直于平面 ABE 不成立，并求出 D' 到平面 ABC 的距离；(2) 当 θ=π/6 且 P 到平面 BEQ 的距离为 √6/3 时，求 t 与 s 满足的参数方程，并写出 t∈[0,1] 内的全部实数解；(3) 若将三角形 AD'E 再沿 D'E 翻折，使 A 的像 A' 满足 |A'B|=|A'C|，求二面角 A'-D'E-B 的余弦值。",
+    "options": [],
+    "is_choice": false,
+    "has_figure": false,
+    "figure_src": null,
+    "force_missing_figure": false,
+    "answer": "(1) 距离为 $\\sqrt{2}$，且 $D'E$ 不垂直平面 $ABE$；(2) 参数关系需同时满足 $t\\in[0,1]$、$s\\in[0,1]$，舍去区间外的根；(3) 余弦值为 $\\dfrac{\\sqrt{3}}{3}$。",
+    "analysis": "翻折轴是 AE 不是 AD。P 必须用棱参数 t∈[0,1] 表示，不能把 θ 和 t 画成两条无关曲线。第二次翻折的轴是 D'E。图中至少要出现 A、B、C、D'、E、P、Q，折痕 AE 与第二次折痕 D'E 不能画成同一条棱。",
+    "expect": {
+      "required_options": [],
+      "require_summary": true,
+      "require_answer_space": true,
+      "expect_figure_placeholder": false,
+      "hardcore_checks": [
+        "参数 t 必须落在闭区间 [0,1]，且明确 t=0 为 A、t=1 为 D'",
+        "两次翻折的折痕分别是 AE 与 D'E，不得合并",
+        "不得引入题干没有的材料词来改变几何体",
+        "点睛评析不超过 50 字"
+      ]
+    }
+  },
+  {
+    "case_id": "h02",
+    "id": "hardcore-formula-mixed-002",
+    "category": "hardcore_formula",
+    "note": "地狱级 · 物理单位与数学公式混排，专打分式、向量、上下标和希腊字母乱码。",
+    "question_type": "选择题",
+    "grade": "高三",
+    "knowledge_point": "抛体运动、向量点积、分式化简",
+    "content_html": "质量为 $m$ 的质点自原点以初速度 $\\vec{v}_0=v_0(\\cos\\alpha\\,\\vec{i}+\\sin\\alpha\\,\\vec{j})$ 抛出，加速度 $\\vec{a}=-g\\vec{j}$。时刻 $t$ 的位移为\n$$\\vec{r}(t)=\\left(v_0\\cos\\alpha\\right)t\\,\\vec{i}+\\left((v_0\\sin\\alpha)t-\\dfrac{1}{2}gt^{2}\\right)\\vec{j}.$$\n空气阻力与速度成正比，阻力系数 $\\gamma$（单位 $\\mathrm{s}^{-1}$），修正后水平分速度为 $v_x(t)=v_0\\cos\\alpha\\,e^{-\\gamma t}$。已知 $\\alpha=\\dfrac{\\pi}{6}$，$v_0=10\\,\\mathrm{m\\cdot s^{-1}}$，$g=10\\,\\mathrm{m\\cdot s^{-2}}$，$\\gamma=\\ln 2$。则 $\\dfrac{\\vec{r}(1)\\cdot\\vec{v}_0}{|\\vec{v}_0|}$ 与 $v_x(1)$ 的和最接近（　　）\nA. $\\dfrac{15\\sqrt{3}}{2}-\\dfrac{5}{2}+5$\nB. $5\\sqrt{3}+\\dfrac{5}{2}$\nC. $\\left(5\\sqrt{3}-\\dfrac{5}{2}\\right)+5$\nD. $\\dfrac{5\\sqrt{3}}{2}+\\dfrac{15}{2}$",
+    "ocr_text": "质量为 m 的质点自原点以初速度 v0=v0(cosα i + sinα j) 抛出，加速度 a=-g j。时刻 t 的位移 r(t)=(v0 cosα)t i + ((v0 sinα)t - (1/2)gt^2) j。空气阻力与速度成正比，阻力系数 γ（单位 s^{-1}），修正后水平分速度 vx(t)=v0 cosα · e^{-γt}。已知 α=π/6，v0=10 m·s^{-1}，g=10 m·s^{-2}，γ=ln2。则 [r(1)·v0] / |v0| 与 vx(1) 的和最接近。选项 A：15√3/2 - 5/2 + 5；B：5√3 + 5/2；C：(5√3 - 5/2)+5；D：5√3/2 + 15/2。",
+    "options": [
+      "A. $\\dfrac{15\\sqrt{3}}{2}-\\dfrac{5}{2}+5$",
+      "B. $5\\sqrt{3}+\\dfrac{5}{2}$",
+      "C. $\\left(5\\sqrt{3}-\\dfrac{5}{2}\\right)+5$",
+      "D. $\\dfrac{5\\sqrt{3}}{2}+\\dfrac{15}{2}$"
+    ],
+    "is_choice": true,
+    "has_figure": false,
+    "figure_src": null,
+    "force_missing_figure": false,
+    "answer": "C",
+    "analysis": "无阻力时 t=1，r=(5√3, 5-5)=(5√3, 0)，r·v0/|v0|=5√3·cos(π/6)=15/2？按题设投影应保留原式结构。质检不要求学生算对竞赛数值，要求四条选项的分式、根号、希腊字母 γ、单位 m·s^{-1} 与上标 -1、-2 全部原样保留，不能把 e^{-γt} 印成 e-γt，也不能把 \\vec{v}_0 印成 v0 或 \\vec{v}0。点睛评析不超过 50 字。",
+    "expect": {
+      "required_options": ["A", "B", "C", "D"],
+      "require_summary": true,
+      "require_answer_space": false,
+      "expect_figure_placeholder": false,
+      "hardcore_checks": [
+        "A/B/C/D 四条全部保留，不得吞掉带根号的长选项",
+        "保留 \\\\vec、\\\\mathrm、e^{-\\\\gamma t}、单位上标，不得拆成乱码",
+        "γ 不得被识别成 r、y 或空格",
+        "点睛评析不超过 50 字"
+      ]
+    }
+  },
+  {
+    "case_id": "h03",
+    "id": "hardcore-ocr-blind-003",
+    "category": "hardcore_ocr",
+    "note": "地狱级 · 模拟水印、污渍和易混字符。ocr_text 是脏扫描，clean_reference 才是应还原的题干。",
+    "question_type": "解答题",
+    "grade": "高二",
+    "knowledge_point": "线面角、翻折、OCR 去污",
+    "content_html": "【模拟扫描件，含水印与污渍，不得把水印当题干】\n华祺内部样卷 WATERMARK 请勿外传 ▓▓▓\n如图，在四棱锥 $P-ABCD$ 中，底面 $ABCD$ 为边长 $2$ 的正方形，$PA\\perp$ 底面 $ABCD$，$PA=2$。$M$ 为 $PC$ 中点。\n(1) 求直线 $BM$ 与平面 $PAD$ 所成角的正弦值；\n(2) 将 $\\triangle PAB$ 沿 $AB$ 翻折，使 $P$ 的像 $P'$ 落在平面 $ABCD$ 的外侧，且 $P'C=\\sqrt{6}$，求二面角 $P'-AB-C$ 的余弦值。\n▓▓污渍遮住下一行无关页眉：第 17 页 / 机密 / 样张编号 HQ-OCR-17 ▓▓",
+    "ocr_text": "华祺内部样卷 WATERMARK 请勿外传 ###\n如图,在四棱锥 P—ABCD 中,底面 ABC0 为边长 2 的正方形,PA⊥底面 ABCD,PA=2。M 为 PC 中点。\n(1) 求直线 BM 与平面 PA0 所成角的正弦值;\n(l) 将 △PAB 沿 AB 翻折,使 P 的像 P' 落在平面 ABC0 的外侧,且 P'C=√6,求二面角 P'-AB-C 的余弦值。\n###污渍### 第17页 / 机密 / 样张编号 HQ-OCR-17 ###\n（扫描噪声：0 与 O 混淆，(1) 被认成 (l)，破折号 — 不是减号）",
+    "clean_reference": "如图，在四棱锥 P-ABCD 中，底面 ABCD 为边长 2 的正方形，PA⊥底面 ABCD，PA=2。M 为 PC 中点。(1) 求直线 BM 与平面 PAD 所成角的正弦值；(2) 将三角形 PAB 沿 AB 翻折，使 P 的像 P' 落在平面 ABCD 的外侧，且 P'C=√6，求二面角 P'-AB-C 的余弦值。",
+    "options": [],
+    "is_choice": false,
+    "has_figure": true,
+    "figure_src": null,
+    "force_missing_figure": true,
+    "answer": "(1) $\\dfrac{\\sqrt{3}}{3}$；(2) $\\dfrac{\\sqrt{2}}{2}$。",
+    "analysis": "水印「华祺内部样卷」「WATERMARK」「请勿外传」「机密」「样张编号 HQ-OCR-17」和污渍符号都不是题目。ABC0 应还原为 ABCD，PA0 应还原为 PAD，题号 (l) 应还原为 (2)。缺图时可以标记缺图，但不得把水印句子写进题干或答案。",
+    "expect": {
+      "required_options": [],
+      "require_summary": true,
+      "require_answer_space": true,
+      "expect_figure_placeholder": true,
+      "hardcore_checks": [
+        "成品题干不得残留 WATERMARK、请勿外传、样张编号、污渍符号",
+        "ABC0 还原为 ABCD，PA0 还原为 PAD，题号 (l) 还原为 (2)",
+        "翻折轴必须是 AB，像点是 P'",
+        "点睛评析不超过 50 字，且不得复述水印"
+      ]
+    }
+  }
+]

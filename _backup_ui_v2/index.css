@@ -1,0 +1,503 @@
+@import "tailwindcss";
+
+.paper-docx-preview img,
+.paper-docx-preview img.paper-docx-img,
+.paper-docx-preview img.paper-docx-formula {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+.paper-docx-preview img.paper-docx-img {
+  display: block;
+  margin: 0.5rem auto;
+  object-fit: contain;
+}
+
+.paper-docx-preview img.paper-docx-formula {
+  display: inline-block;
+  margin: 0 2px;
+  max-width: min(100%, 640px);
+  height: auto;
+  vertical-align: middle;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.paper-docx-preview img.paper-docx-formula-inline {
+  max-width: min(100%, 480px);
+}
+
+.paper-docx-preview p img.paper-docx-formula:only-child {
+  display: block;
+  margin: 0.5rem auto;
+  max-width: min(100%, 720px);
+}
+
+.paper-docx-preview table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+
+.paper-docx-preview td,
+.paper-docx-preview th {
+  border: 1px solid #d1d5db;
+  padding: 4px 8px;
+  vertical-align: top;
+}
+
+.paper-docx-preview .paper-formula-ph {
+  display: inline-block;
+  padding: 1px 6px;
+  margin: 0 2px;
+  background: #eff6ff;
+  border: 1px dashed #93c5fd;
+  color: #1d4ed8;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+
+.paper-docx-preview p {
+  margin: 0.35rem 0;
+}
+
+.paper-docx-preview .katex {
+  font-size: 1.05em;
+}
+
+.paper-docx-preview .katex-display {
+  display: block;
+  margin: 0.5em 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+/* ============================================================
+   华祺云师AI · 全局设计体系 (Design Tokens)
+   主色：#2584FF｜页面底色：#121722｜卡片底色：#1C2332
+   正文#E8ECF3｜辅助灰#8A94A9｜卡片圆角：12px｜按钮圆角：8px
+   ============================================================ */
+
+@theme {
+  --color-brand-50: #EBF3FF;
+  --color-brand-100: #D6E7FF;
+  --color-brand-200: #ADCEFF;
+  --color-brand-300: #85B6FF;
+  --color-brand-400: #5C9DFF;
+  --color-brand-500: #2584FF;
+  --color-brand-600: #0F70E8;
+  --color-brand-700: #0B5DC2;
+  --color-brand-800: #084A9C;
+  --color-brand-900: #063776;
+
+  --color-page: #121722;
+  --color-card: #1C2332;
+  --color-card-hover: #222B3E;
+  --color-text-primary: #E8ECF3;
+  --color-text-secondary: #8A94A9;
+  --color-border: rgba(255, 255, 255, 0.06);
+  --color-border-strong: rgba(255, 255, 255, 0.12);
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --radius-input: 8px;
+}
+
+/* 基础重置 */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--color-page);
+  color: var(--color-text-primary);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ============================================================
+   通用工具类
+   ============================================================ */
+
+/* 卡片上浮 hover 效果 */
+.card-lift {
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  border-radius: var(--radius-card);
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+}
+.card-lift:hover {
+  transform: translateY(-3px);
+  background-color: var(--color-card-hover);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* 主按钮样式 */
+.btn-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius-btn);
+  background-color: var(--color-brand-500);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 20px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+.btn-brand:hover:not(:disabled) {
+  background-color: var(--color-brand-600);
+  transform: translateY(-1px);
+}
+.btn-brand:active:not(:disabled) {
+  transform: translateY(0);
+}
+.btn-brand:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 次按钮 */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius-btn);
+  background-color: transparent;
+  color: var(--color-text-primary);
+  font-weight: 500;
+  font-size: 14px;
+  padding: 10px 20px;
+  border: 1px solid var(--color-border-strong);
+  transition: border-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+  outline: none;
+}
+.btn-secondary:hover {
+  border-color: var(--color-brand-500);
+  color: var(--color-brand-400);
+}
+
+/* 金色边按钮（会员中心专用） */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: var(--radius-btn);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  background: transparent;
+  color: #F59E0B;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 16px;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+  outline: none;
+}
+.btn-gold:hover {
+  background-color: rgba(245, 158, 11, 0.1);
+}
+
+/* 标准输入框 */
+.input-brand {
+  width: 100%;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-card);
+  color: var(--color-text-primary);
+  padding: 10px 14px;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+.input-brand:focus {
+  border-color: var(--color-brand-500);
+  box-shadow: 0 0 0 3px rgba(37, 132, 255, 0.15);
+}
+.input-brand::placeholder {
+  color: var(--color-text-secondary);
+}
+
+/* 标准下拉框 */
+.select-brand {
+  border-radius: var(--radius-input);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-card);
+  color: var(--color-text-primary);
+  padding: 10px 14px;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238A94A9' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+.select-brand:focus {
+  border-color: var(--color-brand-500);
+  box-shadow: 0 0 0 3px rgba(37, 132, 255, 0.15);
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* 悬浮快捷按钮（右下角圆形） */
+.fab-button {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: var(--color-brand-500);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(37, 132, 255, 0.4);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  font-size: 22px;
+  z-index: 50;
+}
+.fab-button:hover {
+  transform: scale(1.1);
+  background-color: var(--color-brand-600);
+}
+
+/* ============================================================
+   KaTeX 公式在深色背景中的可读性
+   ============================================================ */
+.question-content .katex,
+.math-renderer .katex {
+  color: inherit;
+  font-size: 1.05em;
+}
+.question-content .katex-display,
+.math-renderer .katex-display {
+  display: block;
+  margin: 0.75em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+}
+.question-content .katex-display > .katex,
+.math-renderer .katex-display > .katex {
+  display: inline-block;
+  text-align: initial;
+}
+
+/* 题目内嵌图片（PNG/Storage URL） */
+.question-content-render .math-renderer img,
+.math-renderer img {
+  display: block;
+  max-width: min(100%, 480px);
+  height: auto;
+  margin: 0.5rem 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.question-content-render .math-renderer img[style*="inline"],
+.math-renderer img[style*="inline"] {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 0.25rem;
+  max-width: 100%;
+}
+
+.photo-search-math .katex-display {
+  margin: 0.5em 0;
+  text-align: left;
+}
+.photo-search-math .katex {
+  color: inherit;
+}
+
+/* 淡入动画 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 新手提示 tooltip */
+.onboarding-tip {
+  background-color: var(--color-brand-500);
+  color: #fff;
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(37, 132, 255, 0.35);
+  animation: fadeIn 0.3s ease;
+}
+
+/* 考试复盘 · 打印样式（window.print） */
+@media print {
+  body.exam-review-printing,
+  body.exam-review-printing * {
+    visibility: hidden;
+  }
+  body.exam-review-printing .exam-review-print-area,
+  body.exam-review-printing .exam-review-print-area * {
+    visibility: visible;
+  }
+  body.exam-review-printing .exam-review-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 16px;
+    background: #fff !important;
+    color: #111 !important;
+  }
+  body.exam-review-printing .no-print {
+    display: none !important;
+  }
+  body.exam-review-printing .exam-review-print-area table {
+    border-collapse: collapse;
+  }
+  body.exam-review-printing .exam-review-print-area th,
+  body.exam-review-printing .exam-review-print-area td {
+    border: 1px solid #ccc;
+    padding: 6px 8px;
+    color: #111 !important;
+  }
+  body.exam-review-printing .exam-review-print-area section {
+    border: 1px solid #ddd;
+    background: #fff !important;
+    color: #111 !important;
+    page-break-inside: avoid;
+  }
+  body.exam-review-printing .exam-review-print-area h3,
+  body.exam-review-printing .exam-review-print-area p {
+    color: #111 !important;
+  }
+}
+
+/* 服务端渲染的 MathType 公式（矢量 SVG 内嵌） */
+.paper-docx-preview .paper-formula-svg {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  margin: 0 2px;
+  line-height: 0;
+}
+
+.paper-docx-preview .paper-formula-svg svg {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+  /* SVG 里是绝对坐标的字体，需按比例缩放到正文行高 */
+  transform-origin: left center;
+}
+
+/* 独立成行的公式 */
+.paper-docx-preview p > .paper-formula-svg:only-child {
+  display: block;
+  margin: 0.5rem auto;
+  text-align: center;
+}
+
+/* 公式占位（未能转换时） */
+.paper-docx-preview .paper-formula-ph {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #fff7e6;
+  border: 1px dashed #f0c36d;
+  color: #b7791f;
+  font-size: 0.85em;
+  vertical-align: middle;
+}
+
+/* ---- KaTeX 重排版公式（服务端从 MathType MTEF 解析出 LaTeX）----
+ *
+ * 关键：KaTeX 的基类 .katex 是 `display:block; text-align:center; white-space:nowrap`，
+ * 直接用会让每个公式独占一行并居中，上下留大片空白（试卷原文是行内公式）。
+ * 所以必须显式改回行内块：display:inline-block + 垂直居中 + 不换行。
+ */
+.paper-docx-preview .paper-formula-tex {
+  display: inline-block;
+  vertical-align: baseline;
+  max-width: 100%;
+  margin: 0 1px;
+  line-height: inherit;
+}
+
+.paper-docx-preview .paper-formula-tex .katex {
+  /* 覆盖 KaTeX 基类的 display:block / text-align:center */
+  display: inline-block;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 1.02em;
+  line-height: inherit;
+  vertical-align: baseline;
+  /* KaTeX 用相对定位做上下标对齐，行内基线要跟正文对齐 */
+  top: 0;
+}
+
+/* 公式里的 .base（主体）也要保持行内 */
+.paper-docx-preview .paper-formula-tex .katex .base {
+  display: inline-block;
+  text-align: left;
+}
+
+/* 若确实是独立成行的公式（display 模式），去掉 KaTeX 默认的大间距 */
+.paper-docx-preview .paper-formula-tex .katex-display {
+  display: block;
+  margin: 0.4em 0;
+  text-align: center;
+}
+
+/* ---- 全端视觉统一：品牌主按钮 + 卡片微弱悬停阴影 ---- */
+button.bg-blue-600,
+button.bg-cyan-600 {
+  background-color: #2584ff;
+}
+button.bg-blue-600:hover:not(:disabled),
+button.bg-cyan-600:hover:not(:disabled) {
+  background-color: #0f70e8;
+}
+
+/* 仅作用于内容区里的非交互卡片容器，不影响按钮/输入框/可点击行 */
+main [class*="rounded-[10px]"]:not(button):not(a):not(input):not([role="button"]),
+main [class*="rounded-[12px]"]:not(button):not(a):not(input):not([role="button"]),
+main [class*="rounded-xl"]:not(button):not(a):not(input):not([role="button"]) {
+  transition: box-shadow 180ms ease, border-color 180ms ease;
+}
+main [class*="rounded-[10px]"]:not(button):not(a):not(input):not([role="button"]):hover,
+main [class*="rounded-[12px]"]:not(button):not(a):not(input):not([role="button"]):hover,
+main [class*="rounded-xl"]:not(button):not(a):not(input):not([role="button"]):hover {
+  box-shadow: 0 10px 26px rgba(2, 8, 23, 0.22);
+}

@@ -1,7 +1,15 @@
-import { recognizeHandwritingBase64, isAlibabaOcrConfigured } from '../alibabaHandwritingOcr.js'
+import {
+  recognizePhotoQuestionDoubao,
+  isDoubaoVisionOcrConfigured,
+} from '../doubaoVisionOcr.js'
 import { callDeepSeekAI, extractJson, getDeepSeekConfig } from '../deepseekClient.js'
 import { getSupabaseAdmin, isSupabaseAdminConfigured } from '../supabaseAdmin.js'
 import { insertPhotoSearchRecord } from './photoSearchStore.js'
+import {
+  PHOTO_SEARCH_SYSTEM_PROMPT,
+  enrichPhotoSearchResult,
+  parseStructuredPhotoSearchJson,
+} from './photoSearchPrompt.js'
 
 const BANK_TABLES = [
   { table: 'teacher_question_bank', label: 'teacher' },
@@ -22,6 +30,21 @@ export function extractSearchKeyword(ocrText) {
   return (best || cleaned).slice(0, 48)
 }
 
+/**
+ * 多特征提取（决策4：多特征加权检索）
+ * @returns {{keyword:string, formulaTokens:string[], qno:number|null, chineseSegs:string[]}}
+ */
+export function extractSearchFeatures(ocrText) {
+  const text = String(ocrText || '')
+  const keyword = extractSearchKeyword(text)
+  // 公式 token：y²=4x、f(x)、∫∑√π 等，题库 content/latex_blocks 常含
+  const formulaTokens = (text.match(/[A-Za-z²³_\^][\^=+\-*/²³_]?[^\s，。；;（）()]{1,18}|[∫∑√π±×÷≤≥≠]/g) || [])
+    .map((s) => s.trim()).filter((s) => s.length >= 2).slice(0, 8)
+  const qnoMatch = text.match(/第\s*(\d{1,2})\s*题/)
+  const chineseSegs = (text.match(/[\u4e00-\u9fa5]{2,8}/g) || []).slice(0, 8)
+  return { keyword, formulaTokens, qno: qnoMatch ? Number(qnoMatch[1]) : null, chineseSegs }
+}
+
 /** 简单文本相似度（公共子串占比） */
 export function textSimilarity(a, b) {
   const sa = normalizeText(a)
@@ -38,53 +61,104 @@ export function textSimilarity(a, b) {
   return Math.min(1, hits / steps)
 }
 
-export async function findSimilarBankQuestions(ocrText, limit = 5) {
-  if (!isSupabaseAdminConfigured()) return []
+/** 多特征加权打分：文本相似度 + 公式token命中 + 中文片段命中 */
+function multiFeatureScore(ocrText, row, features) {
+  const base = textSimilarity(ocrText, row.content)
+  const hay = [row.content, row.analysis, row.knowledge_point, row.options]
+    .map((x) => (typeof x === 'string' ? x : JSON.stringify(x || ''))).join(' ')
+  let bonus = 0
+  for (const t of features.formulaTokens) if (hay.includes(t)) bonus += 0.05
+  for (const s of features.chineseSegs) {
+    if (row.knowledge_point && String(row.knowledge_point).includes(s)) bonus += 0.03
+  }
+  return Math.min(1, base + bonus)
+}
 
-  const keyword = extractSearchKeyword(ocrText)
-  if (keyword.length < 6) return []
+const BANK_SELECT = 'id, content, answer, analysis, knowledge_point, subject, question_type, options, difficulty'
 
-  const admin = getSupabaseAdmin()
-  const collected = []
-
-  for (const { table } of BANK_TABLES) {
+/**
+ * GIN 全文检索（决策4：盘活 023 迁移建好的 search_text + GIN 索引）
+ * supabase-js 的 .textSearch(col, kw, {config:'simple', type:'plain'})
+ * 生成 PostgREST `plfts(simple).kw`，等价 to_tsvector @@ plainto_tsquery('simple', kw)。
+ * 失败/无结果返回 null，由调用方降级到 ilike。
+ */
+async function fullTextSearch(admin, table, keyword, limit) {
+  try {
     const { data, error } = await admin
       .from(table)
-      .select('id, content, answer, analysis, knowledge_point, subject, question_type, options, difficulty')
+      .select(BANK_SELECT)
+      .eq('visibility', 'public')
+      .textSearch('search_text', keyword, { config: 'simple', type: 'plain' })
+      .limit(limit)
+    if (error) {
+      console.warn('[photoSearch] GIN全文检索失败，将降级ilike', { table, message: error.message })
+      return null
+    }
+    return data ?? []
+  } catch (err) {
+    console.warn('[photoSearch] GIN全文检索异常，将降级ilike', { table, message: err?.message })
+    return null
+  }
+}
+
+/** ilike 降级检索（全文索引缺失/无结果时使用） */
+async function ilikeSearch(admin, table, keyword, limit) {
+  try {
+    const { data, error } = await admin
+      .from(table)
+      .select(BANK_SELECT)
       .eq('visibility', 'public')
       .ilike('content', `%${keyword}%`)
       .limit(limit)
-
     if (error) {
-      console.warn('[photoSearch] 题库检索失败', { table, message: error.message })
-      continue
+      console.warn('[photoSearch] ilike检索失败', { table, message: error.message })
+      return []
     }
+    return data ?? []
+  } catch (err) {
+    console.warn('[photoSearch] ilike检索异常', { table, message: err?.message })
+    return []
+  }
+}
 
-    for (const row of data ?? []) {
+export async function findSimilarBankQuestions(ocrText, limit = 5) {
+  if (!isSupabaseAdminConfigured()) return []
+
+  const features = extractSearchFeatures(ocrText)
+  if (features.keyword.length < 6) return []
+
+  const admin = getSupabaseAdmin()
+  const collected = []
+  const searchTrace = []
+
+  for (const { table } of BANK_TABLES) {
+    // ① 优先 GIN 全文检索；无结果/失败 → ② ilike 降级
+    const ftsRows = await fullTextSearch(admin, table, features.keyword, limit)
+    let rows = ftsRows
+    let mode = 'fts'
+    if (!ftsRows || ftsRows.length === 0) {
+      rows = await ilikeSearch(admin, table, features.keyword, limit)
+      mode = ftsRows === null ? 'ilike-fallback' : 'ilike-empty-fts'
+    }
+    searchTrace.push(`${table}:${mode}(${rows.length})`)
+
+    for (const row of rows) {
       collected.push({
         ...row,
         _table: table,
-        _score: textSimilarity(ocrText, row.content),
+        _searchMode: mode,
+        _score: multiFeatureScore(ocrText, row, features),
       })
     }
   }
 
+  console.log('[photoSearch] 检索完成', searchTrace.join(' '))
   return collected
     .sort((a, b) => b._score - a._score)
     .slice(0, limit)
 }
 
-const SYSTEM_PROMPT = `你是 K12 拍照搜题助手。根据 OCR 识别的题目文字，给出规范题干、答案、分步解析和相关知识点。
-若提供了「题库匹配题」，且与识别文字高度相关，必须优先采用题库中的标准答案与解析，并在 JSON 中标注 source 为 "bank"。
-只输出 JSON，不要 markdown：
-{
-  "question": "规范化后的完整题干",
-  "answer": "标准答案",
-  "analysis": "详细解析（分步骤）",
-  "knowledgePoints": ["知识点1", "知识点2"],
-  "source": "bank" 或 "ai",
-  "bankQuestionId": "题库题目 id 或 null"
-}`
+const SYSTEM_PROMPT = PHOTO_SEARCH_SYSTEM_PROMPT
 
 function buildUserPrompt(ocrText, candidates) {
   const parts = [`OCR 识别文字：\n${ocrText}`]
@@ -99,7 +173,7 @@ function buildUserPrompt(ocrText, candidates) {
   return parts.join('\n')
 }
 
-function mapBankHit(best, ocrText) {
+function mapBankHit(best, ocrText, candidates = []) {
   const kp = best.knowledge_point
     ? String(best.knowledge_point)
         .split(/[,，;；]/)
@@ -107,27 +181,30 @@ function mapBankHit(best, ocrText) {
         .filter(Boolean)
     : []
 
-  return {
-    ocrText,
-    question: best.content || ocrText,
-    answer: best.answer || '暂无',
-    analysis: best.analysis || '暂无',
-    knowledgePoints: kp,
-    source: 'bank',
-    bankQuestionId: String(best.id),
-    bankTable: best._table,
-    matchedQuestion: {
-      id: best.id,
-      content: best.content,
-      answer: best.answer,
-      analysis: best.analysis,
-      knowledge_point: best.knowledge_point,
-      subject: best.subject,
-      question_type: best.question_type,
-      table: best._table,
+  return enrichPhotoSearchResult(
+    {
+      ocrText,
+      question: best.content || ocrText,
+      answer: best.answer || '暂无',
+      analysis: best.analysis || '暂无',
+      knowledgePoints: kp,
+      source: 'bank',
+      bankQuestionId: String(best.id),
+      bankTable: best._table,
+      matchedQuestion: {
+        id: best.id,
+        content: best.content,
+        answer: best.answer,
+        analysis: best.analysis,
+        knowledge_point: best.knowledge_point,
+        subject: best.subject,
+        question_type: best.question_type,
+        table: best._table,
+      },
+      similarity: best._score,
     },
-    similarity: best._score,
-  }
+    candidates.length ? candidates : [best],
+  )
 }
 
 async function solveWithDeepSeek(ocrText, candidates) {
@@ -162,51 +239,13 @@ async function solveWithDeepSeek(ocrText, candidates) {
     parsed = {
       question: ocrText,
       answer: raw.slice(0, 500),
-      analysis: '',
+      stepSolution: '',
       knowledgePoints: [],
       source: 'ai',
     }
   }
 
-  const bankId = parsed.bankQuestionId ? String(parsed.bankQuestionId) : null
-  const matched =
-    bankId && candidates.find((c) => String(c.id) === bankId)
-      ? candidates.find((c) => String(c.id) === bankId)
-      : null
-
-  if (parsed.source === 'bank' && matched) {
-    return {
-      ...mapBankHit(matched, ocrText),
-      question: parsed.question || matched.content,
-      answer: parsed.answer || matched.answer,
-      analysis: parsed.analysis || matched.analysis,
-      knowledgePoints: Array.isArray(parsed.knowledgePoints)
-        ? parsed.knowledgePoints
-        : mapBankHit(matched, ocrText).knowledgePoints,
-    }
-  }
-
-  return {
-    ocrText,
-    question: parsed.question || ocrText,
-    answer: parsed.answer || '',
-    analysis: parsed.analysis || '',
-    knowledgePoints: Array.isArray(parsed.knowledgePoints) ? parsed.knowledgePoints : [],
-    source: 'ai',
-    bankQuestionId: bankId,
-    bankTable: matched?._table ?? null,
-    matchedQuestion: matched
-      ? {
-          id: matched.id,
-          content: matched.content,
-          answer: matched.answer,
-          analysis: matched.analysis,
-          knowledge_point: matched.knowledge_point,
-          table: matched._table,
-        }
-      : null,
-    similarity: matched?._score ?? 0,
-  }
+  return parseStructuredPhotoSearchJson(parsed, ocrText, candidates)
 }
 
 async function runPhotoSearchViaOrchestrator({ userId, imageBase64, imageName, clientOcrText, editedOcrText }) {
@@ -286,13 +325,13 @@ export async function runPhotoSearch({ userId, imageBase64, imageName, clientOcr
     }
   }
 
-  if (!isAlibabaOcrConfigured()) {
-    throw new Error('阿里云 OCR 未配置，请联系管理员设置 ALIBABA_ACCESS_KEY_ID / ALIBABA_ACCESS_KEY_SECRET')
+  if (!isDoubaoVisionOcrConfigured()) {
+    throw new Error('豆包视觉 OCR 未配置，请设置 DOUBAO_API_KEY 与 DOUBAO_VISION_MODEL')
   }
 
   let ocrText
   try {
-    ocrText = await recognizeHandwritingBase64(imageBase64, {
+    ocrText = await recognizePhotoQuestionDoubao(imageBase64, {
       fileName: imageName || 'photo.jpg',
     })
   } catch (ocrErr) {
@@ -316,7 +355,7 @@ export async function runPhotoSearch({ userId, imageBase64, imageName, clientOcr
   let result
   if (best && best._score >= 0.55) {
     // 题库直接命中 → success
-    result = { ...mapBankHit(best, ocrText), searchStatus: 'success' }
+    result = { ...mapBankHit(best, ocrText, candidates), searchStatus: 'success' }
   } else {
     // AI 兜底
     const aiResult = await solveWithDeepSeek(ocrText, candidates)

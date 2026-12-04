@@ -10,25 +10,25 @@ export default function ExamTimelineCard({ report }: { report: PlanningReport })
   return (
     <div className="space-y-4 rounded-xl border border-purple-500/20 bg-purple-500/[0.05] p-4">
       {report.studentProfile.examSystemNote && (
-        <p className="text-xs text-purple-200/90">
+        <p className="text-xs text-[#722ED1]/90">
           <strong>考试制度：</strong>{report.studentProfile.examSystemNote}
         </p>
       )}
       {report.studentProfile.electiveSubjects && report.studentProfile.electiveSubjects.length > 0 && (
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-[#4E5969]">
           选考科目：{report.studentProfile.electiveSubjects.join('、')}
         </p>
       )}
       {timeline && timeline.length > 0 && (
         <div>
-          <h3 className="mb-2 text-sm font-semibold text-purple-200">升学时间轴</h3>
+          <h3 className="mb-2 text-sm font-semibold text-[#722ED1]">升学时间轴</h3>
           <div className="space-y-1.5">
             {timeline.map((t, i) => (
               <div key={i} className="flex gap-2 text-xs">
-                <span className="shrink-0 font-medium text-purple-300">{t.month}</span>
-                <span className="text-slate-300">
+                <span className="shrink-0 font-medium text-[#722ED1]">{t.month}</span>
+                <span className="text-[#4E5969]">
                   {t.event}
-                  {t.note ? <span className="text-slate-500"> — {t.note}</span> : null}
+                  {t.note ? <span className="text-[#86909C]"> — {t.note}</span> : null}
                 </span>
               </div>
             ))}
@@ -37,9 +37,9 @@ export default function ExamTimelineCard({ report }: { report: PlanningReport })
       )}
       {elective && elective.length > 0 && (
         <div>
-          <h3 className="mb-2 text-sm font-semibold text-purple-200">选考科目建议</h3>
+          <h3 className="mb-2 text-sm font-semibold text-[#722ED1]">选考科目建议</h3>
           {elective.map((e, i) => (
-            <p key={i} className="mb-1 text-xs text-slate-300">
+            <p key={i} className="mb-1 text-xs text-[#4E5969]">
               <strong>{e.subject}：</strong>{e.advice}
             </p>
           ))}
@@ -47,8 +47,8 @@ export default function ExamTimelineCard({ report }: { report: PlanningReport })
       )}
       {volunteer && volunteer.length > 0 && (
         <div>
-          <h3 className="mb-2 text-sm font-semibold text-purple-200">志愿填报策略</h3>
-          <ul className="list-inside list-disc text-xs text-slate-300">
+          <h3 className="mb-2 text-sm font-semibold text-[#722ED1]">志愿填报策略</h3>
+          <ul className="list-inside list-disc text-xs text-[#4E5969]">
             {volunteer.map((v, i) => (
               <li key={i}>{v}</li>
             ))}

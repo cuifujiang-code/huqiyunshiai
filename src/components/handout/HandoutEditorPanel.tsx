@@ -3,6 +3,7 @@ import type { HandoutContent, HandoutModule } from '../../types/teacher'
 import { btnSecondary, inputClass } from '../../types/teacher'
 import { MODULE_PALETTE, createModule } from './handoutConstants'
 import { FONT_FAMILIES } from './HandoutOcrImportModal'
+import LatexFormulaEditor from '../common/LatexFormulaEditor'
 
 interface Props {
   content: HandoutContent
@@ -80,18 +81,18 @@ export default function HandoutEditorPanel({
             value={knowledgePoint}
             onChange={(e) => onKnowledgePointChange?.(e.target.value)}
           />
-          <p className="mt-1 text-xs text-slate-500">根据已选题目与知识点，调用 DeepSeek 生成总结模块</p>
+          <p className="mt-1 text-xs text-[#86909C]">根据已选题目与知识点，调用 DeepSeek 生成总结模块</p>
         </div>
       )}
 
       {missingCount > 0 && (
-        <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+        <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-[#D97706]">
           ⚠ 共 {missingCount} 处题目「答案待补充」，导出时将自动标注。
         </div>
       )}
 
       <div className="rounded-xl border border-violet-500/30 bg-violet-500/5 p-4">
-        <h3 className="mb-3 text-sm font-semibold text-violet-200">讲义封面</h3>
+        <h3 className="mb-3 text-sm font-semibold text-[#722ED1]">讲义封面</h3>
         <div className="grid gap-2 sm:grid-cols-2">
           <input
             className={`${inputClass} text-sm py-2`}
@@ -166,15 +167,15 @@ export default function HandoutEditorPanel({
           }}
           onDragEnd={() => setDragIdx(null)}
           className={`rounded-xl border p-3 transition ${
-            dragIdx === i ? 'border-cyan-400 bg-cyan-500/10' : 'border-slate-700 bg-slate-800/40'
+            dragIdx === i ? 'border-cyan-400 bg-cyan-500/10' : 'border-[#E5E6EB] bg-white/40'
           } ${mod.missingAnswer ? 'border-amber-500/50' : ''}`}
         >
-          <div className="mb-2 flex items-center gap-2 text-xs text-slate-500">
+          <div className="mb-2 flex items-center gap-2 text-xs text-[#86909C]">
             <span className="cursor-grab">⋮⋮ 拖拽排序</span>
             {mod.missingAnswer && (
-              <span className="rounded bg-amber-500/20 px-2 py-0.5 text-amber-300">答案待补充</span>
+              <span className="rounded bg-amber-500/20 px-2 py-0.5 text-[#D97706]">答案待补充</span>
             )}
-            <button type="button" className="ml-auto text-red-400" onClick={() => removeModule(i)}>
+            <button type="button" className="ml-auto text-[#F53F3F]" onClick={() => removeModule(i)}>
               删除
             </button>
           </div>
@@ -184,21 +185,21 @@ export default function HandoutEditorPanel({
             onChange={(e) => updateModule(i, { title: e.target.value })}
           />
           <div className="mb-2 flex flex-wrap items-center gap-3">
-            <label className="flex items-center gap-1 text-xs text-slate-400">
+            <label className="flex items-center gap-1 text-xs text-[#4E5969]">
               字号
               <input
                 type="number"
                 min={12}
                 max={28}
-                className="w-14 rounded border border-slate-600 bg-slate-900 px-1 py-0.5 text-white"
+                className="w-14 rounded border border-[#E5E6EB] bg-white px-1 py-0.5 text-[#1D2129]"
                 value={mod.style?.fontSize ?? 14}
                 onChange={(e) => updateStyle(i, { fontSize: Number(e.target.value) || 14 })}
               />
             </label>
-            <label className="flex items-center gap-1 text-xs text-slate-400">
+            <label className="flex items-center gap-1 text-xs text-[#4E5969]">
               字体
               <select
-                className="rounded border border-slate-600 bg-slate-900 px-1 py-0.5 text-white text-xs"
+                className="rounded border border-[#E5E6EB] bg-white px-1 py-0.5 text-[#1D2129] text-xs"
                 value={mod.style?.fontFamily ?? 'Microsoft YaHei'}
                 onChange={(e) => updateStyle(i, { fontFamily: e.target.value })}
               >
@@ -207,27 +208,27 @@ export default function HandoutEditorPanel({
                 ))}
               </select>
             </label>
-            <label className="flex items-center gap-1 text-xs text-slate-400">
+            <label className="flex items-center gap-1 text-xs text-[#4E5969]">
               颜色
               <input
                 type="color"
                 className="h-7 w-10 cursor-pointer rounded border-0"
-                value={mod.style?.color ?? '#111827'}
+                value={mod.style?.color ?? '#1D2129'}
                 onChange={(e) => updateStyle(i, { color: e.target.value })}
               />
             </label>
           </div>
-          <textarea
-            className={inputClass}
-            rows={4}
+          <LatexFormulaEditor
             value={mod.content}
-            onChange={(e) => updateModule(i, { content: e.target.value })}
+            onChange={(content) => updateModule(i, { content })}
+            placeholder="正文内容。行内公式用 $...$ 包裹，独立公式用 $$...$$。可点击「公式工具栏」插入符号。"
+            className="text-sm"
           />
         </div>
       ))}
 
       {content.modules.length === 0 && (
-        <p className="text-center text-sm text-slate-500">点击上方按钮添加模块，或从 OCR 导入</p>
+        <p className="text-center text-sm text-[#86909C]">点击上方按钮添加模块，或从 OCR 导入</p>
       )}
     </div>
   )

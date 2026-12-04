@@ -46,10 +46,10 @@ export default function BookQuestionPicker({ teacherId, selected, onChange }: Pr
   const clearAll = () => onChange([])
 
   return (
-    <div className="rounded-xl border border-slate-700 bg-slate-800/40 p-3">
+    <div className="rounded-xl border border-[#E5E6EB] bg-white/40 p-3">
       <div className="mb-2 flex items-center justify-between">
-        <h4 className="text-sm font-semibold text-slate-200">从题库选题</h4>
-        <span className="text-xs text-cyan-400">已选 {selected.length} 题</span>
+        <h4 className="text-sm font-semibold text-[#1D2129]">从题库选题</h4>
+        <span className="text-xs text-[#0A9FCF]">已选 {selected.length} 题</span>
       </div>
       <div className="mb-2 flex gap-2">
         <input
@@ -64,23 +64,23 @@ export default function BookQuestionPicker({ teacherId, selected, onChange }: Pr
         </button>
       </div>
       <div className="mb-2 flex gap-2">
-        <button type="button" className="text-xs text-cyan-400" onClick={selectAll}>
+        <button type="button" className="text-xs text-[#0A9FCF]" onClick={selectAll}>
           全选本页
         </button>
-        <button type="button" className="text-xs text-slate-500" onClick={clearAll}>
+        <button type="button" className="text-xs text-[#86909C]" onClick={clearAll}>
           清空
         </button>
       </div>
       <div className="max-h-48 space-y-1 overflow-y-auto">
         {loading ? (
-          <p className="py-4 text-center text-xs text-slate-500">加载中…</p>
+          <p className="py-4 text-center text-xs text-[#86909C]">加载中…</p>
         ) : list.length === 0 ? (
-          <p className="py-4 text-center text-xs text-slate-500">暂无题目</p>
+          <p className="py-4 text-center text-xs text-[#86909C]">暂无题目</p>
         ) : (
           list.map((q) => (
             <label
               key={q.id}
-              className="flex cursor-pointer items-start gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-700/50"
+              className="flex cursor-pointer items-start gap-2 rounded-lg px-2 py-1.5 hover:bg-[#F2F3F5]/50"
             >
               <input
                 type="checkbox"
@@ -88,12 +88,12 @@ export default function BookQuestionPicker({ teacherId, selected, onChange }: Pr
                 checked={!!q.id && selectedIds.has(q.id)}
                 onChange={() => toggle(q)}
               />
-              <span className="min-w-0 flex-1 text-xs text-slate-300">
-                <span className="text-slate-500">{q.question_type} · </span>
+              <span className="min-w-0 flex-1 text-xs text-[#4E5969]">
+                <span className="text-[#86909C]">{q.question_type} · </span>
                 {(q.content || '').slice(0, 60)}
                 {(q.content?.length ?? 0) > 60 ? '…' : ''}
                 {q.knowledge_point && (
-                  <span className="ml-1 text-violet-400">[{q.knowledge_point}]</span>
+                  <span className="ml-1 text-[#722ED1]">[{q.knowledge_point}]</span>
                 )}
               </span>
             </label>

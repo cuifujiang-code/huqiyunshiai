@@ -40,13 +40,13 @@ export default function PlanningPreviewPanel({
   onGanttToggle,
 }: Props) {
   return (
-    <div className="flex min-h-[480px] flex-col rounded-2xl border border-blue-500/20 bg-slate-900/60 p-5 sm:min-h-[calc(100vh-140px)] sm:p-6">
+    <div className="flex min-h-[480px] flex-col rounded-2xl border border-blue-500/20 bg-white/60 p-5 sm:min-h-[calc(100vh-140px)] sm:p-6">
       {message && (
         <p
           className={`mb-4 rounded-lg border px-3 py-2 text-sm ${
             isWarning
-              ? 'border-amber-500/40 bg-amber-500/15 text-amber-200'
-              : 'border-blue-500/30 bg-blue-500/10 text-blue-200'
+              ? 'border-amber-500/40 bg-amber-500/15 text-[#D97706]'
+              : 'border-blue-500/30 bg-blue-500/10 text-[#165DFF]'
           }`}
         >
           {message}
@@ -59,7 +59,7 @@ export default function PlanningPreviewPanel({
             <div className="absolute inset-0 animate-spin rounded-full border-2 border-blue-500/20 border-t-cyan-400" />
             <div className="absolute inset-2 animate-pulse rounded-full bg-blue-500/10" />
           </div>
-          <p className="mt-6 text-sm text-blue-200">多 AI 协同分析中：成绩波动 → 省考政策 → 规划生成 → 质检统稿…</p>
+          <p className="mt-6 text-sm text-[#165DFF]">多 AI 协同分析中：成绩波动 → 省考政策 → 规划生成 → 质检统稿…</p>
           <div className="mt-4 flex gap-1">
             {[0, 1, 2].map((i) => (
               <span
@@ -77,7 +77,7 @@ export default function PlanningPreviewPanel({
           <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-2xl border border-blue-500/20 bg-blue-500/10 text-4xl">
             🎯
           </div>
-          <p className="max-w-sm text-slate-400">
+          <p className="max-w-sm text-[#4E5969]">
             请输入学生信息，AI 将为您生成专属教育规划方案
           </p>
         </div>
@@ -87,10 +87,13 @@ export default function PlanningPreviewPanel({
         <>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-lg font-semibold text-blue-100">{report.title}</h2>
-              <p className="text-xs text-slate-500">
+              <h2 className="text-lg font-semibold text-[#1D2129]">{report.title}</h2>
+              <p className="text-xs text-[#86909C]">
                 生成时间：{new Date(report.generatedAt).toLocaleString('zh-CN')}
                 {report.source === 'mock' && ' · 示例数据'}
+                {(report.source === 'database-driven' || report.source === 'database-driven-degraded') &&
+                  ' · 数据库驱动'}
+                {report.source === 'ai-data-driven-degraded' && ' · 含估算数据'}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -99,7 +102,7 @@ export default function PlanningPreviewPanel({
                   type="button"
                   onClick={onSave}
                   disabled={saving || saved}
-                  className="rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-1.5 text-xs text-blue-200 hover:bg-blue-500/20 disabled:opacity-60"
+                  className="rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-1.5 text-xs text-[#165DFF] hover:bg-blue-500/20 disabled:opacity-60"
                 >
                   {saved ? '已保存' : saving ? '保存中…' : '保存方案'}
                 </button>
@@ -109,7 +112,7 @@ export default function PlanningPreviewPanel({
                   type="button"
                   onClick={onExportPdf}
                   disabled={exporting}
-                  className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs text-cyan-200 hover:bg-cyan-500/20 disabled:opacity-60"
+                  className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs text-[#0A9FCF] hover:bg-cyan-500/20 disabled:opacity-60"
                 >
                   {exporting ? '打开中…' : '导出 PDF'}
                 </button>

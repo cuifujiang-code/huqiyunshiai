@@ -34,24 +34,24 @@ export default function ProgressChecklist({
   const getProgressKey = (pi: number, ti: number) => `${pi}-${ti}`
 
   return (
-    <div className="rounded-2xl border border-blue-500/20 bg-slate-900/60 p-5">
+    <div className="rounded-2xl border border-blue-500/20 bg-white/60 p-5">
       {/* Header */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-blue-100">阶段任务清单</h3>
-          <p className="text-xs text-slate-500">
+          <h3 className="text-sm font-semibold text-[#1D2129]">阶段任务清单</h3>
+          <p className="text-xs text-[#86909C]">
             {completedCount}/{totalTasks} 项已完成
           </p>
         </div>
         {/* Progress bar */}
         <div className="flex items-center gap-2">
-          <div className="h-2 w-28 overflow-hidden rounded-full bg-slate-700/60">
+          <div className="h-2 w-28 overflow-hidden rounded-full bg-[#F2F3F5]/60">
             <div
               className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 transition-all duration-500"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
-          <span className="text-sm font-bold text-cyan-300">{progressPercent}%</span>
+          <span className="text-sm font-bold text-[#0A9FCF]">{progressPercent}%</span>
         </div>
       </div>
 
@@ -62,14 +62,14 @@ export default function ProgressChecklist({
           const phaseTotal = group.tasks.length
 
           return (
-            <div key={pi} className="overflow-hidden rounded-xl border border-slate-700/40">
+            <div key={pi} className="overflow-hidden rounded-xl border border-[#E5E6EB]/40">
               {/* Phase header */}
               <button
                 type="button"
                 onClick={() =>
                   setExpandedPhases((prev) => ({ ...prev, [pi]: !prev[pi] }))
                 }
-                className="flex w-full items-center justify-between bg-slate-800/40 px-4 py-2.5 text-left transition hover:bg-slate-800/60"
+                className="flex w-full items-center justify-between bg-white/40 px-4 py-2.5 text-left transition hover:bg-white/60"
               >
                 <div className="flex items-center gap-2">
                   <span
@@ -77,13 +77,13 @@ export default function ProgressChecklist({
                   >
                     ▶
                   </span>
-                  <span className="text-sm font-medium text-blue-100">{group.phase}</span>
-                  <span className="rounded-full bg-slate-700/60 px-2 py-0.5 text-[10px] text-slate-400">
+                  <span className="text-sm font-medium text-[#1D2129]">{group.phase}</span>
+                  <span className="rounded-full bg-[#F2F3F5]/60 px-2 py-0.5 text-[10px] text-[#4E5969]">
                     {phaseCompleted}/{phaseTotal}
                   </span>
                 </div>
                 {phaseCompleted === phaseTotal && phaseTotal > 0 && (
-                  <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-300">
+                  <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] text-[#00A870]">
                     已完成
                   </span>
                 )}
@@ -113,8 +113,8 @@ export default function ProgressChecklist({
                           onClick={() => onToggle?.(pi, ti)}
                           className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 transition ${
                             readOnly
-                              ? 'cursor-default border-slate-600'
-                              : 'cursor-pointer border-slate-500 hover:border-cyan-400'
+                              ? 'cursor-default border-[#E5E6EB]'
+                              : 'cursor-pointer border-[#E5E6EB] hover:border-cyan-400'
                           } ${
                             isCompleted
                               ? 'border-emerald-500 bg-emerald-500/20'
@@ -123,7 +123,7 @@ export default function ProgressChecklist({
                         >
                           {isCompleted && (
                             <svg
-                              className="h-3 w-3 text-emerald-300"
+                              className="h-3 w-3 text-[#00A870]"
                               fill="none"
                               viewBox="0 0 24 24"
                               stroke="currentColor"
@@ -139,17 +139,17 @@ export default function ProgressChecklist({
                           <p
                             className={`text-sm ${
                               isCompleted
-                                ? 'text-slate-500 line-through'
-                                : 'text-slate-200'
+                                ? 'text-[#86909C] line-through'
+                                : 'text-[#1D2129]'
                             }`}
                           >
                             {task.name}
                           </p>
-                          <div className="mt-0.5 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-slate-500">
+                          <div className="mt-0.5 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-[#86909C]">
                             <span>{task.duration}</span>
                             <span>{task.criteria}</span>
                             {sp?.notes && (
-                              <span className="text-amber-400">备注：{sp.notes}</span>
+                              <span className="text-[#D97706]">备注：{sp.notes}</span>
                             )}
                           </div>
                           {task.knowledgePoints.length > 0 && (
@@ -157,7 +157,7 @@ export default function ProgressChecklist({
                               {task.knowledgePoints.map((kp) => (
                                 <span
                                   key={kp}
-                                  className="rounded bg-slate-800/80 px-1.5 py-0.5 text-[10px] text-slate-500"
+                                  className="rounded bg-white/80 px-1.5 py-0.5 text-[10px] text-[#86909C]"
                                 >
                                   {kp}
                                 </span>
@@ -168,7 +168,7 @@ export default function ProgressChecklist({
 
                         {/* Completed info */}
                         {sp?.completedAt && (
-                          <span className="shrink-0 text-[10px] text-slate-600">
+                          <span className="shrink-0 text-[10px] text-[#4E5969]">
                             {new Date(sp.completedAt).toLocaleDateString('zh-CN')}
                           </span>
                         )}
@@ -183,7 +183,7 @@ export default function ProgressChecklist({
       </div>
 
       {(!readOnly) && (
-        <p className="mt-3 text-[10px] text-slate-600">
+        <p className="mt-3 text-[10px] text-[#4E5969]">
           勾选任务标记完成进度，教师可在教师端同步查看
         </p>
       )}

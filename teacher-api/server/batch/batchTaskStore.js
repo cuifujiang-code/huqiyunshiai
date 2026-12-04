@@ -5,6 +5,7 @@ import {
   getSupabaseAdmin,
   isSupabaseAdminConfigured,
 } from '../supabaseAdmin.js'
+import { createQuestionsBatch } from '../teacher/questionBankStore.js'
 
 const TASKS = 'batch_decompose_tasks'
 const ITEMS = 'batch_decompose_items'
@@ -28,7 +29,7 @@ function formatSupabaseError(error) {
   return parts.join('; ')
 }
 
-/** batch_question_bank 读写专用：统一走 createServiceRoleClient（SUPABASE_SERVICE_ROLE_KEY） */
+/** batch_question_bank 读写专用：统一走本地 PG 适配器 createServiceRoleClient */
 function getBatchQuestionBankClient() {
   return createServiceRoleClient()
 }
@@ -171,18 +172,38 @@ export async function listBatchTasksByTeacher(teacherId, limit = 30) {
   const admin = getSupabaseAdmin()
   const { data, error } = await admin
     .from(TASKS)
-    .select('*')
+    .select('batch_id, teacher_id, file_name, subject, grade, status, total_items, completed_items, total_questions, imported_questions, error_message, created_at, updated_at')
     .eq('teacher_id', teacherId)
     .order('created_at', { ascending: false })
     .limit(limit)
   if (error) throw new Error(error.message)
-  return data ?? []
+  // 排除非拆题任务（辅导书导入复用本表，但不属于批量拆题）
+  return (data ?? []).filter((t) => t.subject !== '辅导书')
 }
 
 export async function markBatchRunning(batchId) {
   const admin = getSupabaseAdmin()
   const { error } = await admin.from(TASKS).update({ status: 'running', updated_at: nowIso() }).eq('batch_id', batchId)
   if (error) throw new Error(error.message)
+}
+
+/**
+ * P1-12：唯一的任务终态裁决函数
+ * 以 batch_question_bank 真实入库数量 + 分块状态计数决定最终状态：
+ * - realCount > 0 且有失败分块 → partial
+ * - realCount > 0 且无失败分块 → completed
+ * - realCount = 0 → failed
+ *
+ * 所有状态修正入口（markBatchFailed / recoverTaskStatusFromBankCount /
+ * finalizeBatchTaskFromDatabase / emergencyRecover / reconcileBatchTaskFromBank）
+ * 必须委托本函数，禁止各自内联重复判断。
+ */
+export function resolveTaskStatus(realCount, itemCounts = {}) {
+  const count = Number(realCount)
+  if (Number.isFinite(count) && count > 0) {
+    return (Number(itemCounts.failed ?? 0) > 0) ? 'partial' : 'completed'
+  }
+  return 'failed'
 }
 
 /** 启动 worker 前将 failed/partial 重置为 pending，便于自愈重跑 */
@@ -252,7 +273,7 @@ export async function markBatchFailed(batchId, message) {
 
   if (realCount > 0) {
     const counts = await countItemsByStatus(batchId).catch(() => ({}))
-    const status = (counts.failed ?? 0) > 0 ? 'partial' : 'completed'
+    const status = resolveTaskStatus(realCount, counts)
     const admin = getSupabaseAdmin()
     const { error } = await admin.from(TASKS).update({
       status,
@@ -297,10 +318,8 @@ export async function reconcileBatchTaskFromBank(batchId) {
   if (hasWorkRemaining) return task
 
   let nextStatus = task.status
-  if (realCount > 0) {
-    nextStatus = (counts.failed ?? 0) > 0 ? 'partial' : 'completed'
-  } else if (['running', 'pending'].includes(task.status)) {
-    nextStatus = 'failed'
+  if (realCount > 0 || ['running', 'pending'].includes(task.status)) {
+    nextStatus = resolveTaskStatus(realCount, counts)
   }
 
   const needsUpdate =
@@ -349,7 +368,8 @@ export async function fetchPendingItems(batchId, limit = 10) {
 
 export async function markItemProcessing(itemId) {
   const admin = getSupabaseAdmin()
-  await admin.from(ITEMS).update({ status: 'processing', updated_at: nowIso() }).eq('id', itemId)
+  const { error } = await admin.from(ITEMS).update({ status: 'processing', updated_at: nowIso() }).eq('id', itemId)
+  if (error) throw new Error(`markItemProcessing 失败: ${error.message}`)
 }
 
 export async function markItemCompleted(itemId, questions) {
@@ -365,11 +385,12 @@ export async function markItemCompleted(itemId, questions) {
 
 export async function markItemFailed(itemId, message) {
   const admin = getSupabaseAdmin()
-  await admin.from(ITEMS).update({
+  const { error } = await admin.from(ITEMS).update({
     status: 'failed',
     error_message: message,
     updated_at: nowIso(),
   }).eq('id', itemId)
+  if (error) throw new Error(`markItemFailed 失败: ${error.message}`)
 }
 
 export async function countItemsByStatus(batchId) {
@@ -471,11 +492,13 @@ export async function emergencyRecover(batchId, errorReason = 'Worker 异常') {
   }
 
   if (realCount > 0) {
+    const counts = await countItemsByStatus(batchId).catch(() => ({}))
+    const status = resolveTaskStatus(realCount, counts)
     const admin = getSupabaseAdmin()
     const { error } = await admin.from(TASKS).update({
       imported_questions: realCount,
       total_questions: realCount,
-      status: 'completed',
+      status,
       error_message: null,
       updated_at: nowIso(),
     }).eq('batch_id', batchId)
@@ -483,8 +506,8 @@ export async function emergencyRecover(batchId, errorReason = 'Worker 异常') {
       console.error('[batchTaskStore] emergencyRecover 更新任务状态失败', { batchId, message: error.message })
       throw new Error(error.message)
     }
-    console.log(`[紧急恢复] batchId=${batchId}，数据库实际题目数=${realCount}，已强制修正为 completed`)
-    return { recovered: true, status: 'completed', realCount, done: true }
+    console.log(`[紧急恢复] batchId=${batchId}，数据库实际题目数=${realCount}，已按真实分块状态修正为 ${status}`)
+    return { recovered: true, status, realCount, done: true }
   }
 
   await markBatchFailed(batchId, reason)
@@ -499,10 +522,7 @@ export async function recoverTaskStatusFromBankCount(batchId, itemCounts = {}) {
     return { corrected: false, realCount: 0, status: 'failed' }
   }
 
-  let status = 'completed'
-  if ((itemCounts.failed ?? 0) > 0) {
-    status = 'partial'
-  }
+  let status = resolveTaskStatus(realCount, itemCounts)
 
   const admin = getSupabaseAdmin()
   const { error } = await admin.from(TASKS).update({
@@ -523,10 +543,7 @@ export async function recoverTaskStatusFromBankCount(batchId, itemCounts = {}) {
 export async function finalizeBatchTaskFromDatabase(batchId, itemCounts = {}) {
   const realCount = await countBatchQuestionsInBank(batchId)
 
-  let status = realCount > 0 ? 'completed' : 'failed'
-  if (realCount > 0 && (itemCounts.failed ?? 0) > 0) {
-    status = 'partial'
-  }
+  const status = resolveTaskStatus(realCount, itemCounts)
 
   const admin = getSupabaseAdmin()
   const patch = {
@@ -592,27 +609,14 @@ export async function syncTeacherQuestionBankFromBatch(batchId, teacherId) {
   if (error) throw new Error(error.message)
   if (!data?.length) return 0
 
-  const tqbRows = data.map((q) => ({
-    teacher_id: teacherId,
-    subject: q.subject,
-    grade: q.grade,
-    knowledge_point: q.knowledge_point,
-    question_type: q.question_type,
-    difficulty: q.difficulty,
-    content: q.content,
-    options: q.options ?? [],
-    answer: q.answer,
-    analysis: q.analysis,
+  const result = await createQuestionsBatch(teacherId, data.map((q) => ({
+    ...q,
     source: '批量拆题',
-    tags: q.tags ?? [],
-    updated_at: nowIso(),
-  }))
-
-  const { error: tqbErr } = await getSupabaseAdmin().from('teacher_question_bank').insert(tqbRows)
-  if (tqbErr) throw new Error(tqbErr.message)
-
-  console.log('[batchTaskStore] teacher_question_bank 批量同步完成', { batchId, count: tqbRows.length })
-  return tqbRows.length
+  })))
+  const count = Array.isArray(result) ? result.length : (result.items?.length ?? 0)
+  const tagging = Array.isArray(result) ? null : result.topicTagging
+  console.log('[batchTaskStore] teacher_question_bank 批量同步完成', { batchId, count, topicTagging: tagging })
+  return count
 }
 
 /** 以 batch_question_bank 实际数量同步 batch_decompose_tasks.imported_questions */

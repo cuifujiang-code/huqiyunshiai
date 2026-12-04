@@ -1,0 +1,214 @@
+{
+  "at": "2026-12-03T06:19:48.782Z",
+  "total": 26,
+  "pass": 26,
+  "fail": 0,
+  "results": [
+    {
+      "name": "路由 工作台 /teacher/dashboard",
+      "pass": true,
+      "detail": "文本548字 路径/teacher/dashboard 报错0"
+    },
+    {
+      "name": "路由 智能组卷 /teacher/exam-builder",
+      "pass": true,
+      "detail": "文本2215字 路径/teacher/exam-builder 报错0"
+    },
+    {
+      "name": "路由 试卷工具箱 /teacher/paper-tools",
+      "pass": true,
+      "detail": "文本612字 路径/teacher/paper-tools 报错0"
+    },
+    {
+      "name": "路由 讲义工作台 /teacher/handout-studio",
+      "pass": true,
+      "detail": "文本829字 路径/teacher/handout-studio 报错0"
+    },
+    {
+      "name": "路由 教辅书工坊 /teacher/textbook-workshop",
+      "pass": true,
+      "detail": "文本427字 路径/teacher/textbook-workshop 报错0"
+    },
+    {
+      "name": "路由 我的题库 /teacher/question-bank",
+      "pass": true,
+      "detail": "文本3041字 路径/teacher/question-bank 报错0"
+    },
+    {
+      "name": "路由 学情看板 /teacher/student-analytics",
+      "pass": true,
+      "detail": "文本679字 路径/teacher/student-analytics 报错0"
+    },
+    {
+      "name": "路由 任务调度台 /teacher/agent-tasks",
+      "pass": true,
+      "detail": "文本1764字 路径/teacher/agent-tasks 报错0"
+    },
+    {
+      "name": "路由 自检控制台 /teacher/selfcheck",
+      "pass": true,
+      "detail": "文本506字 路径/teacher/selfcheck 报错0"
+    },
+    {
+      "name": "路由 验收地图 /help/acceptance-map",
+      "pass": true,
+      "detail": "文本1929字 路径/help/acceptance-map 报错0"
+    },
+    {
+      "name": "路由 管理后台 /admin/dashboard",
+      "pass": true,
+      "detail": "文本902字 路径/admin/dashboard 报错0"
+    },
+    {
+      "name": "路由 质量看板 /admin/quality-dashboard",
+      "pass": true,
+      "detail": "文本1935字 路径/admin/quality-dashboard 报错0"
+    },
+    {
+      "name": "路由 学生学习中心 /student/dashboard",
+      "pass": true,
+      "detail": "文本585字 路径/student/dashboard 报错0"
+    },
+    {
+      "name": "路由 AI学习诊断 /student/diagnosis",
+      "pass": true,
+      "detail": "文本373字 路径/student/diagnosis 报错0"
+    },
+    {
+      "name": "路由 AI教育规划 /student/planning",
+      "pass": true,
+      "detail": "文本385字 路径/student/planning 报错0"
+    },
+    {
+      "name": "路由 我的规划 /student/my-plan",
+      "pass": true,
+      "detail": "文本548字 路径/student/my-plan 报错0"
+    },
+    {
+      "name": "路由 家长学涯路线图 /parent/roadmap",
+      "pass": true,
+      "detail": "文本205字 路径/parent/roadmap 报错0"
+    },
+    {
+      "name": "题库检索 /api/teacher/questions/search",
+      "pass": true,
+      "detail": "status=200 items=12"
+    },
+    {
+      "name": "试卷版式渲染 /api/paper-tools/render-html",
+      "pass": true,
+      "detail": "status=200 HTML 27111 字节，含 paper-title"
+    },
+    {
+      "name": "试卷 PDF 导出 /api/paper-tools/exam-layout-pdf",
+      "pass": true,
+      "detail": "status=200 72KB 真 PDF"
+    },
+    {
+      "name": "质量看板 /api/admin/commander/metrics（基线）",
+      "pass": true,
+      "detail": "totalTasks=49 autoFix=22 critical=0"
+    },
+    {
+      "name": "自检自愈流 /api/teacher/selfcheck/stream",
+      "pass": true,
+      "detail": "事件13条 QA3次 Fix2次 终态=success 耗时=3708ms"
+    },
+    {
+      "name": "看板联动（自检后指标应增长）",
+      "pass": true,
+      "detail": "total +2，autoFix +1，critical=0"
+    },
+    {
+      "name": "自检页真机可点且出现 QA 文案",
+      "pass": true,
+      "detail": "页面含 QA 事件"
+    },
+    {
+      "name": "验收地图可访问并可截图",
+      "pass": true,
+      "detail": "/home/ubuntu/accept_map.png"
+    },
+    {
+      "name": "质量看板可访问并可截图",
+      "pass": true,
+      "detail": "/home/ubuntu/accept_quality.png"
+    }
+  ],
+  "sse": [
+    {
+      "type": "start",
+      "node": "start",
+      "message": "开始自检：四棱锥 · 带原图 · 平行+距离",
+      "verdict": null
+    },
+    {
+      "type": "stage",
+      "node": "execute",
+      "message": "执行智能体开始产出（parse）",
+      "verdict": null
+    },
+    {
+      "type": "qa",
+      "node": "qa",
+      "message": "QA 裁判审核 → FAIL",
+      "verdict": "FAIL"
+    },
+    {
+      "type": "stage",
+      "message": "第 1 次反思：点睛评析超长",
+      "verdict": null
+    },
+    {
+      "type": "fix",
+      "node": "fix",
+      "message": "第 1/5 次深修：SUMMARY_TOO_LONG",
+      "verdict": null
+    },
+    {
+      "type": "stage",
+      "message": "点睛评析 57 字超出 50 字上限，触发压缩",
+      "verdict": null
+    },
+    {
+      "type": "fix",
+      "node": "fix",
+      "message": "修复动作：summary_compress｜57字 → 46字",
+      "verdict": null
+    },
+    {
+      "type": "qa",
+      "node": "qa",
+      "message": "第 1 次复审 → PASS",
+      "verdict": "PASS"
+    },
+    {
+      "type": "stage",
+      "message": "已沉淀记忆 c55fc3c1（修复 1 次后达标）",
+      "verdict": null
+    },
+    {
+      "type": "stage",
+      "node": "execute",
+      "message": "执行智能体开始产出（layout）",
+      "verdict": null
+    },
+    {
+      "type": "qa",
+      "node": "qa",
+      "message": "QA 裁判审核 → PASS",
+      "verdict": "PASS"
+    },
+    {
+      "type": "stage",
+      "message": "首版即通过质检，无瑕疵交付",
+      "verdict": null
+    },
+    {
+      "type": "final",
+      "node": "done",
+      "message": "全流程通过质检，已交付",
+      "verdict": null
+    }
+  ]
+}

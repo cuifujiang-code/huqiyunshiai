@@ -64,8 +64,8 @@ export default async function handler(req, res) {
     if (!isBatchStoreConfigured()) {
       return jsonResponse(res, 503, {
         success: false,
-        error: 'Supabase 未配置：请设置 SUPABASE_URL 与 SUPABASE_SERVICE_ROLE_KEY',
-        message: 'Supabase 未配置',
+        error: '本地数据库不可用，请检查 PostgreSQL 服务',
+        message: '本地数据库不可用',
       })
     }
 
