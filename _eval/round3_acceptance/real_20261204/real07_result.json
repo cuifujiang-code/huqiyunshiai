@@ -39,7 +39,7 @@
    "srcH": 267
   }
  ],
- "parseMs": 59136,
+ "parseMs": 96128,
  "pdfHttp": 200,
  "pdfBytes": 237361,
  "batch": {
@@ -49,6 +49,6 @@
   "page": 3,
   "content": "16正方形ADEF与梯形ABCD",
   "notes": "含空间坐标系图",
-  "elapsedMs": 62446
+  "elapsedMs": 99375
  }
 }

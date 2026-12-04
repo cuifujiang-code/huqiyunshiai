@@ -33,7 +33,7 @@
    "note": "主控自愈重绘（QA 认证，印刷级矢量图）",
    "redraw": {
     "engine": "master-commander",
-    "taskId": "cmd_mx8oykvi_42dcc5e3",
+    "taskId": "cmd_mx8pq8bg_573a80b8",
     "shape": "none",
     "qa": "PASS",
     "attempt": "首版通过"
@@ -49,7 +49,7 @@
    "note": "主控自愈重绘（QA 认证，印刷级矢量图）",
    "redraw": {
     "engine": "master-commander",
-    "taskId": "cmd_mx8oz5ci_e16dea25",
+    "taskId": "cmd_mx8pqmw9_fb69a997",
     "shape": "prism4",
     "qa": "PASS",
     "attempt": "重试后通过"
@@ -59,9 +59,9 @@
    "srcH": 250
   }
  ],
- "parseMs": 53012,
+ "parseMs": 44161,
  "pdfHttp": 200,
- "pdfBytes": 425505,
+ "pdfBytes": 420566,
  "batch": {
   "id": "real10",
   "file": "real10.jpg",
@@ -69,6 +69,6 @@
   "page": 2,
   "content": "8等腰直角三角形反射、9-11、填空12-17",
   "notes": "含光线反射图、抛物线",
-  "elapsedMs": 56434
+  "elapsedMs": 47462
  }
 }

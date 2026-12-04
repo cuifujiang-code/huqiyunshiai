@@ -119,3 +119,24 @@ redraw: tight-visual  PASS  F1=0.9371(>=0.75)  SSIM=0.8787(>=0.85)  chamfer=0.65
 证据：`_eval/round3_acceptance/real_20261204/real09_q7_enhanced_evidence.png`。
 
 结论：real09 内容 11/11 无法通过任何图像增强/OCR 恢复，必须重拍该页（硬门槛唯一缺口，属外部输入）。
+## 十、新增模板与最新真机复跑（16:25）
+
+新增 `square-trapezoid` 组合体模板（正方形 ADEF ⊥ 梯形 ABCD）：`ggbTextbookFigure` 模板+参数分支、
+`geometryOcclusion.FACES`、`figureSpecRedraw` prompt/validate、单测（不变量+断言+渲染）全过。
+测试：B1 12/12、B2 **9/9**（新增组合体用例）。部署 `_bak_round3_20261204_1612`，health 200。
+
+最新 11 张真机（同一部署）：
+
+| 指标 | 旧值 | 新值 |
+|---|---|---|
+| 出图率 | 7/11 | **8/11**（real05/real09 恢复；real04 因提示词变更回退） |
+| 缺失 | 4 | **3**（real04、real06 图2、real07） |
+| 错图 | 0 | 0 |
+| 未验证 | 0 | 0 |
+| 内容完整 | 10/11 | 10/11（real09 选项 D 照片遮挡） |
+
+回归：18_real PASS（standardRedraw=1+脚注）、high_clean PASS（TV=1）、high_dirty PASS（commander=1）。
+
+结论：组合体模板已就位（单测证明几何正确），但本批 real07 的 AI 结构仍输出 `none`/不可用，未命中模板；
+real04（双纽线/坐标系）因 shape 列表扩容后 AI 答案变化而回退 —— 说明「提示词变更引起的 AI 决策抖动」仍是出图率的主要方差源。
+下一步优先：real04 坐标系类固定走 `shape=none+curves` 路径（不再让 AI 在模板间摇摆）。

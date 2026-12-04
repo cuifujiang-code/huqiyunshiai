@@ -32,17 +32,17 @@
    "note": "主控自愈重绘（QA 认证，印刷级矢量图）",
    "redraw": {
     "engine": "master-commander",
-    "taskId": "cmd_mx8ok3kl_d9da6b65",
+    "taskId": "cmd_mx8pr9hk_718799b9",
     "shape": "prism3",
     "qa": "PASS",
-    "attempt": "重试后通过"
+    "attempt": "首版通过"
    },
    "caption": "三棱柱$ABC-A_1B_1C_1$，标注各顶点，$O$为$AB$中点",
    "srcW": 328,
    "srcH": 302
   }
  ],
- "parseMs": 40443,
+ "parseMs": 21120,
  "pdfHttp": 200,
  "pdfBytes": 343096,
  "batch": {
@@ -52,6 +52,6 @@
   "page": 3,
   "content": "18三棱柱、19椭圆",
   "notes": "含三棱柱与椭圆坐标图",
-  "elapsedMs": 43806
+  "elapsedMs": 24456
  }
 }
