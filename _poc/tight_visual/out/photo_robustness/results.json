@@ -1,0 +1,58 @@
+[
+ {
+  "name": "rot3",
+  "verdict": "PASS",
+  "accepted": true,
+  "f1": 0.902,
+  "ssim": 0.8817,
+  "chamfer": 1.141,
+  "aspect": 0.0017,
+  "judge": "PASS",
+  "warn": [
+   "画布 482×818，已按实际比例校正视口以防图形拉伸",
+   "已裁白边：692×595（原画布 ）"
+  ]
+ },
+ {
+  "name": "persp",
+  "verdict": "PASS",
+  "accepted": true,
+  "f1": 0.8907,
+  "ssim": 0.8764,
+  "chamfer": 1.22,
+  "aspect": 0.0006,
+  "judge": "PASS",
+  "warn": [
+   "画布 482×818，已按实际比例校正视口以防图形拉伸",
+   "已裁白边：694×617（原画布 ）"
+  ]
+ },
+ {
+  "name": "blur_lowcontrast",
+  "verdict": "PASS",
+  "accepted": true,
+  "f1": 0.8938,
+  "ssim": 0.8882,
+  "chamfer": 0.89,
+  "aspect": 0.0014,
+  "judge": "PASS",
+  "warn": [
+   "画布 482×818，已按实际比例校正视口以防图形拉伸",
+   "已裁白边：694×609（原画布 ）"
+  ]
+ },
+ {
+  "name": "shadow_noise",
+  "verdict": "PASS",
+  "accepted": true,
+  "f1": 0.8632,
+  "ssim": 0.8993,
+  "chamfer": 0.951,
+  "aspect": 0.001,
+  "judge": "REJECT",
+  "warn": [
+   "1 条疑似连线未过墨迹裁决，已剔除",
+   "画布 482×818，已按实际比例校正视口以防图形拉伸"
+  ]
+ }
+]
