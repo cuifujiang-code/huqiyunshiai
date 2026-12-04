@@ -207,6 +207,16 @@ export function applyShapeTemplate(spec) {
     const E = [0, side, side]
     const F = [0, 0, side]
     const points = { A, B, C, D, E, F, ...(spec.points || {}) }
+    // 棱上分点（extraPoints，如 M 在 EC 上）：与通用分支同语义，必须在遮挡计算前落点
+    for (const [name, def] of Object.entries(spec.extraPoints || {})) {
+      if (Array.isArray(def?.at)) { points[name] = def.at.map(Number); continue }
+      const edge = def?.edge
+      if (!Array.isArray(edge) || edge.length !== 2) continue
+      const pa = points[edge[0]], pb = points[edge[1]]
+      if (!pa || !pb) continue
+      const t = Math.min(1, Math.max(0, Number(def.t ?? 0.5)))
+      points[name] = [pa[0] + (pb[0] - pa[0]) * t, pa[1] + (pb[1] - pa[1]) * t, pa[2] + (pb[2] - pa[2]) * t]
+    }
     const edges = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A'], ['D', 'E'], ['E', 'F'], ['F', 'A']]
     const extraSeg = (spec.extraSegments || []).filter((e) => points[e[0]] && points[e[1]])
     const extraDash = (spec.extraDashed || []).filter((e) => points[e[0]] && points[e[1]])
