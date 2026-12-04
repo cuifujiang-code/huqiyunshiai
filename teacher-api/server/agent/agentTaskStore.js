@@ -57,6 +57,11 @@ function toPublic(row) {
     resultPath: row.result_path || null,
     error: row.error_code ? { code: row.error_code, message: row.error_message } : null,
     traceId: row.trace_id || null,
+    attemptCount: Number(row.attempt_count) || 0,
+    maxAttempts: Number(row.max_attempts) || 2,
+    heartbeatAt: row.heartbeat_at ? new Date(row.heartbeat_at).toISOString() : null,
+    interruptedAt: row.interrupted_at ? new Date(row.interrupted_at).toISOString() : null,
+    interruptReason: row.interrupt_reason || null,
     createdAt: row.created_at ? new Date(row.created_at).toISOString() : null,
     startedAt: row.started_at ? new Date(row.started_at).toISOString() : null,
     finishedAt: row.finished_at ? new Date(row.finished_at).toISOString() : null,
@@ -64,14 +69,14 @@ function toPublic(row) {
 }
 
 /** 前台受理：只 INSERT，绝不等待执行。 */
-export async function createTask({ ownerId, taskType, params = {}, traceId = null, message = '任务已下发给对应部门' } = {}) {
+export async function createTask({ ownerId, taskType, params = {}, traceId = null, message = '任务已下发给对应部门', maxAttempts = 2 } = {}) {
   if (!ownerId) throw new Error('createTask 缺少 ownerId（必须由身份守卫反查）')
   if (!taskType) throw new Error('createTask 缺少 taskType')
   const taskId = newTaskId()
   await pool.query(
-    `INSERT INTO agent_tasks(task_id,owner_id,task_type,status,params_json,message,trace_id)
-     VALUES($1,$2,$3,'pending',$4::jsonb,$5,$6)`,
-    [taskId, String(ownerId), String(taskType), JSON.stringify(params || {}), String(message), traceId],
+    `INSERT INTO agent_tasks(task_id,owner_id,task_type,status,params_json,message,trace_id,max_attempts)
+     VALUES($1,$2,$3,'pending',$4::jsonb,$5,$6,$7)`,
+    [taskId, String(ownerId), String(taskType), JSON.stringify(params || {}), String(message), traceId, Math.max(1, Number(maxAttempts) || 2)],
   )
   return toPublic({ task_id: taskId, owner_id: ownerId, task_type: taskType, status: 'pending',
     params_json: params, message, trace_id: traceId, progress: 0, created_at: new Date() })
@@ -82,6 +87,7 @@ export async function claimNext(workerId) {
   const { rows } = await pool.query(
     `UPDATE agent_tasks t
         SET status='processing', worker_id=$1, started_at=now(), updated_at=now(),
+            heartbeat_at=now(), attempt_count=attempt_count+1,
             message='后台部门正在处理'
       WHERE t.id = (
         SELECT id FROM agent_tasks
@@ -98,7 +104,7 @@ export async function claimNext(workerId) {
 
 export async function updateProgress(taskId, progress, message) {
   await pool.query(
-    `UPDATE agent_tasks SET progress=$2, message=$3, updated_at=now()
+    `UPDATE agent_tasks SET progress=$2, message=$3, updated_at=now(), heartbeat_at=now()
       WHERE task_id=$1 AND status='processing'`,
     [taskId, Math.max(0, Math.min(100, Number(progress) || 0)), String(message || '').slice(0, 300)],
   )
@@ -160,6 +166,121 @@ export async function listPendingIds(limit = 20) {
   return rows.map((r) => r.task_id)
 }
 
+function pidAlive(pid) {
+  try { process.kill(Number(pid), 0); return true }
+  catch (e) { return e?.code === 'EPERM' }
+}
+
+/** 清理同机上 PID 已不存在的 Worker（kill -9 后立即重启的关键） */
+export async function pruneDeadWorkers(host) {
+  const { rows } = await pool.query(
+    `SELECT worker_id, pid FROM agent_worker_heartbeats WHERE host=$1`,
+    [String(host || '')],
+  )
+  const dead = rows.filter((r) => r.pid && !pidAlive(r.pid)).map((r) => r.worker_id)
+  if (dead.length) {
+    await pool.query(`DELETE FROM agent_worker_heartbeats WHERE worker_id = ANY($1::text[])`, [dead])
+  }
+  return dead.length
+}
+
+/** Worker 注册（重启后据此区分死进程与活工作者） */
+export async function registerWorker(workerId, { host = '', pid = null } = {}) {
+  await pool.query(
+    `INSERT INTO agent_worker_heartbeats(worker_id,host,pid,last_seen)
+     VALUES($1,$2,$3,now())
+     ON CONFLICT (worker_id) DO UPDATE
+       SET host=EXCLUDED.host, pid=EXCLUDED.pid, last_seen=now()`,
+    [String(workerId), String(host || ''), pid ? Number(pid) : null],
+  )
+}
+
+/** Worker 心跳：同时刷新自身与名下 processing 任务的心跳 */
+export async function heartbeatWorker(workerId) {
+  try {
+    await pool.query(`UPDATE agent_worker_heartbeats SET last_seen=now() WHERE worker_id=$1`, [String(workerId)])
+    await pool.query(
+      `UPDATE agent_tasks SET heartbeat_at=now() WHERE worker_id=$1 AND status='processing'`,
+      [String(workerId)],
+    )
+  } catch { /* 心跳失败不阻断任务 */ }
+}
+
+/**
+ * ★ 重启恢复（M1 核心）：
+ *   processing 且 worker 已不在存活表（或心跳过期）→
+ *     attempt_count < max_attempts：退回 pending 自动重跑
+ *     否则：标记 failed + WORKER_INTERRUPTED + interrupt_reason
+ *   pending 任务保持原样，Worker 启动后会继续认领。
+ * @param {{staleMs?:number}} opts
+ */
+export async function recoverInterrupted({ staleMs = 30000 } = {}) {
+  const grace = Math.max(1000, Number(staleMs) || 30000)
+  const client = await pool.connect()
+  try {
+    await client.query('BEGIN')
+    const { rows } = await client.query(
+      `SELECT t.task_id, t.attempt_count, COALESCE(t.max_attempts, 2) AS max_attempts
+         FROM agent_tasks t
+        WHERE t.status='processing'
+          AND (
+            t.worker_id IS NULL
+            OR t.worker_id NOT IN (
+              SELECT worker_id FROM agent_worker_heartbeats
+               WHERE last_seen > now() - ($1::int * interval '1 millisecond')
+            )
+          )
+        FOR UPDATE SKIP LOCKED`,
+      [grace],
+    )
+    let requeued = 0
+    let interrupted = 0
+    for (const r of rows) {
+      if (Number(r.attempt_count) >= Number(r.max_attempts)) {
+        await client.query(
+          `UPDATE agent_tasks
+              SET status='failed', error_code='WORKER_INTERRUPTED',
+                  error_message='服务进程被强制终止，任务中断且已达最大重试次数',
+                  message='服务重启导致任务中断，已超过最大重试次数',
+                  interrupted_at=now(), interrupt_reason='worker_killed_or_restart',
+                  finished_at=now(), updated_at=now()
+            WHERE task_id=$1`,
+          [r.task_id],
+        )
+        interrupted += 1
+      } else {
+        await client.query(
+          `UPDATE agent_tasks
+              SET status='pending', worker_id=NULL, started_at=NULL, heartbeat_at=NULL,
+                  message=$2, updated_at=now()
+            WHERE task_id=$1`,
+          [r.task_id, `服务重启，任务已自动重新入队（第 ${Number(r.attempt_count) + 1} 次执行）`],
+        )
+        requeued += 1
+      }
+    }
+    await client.query('COMMIT')
+    return { requeued, interrupted, total: rows.length }
+  } catch (e) {
+    try { await client.query('ROLLBACK') } catch { /* ignore */ }
+    throw e
+  } finally {
+    client.release()
+  }
+}
+
+/** 最近的中断任务（供看板/报告） */
+export async function listInterrupted({ limit = 20 } = {}) {
+  const { rows } = await pool.query(
+    `SELECT * FROM agent_tasks
+      WHERE error_code='WORKER_INTERRUPTED'
+      ORDER BY interrupted_at DESC NULLS LAST
+      LIMIT $1`,
+    [Math.max(1, Math.min(100, Number(limit) || 20))],
+  )
+  return rows.map(toPublic)
+}
+
 /** 进程崩溃后的自愈：超时 processing 退回 pending，避免任务永久卡死。 */
 export async function recoverStale(staleMs = 15 * 60 * 1000) {
   const { rowCount } = await pool.query(
@@ -203,4 +324,5 @@ export async function health() {
 export default {
   TASK_STATUS, TASK_TYPES, createTask, claimNext, updateProgress, markSuccess, markFailed,
   getTask, getTaskInternal, listTasks, listPendingIds, recoverStale, saveDataAsset, health,
+  registerWorker, heartbeatWorker, recoverInterrupted, listInterrupted, pruneDeadWorkers,
 }

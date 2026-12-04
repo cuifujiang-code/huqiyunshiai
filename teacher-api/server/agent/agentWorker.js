@@ -182,6 +182,19 @@ const HANDLERS = {
   agent_run: handleAgentRun,
 }
 
+// 仅测试模式：可控长任务，用于 kill -9 恢复验证（生产不注册）
+if (process.env.AGENT_TEST_MODE === '1') {
+  HANDLERS.selftest_slow = async (task, _ctx, tick) => {
+    const ms = Math.max(1000, Number(task.params?.sleep_ms) || 15000)
+    const t0 = Date.now()
+    while (Date.now() - t0 < ms) {
+      await new Promise((r) => setTimeout(r, 1000))
+      tick(Math.min(90, Math.round(((Date.now() - t0) / ms) * 80)), 'selftest 长任务运行中')
+    }
+    return { taskResult: { selftest: true, ms }, auditPayload: {}, summary: `selftest 完成 ${ms}ms` }
+  }
+}
+
 async function processTask(task) {
   const started = Date.now()
   const ctx = {
@@ -236,10 +249,24 @@ let timer = null
 let active = 0
 let ticking = false
 
+let hbTimer = null
+
 export async function startWorker({ concurrency = 3, pollMs = 700 } = {}) {
   if (timer) return { already: true, workerId: WORKER_ID }
-  await store.recoverStale()
+  // ★ M1：先清同机死 PID，再登记存活，最后恢复“死进程留下的 processing”
+  const pruned = await store.pruneDeadWorkers(os.hostname())
+  if (pruned) console.log(`[agent-worker] 清理死 Worker ${pruned} 个`)
+  await store.registerWorker(WORKER_ID, { host: os.hostname(), pid: process.pid })
+  const rec = await store.recoverInterrupted({
+    staleMs: Number(process.env.AGENT_WORKER_STALE_MS) || 30000,
+  })
+  if (rec.total) {
+    console.log(`[agent-worker] 重启恢复：重排 ${rec.requeued} 条，标记中断 ${rec.interrupted} 条`)
+  }
   console.log(`[agent-worker] ${WORKER_ID} 启动，并发=${concurrency}，轮询=${pollMs}ms`)
+  hbTimer = setInterval(() => { void store.heartbeatWorker(WORKER_ID) },
+    Number(process.env.AGENT_WORKER_HEARTBEAT_MS) || 5000)
+  if (typeof hbTimer.unref === 'function') hbTimer.unref()
   timer = setInterval(async () => {
     if (ticking) return
     ticking = true
@@ -261,6 +288,7 @@ export async function startWorker({ concurrency = 3, pollMs = 700 } = {}) {
 
 export function stopWorker() {
   if (timer) { clearInterval(timer); timer = null }
+  if (hbTimer) { clearInterval(hbTimer); hbTimer = null }
 }
 
 export { processTask, HANDLERS }
