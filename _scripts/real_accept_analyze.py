@@ -12,7 +12,7 @@ import re
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(REPO, "_eval", "round3_acceptance", "real_20261204")
+OUT = os.environ.get("ROUND3_REAL_OUT") or os.path.join(REPO, "_eval", "round3_acceptance", "real_20261204")
 REAL_DIR = os.path.join(REPO, "_eval", "round3_fixtures", "real")
 
 QNO = re.compile(r"^\s*(?:#+\s*)?(\d+)\s*[.．、]\s*", re.M)
