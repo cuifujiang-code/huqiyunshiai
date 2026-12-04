@@ -67,7 +67,12 @@ const SPEC_SYSTEM = `你是高中数学图形「结构解析器」。任务：�
 4. 底面对角线（AC、BD）属于辅助线，不是棱，放 extraSegments/extraDashed。
 5. 图中被前面遮挡的棱/线画虚线；能看见的画实线。
 6. 学生用笔手画的辅助线若与题意无关，不要收录。
-7. **折叠梯形**：折痕是 BE，E 在 AD 上（默认中点 t=0.5），绝不写成 E 在 DC 上；base.kind 必须是 trapezoid，面积按题干填 area，s 必须 ≥√(area/1.5)。`
+7. **折叠梯形**：折痕是 BE，E 在 AD 上（默认中点 t=0.5），绝不写成 E 在 DC 上；base.kind 必须是 trapezoid，面积按题干填 area，s 必须 ≥√(area/1.5)。
+8. **解析几何/坐标系图**：题干含「平面直角坐标系 / 轨迹 / 曲线 / 椭圆 / 双曲线 / 抛物线 / 圆 / 双纽线」且要求画图 → shape 必须是 "none"，
+   把曲线方程写进 curves（如 "x^2/2-y^2/3=1"）；**禁止**把解析几何题套成 cube/prism4/pyramid4 等立体模板。
+9. **正方形与梯形垂直**：题干出现「正方形 XXX 与梯形 XXX 所在平面互相垂直」→ shape="square-trapezoid"，base.kind="square-trapezoid"，
+   给 side（AB=AD 长度）与 cdRatio（CD/AB，通常 2）；不得输出 none/其他立体模板。
+10. **立体 vs 解析判据**：题干没有三维顶点/棱/面描述（只有 xOy 坐标与方程）→ 一律 "none"+curves，不能画成立体图。`
 
 /** 字母标签归一化：A_1 / A₁ / a1 → A1（AI 三种写法都出现过，会让拓扑计数/遮挡键错位） */
 function normalizeLabels(spec) {
