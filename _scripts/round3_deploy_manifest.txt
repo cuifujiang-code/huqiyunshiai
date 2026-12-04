@@ -10,3 +10,4 @@ api/paper-tools/index.js
 # server/paperTools/figureVisionQA.js
 # server/agent/QAAgent.js
 # server/agent/FixerAgent.js
+server/paperTools/figure_clean.py

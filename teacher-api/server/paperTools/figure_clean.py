@@ -139,9 +139,17 @@ def choose_ink_mask(norm, base_ink):
     keep = len_light / max(1, len_base)
     info = {'inkLayer': 'full', 'layerSplit': [t_ink, t_bg], 'skeletonKeep': round(keep, 3)}
     # 浅墨版必须同时满足：结构保留足够 + 墨量明显减少（确实删掉了东西）
-    if keep >= 0.82 and 0.12 <= (light > 0).sum() / max(1, (base_ink > 0).sum()) <= 0.92:
+    # ★ 2026-12-04 修复：keep 可能 >1 —— 当浅墨层是「粗笔画的描边环」时，
+    #   环的骨架长度是实心笔画骨架的 ~2 倍（空心化），此时绝不能选 print-only，
+    #   否则会把印刷粗线洗成空心轮廓（线上 cv2-contrib thinning 下实测 keep=1.874）。
+    #   要求 0.82 <= keep <= 1.15：保留足够结构且骨架没有被「撑大」。
+    hollow_risk = keep > 1.15
+    area_ratio = (light > 0).sum() / max(1, (base_ink > 0).sum())
+    if (not hollow_risk) and keep >= 0.82 and 0.12 <= area_ratio <= 0.92:
         info['inkLayer'] = 'print-only'
         return light, info
+    if hollow_risk:
+        info['hollowingDetected'] = True
     return base_ink, info
 
 
