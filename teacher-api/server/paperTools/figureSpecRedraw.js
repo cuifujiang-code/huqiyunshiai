@@ -11,7 +11,7 @@
  * 棱上分点一定真落在棱上（t 插值），不会出现"点浮在空中"的失真。
  */
 import { callDoubaoVisionAI, callDoubaoAI, isDoubaoConfigured } from '../doubaoClient.js'
-import { renderTextbookFigure, SHAPE_TEMPLATES } from './ggbTextbookFigure.js'
+import { renderTextbookFigure, SHAPE_TEMPLATES, FOLD_TRAPEZOID_S_MIN } from './ggbTextbookFigure.js'
 
 const SHAPE_LIST = Object.keys(SHAPE_TEMPLATES).join('|')
 
@@ -38,11 +38,13 @@ const SPEC_SYSTEM = `你是高中数学图形「结构解析器」。任务：�
 
 【字段说明】
 - shape：几何体类型。cube=正方体(ABCD-A1B1C1D1)、pyramid4=四棱锥(P-ABCD)、pyramid3=三棱锥(P-ABC)、
-  prism3=三棱柱(ABC-A1B1C1)、prism4=四棱柱、cuboid=长方体。平面/圆锥曲线用 "none" 并填 curves。
+  prism3=三棱柱(ABC-A1B1C1)、prism4=四棱柱、cuboid=长方体、fold-trapezoid=折叠梯形。
+  平面/圆锥曲线用 "none" 并填 curves。
 - base：**底面形状，必须按题干如实填写**，这是图形正确与否的关键。
   · kind="rhombus" 菱形：给 side（AB 边长）与 angleDeg（∠BAD 度数）。例「底面为菱形，AB=2，∠BAD=π/3」→ {"kind":"rhombus","side":2,"angleDeg":60}
   · kind="rect" 矩形：给 w（AB）与 h（BC）。例「AB=2，BC=3」→ {"kind":"rect","w":2,"h":3}
   · kind="square" 正方形：给 side。题干只说正方体/正方形底时可省略不写。
+  · kind="trapezoid" 梯形（折叠梯形专用）：给 s（AB=BC=s，AD=2s）。面积 3√3 ⇒ 高 h=2√3/s，要求 s≥√(2√3)≈1.8612。
   · 底面还有高度差（棱柱）时加 "height"。
 - apexAt：顶点在哪个底顶点正上方。**题干说某条侧棱垂直底面时必须填**：
   · 「PA⊥平面ABCD」→ "A"；「PD⊥底面」→ "D"；没说垂直也无特殊要求则不填（顶点默认在底面中心上方）。
@@ -50,6 +52,10 @@ const SPEC_SYSTEM = `你是高中数学图形「结构解析器」。任务：�
 - extraPoints：附加点的**参数化定位**。edge 是它所在的棱（两个端点名），t 是从起点到终点的比例
   （中点 t=0.5，靠近起点三等分点 t=0.333，靠近终点 t=0.667）。**绝不给绝对坐标**。
 - extraSegments / extraDashed：题目图上画出来的辅助线（对角线、中线、垂线、连线）。被几何体遮挡看不见的画成虚线。
+- fold（仅 fold-trapezoid）：{"t":0.5,"angleDeg":60}
+  · t：折痕端点 E 在 AD 上的位置，0=A，1=D；**E 是 AD 中点时为 0.5**。
+  · angleDeg：A 绕折痕 BE 折起的角度，(0,180)。
+  · 折痕是 BE（B 与 E），**不是 DC/AC**；折后点命名 A1。
 - curves：平面解析几何图（椭圆/双曲线/抛物线/圆）写方程，如 "x^2/16+y^2/9=1"。
 
 【易错点，务必自查】
@@ -58,7 +64,8 @@ const SPEC_SYSTEM = `你是高中数学图形「结构解析器」。任务：�
 3. 点 E "在棱 PC 上"且没说比例 → t=0.5（中点）；"PE=2EC" → t=2/3；"2PE=EC" → t=1/3。
 4. 底面对角线（AC、BD）属于辅助线，不是棱，放 extraSegments/extraDashed。
 5. 图中被前面遮挡的棱/线画虚线；能看见的画实线。
-6. 学生用笔手画的辅助线若与题意无关，不要收录。`
+6. 学生用笔手画的辅助线若与题意无关，不要收录。
+7. **折叠梯形**：折痕是 BE，E 在 AD 上（默认中点 t=0.5），绝不写成 E 在 DC 上；base.kind 必须是 trapezoid，s 必须 ≥1.8612。`
 
 function extractJson(text) {
   const s = String(text || '').replace(/```[a-zA-Z]*/g, '').trim()
@@ -83,7 +90,7 @@ function extractJson(text) {
  * 【题干 + 刚生成的图】同时送多模态模型，不符即打回 Fixer 重写结构参数。
  * 这里只做结构自洽体检，绝不用"看到四棱锥就强改"的作坊逻辑冒充质检。
  */
-function validateSpec(spec) {
+export function validateSpec(spec) {
   const problems = []
   if (!spec || typeof spec !== 'object') return ['非对象']
   if (spec.shape && spec.shape !== 'none' && !SHAPE_TEMPLATES[spec.shape]) {
@@ -92,13 +99,29 @@ function validateSpec(spec) {
   const tpl = SHAPE_TEMPLATES[spec.shape]
   if (spec.base) {
     const k = String(spec.base.kind || '').toLowerCase()
-    if (!['rhombus', 'rect', 'square'].includes(k)) problems.push(`base.kind="${spec.base.kind}" 非法`)
+    if (!['rhombus', 'rect', 'square', 'trapezoid'].includes(k)) problems.push(`base.kind="${spec.base.kind}" 非法`)
     if (k === 'rhombus' && !(Number(spec.base.side) > 0)) problems.push('菱形底缺少 side')
     if (k === 'rhombus') {
       const a = Number(spec.base.angleDeg)
       if (!(a > 0 && a < 180)) problems.push('菱形底 angleDeg 应为 (0,180) 之间')
     }
     if (k === 'rect' && !(Number(spec.base.w) > 0)) problems.push('矩形底缺少 w')
+    if (k === 'trapezoid') {
+      const ss = Number(spec.base.s)
+      if (!(ss > 0)) problems.push('梯形底缺少 s')
+      else if (ss < FOLD_TRAPEZOID_S_MIN - 1e-9) {
+        problems.push(`梯形 s=${ss} 小于下界 √(2√3)≈${FOLD_TRAPEZOID_S_MIN.toFixed(4)}`)
+      }
+    }
+  }
+  if (spec.shape === 'fold-trapezoid') {
+    if (!spec.base || String(spec.base.kind || '').toLowerCase() !== 'trapezoid') {
+      problems.push('fold-trapezoid 必须声明 base.kind="trapezoid" 并给 s')
+    }
+    const ft = Number(spec.fold?.t ?? 0.5)
+    const fa = Number(spec.fold?.angleDeg ?? 60)
+    if (!(ft > 0 && ft < 1)) problems.push(`fold.t=${ft} 应在 (0,1) 开区间（E 在 AD 内部）`)
+    if (!(fa > 0 && fa < 180)) problems.push(`fold.angleDeg=${fa} 应在 (0,180)`)
   }
   if (spec.apexAt && tpl && !tpl.points[String(spec.apexAt)]) {
     problems.push(`apexAt="${spec.apexAt}" 不是该几何体的底顶点`)

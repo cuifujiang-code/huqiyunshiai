@@ -1,0 +1,304 @@
+{
+  "rows": [
+    {
+      "s": 1.87,
+      "t": 0.3,
+      "angleDeg": 30,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 1.87,
+      "t": 0.3,
+      "angleDeg": 45,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 1.87,
+      "t": 0.3,
+      "angleDeg": 60,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 1.87,
+      "t": 0.3,
+      "angleDeg": 75,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 1.87,
+      "t": 0.3,
+      "angleDeg": 90,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 1.87,
+      "t": 0.3,
+      "angleDeg": 120,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 1.87,
+      "t": 0.5,
+      "angleDeg": 30,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 1.87,
+      "t": 0.5,
+      "angleDeg": 45,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 1.87,
+      "t": 0.5,
+      "angleDeg": 60,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 1.87,
+      "t": 0.5,
+      "angleDeg": 75,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 1.87,
+      "t": 0.5,
+      "angleDeg": 90,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 1.87,
+      "t": 0.5,
+      "angleDeg": 120,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 1.87,
+      "t": 0.7,
+      "angleDeg": 30,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 1.87,
+      "t": 0.7,
+      "angleDeg": 45,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 1.87,
+      "t": 0.7,
+      "angleDeg": 60,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 1.87,
+      "t": 0.7,
+      "angleDeg": 75,
+      "hidden": [
+        "B|C"
+      ],
+      "declared": [
+        "B|C"
+      ],
+      "match": true
+    },
+    {
+      "s": 1.87,
+      "t": 0.7,
+      "angleDeg": 90,
+      "hidden": [
+        "B|C"
+      ],
+      "declared": [
+        "B|C"
+      ],
+      "match": true
+    },
+    {
+      "s": 1.87,
+      "t": 0.7,
+      "angleDeg": 120,
+      "hidden": [
+        "B|C"
+      ],
+      "declared": [
+        "B|C"
+      ],
+      "match": true
+    },
+    {
+      "s": 2.4,
+      "t": 0.3,
+      "angleDeg": 30,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 2.4,
+      "t": 0.3,
+      "angleDeg": 45,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 2.4,
+      "t": 0.3,
+      "angleDeg": 60,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 2.4,
+      "t": 0.3,
+      "angleDeg": 75,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 2.4,
+      "t": 0.3,
+      "angleDeg": 90,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 2.4,
+      "t": 0.3,
+      "angleDeg": 120,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 2.4,
+      "t": 0.5,
+      "angleDeg": 30,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 2.4,
+      "t": 0.5,
+      "angleDeg": 45,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 2.4,
+      "t": 0.5,
+      "angleDeg": 60,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 2.4,
+      "t": 0.5,
+      "angleDeg": 75,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 2.4,
+      "t": 0.5,
+      "angleDeg": 90,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 2.4,
+      "t": 0.5,
+      "angleDeg": 120,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 2.4,
+      "t": 0.7,
+      "angleDeg": 30,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 2.4,
+      "t": 0.7,
+      "angleDeg": 45,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 2.4,
+      "t": 0.7,
+      "angleDeg": 60,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 2.4,
+      "t": 0.7,
+      "angleDeg": 75,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 2.4,
+      "t": 0.7,
+      "angleDeg": 90,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    },
+    {
+      "s": 2.4,
+      "t": 0.7,
+      "angleDeg": 120,
+      "hidden": [],
+      "declared": [],
+      "match": true
+    }
+  ]
+}
