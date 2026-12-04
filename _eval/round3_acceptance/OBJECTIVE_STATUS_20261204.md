@@ -57,3 +57,13 @@
 
 活体链路、执行期异常修复、未验证留白、线上部署、第18题（打印级源图）1:1 与叠印证据均已达成并可复核；
 仅剩两项依赖用户提供新素材（18题高清实拍、real09 重拍）才能把「手机真机 1:1」与「内容 11/11」闭环。
+
+## 8) 合成手机实拍 E2E（2026-12-04 16:55，新增证据）
+
+输入：`phone_sim_fig18_dirty.png`（第18题卷面的手机实拍模拟：红笔批注 + 透视/光照/噪声）。
+生产 `/parse` 结果：`figureCount=1 / commanderRedrawFigures=1 / tightVisualFigures=0 / unverified=0 / dirtyForcedRedraw=1`，
+主控 `fold-trapezoid` QA PASS 首版通过，warnings 仅提示「检测到手写/噪点，已强制矢量重绘」。
+证据：`_eval/round3_acceptance/phone_sim_1to1/phone_sim_commander_evidence.png`。
+
+说明：合成图含红笔 → 按脏图策略走主控重绘（非 1:1）；「1:1」验收仍以 300dpi 卷面源图（第1节，F1 0.9371/SSIM 0.8787/chamfer 0.651/recall 0.9228）为准。
+真实手机照片若要 1:1，需提供图形区 ≥600px 的无重度批注实拍（或接受主控重绘+脚注的「标准重绘」交付）。
