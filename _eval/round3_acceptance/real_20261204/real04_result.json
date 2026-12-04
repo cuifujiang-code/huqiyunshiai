@@ -32,17 +32,17 @@
    "note": "主控自愈重绘（QA 认证，印刷级矢量图）",
    "redraw": {
     "engine": "master-commander",
-    "taskId": "cmd_mx8ni6ge_966b70c4",
+    "taskId": "cmd_mx8o9rsy_8b609a41",
     "shape": "none",
     "qa": "PASS",
-    "attempt": "首版通过"
+    "attempt": "重试后通过"
    },
    "caption": "平面直角坐标系内绘制的双曲线及相关点、辅助线示意图",
    "srcW": 316,
    "srcH": 318
   }
  ],
- "parseMs": 40104,
+ "parseMs": 54219,
  "pdfHttp": 200,
  "pdfBytes": 325117,
  "batch": {
@@ -52,6 +52,6 @@
   "page": 4,
   "content": "18圆锥曲线、19函数",
   "notes": "含手写坐标系草图",
-  "elapsedMs": 43524
+  "elapsedMs": 57559
  }
 }

@@ -23,7 +23,7 @@
  },
  "warnings": [],
  "figures": [],
- "parseMs": 50,
+ "parseMs": 52,
  "pdfHttp": 200,
  "pdfBytes": 326909,
  "batch": {
@@ -33,6 +33,6 @@
   "page": 1,
   "content": "单选1-8、多选9-11前半",
   "notes": "红笔批注极多，含分数89",
-  "elapsedMs": 3434
+  "elapsedMs": 3481
  }
 }

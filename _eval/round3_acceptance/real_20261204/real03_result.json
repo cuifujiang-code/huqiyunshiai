@@ -23,7 +23,7 @@
  },
  "warnings": [],
  "figures": [],
- "parseMs": 37,
+ "parseMs": 32,
  "pdfHttp": 200,
  "pdfBytes": 225180,
  "batch": {
@@ -33,6 +33,6 @@
   "page": 3,
   "content": "16三角形、17数列",
   "notes": "题干含手写推导",
-  "elapsedMs": 3309
+  "elapsedMs": 3347
  }
 }

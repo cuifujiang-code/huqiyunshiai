@@ -32,7 +32,7 @@
    "note": "主控自愈重绘（QA 认证，印刷级矢量图）",
    "redraw": {
     "engine": "master-commander",
-    "taskId": "cmd_mx8nrvoj_edeb31f4",
+    "taskId": "cmd_mx8ok3kl_d9da6b65",
     "shape": "prism3",
     "qa": "PASS",
     "attempt": "重试后通过"
@@ -42,7 +42,7 @@
    "srcH": 302
   }
  ],
- "parseMs": 52908,
+ "parseMs": 40443,
  "pdfHttp": 200,
  "pdfBytes": 343096,
  "batch": {
@@ -52,6 +52,6 @@
   "page": 3,
   "content": "18三棱柱、19椭圆",
   "notes": "含三棱柱与椭圆坐标图",
-  "elapsedMs": 56211
+  "elapsedMs": 43806
  }
 }

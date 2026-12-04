@@ -163,23 +163,23 @@
    "figures": [
     {
      "page": 1,
-     "qno": "?",
-     "type": "缺失",
-     "source": "figure-missing",
+     "qno": "5",
+     "type": "prism4",
+     "source": "redrawn-commander",
      "wrong": 0,
      "unverified": 0,
-     "missing": 1,
-     "hasImg": false,
+     "missing": 0,
+     "hasImg": true,
      "caption": "直四棱柱$ABCD-A_1B_1C_1D_1$的立体示意图，标注点$M$在棱$B_1C_1$上",
      "id": "real05"
     }
    ],
    "stats": {
-    "figureCount": 0,
-    "failedFigures": 1,
+    "figureCount": 1,
+    "failedFigures": 0,
     "tightVisualFigures": 0,
     "standardRedrawFigures": 0,
-    "commanderRedrawFigures": 0,
+    "commanderRedrawFigures": 1,
     "unverifiedSchematicFigures": 0,
     "originalCropFigures": 0
    }
@@ -348,23 +348,23 @@
    "figures": [
     {
      "page": 1,
-     "qno": "5",
-     "type": "pyramid3",
-     "source": "redrawn-commander",
+     "qno": "?",
+     "type": "缺失",
+     "source": "figure-missing",
      "wrong": 0,
      "unverified": 0,
-     "missing": 0,
-     "hasImg": true,
+     "missing": 1,
+     "hasImg": false,
      "caption": "三棱锥P-ABC，点D在侧棱PB上，连接AD、CD",
      "id": "real09"
     }
    ],
    "stats": {
-    "figureCount": 1,
-    "failedFigures": 0,
+    "figureCount": 0,
+    "failedFigures": 1,
     "tightVisualFigures": 0,
     "standardRedrawFigures": 0,
-    "commanderRedrawFigures": 1,
+    "commanderRedrawFigures": 0,
     "unverifiedSchematicFigures": 0,
     "originalCropFigures": 0
    }
@@ -402,23 +402,23 @@
     },
     {
      "page": 2,
-     "qno": "13",
-     "type": "prism4",
-     "source": "redrawn-commander",
+     "qno": "?",
+     "type": "缺失",
+     "source": "figure-missing",
      "wrong": 0,
      "unverified": 0,
-     "missing": 0,
-     "hasImg": true,
+     "missing": 1,
+     "hasImg": false,
      "caption": "直四棱柱$ABCD-A_1B_1C_1D_1$，标注顶点$A,B,C,D,A_1,B_1,C_1,D_1$，点$P$在棱",
      "id": "real10"
     }
    ],
    "stats": {
-    "figureCount": 2,
-    "failedFigures": 0,
+    "figureCount": 1,
+    "failedFigures": 1,
     "tightVisualFigures": 0,
     "standardRedrawFigures": 0,
-    "commanderRedrawFigures": 2,
+    "commanderRedrawFigures": 1,
     "unverifiedSchematicFigures": 0,
     "originalCropFigures": 0
    }
@@ -493,13 +493,13 @@
   },
   {
    "page": 1,
-   "qno": "?",
-   "type": "缺失",
-   "source": "figure-missing",
+   "qno": "5",
+   "type": "prism4",
+   "source": "redrawn-commander",
    "wrong": 0,
    "unverified": 0,
-   "missing": 1,
-   "hasImg": false,
+   "missing": 0,
+   "hasImg": true,
    "caption": "直四棱柱$ABCD-A_1B_1C_1D_1$的立体示意图，标注点$M$在棱$B_1C_1$上",
    "id": "real05"
   },
@@ -553,13 +553,13 @@
   },
   {
    "page": 1,
-   "qno": "5",
-   "type": "pyramid3",
-   "source": "redrawn-commander",
+   "qno": "?",
+   "type": "缺失",
+   "source": "figure-missing",
    "wrong": 0,
    "unverified": 0,
-   "missing": 0,
-   "hasImg": true,
+   "missing": 1,
+   "hasImg": false,
    "caption": "三棱锥P-ABC，点D在侧棱PB上，连接AD、CD",
    "id": "real09"
   },
@@ -577,13 +577,13 @@
   },
   {
    "page": 2,
-   "qno": "13",
-   "type": "prism4",
-   "source": "redrawn-commander",
+   "qno": "?",
+   "type": "缺失",
+   "source": "figure-missing",
    "wrong": 0,
    "unverified": 0,
-   "missing": 0,
-   "hasImg": true,
+   "missing": 1,
+   "hasImg": false,
    "caption": "直四棱柱$ABCD-A_1B_1C_1D_1$，标注顶点$A,B,C,D,A_1,B_1,C_1,D_1$，点$P$在棱",
    "id": "real10"
   },
@@ -605,9 +605,9 @@
   "total": 11,
   "hand_bad": 0,
   "wrong": 0,
-  "missing": 4,
+  "missing": 5,
   "unverified": 0,
-  "delivered": 7,
+  "delivered": 6,
   "expected": 11
  }
 }

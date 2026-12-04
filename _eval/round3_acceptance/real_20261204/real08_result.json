@@ -33,7 +33,7 @@
    "note": "主控自愈重绘（QA 认证，印刷级矢量图）",
    "redraw": {
     "engine": "master-commander",
-    "taskId": "cmd_mx8noc87_e1c07a79",
+    "taskId": "cmd_mx8ofd5s_e1f01c87",
     "shape": "none",
     "qa": "PASS",
     "attempt": "首版通过"
@@ -43,7 +43,7 @@
    "srcH": 182
   }
  ],
- "parseMs": 30521,
+ "parseMs": 17739,
  "pdfHttp": 200,
  "pdfBytes": 188003,
  "batch": {
@@ -53,6 +53,6 @@
   "page": 4,
   "content": "17椭圆",
   "notes": "含椭圆坐标图",
-  "elapsedMs": 33729
+  "elapsedMs": 20875
  }
 }

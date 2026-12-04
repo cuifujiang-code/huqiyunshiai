@@ -32,7 +32,7 @@
    "note": "主控自愈重绘（QA 认证，印刷级矢量图）",
    "redraw": {
     "engine": "master-commander",
-    "taskId": "cmd_mx8nguau_4966e88c",
+    "taskId": "cmd_mx8o8sha_fa19878a",
     "shape": "cube",
     "qa": "PASS",
     "attempt": "重试后通过"
@@ -42,9 +42,9 @@
    "srcH": 260
   }
  ],
- "parseMs": 61590,
+ "parseMs": 37522,
  "pdfHttp": 200,
- "pdfBytes": 599448,
+ "pdfBytes": 600168,
  "batch": {
   "id": "real02",
   "file": "real02.jpg",
@@ -52,6 +52,6 @@
   "page": 2,
   "content": "图1/图2散点、10正方体、11函数、填空12-14、15统计",
   "notes": "含折线图与正方体线稿",
-  "elapsedMs": 64894
+  "elapsedMs": 40904
  }
 }
