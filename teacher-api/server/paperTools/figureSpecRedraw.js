@@ -67,6 +67,35 @@ const SPEC_SYSTEM = `你是高中数学图形「结构解析器」。任务：�
 6. 学生用笔手画的辅助线若与题意无关，不要收录。
 7. **折叠梯形**：折痕是 BE，E 在 AD 上（默认中点 t=0.5），绝不写成 E 在 DC 上；base.kind 必须是 trapezoid，s 必须 ≥1.8612。`
 
+/** 字母标签归一化：A_1 / A₁ / a1 → A1（AI 三种写法都出现过，会让拓扑计数/遮挡键错位） */
+function normalizeLabels(spec) {
+  if (!spec || typeof spec !== 'object') return spec
+  const fix = (n) => String(n || '')
+    .replace(/[₀-₉]/g, (d) => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d)))
+    .replace(/^([A-Za-z])[_-]?(\d+)$/, (_, ch, num) => ch.toUpperCase() + num)
+    .replace(/^([A-Za-z])$/, (_, ch) => ch.toUpperCase())
+  const out = { ...spec }
+  if (out.extraPoints && typeof out.extraPoints === 'object') {
+    const ep = {}
+    for (const [n, def] of Object.entries(out.extraPoints)) {
+      const d = { ...(def || {}) }
+      if (Array.isArray(d.edge)) d.edge = d.edge.map(fix)
+      ep[fix(n)] = d
+    }
+    out.extraPoints = ep
+  }
+  const fixPairs = (arr) => (Array.isArray(arr) ? arr.filter(Array.isArray).map((e) => e.map(fix)) : arr)
+  out.extraSegments = fixPairs(out.extraSegments)
+  out.extraDashed = fixPairs(out.extraDashed)
+  if (out.points && typeof out.points === 'object') {
+    const pts = {}
+    for (const [n, v] of Object.entries(out.points)) pts[fix(n)] = v
+    out.points = pts
+  }
+  if (out.apexAt) out.apexAt = fix(out.apexAt)
+  return out
+}
+
 function extractJson(text) {
   const s = String(text || '').replace(/```[a-zA-Z]*/g, '').trim()
   const a = s.indexOf('{')
@@ -183,6 +212,7 @@ export async function specRedraw({ stem = '', caption = '', imageBase64 = '', mi
       continue
     }
     if (!spec) { lastErr = '结构 JSON 解析失败'; retryFeedback = lastErr; continue }
+    spec = normalizeLabels(spec)
 
     // Fixer 可按 QA 断言确定性覆写几何参数（比例 / 顶点高度），覆写后再做结构体检
     if (overrides && typeof overrides === 'object') spec = { ...spec, ...overrides }

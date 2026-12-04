@@ -48,7 +48,11 @@ export async function standardRedraw({ stem = '', caption = '', signal, budgetMs
   }
   if (!geo?.ok) {
     let detail = geo?.error || ''
-    try { detail = (failingChecks(red.spec) || []).slice(0, 3).map((c) => c?.name || c?.code).join(';') || detail } catch { /* ignore */ }
+    try {
+      const fc = failingChecks(red.spec)
+      const arr = Array.isArray(fc) ? fc : (fc?.checks || [])
+      detail = arr.filter((c) => c && c.ok === false).slice(0, 3).map((c) => `${c.name || c.code}: ${c.detail || ''}`).join('; ') || detail
+    } catch { /* ignore */ }
     return { ok: false, reason: `几何断言失败：${String(detail || '未通过').slice(0, 160)}`, spec: red.spec, elapsedMs: Date.now() - started }
   }
   return {
