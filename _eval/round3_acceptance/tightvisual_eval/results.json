@@ -1,0 +1,126 @@
+{
+ "thresholds": {
+  "f1": 0.75,
+  "ssim": 0.85,
+  "chamfer": 2,
+  "aspect": 0.06
+ },
+ "rows": [
+  {
+   "name": "fig18_fold",
+   "pass": true,
+   "metrics": {
+    "f1": 0.9074,
+    "ssim": 0.8982,
+    "chamfer": 1.068,
+    "aspect": 0.0011
+   },
+   "judge": {
+    "verdict": "PASS",
+    "reason": "复刻图顶点、连线、虚实线、字母标注均与原卷一致",
+    "score": 100
+   },
+   "warnings": [
+    "画布 482×818，已按实际比例校正视口以防图形拉伸",
+    "已裁白边：692×609（原画布 ）"
+   ]
+  },
+  {
+   "name": "poc_prism",
+   "pass": true,
+   "metrics": {
+    "f1": 0.8511,
+    "ssim": 0.8658,
+    "chamfer": 0.813,
+    "aspect": 0.0018
+   },
+   "judge": {
+    "verdict": "REJECT",
+    "reason": "复刻图漏画EF虚线，A₁C虚线错连，B₁C₁连线缺失",
+    "score": 60
+   },
+   "warnings": [
+    "1 条疑似连线未过墨迹裁决，已剔除",
+    "画布 482×818，已按实际比例校正视口以防图形拉伸",
+    "已裁白边：691×691（原画布 ）"
+   ]
+  },
+  {
+   "name": "photo_rot3",
+   "pass": true,
+   "metrics": {
+    "f1": 0.902,
+    "ssim": 0.8817,
+    "chamfer": 1.141,
+    "aspect": 0.0017
+   },
+   "judge": {
+    "verdict": "PASS",
+    "reason": "图形顶点、连线、虚实线、字母标注均与原卷一致",
+    "score": 100
+   },
+   "warnings": [
+    "画布 482×818，已按实际比例校正视口以防图形拉伸",
+    "已裁白边：692×595（原画布 ）"
+   ]
+  },
+  {
+   "name": "photo_persp",
+   "pass": true,
+   "metrics": {
+    "f1": 0.8907,
+    "ssim": 0.8764,
+    "chamfer": 1.22,
+    "aspect": 0.0006
+   },
+   "judge": {
+    "verdict": "PASS",
+    "reason": "复刻图顶点、连线、虚实线、字母标注均与原卷一致",
+    "score": 100
+   },
+   "warnings": [
+    "画布 482×818，已按实际比例校正视口以防图形拉伸",
+    "已裁白边：694×617（原画布 ）"
+   ]
+  },
+  {
+   "name": "photo_blur",
+   "pass": true,
+   "metrics": {
+    "f1": 0.8938,
+    "ssim": 0.8882,
+    "chamfer": 0.89,
+    "aspect": 0.0014
+   },
+   "judge": {
+    "verdict": "PASS",
+    "reason": "复刻图顶点位置、连线、虚实线、字母标注均与原卷一致",
+    "score": 100
+   },
+   "warnings": [
+    "画布 482×818，已按实际比例校正视口以防图形拉伸",
+    "已裁白边：694×609（原画布 ）"
+   ]
+  },
+  {
+   "name": "photo_shadow",
+   "pass": true,
+   "metrics": {
+    "f1": 0.8632,
+    "ssim": 0.8993,
+    "chamfer": 0.951,
+    "aspect": 0.001
+   },
+   "judge": {
+    "verdict": "REJECT",
+    "reason": "复刻图缺失原卷的CD边，图形几何结构不一致",
+    "score": 70
+   },
+   "warnings": [
+    "1 条疑似连线未过墨迹裁决，已剔除",
+    "画布 482×818，已按实际比例校正视口以防图形拉伸",
+    "已裁白边：690×601（原画布 ）"
+   ]
+  }
+ ]
+}
