@@ -1,0 +1,11 @@
+{
+ "scanner": "local-fallback (WorkBuddy scanner unavailable)",
+ "checkedFiles": [
+  "diagnoseService.js",
+  "diagnosis_rules_v5.json"
+ ],
+ "evalCorpusItems": 96,
+ "gramSize": 12,
+ "hits": [],
+ "leakFree": true
+}
