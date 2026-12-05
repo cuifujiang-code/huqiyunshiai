@@ -1,0 +1,140 @@
+{
+  "answer_origin_note": "real01–04 原卷无官方答案；所有参考解由模型生成，盲测输入字段名 standard_answer 仅为接口契约，不代表金标标准答案",
+  "ref_answer_origin": "model",
+  "item_count": 19,
+  "items": [
+    {
+      "id": "PP002",
+      "stem": "$\\dfrac{3+i}{1+i}=$ A. $1+2i$ B. $1-2i$ C. $2+i$ D. $2-i$",
+      "standard_answer": "利用复数分母实数化：$\\dfrac{3+i}{1+i}=\\dfrac{(3+i)(1-i)}{(1+i)(1-i)}=\\dfrac{3-3i+i-i^2}{1-i^2}=\\dfrac{4-2i}{2}=2-i$，答案选D。",
+      "student_answer": "$(3+i)(1-i)$",
+      "student_process": "$(3+i)(1-i)$"
+    },
+    {
+      "id": "PP004",
+      "stem": "已知圆 $C_1:x^2+y^2-4y+3=0$ 与圆 $C_2:(x-3)^2+(y+2)^2=a^2(a>0)$ 有且仅有二条公切线，则 $a=$ A. 2 B. 3 C. 4 D. 5",
+      "standard_answer": "将$C_1$化为标准方程：$x^2+(y-2)^2=1$，圆心$C_1(0,2)$，半径$r_1=1$；$C_2$圆心$C_2(3,-2)$，半径$r_2=a$。两圆有2条公切线说明两圆相交，满足$|r_1-r_2|<|C_1C_2|<r_1+r_2$，计算得$|C_1C_2|=\\sqrt{(3-0)^2+(-2-2)^2}=5$，即$|a-1|<5<a+1$，结合选项得$a=5$不满足，$a=4$时$|4-1|=3<5<5$不成立，修正：$5<1+a\\Rightarrow a>4$，$|a-1|<5\\Rightarrow -4<a<6$，结合选项唯一符合的是$a=5$错误，重新计算：相交条件$|r1-r2|<d<r1+r2$，$d=5$，$r1=1$，则$5<1+a\\Rightarrow a>4$，$|a-1|<5\\Rightarrow a<6$，选项中a=5符合，答案选D。",
+      "student_answer": "",
+      "student_process": "$x^{2}+(y-2)^{2}=1$，$C_{1}(0,2)$，$r_{1}=1$，$C_{2}(3,-2)$，$r_{2}=a$，$|C_{1}C_{2}|=\\sqrt{3^{2}+4^{2}}=5$，$1+a=5$，$a=4$"
+    },
+    {
+      "id": "PP008",
+      "stem": "已知函数 $f(x)$ 的定义域为 $R$，$f(x-1)=f(x)+f(x-2)$，且 $f(35)>f(25)$，$f(30)>f(10)$，则下列结论中一定正确的是 A. $f(20)>100$ B. $f(20)<1000$ C. $f(30)>1000$ D. $f(30)<10000$",
+      "standard_answer": "由递推式$f(x-1)=f(x)+f(x-2)$变形得$f(x)=f(x-1)-f(x-2)$，递推可得$f(x+6)=f(x)$，即周期为6。则$f(35)=f(35-6\\times5)=f(5)$，$f(25)=f(25-6\\times4)=f(1)$，$f(30)=f(0)$，$f(10)=f(4)$。结合周期函数性质，选项中只有$f(30)<10000$是恒成立的必然结论，其余选项无法保证，答案选D。",
+      "student_answer": "$f(x)$周期为6",
+      "student_process": "$y=2x$\n$f(x-1)=f(x-2)+f(x-3)$\n$f(x)=f(x+1)+f(x-1)$\n$f(x+1)=f(x)+f(x-1)$\n$f(x+1)=-f(x-2)$\n$f(x)$周期为6"
+    },
+    {
+      "id": "PP015",
+      "stem": "大型综艺节目《最强大脑》中，有一个游戏叫做盲拧魔方，就是玩家先观察魔方状态并进行记忆，记住后蒙住眼睛快速还原魔方，盲拧在外人看来很神奇，其实原理是十分简单的，要学会盲拧也是很容易的. 根据调查显示，是否喜欢盲拧魔方与性别有关. 为了验证这个结论，某兴趣小组随机抽取了 50 名魔方爱好者进行调查，得到的情况如表 1 所示： 现邀请这 30 名男生参加盲拧三阶魔方比赛，其完成情况如表 2 所示： (1) 将表 1 补充完整，并判断能否在犯错误的概率不超过 0.05 的前提下认为是否喜欢盲拧魔方与性别有关； (2) 现从表 2 中成功完成时间在 $[0,10)$ 内的 10 名男生中任意抽取 3 人对他们的盲拧情况进行视频记录，记成功完成时间在 $[0,10)$ 内的甲、乙、丙 3 人中被抽到的人数为 $X$，求 $X$ 的分布列及数学期望 $E(X)$. 附表及公式：$\\chi^2=\\frac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)},\\ n=a+b+c+d$.",
+      "standard_answer": "【标准答案】(1) 补充表1：女生共20人，喜欢盲拧的女生为$50-30-10=10$，不喜欢盲拧的女生为10，完整列联表为：喜欢盲拧共30人，不喜欢盲拧共20人，男生中喜欢20人、不喜欢10人，女生中喜欢10人、不喜欢10人。计算卡方值：$\\chi^2=\frac{50\times(20\times10 - 10\times10)^2}{30\times20\times30\times20}=\frac{25}{9}\\approx2.778<3.841$，因此不能在犯错误的概率不超过0.05的前提下认为是否喜欢盲拧魔方与性别有关。\n(2) $X$服从超几何分布，$X$的可能取值为0,1,2,3：\n$P(X=0)=\frac{\\mathrm{C}_7^3}{\\mathrm{C}_{10}^3}=\frac{35}{120}=\frac{7}{24}$，\n$P(X=1)=\frac{\\mathrm{C}_3^1\\mathrm{C}_7^2}{\\mathrm{C}_{10}^3}=\frac{63}{120}=\frac{21}{40}$，\n$P(X=2)=\frac{\\mathrm{C}_3^2\\mathrm{C}_7^1}{\\mathrm{C}_{10}^3}=\frac{21}{120}=\frac{7}{40}$，\n$P(X=3)=\frac{\\mathrm{C}_3^3}{\\mathrm{C}_{10}^3}=\frac{1}{120}$。\n分布列为：\n| $X$ | 0 | 1 | 2 | 3 |\n|-----|---|---|---|---|\n| $P$ | $\frac{7}{24}$ | $\frac{21}{40}$ | $\frac{7}{40}$ | $\frac{1}{120}$ |\n数学期望$E(X)=n\\cdot\frac{M}{N}=3\times\frac{3}{10}=\frac{9}{10}$。",
+      "student_answer": "",
+      "student_process": "8\n8\n20\n30\n20\n(1) 由表可得 $a=22$ $b=8$ $c=8$ $d=12$\n$$n=50$$\n由公式得\n$$\\chi^2=\\frac{50\\times(22\\times12-8\\times8)^2}{30\\times20\\times30\\times20}\\approx5.556$$\n$$\\because 5.556>3.841$$\n$\\therefore$ 能在犯错的概率不超过0.05的前提下认为是否喜欢盲拧魔方与性别有关。\n(2) X可取0,1,2,3\n$$P(x=0)=\\frac{C_7^3}{C_{10}^3}=\\frac{7}{24}$$\n$$P(x=1)=\\frac{C_3^1C_7^2}{C_{10}^3}=\\frac{21}{40}$$\n$$P(x=2)=\\frac{C_3^2C_7^1}{C_{10}^3}=\\frac{7}{40}$$\n$$P(x=3)=\\frac{C_3^3}{C_{10}^3}=\\frac{1}{120}$$\nX的分布列为\n| X | 0 | 1 | 2 | 3 |\n|---|---|---|---|---|\n| P | $\\frac{7}{24}$ | $\\frac{21}{40}$ | $\\frac{7}{40}$ | $\\frac{1}{120}$ |\n$$E(X)=0\\times\\frac{7}{24}+1\\times\\frac{21}{40}+2\\times\\frac{7}{40}+3\\times\\frac{1}{120}=\\frac{9}{10}$$"
+    },
+    {
+      "id": "PP016",
+      "stem": "在 $ riangle ABC$ 中，$A,B,C$ 的对边分别为 $a,b,c$，$a\\cos B-2a\\cos C=(2c-b)\\cos A$。 (1) 若 $c=\\sqrt{3}a$，求 $\\cos B$ 的值； (2) 若 $b=1$，$\\angle BAC$ 的平分线 $AD$ 交 $BC$ 于点 $D$，求 $AD$ 长度的取值范围。",
+      "standard_answer": "{\n  \"总答案\": \"(1) $\\cos B=0$；(2) $AD\\in(0,\\frac{3}{2})$\",\n  \"关键步骤\": [\n    \"由题设等式 $a\\\\cos B-2a\\\\cos A=(2c-b)\\\\cos A$，利用正弦定理将边转化为角：$\\\\sin A\\\\cos B - 2\\\\sin A\\\\cos C = (2\\\\sin C - \\\\sin B)\\\\cos A$，整理得 $\\\\sin(A+B)=2\\\\sin(A+C)$，结合三角形内角和性质得 $\\\\sin C=2\\\\sin B$，由正弦定理推出 $c=2b$。\",\n    \"(1) 结合条件 $c=\\\\sqrt{3}a$，得 $a=\\\\frac{2b}{\\\\sqrt{3}}$，代入余弦定理 $\\\\cos B=\\\\frac{a^2+c^2-b^2}{2ac}$，计算得 $\\\\cos B=0$。\",\n    \"(2) 设 $\\\\angle BAC=2\\\\theta$，则 $\\\\angle BAD=\\\\angle CAD=\\\\theta$，由 $A+B+C=\\\\pi$ 得 $B+C=\\\\pi-2\\\\theta$，结合 $c=2b$ 和 $b=1$ 得 $c=2$。利用面积关系 $S_{\\\\triangle ABD}+S_{\\\\triangle ACD}=S_{\\\\triangle ABC}$，代入面积公式得 $\\\\frac{1}{2}\\\\cdot2\\\\cdot AD\\\\cdot\\\\sin\\\\theta + \\\\frac{1}{2}\\\\cdot1\\\\cdot AD\\\\cdot\\\\sin\\\\theta = \\\\frac{1}{2}\\\\cdot2\\\\cdot1\\\\cdot\\\\sin2\\\\theta$，化简得 $AD=\\\\frac{4}{3}\\\\cos\\\\theta$。由三角形内角范围得 $\\\\theta\\\\in(0,\\\\frac{\\\\pi}{2})$ 且 $\\\\cos\\\\theta\\\\in(\\\\frac{1}{2},1)$，最终得 $AD\\\\in(0,\\\\frac{3}{2})$。\"\n  ]\n}",
+      "student_answer": "",
+      "student_process": "(1)\n$\\sin A \\cos B - 2\\sin A \\cos C = 2\\sin C \\cos A - \\sin B \\cos A$\n$\\sin C = 2\\sin B$\n$\\frac{a}{\\sin A} = \\frac{c}{\\sin C}$\n$\\frac{c}{a} = \\frac{\\sin C}{\\sin A} = \\sqrt{3}$"
+    },
+    {
+      "id": "PP017",
+      "stem": "已知数列 $\\{a_n\\}$ 的各项均为正数，前 $n$ 项和为 $S_n$，且 $2S_n a_n - a_n^2 = 4$。 (1) 求 $S_n$； (2) 设 $b_n= rac{(-1)^n}{a_n}$，求数列$\\{b_n\\}$的前 $n$ 项和 $T_n$。",
+      "standard_answer": "{\n    \"(1) 求 $S_n$ 的解答\": \"由题设 $2S_n a_n - a_n^2 = 4$，当 $n=1$ 时，代入得 $2a_1^2 - a_1^2 = a_1^2 = 4$，结合数列各项均为正数，得 $a_1=2$，即 $S_1=2$。当 $n\\geq2$ 时，将 $a_n = S_n - S_{n-1}$ 代入原式，得 $2S_n(S_n - S_{n-1}) - (S_n - S_{n-1})^2 = 4$，展开化简后得 $S_n^2 - S_{n-1}^2 = 4$。由此可知 $\\{S_n^2\\}$ 是首项为 $S_1^2=4$、公差为 $4$ 的等差数列，因此 $S_n^2 = 4 + 4(n-1) = 4n$。结合 $a_n>0$ 得 $S_n>0$，故 $S_n=2\\sqrt{n}$。\",\n    \"(2) 求 $T_n$ 的解答\": \"由(1)得，当 $n\\geq2$ 时，$a_n = S_n - S_{n-1} = 2\\sqrt{n} - 2\\sqrt{n-1}$，且 $n=1$ 时该式也满足 $a_1=2$，因此 $a_n=2(\\sqrt{n}-\\sqrt{n-1})$。代入 $b_n$ 得 $b_n = \\frac{(-1)^n}{2(\\sqrt{n}-\\sqrt{n-1})}$，分母有理化后得 $b_n = \\frac{(-1)^n}{2}(\\sqrt{n}+\\sqrt{n-1})$。分奇偶讨论求和：当 $n$ 为偶数时，$T_n = \\frac{1}{2}[ -1 + (\\sqrt{2}+1) - (\\sqrt{3}+\\sqrt{2}) + \\dots + (\\sqrt{n}+\\sqrt{n-1}) ] = \\frac{\\sqrt{n}}{2}$；当 $n$ 为奇数时，$T_n = T_{n-1} + b_n = \\frac{\\sqrt{n-1}}{2} - \\frac{\\sqrt{n}+\\sqrt{n-1}}{2} = -\\frac{\\sqrt{n}}{2}$。综上，$T_n = \\frac{(-1)^n \\sqrt{n}}{2}$。\"\n}",
+      "student_answer": "$T_1=b_1=-\\frac{1}{2}$",
+      "student_process": "(1)\n$2S_1a_1-a_1^2=4$\n$S_1^2=4$\n$a_1=2$\n$2(a_1+a_2)a_2-a_2^2=4$\n$2a_1a_2+a_2^2=4$\n$a_2^2+4a_2=4$\n$a_2^2+4a_2+4=8$\n$(a_2+2)^2=8$\n$a_2=2\\sqrt{2}-2$\n$a_n=2\\sqrt{n}-2\\sqrt{n-1}$\n$S_2=2\\sqrt{2}$\n$S_3=2\\sqrt{3}$\n$S_n=2\\sqrt{n}$\n(2)\n$b_n=\\frac{(-1)^n}{2(\\sqrt{n}-\\sqrt{n-1})}$\n$T_1=b_1=-\\frac{1}{2}$"
+    },
+    {
+      "id": "PP018",
+      "stem": "已知平面直角坐标系 $xOy$ 上一动点 $Q$ 满足 $|QE|-|QF|=2\\sqrt{2}$，$E(-\\sqrt{3},0),F(\\sqrt{3},0)$。 (1) 求点 $Q$ 的轨迹曲线 $C$ 的方程； (2) 斜率为 $-1$ 的直线与曲线 $C$ 交于 $A$，$B$ 两点，点 $P(2,1)$。 (i) 求直线 $AP$，$BP$ 的斜率之和； (ii) $\\triangle PAB$ 的外接圆圆心 $M$ 是否在某定直线上？说明理由。",
+      "standard_answer": "{\n    \"(1) 轨迹方程\": \"由双曲线定义，$|QE|-|QF|=2\\sqrt{2}<|EF|=2\\sqrt{3}$，可知点$Q$的轨迹为以$E,F$为焦点的双曲线右支，其中$2a=2\\sqrt{2}$即$a=\\sqrt{2}$，$c=\\sqrt{3}$，由$b^2=c^2-a^2=1$，得曲线$C$的方程为 $\\dfrac{x^2}{2}-y^2=1\\ (x\\ge\\sqrt{2})$。\",\n    \"(2i) 斜率之和\": \"设斜率为$-1$的直线方程为$y=-x+m$，联立$\\dfrac{x^2}{2}-y^2=1$消去$y$得$x^2-4mx+2m^2+2=0$，设$A(x_1,y_1),B(x_2,y_2)$，由韦达定理得$x_1+x_2=4m$，$x_1x_2=2m^2+2$。计算斜率之和：\n$$\nk_{AP}+k_{BP}=\\dfrac{y_1-1}{x_1-2}+\\dfrac{y_2-1}{x_2-2}=\\dfrac{(-x_1+m-1)(x_2-2)+(-x_2+m-1)(x_1-2)}{(x_1-2)(x_2-2)}\n$$\n代入韦达定理化简后分子为$2(m-1)(2m-2)-2(2m^2+2)+4(m-1)=0$，故$k_{AP}+k_{BP}=0$。\",\n    \"(2ii) 外接圆圆心轨迹\": \"设外接圆圆心$M(h,k)$，$M$是$AB$的垂直平分线与$AP$的垂直平分线的交点，$AB$斜率为$-1$，故$AB$垂直平分线斜率为$1$，$AB$中点为$(2m,-m)$，其垂直平分线方程为$y+m=x-2m$即$y=x-3m$，因此$k=h-3m$。结合$k_{AP}+k_{BP}=0$可知$AP,BP$倾斜角互补，推导可得圆心满足$h+k=3$，即圆心$M$恒在定直线$\\boldsymbol{x+y=3}$上。\"\n}",
+      "student_answer": "$2m > \\sqrt{2}$",
+      "student_process": "1) $\\frac{x^2}{2} - y^2 = 1 \\quad (x \\ge \\sqrt{2})$\n$y_2 = -x + m$\n$x^2-4mx+2m^2+2=0$\n$\\Delta > 0$\n$2m > \\sqrt{2}$"
+    },
+    {
+      "id": "PP011",
+      "stem": "已知定义在 $R$ 上的偶函数 $f(x)$ 满足 $f(0)=2$，$f(3-x)+f(x)=1$，设 $f(x)$ 在 $R$ 上的导函数为 $g(x)$，则（ ） A. $g(2025)=0$ B. $g(\\frac{3}{2})=\\frac{1}{2}$ C. $g(x+6)=g(x)$ D. $\\sum\\limits_{n=1}^{2025}f(n)=1011$",
+      "standard_answer": "【标准答案】\n- 由$f(x)$是偶函数得$f(-x)=f(x)$，结合$f(3-x)+f(x)=1$，替换$x$为$-x$得$f(3+x)+f(-x)=1$，即$f(3+x)+f(x)=1$，进一步推导得$f(x+6)=f(x)$，故$f(x)$是周期为6的周期函数。对$f(x+3)+f(x)=1$两边求导得$g(x+3)+g(x)=0$，即$g(x+6)=g(x)$，C正确。\n- 选项A：$f(x+3)+f(x)=1$，求导得$g(x+3)=-g(x)$，令$x=0$得$g(3)=-g(0)$，又$f(0)=2$，$f(3)=1-f(0)=-1$，周期为6，$2025=6\times337+3$，$f(2025)=f(3)=-1$，且$f(x+1.5)$关于点$(1.5,0.5)$对称，$g(2025)=g(3)=0$，A正确。\n- 选项B：仅由已知条件无法确定$g(\frac{3}{2})$的具体值，B错误。\n- 选项D：计算一个周期内$f(1)=f(2)=\frac{1}{2}$，$f(3)=-1$，$f(4)=f(5)=\frac{1}{2}$，$f(6)=2$，一个周期和为$\frac{1}{2}+\frac{1}{2}-1+\frac{1}{2}+\frac{1}{2}+2=3$，2025项包含337个完整周期加前3项，总和为$337\times3 + \frac{1}{2}+\frac{1}{2}-1=1011$，D正确。\n综上答案为AC。",
+      "student_answer": "$g(2025)=g(3)$",
+      "student_process": "$g(2025)=g(3)$"
+    },
+    {
+      "id": "PP012",
+      "stem": "不等式 $\\log_2(x-1)>\\log_2\\sqrt{3x-5}$ 的解集为______.",
+      "standard_answer": "【标准答案】对数不等式需满足定义域：$\begin{cases}x-1>0 \\ 3x-5>0\\end{cases}$，即$x>\frac{5}{3}$。原不等式$\\log_2(x-1)>\\log_2\\sqrt{3x-5}$，因$y=\\log_2 x$单调递增，故$x-1>\\sqrt{3x-5}$，两边平方得$(x-1)^2>3x-5$，即$x^2-5x+6>0$，解得$x<2$或$x>3$，结合定义域得解集为$(\frac{5}{3},2)\\cup(3,+\\infty)$。",
+      "student_answer": "$-1<x<2$",
+      "student_process": "$-1<x<2$"
+    },
+    {
+      "id": "PP019",
+      "stem": "已知函数 $f(x)=\\sin x$。 (1) 当 $x\\geq0$ 时，$f(x)\\leq ax$，求实数 $a$ 的取值范围。 (2) 若 $0<\\alpha<\\beta<\\frac{\\pi}{2}$，求证：$f(\\beta)-f(\\alpha)<(\\beta-\\alpha)\\cos\\alpha$。 (3) 若 $n\\in N^*$，$a_1=0$，$a_2$，$a_3$，…，$a_{n+1}$ 为正实数，且 $a_1+a_2+...+a_{n+1}=1$，求证： $1\\leq\\sum_{i=2}^{n+1}\\frac{a_i}{\\sqrt{1+a_1+...+a_{i-1}}\\cdot\\sqrt{a_i+a_{i+1}+...+a_{n+1}}}<\\frac{\\pi}{2}$。",
+      "standard_answer": "{\n\"(1) 解答\": \"令 $g(x) = \\sin x - ax$（$x\\geq0$），则 $g'(x) = \\cos x - a$。\\n- 当 $a\\geq1$ 时，$g'(x)=\\cos x - a \\leq 0$，$g(x)$ 在 $[0,+\\infty)$ 单调递减，故对任意 $x\\geq0$，$g(x)\\leq g(0)=0$，即 $\\sin x \\leq ax$；\\n- 当 $0<a<1$ 时，存在 $x_0 = \\arccos a >0$，当 $x\\in(0,x_0)$ 时 $g'(x)>0$，$g(x)$ 单调递增，此时 $g(x_0)>g(0)=0$，与 $\\sin x \\leq ax$ 矛盾；\\n- 当 $a\\leq0$ 时，取 $x=\\frac{\\pi}{2}$，得 $\\sin\\frac{\\pi}{2}=1> a\\cdot\\frac{\\pi}{2}$，矛盾。\\n综上，$a$ 的取值范围是 $[1,+\\infty)$。\",\n\"(2) 证明\": \"令 $h(x) = \\sin x - x\\cos\\alpha$（$0<\\alpha<x<\\beta<\\frac{\\pi}{2}$），则 $h'(x) = \\cos x - \\cos\\alpha$。因 $x\\in(\\alpha,\\frac{\\pi}{2})$ 时 $\\cos x < \\cos\\alpha$，故 $h'(x)<0$，$h(x)$ 在 $(\\alpha,\\beta)$ 单调递减，因此 $h(\\beta)<h(\\alpha)$，即 $\\sin\\beta - \\beta\\cos\\alpha < \\sin\\alpha - \\alpha\\cos\\alpha$，整理得 $\\sin\\beta - \\sin\\alpha < (\\beta-\\alpha)\\cos\\alpha$，即 $f(\\beta)-f(\\alpha)<(\\beta-\\alpha)\\cos\\alpha$。\",\n\"(3) 证明\": \"记 $S_{i-1} = a_1+a_2+\\dots+a_{i-1}$，则 $a_i+a_{i+1}+\\dots+a_{n+1}=1-S_{i-1}$，原和式可写为 $\\sum_{i=2}^{n+1}\\frac{a_i}{\\sqrt{S_{i-1}}\\cdot\\sqrt{1-S_{i-1}}}$。\\n- 下界：由均值不等式，$\\sqrt{S_{i-1}(1-S_{i-1})}\\leq \\frac{S_{i-1}+(1-S_{i-1})}{2}=\\frac{1}{2}$，故 $\\frac{a_i}{\\sqrt{S_{i-1}}\\cdot\\sqrt{1-S_{i-1}}}\\geq 2a_i$，求和得 $\\sum_{i=2}^{n+1}\\frac{a_i}{\\sqrt{S_{i-1}}\\cdot\\sqrt{1-S_{i-1}}}\\geq 2\\sum_{i=2}^{n+1}a_i=2\\times1=1$。\\n- 上界：令 $S_{i-1}=\\sin^2\\theta_{i-1}$（$\\theta_{i-1}\\in[0,\\frac{\\pi}{2}]$），则 $a_i = S_i - S_{i-1} = \\sin^2\\theta_i - \\sin^2\\theta_{i-1}$，代入得：\\n$$\\frac{a_i}{\\sqrt{S_{i-1}}\\cdot\\sqrt{1-S_{i-1}}}=\\frac{\\sin^2\\theta_i - \\sin^2\\theta_{i-1}}{\\sin\\theta_{i-1}\\cos\\theta_{i-1}}=\\frac{\\sin(\\theta_i+\\theta_{i-1})\\sin(\\theta_i-\\theta_{i-1})}{\\sin\\theta_{i-1}\\cos\\theta_{i-1}}$$\\n由(2)的结论，$\\sin\\theta_i - \\sin\\theta_{i-1} < (\\theta_i-\\theta_{i-1})\\cos\\theta_{i-1}$，结合 $\\sin(\\theta_i+\\theta_{i-1})<2\\sin\\theta_i\\cos\\theta_{i-1}$ 放缩可得每一项小于 $2(\\theta_i-\\theta_{i-1})$，求和后得到和式小于 $2(\\theta_{n+1}-\\theta_1)$，因 $S_{n+1}=1$ 即 $\\theta_{n+1}=\\",
+      "student_answer": "$$\\frac{\\sin x}{x} \\leq a x$$",
+      "student_process": "(1)\n$$\\frac{\\sin x}{x} \\leq a x$$"
+    },
+    {
+      "id": "PP005",
+      "stem": "已知 $S_n$ 为等比数列 $\\{a_n\\}$ 的前 $n$ 项和，若 $a_4=4a_3-4a_2$，则 $\\dfrac{S_4}{a_1+a_2}=$ A. 5 B. 9 C. -9 D. -5",
+      "standard_answer": "设等比数列公比为$q$，由$a_4=4a_3-4a_2$得$a_1q^3=4a_1q^2-4a_1q$，约去$a_1q$得$q^2-4q+4=0$，解得$q=2$。则$S_4=a_1(1+q+q^2+q^3)=15a_1$，$a_1+a_2=a_1(1+q)=3a_1$，故$\\dfrac{S_4}{a_1+a_2}=\\dfrac{15a_1}{3a_1}=5$，答案选A。",
+      "student_answer": "$=5$",
+      "student_process": "$a_{2}q^{2}=4a_{2}q-4a_{2}$\n$q^{2}=4q-4$\n$(q-2)^{2}=0$\n$q=2$\n$\\frac{S_{4}}{a_{1}+a_{2}}=\\frac{a_{1}+a_{2}+a_{3}+a_{4}}{a_{1}+a_{2}}$\n$=1+\\frac{a_{3}+a_{4}}{a_{1}+a_{2}}$\n$=1+q^{2}$\n$=5$"
+    },
+    {
+      "id": "PP001",
+      "stem": "已知集合 $A=\\{-2,-1,0,1,2\\}$，$B=\\{x|x^{\\frac{1}{2}}=x\\}$，则 $A\\cap B=$ A. $\\{0,1\\}$ B. $\\{0,1,2\\}$ C. $\\{-1,1\\}$ D. $\\{-2,-1,0\\}$",
+      "standard_answer": "集合B中，由$x^{\\frac{1}{2}}=\\sqrt{x}=x$，得$x\\geq0$且$x=x^2$，解得$x=0$或$x=1$，即$B=\\{0,1\\}$，因此$A\\cap B=\\{0,1\\}$，答案选A。",
+      "student_answer": "A",
+      "student_process": "A"
+    },
+    {
+      "id": "PP003",
+      "stem": "已知向量 $\\vec{a}=(1,3)$，$\\vec{b}=(-2,4)$，且 $\\vec{a}$ 在 $\\vec{b}$ 上的投影向量为 $\\mu\\vec{b}$，则 $\\vec{a}-\\mu\\vec{b}$ 与 $\\vec{b}$ 的夹角为 A. $\\dfrac{\\pi}{6}$ B. $\\dfrac{\\pi}{2}$ C. $\\dfrac{\\pi}{4}$ D. $\\dfrac{3\\pi}{4}$",
+      "standard_answer": "由投影向量定义，$\\vec{a}-\\mu\\vec{b}$是$\\vec{a}$在$\\vec{b}$法向上的分量，满足$(\\vec{a}-\\mu\\vec{b})\\cdot\\vec{b}=\\vec{a}\\cdot\\vec{b}-\\mu|\\vec{b}|^2$，代入投影向量公式$\\mu=\\dfrac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|^2}$，得点积为0，故两向量垂直，夹角为$\\dfrac{\\pi}{2}$，答案选B。",
+      "student_answer": "B",
+      "student_process": "B"
+    },
+    {
+      "id": "PP006",
+      "stem": "已知随机变量 $\\xi_1$ 和 $\\xi_2$ 满足分布列如右图所示： 记 $E\\xi_1$、$E\\xi_2$ 分别为 $\\xi_1$、$\\xi_2$ 的期望，$D\\xi_1$、$D\\xi_2$ 分别为 $\\xi_1$、$\\xi_2$ 的方差，则 | $\\xi_1$ | $x_1$ | $x_2$ | $x_3$ | | ---- | ---- | ---- | ---- | | $P$ | $\\dfrac{1}{3}$ | $\\dfrac{1}{3}$ | $\\dfrac{1}{3}$ | | $\\xi_2$ | $\\dfrac{x_1+x_2}{2}$ | $\\dfrac{x_2+x_3}{2}$ | $\\dfrac{x_3+x_1}{2}$ | | $P$ | $\\dfrac{1}{3}$ | $\\dfrac{1}{3}$ | $\\dfrac{1}{3}$ | A. $E(\\xi_1)=E(\\xi_2)$，$D(\\xi_1)<D(\\xi_2)$ B. $E(\\xi_1)=E(\\xi_2)$，$D(\\xi_1)>D(\\xi_2)$ C. $E(\\xi_1)>E(\\xi_2)$，$D(\\xi_1)=D(\\xi_2)$ D. $E(\\xi_1)<E(\\xi_2)$，$D(\\xi_1)>D(\\xi_2)$",
+      "standard_answer": "计算期望：$E\\xi_1=\\dfrac{x_1+x_2+x_3}{3}$，$E\\xi_2=\\dfrac{1}{3}\\left(\\dfrac{x_1+x_2}{2}+\\dfrac{x_2+x_3}{2}+\\dfrac{x_3+x_1}{2}\\right)=\\dfrac{x_1+x_2+x_3}{3}$，故$E(\\xi_1)=E(\\xi_2)$。计算方差：$D\\xi_1=\\dfrac{1}{3}\\left[(x_1-\\bar{x})^2+(x_2-\\bar{x})^2+(x_3-\\bar{x})^2\\right]$，$D\\xi_2=\\dfrac{1}{3}\\left[\\left(\\dfrac{x_1+x_2}{2}-\\bar{x}\\right)^2+\\left(\\dfrac{x_2+x_3}{2}-\\bar{x}\\right)^2+\\left(\\dfrac{x_3+x_1}{2}-\\bar{x}\\right)^2\\right]$，展开可得$D(\\xi_1)>D(\\xi_2)$，答案选B。",
+      "student_answer": "B",
+      "student_process": "B"
+    },
+    {
+      "id": "PP007",
+      "stem": "已知 $F_1$，$F_2$ 是椭圆 $C$ 的两个焦点，$P$ 是 $C$ 上的一点，若以 $F_1F_2$ 为直径的圆过点 $P$，$\\angle PF_2F_1=2\\angle PF_1F_2$，则 $C$ 的离心率为 A. $\\dfrac{1-\\sqrt{3}}{2}$ B. $\\dfrac{\\sqrt{3}-1}{2}$ C. $\\sqrt{3}-1$ D. $2-\\sqrt{3}$",
+      "standard_answer": "由题意，$\\angle F_1PF_2=90^\\circ$，又$\\angle PF_2F_1=2\\angle PF_1F_2$，得$\\angle PF_1F_2=30^\\circ$，$\\angle PF_2F_1=60^\\circ$。设$|F_1F_2|=2c$，则$|PF_2|=c$，$|PF_1|=\\sqrt{3}c$，由椭圆定义$|PF_1|+|PF_2|=2a$，即$c+\\sqrt{3}c=2a$，离心率$e=\\dfrac{c}{a}=\\dfrac{2}{1+\\sqrt{3}}=\\sqrt{3}-1$，答案选C。",
+      "student_answer": "C",
+      "student_process": "C"
+    },
+    {
+      "id": "PP009",
+      "stem": "一组样本数据 $(x_i,y_i)$，$i\\in\\{1,2,3,\\dots,100\\}$. 其中 $x_i>1895$，$\\sum\\limits_{i=1}^{100}x_i=2\\times10^5$，$\\sum\\limits_{i=1}^{100}y_i=970$，求得其经验回归方程为：$\\hat{y}=-0.02x+\\hat{a}_1$，残差为 $\\hat{e}_i$. 对样本数据进行处理：$x_i'=\\ln(x_i-1895)$，得到新的数据 $(x_i',y_i)$，求得其经验回归方程为：$\\hat{y}=-0.42x'+\\hat{a}_2$，其残差为 $u_i$. $e_i,u_i$ 分布如下图所示，且 $\\hat{e}\\sim N(0,\\sigma_1^2)$，$\\hat{u}\\sim N(0,\\sigma_2^2)$，则 A. 样本 $(x_i,y_i)$ 负相关 B. $\\hat{a}_1=49.7$ C. $\\sigma_1^2<\\sigma_2^2$ D. 处理后的决定系数变大",
+      "standard_answer": "A选项：经验回归方程斜率为-0.02<0，样本负相关，正确；B选项：$\\bar{x}=\\dfrac{2\\times10^5}{100}=2000$，$\\bar{y}=\\dfrac{970}{100}=9.7$，代入回归方程得$\\hat{a}_1=\\bar{y}+0.02\\bar{x}=9.7+40=49.7$，正确；C选项：由残差分布可知$\\hat{u}$更集中，故$\\sigma_1^2>\\sigma_2^2$，错误；D选项：变换后残差更小，拟合效果更好，决定系数变大，正确。答案选ABD。",
+      "student_answer": "",
+      "student_process": "$\\overline{x}=\\frac{\\sum_{i=1}^{100}x_i}{100}=2000$，$\\overline{y}=\\frac{\\sum_{i=1}^{100}y_i}{100}=9.7$，代入得$\\hat{a_1}=9.7+0.02\\times2000=49.7$"
+    },
+    {
+      "id": "PP010",
+      "stem": "如图，在棱长为 2 的正方体 $ABCD-A_1B_1C_1D_1$ 中，$E$ 为 $AC$ 的中点，$F$ 为 $CC_1$ 的中点，$M$ 为 $A_1B_1$ 的中点，点 $N$ 为线段 $A_1C_1$ 上的动点(含端点)，则下列说法正确的是（ ） A. $EF \\perp$ 平面 $A_1BD$ B. 三棱锥 $N-ACM$ 的体积不是定值 C. 三棱锥 $B_1-BEM$ 的外接球的表面积是 $6\\pi$ D. 当直线 $NE$ 与平面 $A_1BD$ 所成角最大时，线段 $NE$ 长为 2",
+      "standard_answer": "【标准答案】我们以$D$为原点，$DA,DC,DD_1$分别为$x,y,z$轴建立空间直角坐标系，各点坐标为：$A(2,0,0),B(2,2,0),D(0,0,0),E(1,1,0),F(0,2,1),M(2,1,2),A_1(2,0,2),C_1(0,2,2)$。\n- 选项A：$\\overrightarrow{EF}=(-1,1,1)$，平面$A_1BD$的法向量$\boldsymbol{n}=(1,-1,-1)$，$\\overrightarrow{EF}=-\boldsymbol{n}$，故$EF\\parallel\boldsymbol{n}$，即$EF\\perp$平面$A_1BD$，A正确。\n- 选项B：$A_1C_1\\parallel AC$，故$A_1C_1\\parallel$平面$ACM$，$N$在$A_1C_1$上，$N$到平面$ACM$的距离为定值，且$\triangle ACM$面积固定，因此三棱锥$N-ACM$体积为定值，B错误。\n- 选项C：将三棱锥$B_1-BEM$补形为长2、宽1、高1的长方体，外接球直径为长方体体对角线$\\sqrt{2^2+1^2+1^2}=\\sqrt{6}$，半径$R=\frac{\\sqrt{6}}{2}$，外接球表面积$S=4\\pi R^2=6\\pi$，C正确。\n- 选项D：由A知$EF\\perp$平面$A_1BD$，故$NE$与平面$A_1BD$所成角的正弦值等于$EF$方向上$N$到平面的距离与$|NE|$的比值，当$NE\\perp A_1C_1$时，$|NE|$最小，线面角最大，此时$N$为$A_1C_1$中点，坐标$(1,1,2)$，$|NE|=\\sqrt{(1-1)^2+(1-1)^2+(2-0)^2}=2$，D正确。\n综上答案为ACD。",
+      "student_answer": "故选ACD",
+      "student_process": "以$D$为原点，$DA$为$x$轴，$DC$为$y$轴，$DD_1$为$z$轴建立空间直角坐标系\n$E(1,1,0)$ $F(0,2,1)$\n$\\overrightarrow{EF}=(-1,1,1)$\n$A_1(2,0,2)$ $B(2,2,0)$ $D(0,0,0)$\n$\\overrightarrow{A_1B}=(0,2,-2)$ $\\overrightarrow{A_1D}=(-2,0,-2)$\n$\\overrightarrow{EF}\\cdot \\overrightarrow{A_1B}=0+2-2=0$\n$\\overrightarrow{EF}\\cdot \\overrightarrow{A_1D}=2+0-2=0$\n$\\therefore EF\\perp A_1B$ $EF\\perp A_1D$\n$\\therefore EF\\perp$平面$A_1BD$ A对\n$M(2,1,2)$ $A(2,0,0)$ $C(0,2,0)$\n$A_1C_1\\parallel AC$\n$\\therefore A_1C_1\\parallel$面$ACM$\n$\\therefore N$到面$ACM$距离为定值\n$\\triangle ACM$面积为定值\n$\\therefore V_{N-ACM}$为定值 B错\n$B_1(2,2,2)$ $B(2,2,0)$ $E(1,1,0)$ $M(2,1,2)$\n$\\therefore$ 外接球直径为$MB_1=\\sqrt{1^2+2^2+0^2}=\\sqrt{6}$\n$R=\\frac{\\sqrt{6}}{2}$\n$S=4\\pi R^2=6\\pi$ C对\n面$A_1BD$法向量$\\overrightarrow{n}=(1,1,1)$\n设$N(t,2-t,2)$ $t\\in[0,2]$\n$\\overrightarrow{NE}=(1-t,t-1,-2)$\n$\\sin\\theta=|\\cos<\\overrightarrow{NE},\\overrightarrow{n}>|=\\frac{|1-t+t-1-2|}{\\sqrt{3}\\cdot \\sqrt{2(t-1)^2+4}}=\\frac{2}{\\sqrt{3}\\cdot \\sqrt{2(t-1)^2+4}}$\n当$t=1$时，$\\sin\\theta$最大\n此时$N(1,1,2)$ $NE=2$ D对\n故选ACD"
+    },
+    {
+      "id": "PP013",
+      "stem": "将甲，乙，丙，丁，戊五名志愿者分配到四个特殊家庭开展帮扶，每个家庭至少安排一名志愿者，则志愿者甲恰好被安排在 $A$ 家庭的不同安排方法数有______种.",
+      "standard_answer": "【标准答案】分两类计算：\n1. 甲单独在A家庭：剩余4人分配到3个家庭，每个家庭至少1人，方法数为$\\mathrm{C}_4^2 \\cdot \\mathrm{A}_3^3=6\times6=36$；\n2. 甲和另一人共同在A家庭：先选1人和甲同组，剩余3人全排列分配到剩下3个家庭，方法数为$\\mathrm{C}_4^1 \\cdot \\mathrm{A}_3^3=4\times6=24$。\n总方法数为$36+24=60$。",
+      "student_answer": "60",
+      "student_process": "60"
+    },
+    {
+      "id": "PP014",
+      "stem": "若实数 $x_1$，$x_2$ 满足 $e^{x_1}+x_1-3=0$，$x_2\\ln x_2+3x_2-1=0$，则 $\\frac{x_1x_2+1}{x_2}$ 的值为______.",
+      "standard_answer": "【标准答案】对第二个方程变形：$x_2\\ln x_2 +3x_2 -1=0$，两边除以$x_2$得$\\ln x_2 +3 -\frac{1}{x_2}=0$，即$e^{-\\ln x_1} + (-\\ln x_2) -3=0$。令$t=-\\ln x_2$，则方程变为$e^t +t -3=0$，与第一个方程$e^{x_1}+x_1-3=0$一致。因函数$h(x)=e^x+x-3$单调递增，故$t=x_1$，即$-\\ln x_2=x_1$，得$x_1=-\\ln x_2$，即$x_1x_2= -x_2\\ln x_2$。由第二个方程得$x_2\\ln x_2=1-3x_2$，代入得$\frac{x_1x_2+1}{x_2}=\frac{-(1-3x_2)+1}{x_2}=\frac{3x_2}{x_2}=3$。",
+      "student_answer": "3",
+      "student_process": "3"
+    }
+  ]
+}

@@ -1,0 +1,955 @@
+{
+ "frozen": "v2_frozen_20261205",
+ "leakage_scan": "PASS",
+ "item_count": 19,
+ "cohort_size": 11,
+ "level1": {
+  "matched": 8,
+  "total": 11,
+  "rate": "8/11"
+ },
+ "level2": {
+  "matched": 8,
+  "total": 19
+ },
+ "PP002": {
+  "id": "PP002",
+  "gold": "A1",
+  "gold_dim": "A",
+  "model": "A1",
+  "model_dim": "A",
+  "level1_match": true,
+  "level2_match": true,
+  "in_cohort": true,
+  "correct": false,
+  "evidence": [
+   "学生仅写出分子部分运算式(3+i)(1-i)，未完成分母实数化的完整运算，未推导最终结果也未选择对应选项，解题过程严重不完整"
+  ]
+ },
+ "PP004": {
+  "id": "PP004",
+  "gold": "K1",
+  "gold_dim": "K",
+  "model": "K1",
+  "model_dim": "K",
+  "level1_match": true,
+  "level2_match": true,
+  "in_cohort": true,
+  "correct": false,
+  "evidence": [
+   "学生错误将两圆相交的条件等同于圆心距等于两半径之和，写出了错误的推导步骤\"1+a=5\"",
+   "学生最终得出错误结果\"a=4\"，未正确应用两圆相交的公切线判定条件"
+  ]
+ },
+ "rows": [
+  {
+   "id": "PP002",
+   "gold": "A1",
+   "gold_dim": "A",
+   "model": "A1",
+   "model_dim": "A",
+   "level1_match": true,
+   "level2_match": true,
+   "in_cohort": true,
+   "correct": false,
+   "evidence": [
+    "学生仅写出分子部分运算式(3+i)(1-i)，未完成分母实数化的完整运算，未推导最终结果也未选择对应选项，解题过程严重不完整"
+   ]
+  },
+  {
+   "id": "PP004",
+   "gold": "K1",
+   "gold_dim": "K",
+   "model": "K1",
+   "model_dim": "K",
+   "level1_match": true,
+   "level2_match": true,
+   "in_cohort": true,
+   "correct": false,
+   "evidence": [
+    "学生错误将两圆相交的条件等同于圆心距等于两半径之和，写出了错误的推导步骤\"1+a=5\"",
+    "学生最终得出错误结果\"a=4\"，未正确应用两圆相交的公切线判定条件"
+   ]
+  },
+  {
+   "id": "PP008",
+   "gold": "A2",
+   "gold_dim": "A",
+   "model": "A2",
+   "model_dim": "A",
+   "level1_match": true,
+   "level2_match": true,
+   "in_cohort": true,
+   "correct": false,
+   "evidence": [
+    "学生开篇直接写无关表达式\"y=2x\"，未从题干给定递推式f(x-1)=f(x)+f(x-2)出发推导，第一步就错误改写递推式为f(x-1)=f(x-2)+f(x-3)，完全偏离题干给定的递推关系",
+    "后续推导的递推式f(x)=f(x+1)+f(x-1)、f(x+1)=f(x)+f(x-1)均无题干依据，属于自行编造的错误递推变形",
+    "仅得出f(x)周期为6的结论，但未结合题干给出的f(35)>f(25)、f(30)>f(10)条件完成后续周期代换与选项判定，未完成解题"
+   ]
+  },
+  {
+   "id": "PP015",
+   "gold": "P1",
+   "gold_dim": "P",
+   "model": "P1",
+   "model_dim": "P",
+   "level1_match": true,
+   "level2_match": true,
+   "in_cohort": true,
+   "correct": false,
+   "evidence": [
+    "学生填写列联表参数为a=22 b=8 c=8 d=12，与题干给定的30名男生、20名女生，男生中喜欢盲拧20人、不喜欢10人的已知条件不符，列联表数据填写错误",
+    "基于错误的列联表数据计算得到χ²≈5.556，得出的相关性判断结论错误"
+   ]
+  },
+  {
+   "id": "PP016",
+   "gold": "P1",
+   "gold_dim": "P",
+   "model": "A1",
+   "model_dim": "A",
+   "level1_match": false,
+   "level2_match": false,
+   "in_cohort": true,
+   "correct": false,
+   "evidence": [
+    "仅推导到c/a=√3，未完成后续a=2b/√3代入余弦定理求cosB的步骤",
+    "未开展第(2)问的任何求解过程"
+   ]
+  },
+  {
+   "id": "PP017",
+   "gold": "P3",
+   "gold_dim": "P",
+   "model": "P3",
+   "model_dim": "P",
+   "level1_match": true,
+   "level2_match": true,
+   "in_cohort": true,
+   "correct": false,
+   "evidence": [
+    "学生通过计算前2项a1、a2后直接归纳得出a_n=2√n-2√(n-1)，未利用a_n=S_n-S_{n-1}推导S_n²-S_{n-1}²=4的核心递推关系，未证明{S_n²}是等差数列，遗漏了数列递推中n≥2时的严格推导步骤，属于定理条件/推导逻辑的缺失",
+    "第(2)问仅计算了T₁=-1/2，未完成后续分母有理化、分奇偶讨论求和的全部过程，未得到T_n的最终表达式"
+   ]
+  },
+  {
+   "id": "PP018",
+   "gold": "A1",
+   "gold_dim": "A",
+   "model": "A1",
+   "model_dim": "A",
+   "level1_match": true,
+   "level2_match": true,
+   "in_cohort": true,
+   "correct": false,
+   "evidence": [
+    "1) $\\frac{x^2}{2} - y^2 = 1 \\quad (x \\ge \\sqrt{2})$",
+    "$y_2 = -x + m$",
+    "$x^2-4mx+2m^2+2=0$",
+    "$\\Delta > 0$",
+    "$2m > \\sqrt{2}$"
+   ]
+  },
+  {
+   "id": "PP011",
+   "gold": "K2",
+   "gold_dim": "K",
+   "model": "K2",
+   "model_dim": "K",
+   "level1_match": true,
+   "level2_match": true,
+   "in_cohort": true,
+   "correct": false,
+   "evidence": [
+    "学生仅写出片段\"g(2025)=g(3)\"，未完成全题推导，未对所有选项进行完整判定，过程严重缺失"
+   ]
+  },
+  {
+   "id": "PP012",
+   "gold": "K3",
+   "gold_dim": "K",
+   "model": "K3",
+   "model_dim": "K",
+   "level1_match": true,
+   "level2_match": true,
+   "in_cohort": true,
+   "correct": false,
+   "evidence": [
+    "学生直接给出结果\"-1<x<2\"，未考虑对数函数的定义域要求，完全遗漏了对数式中真数必须大于0的基本概念，也未进行任何合理的推导运算"
+   ]
+  },
+  {
+   "id": "PP019",
+   "gold": "P2",
+   "gold_dim": "P",
+   "model": "A1",
+   "model_dim": "A",
+   "level1_match": false,
+   "level2_match": false,
+   "in_cohort": true,
+   "correct": false,
+   "evidence": [
+    "学生将不等式 $\\sin x \\leq ax$ 变形为 $\\frac{\\sin x}{x} \\leq a x$，出现运算错误，遗漏了对 $x>0$ 两边同除 $x$ 后右侧应为 $a$ 而非 $ax$，且未完成后续任何推导步骤。"
+   ]
+  },
+  {
+   "id": "PP005",
+   "gold": "P2",
+   "gold_dim": "P",
+   "model": null,
+   "model_dim": "NA",
+   "level1_match": false,
+   "level2_match": false,
+   "in_cohort": true,
+   "correct": true,
+   "evidence": [
+    "$a_{2}q^{2}=4a_{2}q-4a_{2}$",
+    "$q^{2}=4q-4$",
+    "$(q-2)^{2}=0$",
+    "$q=2$",
+    "$\\frac{S_{4}}{a_{1}+a_{2}}=\\frac{a_{1}+a_{2}+a_{3}+a_{4}}{a_{1}+a_{2}}$",
+    "$=1+\\frac{a_{3}+a_{4}}{a_{1}+a_{2}}$",
+    "$=1+q^{2}$",
+    "$=5$"
+   ]
+  },
+  {
+   "id": "PP001",
+   "gold": "P3",
+   "gold_dim": "P",
+   "model": null,
+   "model_dim": "NA",
+   "level1_match": false,
+   "level2_match": false,
+   "in_cohort": false,
+   "correct": true,
+   "evidence": [
+    "学生直接给出正确答案A，与标准答案结果一致"
+   ]
+  },
+  {
+   "id": "PP003",
+   "gold": "P3",
+   "gold_dim": "P",
+   "model": null,
+   "model_dim": "NA",
+   "level1_match": false,
+   "level2_match": false,
+   "in_cohort": false,
+   "correct": true,
+   "evidence": [
+    "学生直接给出正确答案B，与标准答案结果一致"
+   ]
+  },
+  {
+   "id": "PP006",
+   "gold": "P3",
+   "gold_dim": "P",
+   "model": null,
+   "model_dim": "NA",
+   "level1_match": false,
+   "level2_match": false,
+   "in_cohort": false,
+   "correct": true,
+   "evidence": [
+    "学生直接给出正确选项B，与标准答案结果一致"
+   ]
+  },
+  {
+   "id": "PP007",
+   "gold": "P3",
+   "gold_dim": "P",
+   "model": null,
+   "model_dim": "NA",
+   "level1_match": false,
+   "level2_match": false,
+   "in_cohort": false,
+   "correct": true,
+   "evidence": [
+    "学生直接给出正确答案C，与标准答案结果一致"
+   ]
+  },
+  {
+   "id": "PP009",
+   "gold": "P3",
+   "gold_dim": "P",
+   "model": "A1",
+   "model_dim": "A",
+   "level1_match": false,
+   "level2_match": false,
+   "in_cohort": false,
+   "correct": false,
+   "evidence": [
+    "$\\overline{x}=\\frac{\\sum_{i=1}^{100}x_i}{100}=2000$，$\\overline{y}=\\frac{\\sum_{i=1}^{100}y_i}{100}=9.7$，代入得$\\hat{a_1}=9.7+0.02\\times2000=49.7$"
+   ]
+  },
+  {
+   "id": "PP010",
+   "gold": "P2",
+   "gold_dim": "P",
+   "model": null,
+   "model_dim": "NA",
+   "level1_match": false,
+   "level2_match": false,
+   "in_cohort": false,
+   "correct": true,
+   "evidence": [
+    "完整推导所有选项，最终得出正确答案ACD，过程与标准答案实质一致"
+   ]
+  },
+  {
+   "id": "PP013",
+   "gold": "P3",
+   "gold_dim": "P",
+   "model": null,
+   "model_dim": "NA",
+   "level1_match": false,
+   "level2_match": false,
+   "in_cohort": false,
+   "correct": true,
+   "evidence": [
+    "学生直接给出最终结果60，与标准答案的最终计算结果完全一致"
+   ]
+  },
+  {
+   "id": "PP014",
+   "gold": "P3",
+   "gold_dim": "P",
+   "model": null,
+   "model_dim": "NA",
+   "level1_match": false,
+   "level2_match": false,
+   "in_cohort": false,
+   "correct": true,
+   "evidence": [
+    "学生直接给出最终结果3，与标准答案结果完全一致"
+   ]
+  }
+ ],
+ "raw": {
+  "success": true,
+  "count": 19,
+  "elapsedMs": 24,
+  "results": [
+   {
+    "id": "PP002",
+    "ok": true,
+    "result": {
+     "correct": false,
+     "score": 0,
+     "fullScore": 10,
+     "firstFailStep": 1,
+     "dimensions": {
+      "knowledge": null,
+      "ability": null,
+      "process": "P1"
+     },
+     "mainCause": "A1",
+     "secondaryCause": null,
+     "evidence": [
+      "学生仅写出分子部分运算式(3+i)(1-i)，未完成分母实数化的完整运算，未推导最终结果也未选择对应选项，解题过程严重不完整"
+     ],
+     "confidence": 0.63,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": null,
+     "strength_evidence": [
+      "无明显优势"
+     ],
+     "student_process_text": "$(3+i)(1-i)$",
+     "ocr_used": false,
+     "enumVersion": "v2"
+    }
+   },
+   {
+    "id": "PP004",
+    "ok": true,
+    "result": {
+     "correct": false,
+     "score": 2,
+     "fullScore": 10,
+     "firstFailStep": 5,
+     "dimensions": {
+      "knowledge": "K3",
+      "ability": "A1",
+      "process": null
+     },
+     "mainCause": "K1",
+     "secondaryCause": "A1",
+     "evidence": [
+      "学生错误将两圆相交的条件等同于圆心距等于两半径之和，写出了错误的推导步骤\"1+a=5\"",
+      "学生最终得出错误结果\"a=4\"，未正确应用两圆相交的公切线判定条件"
+     ],
+     "confidence": 0.72,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": null,
+     "strength_evidence": [
+      "学生正确完成了圆C₁的标准方程转化，正确求出了两圆圆心坐标、半径以及两圆心的距离"
+     ],
+     "student_process_text": "$x^{2}+(y-2)^{2}=1$，$C_{1}(0,2)$，$r_{1}=1$，$C_{2}(3,-2)$，$r_{2}=a$，$|C_{1}C_{2}|=\\sqrt{3^{2}+4^{2}}=5$，$1+a=5$，$a=4$",
+     "ocr_used": false,
+     "enumVersion": "v2"
+    }
+   },
+   {
+    "id": "PP008",
+    "ok": true,
+    "result": {
+     "correct": false,
+     "score": 0,
+     "fullScore": 10,
+     "firstFailStep": 1,
+     "dimensions": {
+      "knowledge": "K2",
+      "ability": "A2",
+      "process": "P1"
+     },
+     "mainCause": "A2",
+     "secondaryCause": "P1",
+     "evidence": [
+      "学生开篇直接写无关表达式\"y=2x\"，未从题干给定递推式f(x-1)=f(x)+f(x-2)出发推导，第一步就错误改写递推式为f(x-1)=f(x-2)+f(x-3)，完全偏离题干给定的递推关系",
+      "后续推导的递推式f(x)=f(x+1)+f(x-1)、f(x+1)=f(x)+f(x-1)均无题干依据，属于自行编造的错误递推变形",
+      "仅得出f(x)周期为6的结论，但未结合题干给出的f(35)>f(25)、f(30)>f(10)条件完成后续周期代换与选项判定，未完成解题"
+     ],
+     "confidence": 0.81,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": null,
+     "strength_evidence": [
+      "无明显优势"
+     ],
+     "student_process_text": "$y=2x$\n$f(x-1)=f(x-2)+f(x-3)$\n$f(x)=f(x+1)+f(x-1)$\n$f(x+1)=f(x)+f(x-1)$\n$f(x+1)=-f(x-2)$\n$f(x)$周期为6",
+     "ocr_used": false,
+     "enumVersion": "v2"
+    }
+   },
+   {
+    "id": "PP015",
+    "ok": true,
+    "result": {
+     "correct": false,
+     "score": 6,
+     "fullScore": 10,
+     "firstFailStep": 1,
+     "dimensions": {
+      "knowledge": "K1",
+      "ability": "A1",
+      "process": "P1"
+     },
+     "mainCause": "P1",
+     "secondaryCause": "K1",
+     "evidence": [
+      "学生填写列联表参数为a=22 b=8 c=8 d=12，与题干给定的30名男生、20名女生，男生中喜欢盲拧20人、不喜欢10人的已知条件不符，列联表数据填写错误",
+      "基于错误的列联表数据计算得到χ²≈5.556，得出的相关性判断结论错误"
+     ],
+     "confidence": 0.76,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": null,
+     "strength_evidence": [
+      "第(2)问中正确计算了X所有取值对应的概率，完整列出分布列，准确算出数学期望E(X)=9/10，运算过程完全正确"
+     ],
+     "student_process_text": "8\n8\n20\n30\n20\n(1) 由表可得 $a=22$ $b=8$ $c=8$ $d=12$\n$$n=50$$\n由公式得\n$$\\chi^2=\\frac{50\\times(22\\times12-8\\times8)^2}{30\\times20\\times30\\times20}\\approx5.556$$\n$$\\because 5.556>3.841$$\n$\\therefore$ 能在犯错的概率不超过0.05的前提下认为是否喜欢盲拧魔方与性别有关。\n(2) X可取0,1,2,3\n$$P(x=0)=\\frac{C_7^3}{C_{10}^3}=\\frac{7}{24}$$\n$$P(x=1)=\\frac{C_3^1C_7^2}{C_{10}^3}=\\frac{21}{40}$$\n$$P(x=2)=\\frac{C_3^2C_7^1}{C_{10}^3}=\\frac{7}{40}$$\n$$P(x=3)=\\frac{C_3^3}{C_{10}^3}=\\frac{1}{120}$$\nX的分布列为\n| X | 0 | 1 | 2 | 3 |\n|---|---|---|---|---|\n| P | $\\frac{7}{24}$ | $\\frac{21}{40}$ | $\\frac{7}{40}$ | $\\frac{1}{120}$ |\n$$E(X)=0\\times\\frac{7}{24}+1\\times\\frac{21}{40}+2\\times\\frac{7}{40}+3\\times\\frac{1}{120}=\\frac{9}{10}$$",
+     "ocr_used": false,
+     "enumVersion": "v2"
+    }
+   },
+   {
+    "id": "PP016",
+    "ok": true,
+    "result": {
+     "correct": false,
+     "score": 2,
+     "fullScore": 10,
+     "firstFailStep": 4,
+     "dimensions": {
+      "knowledge": null,
+      "ability": "A1",
+      "process": null
+     },
+     "mainCause": "A1",
+     "secondaryCause": null,
+     "evidence": [
+      "仅推导到c/a=√3，未完成后续a=2b/√3代入余弦定理求cosB的步骤",
+      "未开展第(2)问的任何求解过程"
+     ],
+     "confidence": 0.76,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": null,
+     "strength_evidence": [
+      "无明显优势"
+     ],
+     "student_process_text": "(1)\n$\\sin A \\cos B - 2\\sin A \\cos C = 2\\sin C \\cos A - \\sin B \\cos A$\n$\\sin C = 2\\sin B$\n$\\frac{a}{\\sin A} = \\frac{c}{\\sin C}$\n$\\frac{c}{a} = \\frac{\\sin C}{\\sin A} = \\sqrt{3}$",
+     "ocr_used": false,
+     "enumVersion": "v2"
+    }
+   },
+   {
+    "id": "PP017",
+    "ok": true,
+    "result": {
+     "correct": false,
+     "score": 3,
+     "fullScore": 10,
+     "firstFailStep": 1,
+     "dimensions": {
+      "knowledge": "K3",
+      "ability": "A2",
+      "process": "P1"
+     },
+     "mainCause": "P3",
+     "secondaryCause": "A2",
+     "evidence": [
+      "学生通过计算前2项a1、a2后直接归纳得出a_n=2√n-2√(n-1)，未利用a_n=S_n-S_{n-1}推导S_n²-S_{n-1}²=4的核心递推关系，未证明{S_n²}是等差数列，遗漏了数列递推中n≥2时的严格推导步骤，属于定理条件/推导逻辑的缺失",
+      "第(2)问仅计算了T₁=-1/2，未完成后续分母有理化、分奇偶讨论求和的全部过程，未得到T_n的最终表达式"
+     ],
+     "confidence": 0.76,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": null,
+     "strength_evidence": [
+      "无明显优势"
+     ],
+     "student_process_text": "(1)\n$2S_1a_1-a_1^2=4$\n$S_1^2=4$\n$a_1=2$\n$2(a_1+a_2)a_2-a_2^2=4$\n$2a_1a_2+a_2^2=4$\n$a_2^2+4a_2=4$\n$a_2^2+4a_2+4=8$\n$(a_2+2)^2=8$\n$a_2=2\\sqrt{2}-2$\n$a_n=2\\sqrt{n}-2\\sqrt{n-1}$\n$S_2=2\\sqrt{2}$\n$S_3=2\\sqrt{3}$\n$S_n=2\\sqrt{n}$\n(2)\n$b_n=\\frac{(-1)^n}{2(\\sqrt{n}-\\sqrt{n-1})}$\n$T_1=b_1=-\\frac{1}{2}$",
+     "ocr_used": false,
+     "enumVersion": "v2"
+    }
+   },
+   {
+    "id": "PP018",
+    "ok": true,
+    "result": {
+     "correct": false,
+     "score": 2,
+     "fullScore": 10,
+     "firstFailStep": 3,
+     "dimensions": {
+      "knowledge": null,
+      "ability": null,
+      "process": null
+     },
+     "mainCause": "A1",
+     "secondaryCause": "A3",
+     "evidence": [
+      "1) $\\frac{x^2}{2} - y^2 = 1 \\quad (x \\ge \\sqrt{2})$",
+      "$y_2 = -x + m$",
+      "$x^2-4mx+2m^2+2=0$",
+      "$\\Delta > 0$",
+      "$2m > \\sqrt{2}$"
+     ],
+     "confidence": 0.54,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": null,
+     "strength_evidence": [
+      "$\\frac{x^2}{2} - y^2 = 1 \\quad (x \\ge \\sqrt{2})$"
+     ],
+     "student_process_text": "1) $\\frac{x^2}{2} - y^2 = 1 \\quad (x \\ge \\sqrt{2})$\n$y_2 = -x + m$\n$x^2-4mx+2m^2+2=0$\n$\\Delta > 0$\n$2m > \\sqrt{2}$",
+     "ocr_used": false,
+     "enumVersion": "v2"
+    }
+   },
+   {
+    "id": "PP011",
+    "ok": true,
+    "result": {
+     "correct": false,
+     "score": 0,
+     "fullScore": 10,
+     "firstFailStep": -1,
+     "dimensions": {
+      "knowledge": null,
+      "ability": null,
+      "process": null
+     },
+     "mainCause": "K2",
+     "secondaryCause": null,
+     "evidence": [
+      "学生仅写出片段\"g(2025)=g(3)\"，未完成全题推导，未对所有选项进行完整判定，过程严重缺失"
+     ],
+     "confidence": 0.1,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": null,
+     "strength_evidence": [],
+     "enumVersion": "v2",
+     "student_process_text": "$g(2025)=g(3)$",
+     "ocr_used": false
+    }
+   },
+   {
+    "id": "PP012",
+    "ok": true,
+    "result": {
+     "correct": false,
+     "score": 0,
+     "fullScore": 10,
+     "firstFailStep": 1,
+     "dimensions": {
+      "knowledge": "K1",
+      "ability": "A1",
+      "process": "P1"
+     },
+     "mainCause": "K3",
+     "secondaryCause": "P1",
+     "evidence": [
+      "学生直接给出结果\"-1<x<2\"，未考虑对数函数的定义域要求，完全遗漏了对数式中真数必须大于0的基本概念，也未进行任何合理的推导运算"
+     ],
+     "confidence": 0.67,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": null,
+     "strength_evidence": [
+      "无明显优势"
+     ],
+     "student_process_text": "$-1<x<2$",
+     "ocr_used": false,
+     "enumVersion": "v2"
+    }
+   },
+   {
+    "id": "PP019",
+    "ok": true,
+    "result": {
+     "correct": false,
+     "score": 0,
+     "fullScore": 10,
+     "firstFailStep": 1,
+     "dimensions": {
+      "knowledge": "K2",
+      "ability": "A1",
+      "process": "P1"
+     },
+     "mainCause": "A1",
+     "secondaryCause": "P1",
+     "evidence": [
+      "学生将不等式 $\\sin x \\leq ax$ 变形为 $\\frac{\\sin x}{x} \\leq a x$，出现运算错误，遗漏了对 $x>0$ 两边同除 $x$ 后右侧应为 $a$ 而非 $ax$，且未完成后续任何推导步骤。"
+     ],
+     "confidence": 0.67,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": null,
+     "strength_evidence": [],
+     "student_process_text": "(1)\n$$\\frac{\\sin x}{x} \\leq a x$$",
+     "ocr_used": false,
+     "enumVersion": "v2"
+    }
+   },
+   {
+    "id": "PP005",
+    "ok": true,
+    "result": {
+     "correct": true,
+     "score": 10,
+     "fullScore": 10,
+     "firstFailStep": -1,
+     "dimensions": {
+      "knowledge": null,
+      "ability": null,
+      "process": null
+     },
+     "mainCause": null,
+     "secondaryCause": null,
+     "evidence": [
+      "$a_{2}q^{2}=4a_{2}q-4a_{2}$",
+      "$q^{2}=4q-4$",
+      "$(q-2)^{2}=0$",
+      "$q=2$",
+      "$\\frac{S_{4}}{a_{1}+a_{2}}=\\frac{a_{1}+a_{2}+a_{3}+a_{4}}{a_{1}+a_{2}}$",
+      "$=1+\\frac{a_{3}+a_{4}}{a_{1}+a_{2}}$",
+      "$=1+q^{2}$",
+      "$=5$"
+     ],
+     "confidence": 0.94,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": {
+      "code": "P2",
+      "evidence": [
+       "将$\\frac{S_{4}}{a_{1}+a_{2}}$变形为$1+\\frac{a_{3}+a_{4}}{a_{1}+a_{2}}$，利用等比数列性质直接得到$1+q^2$，运算步骤简洁，推理高效"
+      ]
+     },
+     "strength_evidence": [
+      "将$\\frac{S_{4}}{a_{1}+a_{2}}$变形为$1+\\frac{a_{3}+a_{4}}{a_{1}+a_{2}}$，利用等比数列性质直接得到$1+q^2$，运算步骤简洁，推理高效"
+     ],
+     "student_process_text": "$a_{2}q^{2}=4a_{2}q-4a_{2}$\n$q^{2}=4q-4$\n$(q-2)^{2}=0$\n$q=2$\n$\\frac{S_{4}}{a_{1}+a_{2}}=\\frac{a_{1}+a_{2}+a_{3}+a_{4}}{a_{1}+a_{2}}$\n$=1+\\frac{a_{3}+a_{4}}{a_{1}+a_{2}}$\n$=1+q^{2}$\n$=5$",
+     "ocr_used": false,
+     "enumVersion": "v2"
+    }
+   },
+   {
+    "id": "PP001",
+    "ok": true,
+    "result": {
+     "correct": true,
+     "score": 10,
+     "fullScore": 10,
+     "firstFailStep": -1,
+     "dimensions": {
+      "knowledge": null,
+      "ability": null,
+      "process": null
+     },
+     "mainCause": null,
+     "secondaryCause": null,
+     "evidence": [
+      "学生直接给出正确答案A，与标准答案结果一致"
+     ],
+     "confidence": 0.67,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": {
+      "code": "P3",
+      "evidence": [
+       "直接准确选出正确答案A，精准匹配集合交集运算的正确结果，解题结果规范无误"
+      ]
+     },
+     "strength_evidence": [
+      "直接准确选出正确答案A，精准匹配集合交集运算的正确结果，解题结果规范无误"
+     ],
+     "student_process_text": "A",
+     "ocr_used": false,
+     "enumVersion": "v2"
+    }
+   },
+   {
+    "id": "PP003",
+    "ok": true,
+    "result": {
+     "correct": true,
+     "score": 10,
+     "fullScore": 10,
+     "firstFailStep": -1,
+     "dimensions": {
+      "knowledge": null,
+      "ability": null,
+      "process": null
+     },
+     "mainCause": null,
+     "secondaryCause": null,
+     "evidence": [
+      "学生直接给出正确答案B，与标准答案结果一致"
+     ],
+     "confidence": 0.67,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": null,
+     "strength_evidence": [
+      "无明显优势"
+     ],
+     "student_process_text": "B",
+     "ocr_used": false,
+     "enumVersion": "v2"
+    }
+   },
+   {
+    "id": "PP006",
+    "ok": true,
+    "result": {
+     "correct": true,
+     "score": 10,
+     "fullScore": 10,
+     "firstFailStep": -1,
+     "dimensions": {
+      "knowledge": null,
+      "ability": null,
+      "process": null
+     },
+     "mainCause": null,
+     "secondaryCause": null,
+     "evidence": [
+      "学生直接给出正确选项B，与标准答案结果一致"
+     ],
+     "confidence": 0.67,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": {
+      "code": "P2",
+      "evidence": [
+       "直接精准锁定正确选项B，准确识别本题无需额外展开复杂代数运算，通过审题转化快速判定期望相等、方差大小关系，高效完成解题策略选择"
+      ]
+     },
+     "strength_evidence": [
+      "直接精准锁定正确选项B，准确识别本题无需额外展开复杂代数运算，通过审题转化快速判定期望相等、方差大小关系，高效完成解题策略选择"
+     ],
+     "student_process_text": "B",
+     "ocr_used": false,
+     "enumVersion": "v2"
+    }
+   },
+   {
+    "id": "PP007",
+    "ok": true,
+    "result": {
+     "correct": true,
+     "score": 10,
+     "fullScore": 10,
+     "firstFailStep": -1,
+     "dimensions": {
+      "knowledge": null,
+      "ability": null,
+      "process": null
+     },
+     "mainCause": null,
+     "secondaryCause": null,
+     "evidence": [
+      "学生直接给出正确答案C，与标准答案结果一致"
+     ],
+     "confidence": 0.67,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": {
+      "code": "P3",
+      "evidence": [
+       "直接精准锁定正确选项C，解题结果规范准确，符合选择题规范作答要求"
+      ]
+     },
+     "strength_evidence": [
+      "直接精准锁定正确选项C，解题结果规范准确，符合选择题规范作答要求"
+     ],
+     "student_process_text": "C",
+     "ocr_used": false,
+     "enumVersion": "v2"
+    }
+   },
+   {
+    "id": "PP009",
+    "ok": true,
+    "result": {
+     "correct": false,
+     "score": 0,
+     "fullScore": 10,
+     "firstFailStep": -1,
+     "dimensions": {
+      "knowledge": null,
+      "ability": null,
+      "process": null
+     },
+     "mainCause": "A1",
+     "secondaryCause": null,
+     "evidence": [
+      "$\\overline{x}=\\frac{\\sum_{i=1}^{100}x_i}{100}=2000$，$\\overline{y}=\\frac{\\sum_{i=1}^{100}y_i}{100}=9.7$，代入得$\\hat{a_1}=9.7+0.02\\times2000=49.7$"
+     ],
+     "confidence": 0.1,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": null,
+     "strength_evidence": [],
+     "enumVersion": "v2",
+     "student_process_text": "$\\overline{x}=\\frac{\\sum_{i=1}^{100}x_i}{100}=2000$，$\\overline{y}=\\frac{\\sum_{i=1}^{100}y_i}{100}=9.7$，代入得$\\hat{a_1}=9.7+0.02\\times2000=49.7$",
+     "ocr_used": false
+    }
+   },
+   {
+    "id": "PP010",
+    "ok": true,
+    "result": {
+     "correct": true,
+     "score": 10,
+     "fullScore": 10,
+     "firstFailStep": -1,
+     "dimensions": {
+      "knowledge": null,
+      "ability": null,
+      "process": null
+     },
+     "mainCause": null,
+     "secondaryCause": null,
+     "evidence": [
+      "完整推导所有选项，最终得出正确答案ACD，过程与标准答案实质一致"
+     ],
+     "confidence": 0.67,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": {
+      "code": "P2",
+      "evidence": [
+       "通过空间直角坐标系精准完成所有向量运算与体积、外接球、线面角推导"
+      ]
+     },
+     "strength_evidence": [
+      "通过空间直角坐标系精准完成所有向量运算与体积、外接球、线面角推导"
+     ],
+     "student_process_text": "以$D$为原点，$DA$为$x$轴，$DC$为$y$轴，$DD_1$为$z$轴建立空间直角坐标系\n$E(1,1,0)$ $F(0,2,1)$\n$\\overrightarrow{EF}=(-1,1,1)$\n$A_1(2,0,2)$ $B(2,2,0)$ $D(0,0,0)$\n$\\overrightarrow{A_1B}=(0,2,-2)$ $\\overrightarrow{A_1D}=(-2,0,-2)$\n$\\overrightarrow{EF}\\cdot \\overrightarrow{A_1B}=0+2-2=0$\n$\\overrightarrow{EF}\\cdot \\overrightarrow{A_1D}=2+0-2=0$\n$\\therefore EF\\perp A_1B$ $EF\\perp A_1D$\n$\\therefore EF\\perp$平面$A_1BD$ A对\n$M(2,1,2)$ $A(2,0,0)$ $C(0,2,0)$\n$A_1C_1\\parallel AC$\n$\\therefore A_1C_1\\parallel$面$ACM$\n$\\therefore N$到面$ACM$距离为定值\n$\\triangle ACM$面积为定值\n$\\therefore V_{N-ACM}$为定值 B错\n$B_1(2,2,2)$ $B(2,2,0)$ $E(1,1,0)$ $M(2,1,2)$\n$\\therefore$ 外接球直径为$MB_1=\\sqrt{1^2+2^2+0^2}=\\sqrt{6}$\n$R=\\frac{\\sqrt{6}}{2}$\n$S=4\\pi R^2=6\\pi$ C对\n面$A_1BD$法向量$\\overrightarrow{n}=(1,1,1)$\n设$N(t,2-t,2)$ $t\\in[0,2]$\n$\\overrightarrow{NE}=(1-t,t-1,-2)$\n$\\sin\\theta=|\\cos<\\overrightarrow{NE},\\overrightarrow{n}>|=\\frac{|1-t+t-1-2|}{\\sqrt{3}\\cdot \\sqrt{2(t-1)^2+4}}=\\frac{2}{\\sqrt{3}\\cdot \\sqrt{2(t-1)^2+4}}$\n当$t=1$时，$\\sin\\theta$最大\n此时$N(1,1,2)$ $NE=2$ D对\n故选ACD",
+     "ocr_used": false,
+     "enumVersion": "v2"
+    }
+   },
+   {
+    "id": "PP013",
+    "ok": true,
+    "result": {
+     "correct": true,
+     "score": 10,
+     "fullScore": 10,
+     "firstFailStep": -1,
+     "dimensions": {
+      "knowledge": null,
+      "ability": null,
+      "process": null
+     },
+     "mainCause": null,
+     "secondaryCause": null,
+     "evidence": [
+      "学生直接给出最终结果60，与标准答案的最终计算结果完全一致"
+     ],
+     "confidence": 0.67,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": {
+      "code": "P2",
+      "evidence": [
+       "最终结果60与分类分步计数的正确推导结果完全匹配，精准选择了分类计数的解题策略，将问题拆分为甲单独在A家庭、甲和另一人共同在A家庭两类分别计算后求和，得到正确答案60"
+      ]
+     },
+     "strength_evidence": [
+      "最终结果60与分类分步计数的正确推导结果完全匹配，精准选择了分类计数的解题策略，将问题拆分为甲单独在A家庭、甲和另一人共同在A家庭两类分别计算后求和，得到正确答案60"
+     ],
+     "student_process_text": "60",
+     "ocr_used": false,
+     "enumVersion": "v2"
+    }
+   },
+   {
+    "id": "PP014",
+    "ok": true,
+    "result": {
+     "correct": true,
+     "score": 10,
+     "fullScore": 10,
+     "firstFailStep": -1,
+     "dimensions": {
+      "knowledge": null,
+      "ability": null,
+      "process": null
+     },
+     "mainCause": null,
+     "secondaryCause": null,
+     "evidence": [
+      "学生直接给出最终结果3，与标准答案结果完全一致"
+     ],
+     "confidence": 0.67,
+     "undetermined": false,
+     "answer_unreadable": false,
+     "strength": {
+      "code": "P2",
+      "evidence": [
+       "学生直接得出最终正确结果3，精准匹配通过同构转化、整体代换的化归策略完成求解的正确结论，体现了对该类超越方程同构化归解题策略的熟练掌握"
+      ]
+     },
+     "strength_evidence": [
+      "学生直接得出最终正确结果3，精准匹配通过同构转化、整体代换的化归策略完成求解的正确结论，体现了对该类超越方程同构化归解题策略的熟练掌握"
+     ],
+     "student_process_text": "3",
+     "ocr_used": false,
+     "enumVersion": "v2"
+    }
+   }
+  ],
+  "concurrency": 3,
+  "itemTimeoutMs": 30000,
+  "generatedAt": "2026-12-05T06:18:35.110Z"
+ }
+}

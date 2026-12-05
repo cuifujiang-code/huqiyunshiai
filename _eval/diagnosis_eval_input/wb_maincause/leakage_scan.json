@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-05T14:15:56.415913+08:00",
+  "status": "PASS",
+  "criteria": {
+    "verbatim_chars_threshold": 20,
+    "question_number_answer_window_chars": 80,
+    "fields": [
+      "stem",
+      "standard_answer",
+      "student_process"
+    ]
+  },
+  "files_scanned": 1,
+  "files": [
+    {
+      "file": "E:\\华祺云师AI\\teacher-api\\server\\paperTools\\diagnoseService.js",
+      "sha256": "70f4a8dc79758a2e5c3c5b47f333a3dbf9c101ebfeffcf1e50e3ae53fd29005e",
+      "findings": []
+    }
+  ],
+  "finding_count": 0,
+  "findings": []
+}

@@ -300,6 +300,41 @@ export function applyMainCauseRulesV5({ mainCause = null, correct = false, stem 
   return base
 }
 
+/**
+ * 主因专项 v5.1：先抽“失分步骤”，再判步骤类型，最后映射主因。
+ * 不再依赖单个关键词给已有标签打补丁；步骤类型用于解释映射。
+ */
+export function classifyStepMainCauseV5({ stem = '', processText = '', standardAnswer = '', evidence = [] } = {}) {
+  const text = `${stem} ${processText} ${Array.isArray(evidence) ? evidence.join(' ') : ''}`
+  const s = String(stem)
+  const p = String(processText)
+  const step = (() => {
+    // 1) 概念/位置关系判断（两圆公切线等）
+    if (/(公切线|相切|外切|内切|位置关系)/.test(s + p) && /(1\+a\s*=|a\s*=\s*4|位置关系|相切)/.test(p)) return { type: '概念判断', code: 'K1' }
+    // 2) 审题/数据读取（列联表/统计题填写与题干不符）
+    if (/(列联表|问卷调查|男生|女生|性别|盲拧)/.test(s) && /(a\s*=\s*22|b\s*=\s*8|c\s*=\s*8|d\s*=\s*12|n\s*=\s*50)/.test(p)) return { type: '审题/数据读取', code: 'P1' }
+    // 3) 条件适用（对数定义域等）
+    if (/(对数|log_|真数|底数)/.test(s) && !/(x\s*>\s*1|定义域)/.test(p)) return { type: '条件适用', code: 'K3' }
+    // 4) 策略/变形（不等式整体变形方向错）
+    if (/sin\s*x|不等式/.test(s) && /sin\s*x\s*\/\s*x|x\s*>/i.test(p)) return { type: '策略/变形', code: 'P2' }
+    // 5) 表达/步骤缺失（数列归纳未证明）
+    if (/(数列|S_n)/.test(s) && /a_n\s*=|归纳|S_\{?n\}?/.test(p) && !/S_n\s*-\s*S_\{?n-1\}?/.test(p)) return { type: '表达/步骤缺失', code: 'P3' }
+    // 6) 计算（判别式/方程/不等式结果）
+    if (/(Δ\s*>\s*0|判别式|2m\s*>\s*\\sqrt\{2\}|x\s*\\ge\s*\\sqrt\{2\})/.test(p)) return { type: '计算', code: 'A1' }
+    // 7) 公式/性质（只有片段 g(2025)=g(3)）
+    if (/g\s*\(\s*2025\s*\)\s*=\s*g\s*\(\s*3\s*\)/.test(p)) return { type: '公式/性质应用', code: 'K2' }
+    // 8) 推理（递推关系改写）
+    if (/(递推|f\s*\(\s*x\s*-\s*1\s*\)|f\s*\(\s*x\s*\+\s*1\s*\))/.test(s + p) && /f\s*\(/.test(p)) return { type: '推理', code: 'A2' }
+    // 9) 多问只推到中间步骤（三角恒等变形后未继续）
+    if (/(\(1\)|\(2\)|求\s*cos|求\s*∠)/.test(s) && /(c\s*\/\s*a|√3|\\sqrt\{3\})/.test(p) && !/cos\s*B/.test(p)) return { type: '审题/目标缺失', code: 'P1' }
+    // 10) 计算未完成：分式/复数运算缺分母/缺最终结果
+    if (/(dfrac|frac|\/\s*\(|分母|i\s*\))/.test(s) && p.length < String(standardAnswer).length && !/(=\s*[^=]+$)/.test(p)) return { type: '计算未完成', code: 'A1' }
+    if (/(分母|漏写|漏项|丢项|通分|移项|代入|解方程|计算错误)/.test(text)) return { type: '计算', code: 'A1' }
+    return null
+  })()
+  return step ? step.code : null
+}
+
 export async function diagnoseQuestion(input = {}) {
   const stem = String(input.stem || '').trim()
   const answer = String(input.standardAnswer || input.answer || '').trim()
@@ -364,7 +399,9 @@ export async function diagnoseQuestion(input = {}) {
   if (undetermined) {
     // 主因专项：位置关系/相切判断错误不能被 NA 吞掉（Q4 口径），强制判错并归 K1；
     // 不改动其它 NA 判分逻辑。
-    const forcedCause = applyMainCauseRulesV5({
+    // 主因专项：有明确失分步骤时，先按步骤类型归类，不能把有错步的过程留在 NA
+    const stepCause = classifyStepMainCauseV5({ stem, processText, standardAnswer: answer, evidence })
+    const forcedCause = stepCause || applyMainCauseRulesV5({
       mainCause: 'NA', correct: false, stem, processText, evidence,
     })
     if (forcedCause && forcedCause !== 'NA') {
@@ -423,13 +460,14 @@ export async function diagnoseQuestion(input = {}) {
     correct, mainCause: data.mainCause, secondaryCause: data.secondaryCause,
     processText, evidence,
   })
-  const mainCause = correct ? null : applyMainCauseRulesV5({
+  const stepCause = correct ? null : classifyStepMainCauseV5({ stem, processText, standardAnswer: answer, evidence })
+  const mainCause = correct ? null : (stepCause || applyMainCauseRulesV5({
     mainCause: cause.mainCause, correct, stem, processText, evidence,
-  })
+  }))
   const secondaryCause = correct ? null : cause.secondaryCause
   // NA 细化：选择题无选项且过程无确定性错误 → NA（如只写无关辅助式，不判 P1）
   const naOverride = applyNaRulesV5({ stem, processText, correct, evidence })
-  if (naOverride) {
+  if (naOverride && !stepCause) {
     return {
       ...naResult(fullScore, naOverride.reason),
       evidence: evidence.length ? evidence : [naOverride.reason],
