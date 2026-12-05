@@ -1,0 +1,23 @@
+{
+ "checks": {
+  "PP002_false": true,
+  "PP002_main_cause_A1": true,
+  "PP004_false": true,
+  "PP004_main_cause_K1": true
+ },
+ "ok": true,
+ "PP002": {
+  "correct": false,
+  "mainCause": "A1",
+  "evidence": [
+   "学生仅写出分子部分运算式(3+i)(1-i)，未完成分母实数化的完整运算，未推导最终结果也未选出对应选项，过程严重缺失"
+  ]
+ },
+ "PP004": {
+  "correct": false,
+  "mainCause": "K1",
+  "evidence": [
+   "学生错误将两圆相交的条件误用为1+a=5，未正确使用两圆相交的判定条件|r1-r2|<|C1C2|<r1+r2，错误推导得出a=4"
+  ]
+ }
+}
