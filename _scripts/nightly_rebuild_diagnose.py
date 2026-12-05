@@ -5,7 +5,7 @@
  1) rebuild_v3.py（real01-04 重建卷 PDF/docx + 图核对 + 校对标记）
  2) diff_ocr_vlm.py（一次 OCR vs VLM 二次识别 diff/诊断）
  3) reconcile_question_figures.py（题图对账）
- 4) nightly_new_paper_check.py（新测试集 p1-p4 / v2.1：20题、≤5页、图内 0 笔迹）
+ 4) nightly_new_paper_check.py（新测试集 p1-p4 / v2.2：20题、≤5页、印刷图0缺失、学生手绘0入卷）
 结果落盘：_eval/round3_acceptance/nightly/YYYYMMDD/…（含新测试集 PDF/acceptance）
 """
 import json
@@ -69,7 +69,7 @@ t0 = time.time()
 run["steps"]["rebuild"] = run_step("rebuild_v3", os.path.join(REPO, r"_scripts\rebuild_v3.py"))
 run["steps"]["diagnose"] = run_step("diagnose", os.path.join(REPO, r"_scripts\diff_ocr_vlm.py"), 1800)
 run["steps"]["figure_reconcile"] = run_step("figure_reconcile", os.path.join(REPO, r"_scripts\reconcile_question_figures.py"), 1800)
-run["steps"]["new_paper_v21"] = run_step("new_paper_v21", os.path.join(REPO, r"_scripts\nightly_new_paper_check.py"), 600)
+run["steps"]["new_paper_v22"] = run_step("new_paper_v22", os.path.join(REPO, r"_scripts\nightly_new_paper_check.py"), 600)
 
 # 落盘产物
 for name in ("rebuild_v3.pdf", "rebuild_v3.docx", "DIFF_LIST.md", "DIFF_LOG.json",
@@ -78,7 +78,7 @@ for name in ("rebuild_v3.pdf", "rebuild_v3.docx", "DIFF_LIST.md", "DIFF_LOG.json
     src = os.path.join(SRC, name)
     if os.path.isfile(src):
         shutil.copy2(src, os.path.join(OUT, name))
-for name in ("new_paper_rebuild.pdf", "new_paper_acceptance_v21.json"):
+for name in ("new_paper_rebuild.pdf", "new_paper_acceptance_v22.json"):
     src = os.path.join(NEWP, name)
     if os.path.isfile(src):
         shutil.copy2(src, os.path.join(OUT, name))

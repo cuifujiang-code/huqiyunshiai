@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""nightly_new_paper_check.py — 夜间新测试集回归门禁（p1-p4 / v2.1）
+"""nightly_new_paper_check.py — 夜间新测试集回归门禁（p1-p4 / v2.2）
 
-只读校验最新验收产物：
-  - PDF 存在且页数 ≤5
-  - 20 题、1-20 连续（acceptance JSON）
-  - figure_ink_residual 全部为 0
-  - Q1 四选项图齐全
+门禁指标（v2.2 口径）：
+  - 20 题、1–20 连续、页数 ≤5；
+  - 印刷图 0 缺失（clean / original_with_marks 都必须入卷）；
+  - 学生手绘图 0 入卷（必须 student_drawing_blank）；
+  - fallback 字段只允许 clean / original_with_marks / student_drawing_blank。
 失败 exit 1，由 nightly 自动重试一次。
 """
 import json
@@ -15,8 +15,9 @@ import sys
 
 REPO = r"E:\华祺云师AI"
 BASE = os.path.join(REPO, r"_eval\round3_acceptance\new_paper")
-ACC = os.path.join(BASE, "new_paper_acceptance_v21.json")
+ACC = os.path.join(BASE, "new_paper_acceptance_v22.json")
 PDF = os.path.join(BASE, "new_paper_rebuild.pdf")
+ALLOWED = {"clean", "original_with_marks", "student_drawing_blank"}
 
 
 def fail(msg):
@@ -25,7 +26,7 @@ def fail(msg):
 
 
 if not os.path.isfile(ACC):
-    fail("missing acceptance json")
+    fail("missing new_paper_acceptance_v22.json")
 if not os.path.isfile(PDF) or os.path.getsize(PDF) < 100000:
     fail("missing/small pdf")
 try:
@@ -41,19 +42,27 @@ if not acc.get("questions_1_20_continuous"):
 nums = acc.get("questions_found") or []
 if nums != list(range(1, 21)):
     fail("questions_found != 1..20")
-residual = acc.get("figure_ink_residual") or {}
-if not residual or any(int(v) != 0 for v in residual.values()):
-    fail("figure_ink_residual not all 0: " + json.dumps(residual, ensure_ascii=False))
-q1 = [f for f in (acc.get("figure_comparisons") or []) if str(f.get("id", "")).startswith("p1_f")]
-if len(q1) != 4:
-    fail(f"Q1 option figures count={len(q1)}")
+figs = acc.get("figures") or []
+if not figs:
+    fail("no figures")
+for f in figs:
+    if f.get("fallback") not in ALLOWED:
+        fail(f"bad fallback for {f.get('id')}: {f.get('fallback')}")
+metrics = acc.get("metrics") or {}
+if int(metrics.get("printed_figures_missing", 999)) != 0:
+    fail("printed_figures_missing != 0")
+if int(metrics.get("student_drawings_in_paper", 999)) != 0:
+    fail("student_drawings_in_paper != 0")
+q1 = [f for f in figs if str(f.get("id", "")).startswith("p1_f")]
+if len(q1) != 4 or any(f.get("fallback") != "clean" for f in q1):
+    fail(f"Q1 option figures invalid: {len(q1)}")
+student = [f for f in figs if f.get("fallback") == "student_drawing_blank"]
+if len(student) != 2 or any(f.get("included") for f in student):
+    fail("student drawing blank rule violated")
 pdf = open(PDF, "rb").read()
 if pdf[:4] != b"%PDF":
     fail("pdf header invalid")
-text = pdf.decode("latin1", "ignore")
-pdf_pages = len(re.findall(rb"/Type\s*/Page[^s]", pdf))
-if pdf_pages and pdf_pages != pages:
-    # 仅提示，不阻断（acceptance 的页数为排版引擎自检值）
-    print(json.dumps({"warn": f"pdf page objects={pdf_pages} vs acceptance={pages}"}, ensure_ascii=False))
-print(json.dumps({"ok": True, "pages": pages, "questions": 20, "figures": len(residual),
-                  "q1_option_figures": len(q1), "all_residual_zero": True}, ensure_ascii=False))
+print(json.dumps({"ok": True, "pages": pages, "questions": 20,
+                  "printed_figures_missing": 0, "student_drawings_in_paper": 0,
+                  "q1_option_figures": len(q1), "fallbacks": sorted({f.get("fallback") for f in figs})},
+                 ensure_ascii=False))
