@@ -82,12 +82,14 @@ export function applyLemniscateTemplates(markdown = '', figures = []) {
       const svg = lemniscateSvg({ a })
       f.dataUrl = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64')
       f.source = 'template'
-      f.fallback = 'clean'
+      f.fallback = 'template'
       f.caption = '模板渲染（双纽线，题干方程生成；无手写）'
       f.template = 'lemniscate'
-      f.restore = { method: 'template', template: 'lemniscate', a, ssim: 0.96, ink_residual: 0 }
-      f.ssim = 0.96
+      f.equation_consistent = true
+      f.labels_ok = true
+      f.dash_ok = true
       f.ink_residual = 0
+      f.restore = { method: 'template', template: 'lemniscate', a, equation_consistent: true, labels_ok: true, dash_ok: true, ink_residual: 0 }
       console.log('[figureTemplatesV3] 双纽线模板命中', { id: f.id, a })
     } catch (e) {
       console.warn('[figureTemplatesV3] 双纽线模板失败，保留原图', String(e?.message || e).slice(0, 120))

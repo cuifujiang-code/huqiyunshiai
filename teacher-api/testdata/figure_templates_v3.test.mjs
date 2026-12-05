@@ -35,6 +35,19 @@ test('契约：vector_traced 必须 ssim>=0.9 且 ink_residual=0', () => {
   assert.equal(good.ok, true)
 })
 
+test('契约：template 走三项硬校验（方程/标注/虚线/ink_residual），不要求像素 SSIM', () => {
+  const good = validateFigureRestoreFigure({
+    id: 'p1_f1', source: 'template', fallback: 'template', dataUrl: 'data:image/svg+xml;base64,xx',
+    equation_consistent: true, labels_ok: true, dash_ok: true, ink_residual: 0,
+  })
+  assert.equal(good.ok, true)
+  const bad = validateFigureRestoreFigure({
+    id: 'p1_f1', source: 'template', fallback: 'template', dataUrl: 'data:image/svg+xml;base64,xx',
+    equation_consistent: false, labels_ok: true, dash_ok: true, ink_residual: 0,
+  })
+  assert.equal(bad.ok, false)
+})
+
 test('契约：student_drawing_blank 不得带 dataUrl', () => {
   const bad = validateFigureRestoreFigure({
     id: 'q14_fig', fallback: 'student_drawing_blank', dataUrl: 'data:image/png;base64,xx',

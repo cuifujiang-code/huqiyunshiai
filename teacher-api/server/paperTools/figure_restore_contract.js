@@ -12,6 +12,7 @@ export const FIGURE_FALLBACKS = Object.freeze([
   'original_with_marks',
   'vector_traced',
   'student_drawing_blank',
+  'template',
 ])
 
 export const FIGURE_SOURCES = Object.freeze([
@@ -22,6 +23,7 @@ export const FIGURE_SOURCES = Object.freeze([
   'figure-missing',
   'figure-missing-handwritten',
   'figure-missing-dirty',
+  'template',
 ])
 
 export function normalizeFigureRestoreFigure(fig = {}) {
@@ -40,6 +42,9 @@ export function normalizeFigureRestoreFigure(fig = {}) {
     ssim: fig.ssim != null ? Number(fig.ssim) : (restore.ssim != null ? Number(restore.ssim) : null),
     ink_residual: fig.ink_residual != null ? Number(fig.ink_residual) : (restore.ink_residual != null ? Number(restore.ink_residual) : null),
     labels: Array.isArray(fig.labels) ? fig.labels.map(String) : (Array.isArray(restore.labels) ? restore.labels.map(String) : []),
+    equation_consistent: !!(fig.equation_consistent ?? restore.equation_consistent),
+    labels_ok: !!(fig.labels_ok ?? restore.labels_ok),
+    dash_ok: !!(fig.dash_ok ?? restore.dash_ok),
     dash_count: fig.dash_count != null ? Number(fig.dash_count) : (restore.dash_count != null ? Number(restore.dash_count) : null),
   }
 }
@@ -55,6 +60,13 @@ export function validateFigureRestoreFigure(fig = {}) {
     if (Number(f.ink_residual) !== 0) errors.push(`vector_traced 需要 ink_residual=0（实际 ${f.ink_residual}）`)
   }
   if (f.fallback === 'student_drawing_blank' && f.dataUrl) errors.push('student_drawing_blank 不得带 dataUrl')
+  if (f.fallback === 'template') {
+    if (f.equation_consistent !== true) errors.push('template 需要方程一致性校验通过')
+    if (f.labels_ok !== true) errors.push('template 需要标注齐全')
+    if (f.dash_ok !== true) errors.push('template 需要虚线数量一致')
+    if (Number(f.ink_residual) !== 0) errors.push('template 需要 ink_residual=0')
+    if (!f.dataUrl) errors.push('template 需要 dataUrl')
+  }
   return { ok: errors.length === 0, errors, figure: f }
 }
 

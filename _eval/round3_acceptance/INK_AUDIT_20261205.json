@@ -1,0 +1,213 @@
+{
+ "source_dir": "E:\\华祺云师AI\\_eval\\round3_acceptance\\real_20261205_template",
+ "items": [
+  {
+   "id": "real01",
+   "figures": 0,
+   "figure_sources": [],
+   "images": [],
+   "ink_residual_max": 0
+  },
+  {
+   "id": "real02",
+   "figures": 1,
+   "figure_sources": [
+    "redrawn-commander"
+   ],
+   "images": [
+    {
+     "page": 1,
+     "w": 752,
+     "h": 730,
+     "colored_pen_ratio": 0.0,
+     "ink_residual": 0,
+     "inkLayer": "full"
+    }
+   ],
+   "ink_residual_max": 0
+  },
+  {
+   "id": "real03",
+   "figures": 0,
+   "figure_sources": [],
+   "images": [],
+   "ink_residual_max": 0
+  },
+  {
+   "id": "real04",
+   "figures": 1,
+   "figure_sources": [
+    "redrawn-commander"
+   ],
+   "images": [
+    {
+     "page": 1,
+     "w": 1080,
+     "h": 1024,
+     "colored_pen_ratio": 0.0,
+     "ink_residual": 0,
+     "inkLayer": "full"
+    }
+   ],
+   "ink_residual_max": 0
+  },
+  {
+   "id": "real05",
+   "figures": 1,
+   "figure_sources": [
+    "redrawn-commander"
+   ],
+   "images": [
+    {
+     "page": 1,
+     "w": 752,
+     "h": 730,
+     "colored_pen_ratio": 0.0,
+     "ink_residual": 0,
+     "inkLayer": "full"
+    }
+   ],
+   "ink_residual_max": 0
+  },
+  {
+   "id": "real06",
+   "figures": 2,
+   "figure_sources": [
+    "standard-redraw",
+    "standard-redraw"
+   ],
+   "images": [
+    {
+     "page": 1,
+     "w": 610,
+     "h": 716,
+     "colored_pen_ratio": 0.0,
+     "ink_residual": 0,
+     "inkLayer": "full"
+    },
+    {
+     "page": 2,
+     "w": 1016,
+     "h": 1016,
+     "colored_pen_ratio": 0.0,
+     "ink_residual": 0,
+     "inkLayer": "full"
+    }
+   ],
+   "ink_residual_max": 0
+  },
+  {
+   "id": "real07",
+   "figures": 1,
+   "figure_sources": [
+    "redrawn-commander"
+   ],
+   "images": [
+    {
+     "page": 1,
+     "w": 732,
+     "h": 464,
+     "colored_pen_ratio": 0.0,
+     "ink_residual": 0,
+     "inkLayer": "full"
+    }
+   ],
+   "ink_residual_max": 0
+  },
+  {
+   "id": "real08",
+   "figures": 1,
+   "figure_sources": [
+    "redrawn-commander"
+   ],
+   "images": [
+    {
+     "page": 1,
+     "w": 1016,
+     "h": 1016,
+     "colored_pen_ratio": 0.0,
+     "ink_residual": 0,
+     "inkLayer": "full"
+    }
+   ],
+   "ink_residual_max": 0
+  },
+  {
+   "id": "real09",
+   "figures": 1,
+   "figure_sources": [
+    "redrawn-commander"
+   ],
+   "images": [
+    {
+     "page": 1,
+     "w": 732,
+     "h": 536,
+     "colored_pen_ratio": 0.0,
+     "ink_residual": 0,
+     "inkLayer": "full"
+    }
+   ],
+   "ink_residual_max": 0
+  },
+  {
+   "id": "real10",
+   "figures": 2,
+   "figure_sources": [
+    "original-crop",
+    "redrawn-commander"
+   ],
+   "images": [
+    {
+     "page": 1,
+     "w": 751,
+     "h": 730,
+     "colored_pen_ratio": 0.0,
+     "ink_residual": 0,
+     "inkLayer": "full"
+    }
+   ],
+   "ink_residual_max": 0
+  },
+  {
+   "id": "real11",
+   "figures": 1,
+   "figure_sources": [
+    "redrawn-commander"
+   ],
+   "images": [
+    {
+     "page": 1,
+     "w": 629,
+     "h": 724,
+     "colored_pen_ratio": 0.0,
+     "ink_residual": 0,
+     "inkLayer": "full"
+    }
+   ],
+   "ink_residual_max": 0
+  }
+ ],
+ "figure_count": 11,
+ "images_with_residual": [],
+ "timing": {
+  "metric": "parseMs (single image parse; PDF generation not separately timed)",
+  "n": 11,
+  "values_ms": [
+   24,
+   29,
+   22215,
+   23558,
+   24764,
+   25209,
+   25815,
+   31827,
+   36618,
+   37666,
+   54425
+  ],
+  "P50_ms": 25209.0,
+  "P95_ms": 46045.5,
+  "note": "baseline only; no gate; caching/async later"
+ }
+}

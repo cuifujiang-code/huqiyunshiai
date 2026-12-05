@@ -1,0 +1,20 @@
+{
+ "metric": "parseMs (single image parse; PDF generation not separately timed)",
+ "n": 11,
+ "values_ms": [
+  24,
+  29,
+  22215,
+  23558,
+  24764,
+  25209,
+  25815,
+  31827,
+  36618,
+  37666,
+  54425
+ ],
+ "P50_ms": 25209.0,
+ "P95_ms": 46045.5,
+ "note": "baseline only; no gate; caching/async later"
+}
