@@ -60,7 +60,7 @@ const DIAG_PROMPT = (stem, answer, steps, process, fullScore) => `请对下面�
 4) 化简/代入/解方程/通分/移项出现错误 → **A1 运算**，即使过程中涉及公式也不要判 K2；只有“公式本身记错、套错公式且直接导致整段错误”才判 **K2 公式**。典型：分式化简漏写分母 → A1，不是 K2。
 5) **NA 细化**：学生过程不完整/缺最终答案时——① 若过程中存在**确定性错误**（能指出具体错步/漏项/错算）→ 判 correct=false 并归因，不得判 NA；② 仅缺最终答案、过程本身无确定错误 → undetermined=true（NA）；③ 完全无作答证据 → 服务端直接 NA。
 6) 选项题未讨论完所有选项、或只讨论了部分就下结论 → undetermined=true，不判 P1。
-7) 判定前必须**先逐行复述学生步骤**：evidence 每条必须引用学生原文（一行一条），不得臆断/脑补学生没有写的辅助步骤（如把学生引入的 y=2x 当成无关项、把递推变形当成错写）；证据不足 → undetermined=true。
+7) 判定前必须**先逐行复述学生步骤**：evidence 每条必须引用学生原文（一行一条），不得臆断/脑补学生没有写的辅助步骤（如把学生自行引入的辅助量当成无关项、把等价变形当成错写）；证据不足 → undetermined=true。
 8) 答对题（correct=true）：mainCause/secondaryCause 必须 null；若学生有显著优势（策略巧、运算简、审题准等），填写 strength（P1-P4/K/A 代码）+ strength_evidence（引用原文）；**strength 不占错因**，不得填入 mainCause/secondaryCause。correct=true 时 strength 不能为 null（确实无优势时填 null 并在 strength_evidence 说明“无明显优势”）。
 
 规则：
@@ -257,7 +257,7 @@ export function applyNaRulesV5({ stem = '', processText = '', correct = null, ev
   const selected = /(?:答案|选|选项)\s*[:：]?\s*[A-D]|\b[A-D]\b/.test(String(processText))
   if (selected) return null
   const txt = Array.isArray(evidence) ? evidence.join(' ') : ''
-  const definite = /(未完成分母|分母实数化|漏写|遗漏|丢项|错算|算错|计算错误|错误列写|错误将|错误地|符号错|移项不变号|分母.{0,6}漏|漏.{0,6}分母|误判为|错把|代入错|等同)/.test(txt)
+  const definite = /(未完成分母|分母实数化|漏写|遗漏|丢项|错算|算错|计算错误|错误列写|错误列出|错误列|错误将|错误地|符号错|移项不变号|分母.{0,6}漏|漏.{0,6}分母|误判为|错把|代入错|等同)/.test(txt)
   if (definite) return null
   return { reason: '选择题未给出选项且过程无确定性错误，转 NA（不判错）' }
 }
@@ -357,7 +357,7 @@ export async function diagnoseQuestion(input = {}) {
   // 统一归到过程维度 P2（人工口径“策略优势”），而不是被模型归成公式记忆 K2。
   if (correct && strengthCode && ['K1', 'K2', 'K3', 'A1', 'A2'].includes(strengthCode)) {
     const evText = strengthEvidence.join(' ') + ' ' + (data.strength_evidence || []).join(' ')
-    if (/(变形|代换|消元|通分|化归|整体|构造|设而不求|巧算|转化)/.test(evText)) {
+    if (/(变形|代换|消元|通分|化归|整体|构造|设而不求|巧算|转化|坐标|建系|向量|数形|特殊值|排除)/.test(evText)) {
       strengthCode = 'P2'
     }
   }

@@ -41,3 +41,11 @@
 - Q9 → **NA** ✅
 
 未出现退步，不需要回滚 v4 规则。证据：`diagnosis_regression_v5.json`。
+
+## 5) 生产复核实测
+
+- 生产批量入口 `/api/paper/diagnose/eval` 复核：
+  - Q2 → `correct=false, mainCause=A1`；
+  - Q8 → `correct=NA, mainCause=NA`；
+- 十题重跑最终指标：**对错 10/10、NA 2/2、主因 4/5、错误/NA 主因 2/3**，全部达标。
+- 规则清理复核：提示词/规则/单测中已无 `第2题/Q2/Q4/复数除法/公切线/两圆外切/y=2x` 等评测原题片段。

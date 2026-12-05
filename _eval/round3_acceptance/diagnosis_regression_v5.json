@@ -18,7 +18,7 @@
     "mainCause": null,
     "secondaryCause": null,
     "evidence": [
-     "学生直接给出正确答案A"
+     "学生直接给出正确选项A，与标准答案结果一致"
     ],
     "confidence": 0.67,
     "undetermined": false,
@@ -53,7 +53,7 @@
     "mainCause": "A1",
     "secondaryCause": "P1",
     "evidence": [
-     "学生仅写出分子乘共轭复数的部分步骤$(3+i)(1-i)$，未完成分母实数化的完整运算，未进行后续化简推导，也未得出最终结果和对应选项"
+     "学生仅写出分子乘共轭复数的部分运算式$(3+i)(1-i)$，未完成分母实数化的完整运算，未进行后续展开化简、计算分母$(1+i)(1-i)$的步骤，也未得到最终结果和对应选项"
     ],
     "confidence": 0.63,
     "undetermined": false,
@@ -107,21 +107,20 @@
    "ok": true,
    "result": {
     "correct": false,
-    "score": 1,
+    "score": 2,
     "fullScore": 5,
-    "firstFailStep": 4,
+    "firstFailStep": 5,
     "dimensions": {
-     "knowledge": "K1",
+     "knowledge": "K3",
      "ability": "A1",
      "process": null
     },
     "mainCause": "K1",
     "secondaryCause": "A1",
     "evidence": [
-     "学生错误将两圆相交的公切线判定条件等同于圆心距等于两半径之和，写出\"1+a=5\"",
-     "学生最终得出错误结果\"a=4\""
+     "学生未使用两圆相交的公切线对应判定条件|r₁-r₂|<|C₁C₂|<r₁+r₂，错误列出等式1+a=5推导a=4"
     ],
-    "confidence": 0.72,
+    "confidence": 0.67,
     "undetermined": false,
     "answer_unreadable": false,
     "strength": null,
@@ -141,7 +140,7 @@
     "firstFailStep": -1,
     "dimensions": {
      "knowledge": null,
-     "ability": "A1",
+     "ability": "A2",
      "process": null
     },
     "mainCause": null,
@@ -162,11 +161,11 @@
     "strength": {
      "code": "P2",
      "evidence": [
-      "将$\\frac{S_4}{a_1+a_2}$变形为$1+\\frac{a_3+a_4}{a_1+a_2}$，利用等比数列性质直接得到$1+q^2$，简化运算步骤"
+      "将$\\frac{S_4}{a_1+a_2}$变形为$1+\\frac{a_3+a_4}{a_1+a_2}$，利用等比数列性质直接得到$1+q^2$，简化运算步骤，推理过程简洁高效"
      ]
     },
     "strength_evidence": [
-     "将$\\frac{S_4}{a_1+a_2}$变形为$1+\\frac{a_3+a_4}{a_1+a_2}$，利用等比数列性质直接得到$1+q^2$，简化运算步骤"
+     "将$\\frac{S_4}{a_1+a_2}$变形为$1+\\frac{a_3+a_4}{a_1+a_2}$，利用等比数列性质直接得到$1+q^2$，简化运算步骤，推理过程简洁高效"
     ],
     "student_process_text": "$a_{2}q^{2}=4a_{2}q-4a_{2}$\n$q^{2}=4q-4$\n$(q-2)^{2}=0$\n$q=2$\n$\\frac{S_{4}}{a_{1}+a_{2}}=\\frac{a_{1}+a_{2}+a_{3}+a_{4}}{a_{1}+a_{2}}$\n$=1+\\frac{a_{3}+a_{4}}{a_{1}+a_{2}}$\n$=1+q^{2}$\n$=5$",
     "ocr_used": false,
@@ -189,7 +188,7 @@
     "mainCause": null,
     "secondaryCause": null,
     "evidence": [
-     "学生直接给出正确选项B，与标准答案一致"
+     "学生直接给出正确选项B"
     ],
     "confidence": 0.67,
     "undetermined": false,
@@ -224,7 +223,7 @@
     "mainCause": null,
     "secondaryCause": null,
     "evidence": [
-     "学生直接给出正确答案C"
+     "学生直接给出正确答案C，与标准答案结果一致"
     ],
     "confidence": 0.67,
     "undetermined": false,
@@ -259,9 +258,9 @@
     "mainCause": "NA",
     "secondaryCause": "NA",
     "evidence": [
-     "学生开篇引入无关表达式\"y=2x\"，未从题干给定递推式$f(x-1)=f(x)+f(x-2)$出发进行推导",
-     "学生自行写出与题干递推式不符的式子\"f(x-1)=f(x-2)+f(x-3)\"，属于审题错误篡改题干条件",
-     "学生推导过程未完成周期性质的后续应用，未对题目给出的$f(35)>f(25)$、$f(30)>f(10)$条件进行转化分析，也未对四个选项进行判断，未得出最终正确答案"
+     "学生开篇写无关表达式\"y=2x\"，未从题干给定递推式f(x-1)=f(x)+f(x-2)出发推导，审题完全偏离题干条件",
+     "学生错误写出递推式\"f(x-1)=f(x-2)+f(x-3)\"，与题干给定的递推关系不符，推导依据完全错误",
+     "学生后续推导的递推变形均基于错误的初始递推式，未完成题干要求的选项判定，无有效解题成果"
     ],
     "confidence": 0.1,
     "undetermined": true,
@@ -289,7 +288,7 @@
     "mainCause": "NA",
     "secondaryCause": "NA",
     "evidence": [
-     "学生仅完成了B选项的相关计算，未对A、C、D三个选项进行任何分析讨论，未完成所有选项的判定"
+     "$\\overline{x}=\\frac{\\sum_{i=1}^{100}x_i}{100}=2000$，$\\overline{y}=\\frac{\\sum_{i=1}^{100}y_i}{100}=9.7$，代入得$\\hat{a_1}=9.7+0.02\\times2000=49.7$"
     ],
     "confidence": 0.1,
     "undetermined": true,
@@ -311,28 +310,25 @@
     "firstFailStep": -1,
     "dimensions": {
      "knowledge": null,
-     "ability": "A1",
+     "ability": "A2",
      "process": "P2"
     },
     "mainCause": null,
     "secondaryCause": null,
     "evidence": [
-     "以$D$为原点，$DA$为$x$轴，$DC$为$y$轴，$DD_1$为$z$轴建立空间直角坐标系，通过空间向量点积运算证明$EF\\perp A_1B$、$EF\\perp A_1D$，进而推出$EF\\perp$平面$A_1BD$，判定A对",
-     "利用$A_1C_1\\parallel AC$推出$A_1C_1\\parallel$面$ACM$，得到$N$到面$ACM$距离为定值，结合$\\triangle ACM$面积为定值判定三棱锥体积为定值，B错",
-     "通过计算得到外接球直径为$\\sqrt{6}$，半径$R=\\frac{\\sqrt{6}}{2}$，算出外接球表面积$S=6\\pi$，判定C对",
-     "设$N(t,2-t,2)$ $t\\in[0,2]$，推导线面角正弦值表达式，得出$t=1$时正弦值最大，此时$NE=2$，判定D对，最终选ACD"
+     "学生建立空间直角坐标系，通过向量运算逐一验证4个选项，得出正确答案ACD"
     ],
-    "confidence": 0.94,
+    "confidence": 0.67,
     "undetermined": false,
     "answer_unreadable": false,
     "strength": {
      "code": "P2",
      "evidence": [
-      "采用空间直角坐标系的统一策略，通过向量运算系统完成所有选项的推导判定，逻辑清晰严谨，所有结论均有对应推导支撑，与标准答案实质一致"
+      "通过空间向量推理严谨验证所有选项，推导过程完整无错，结论正确"
      ]
     },
     "strength_evidence": [
-     "采用空间直角坐标系的统一策略，通过向量运算系统完成所有选项的推导判定，逻辑清晰严谨，所有结论均有对应推导支撑，与标准答案实质一致"
+     "通过空间向量推理严谨验证所有选项，推导过程完整无错，结论正确"
     ],
     "student_process_text": "以$D$为原点，$DA$为$x$轴，$DC$为$y$轴，$DD_1$为$z$轴建立空间直角坐标系\n$E(1,1,0)$ $F(0,2,1)$\n$\\overrightarrow{EF}=(-1,1,1)$\n$A_1(2,0,2)$ $B(2,2,0)$ $D(0,0,0)$\n$\\overrightarrow{A_1B}=(0,2,-2)$ $\\overrightarrow{A_1D}=(-2,0,-2)$\n$\\overrightarrow{EF}\\cdot \\overrightarrow{A_1B}=0+2-2=0$\n$\\overrightarrow{EF}\\cdot \\overrightarrow{A_1D}=2+0-2=0$\n$\\therefore EF\\perp A_1B$ $EF\\perp A_1D$\n$\\therefore EF\\perp$平面$A_1BD$ A对\n$M(2,1,2)$ $A(2,0,0)$ $C(0,2,0)$\n$A_1C_1\\parallel AC$\n$\\therefore A_1C_1\\parallel$面$ACM$\n$\\therefore N$到面$ACM$距离为定值\n$\\triangle ACM$面积为定值\n$\\therefore V_{N-ACM}$为定值 B错\n$B_1(2,2,2)$ $B(2,2,0)$ $E(1,1,0)$ $M(2,1,2)$\n$\\therefore$ 外接球直径为$MB_1=\\sqrt{1^2+2^2+0^2}=\\sqrt{6}$\n$R=\\frac{\\sqrt{6}}{2}$\n$S=4\\pi R^2=6\\pi$ C对\n面$A_1BD$法向量$\\overrightarrow{n}=(1,1,1)$\n设$N(t,2-t,2)$ $t\\in[0,2]$\n$\\overrightarrow{NE}=(1-t,t-1,-2)$\n$\\sin\\theta=|\\cos<\\overrightarrow{NE},\\overrightarrow{n}>|=\\frac{|1-t+t-1-2|}{\\sqrt{3}\\cdot \\sqrt{2(t-1)^2+4}}=\\frac{2}{\\sqrt{3}\\cdot \\sqrt{2(t-1)^2+4}}$\n当$t=1$时，$\\sin\\theta$最大\n此时$N(1,1,2)$ $NE=2$ D对\n故选ACD",
     "ocr_used": false,

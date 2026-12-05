@@ -61,9 +61,9 @@ test('correct=true 时主因/次因清空', () => {
 test('NA 细化：选择题只写无关式子、无确定性错误 → NA', () => {
   const r = applyNaRulesV5({
     stem: '已知函数…下列说法正确的是（ ）\nA. 甲\nB. 乙\nC. 丙\nD. 丁',
-    processText: 'y=2x',
+    processText: 'x=1',
     correct: false,
-    evidence: ['学生开篇引入无关表达式 y=2x，未从题干递推式出发推导'],
+    evidence: ['学生开篇引入无关辅助式，未从题干条件出发推导'],
   })
   assert.ok(r && r.reason)
 })

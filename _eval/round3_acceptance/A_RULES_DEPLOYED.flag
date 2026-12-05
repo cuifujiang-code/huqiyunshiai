@@ -1,41 +1,25 @@
 ﻿{
     "version":  "diagnosis-v5-clean + figure-v2.5",
-    "timestamp":  "2026-12-05T11:28:32+08:00",
+    "timestamp":  "2026-12-05T11:30:48+08:00",
     "diagnosis":  {
-                      "q4":  "false/K1",
-                      "cleaned_eval_examples":  true,
-                      "no_rollback_reason":  "指标无退步",
-                      "q2":  "false/A1",
+                      "production_eval_verified":  true,
+                      "na_rule":  "过程残缺但有确定性错误 -\u003e 判错归因；仅缺答案且过程无错 -\u003e NA",
+                      "eval_examples_removed":  true,
                       "regression":  {
-                                         "correctAgreement":  "10/10",
-                                         "naAgreement":  "2/2",
+                                         "q4":  "false/K1",
+                                         "q2":  "false/A1",
                                          "mainCause":  "4/5",
+                                         "correct":  "10/10",
+                                         "na":  "2/2",
+                                         "q8_q9":  "NA",
                                          "wrongOrNa":  "2/3"
-                                     },
-                      "rules":  "diagnosis-rules-v5-clean",
-                      "q8_q9":  "NA",
-                      "na_rule":  "过程残缺但有确定性错误 -\u003e 判错归因；仅缺答案且过程无错 -\u003e NA"
+                                     }
                   },
-    "nightly":  {
-                    "agentBoard":  "/api/paper-tools/agent-board",
-                    "gate":  "new_paper_v25"
-                },
     "figure":  {
-                   "pdf":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_rebuild.pdf",
-                   "q10":  {
-                               "ink_residual":  0,
-                               "labels":  10,
-                               "ssim":  0.933,
-                               "dash":  3
-                           },
-                   "acceptance":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_acceptance_v25.json",
-                   "q13":  {
-                               "ink_residual":  0,
-                               "labels":  7,
-                               "ssim":  0.96,
-                               "dash":  0
-                           }
+                   "q10_ssim":  0.933,
+                   "q13_ssim":  0.96,
+                   "acceptance":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_acceptance_v25.json"
                },
     "status":  "A_RULES_DEPLOYED",
-    "ask":  "WorkBuddy: 开闸复跑诊断 10 题（生产 eval 入口 Q2=A1 已验证）"
+    "ask":  "WorkBuddy: 开闸复跑诊断 10 题（生产 eval Q2=A1、Q8=NA 已复核）"
 }
