@@ -1,0 +1,169 @@
+{
+ "version": "rebuild-figure-v2.4",
+ "generatedAt": "2026-12-05T11:05:11+0800",
+ "pdf": "new_paper_rebuild.pdf",
+ "pdf_pages": 4,
+ "questions_found": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "per_page_fill_pct": [
+  91.2,
+  90.2,
+  93.5,
+  72.8
+ ],
+ "figures": [
+  {
+   "id": "p1_f1",
+   "fallback": "clean",
+   "page": 1,
+   "bbox": [
+    207,
+    195,
+    343,
+    273
+   ],
+   "caption": "原图照录",
+   "included": true,
+   "ssim": null,
+   "ink_residual": null
+  },
+  {
+   "id": "p1_f2",
+   "fallback": "clean",
+   "page": 1,
+   "bbox": [
+    376,
+    193,
+    506,
+    271
+   ],
+   "caption": "原图照录",
+   "included": true,
+   "ssim": null,
+   "ink_residual": null
+  },
+  {
+   "id": "p1_f3",
+   "fallback": "clean",
+   "page": 1,
+   "bbox": [
+    563,
+    188,
+    703,
+    268
+   ],
+   "caption": "原图照录",
+   "included": true,
+   "ssim": null,
+   "ink_residual": null
+  },
+  {
+   "id": "p1_f4",
+   "fallback": "clean",
+   "page": 1,
+   "bbox": [
+    757,
+    183,
+    893,
+    263
+   ],
+   "caption": "原图照录",
+   "included": true,
+   "ssim": null,
+   "ink_residual": null
+  },
+  {
+   "id": "p2_f1",
+   "fallback": "vector_traced",
+   "page": 2,
+   "bbox": [
+    600,
+    570,
+    875,
+    730
+   ],
+   "caption": "原图照录（矢量化）",
+   "included": true,
+   "ssim": 0.939,
+   "ink_residual": 0
+  },
+  {
+   "id": "p3_f1",
+   "fallback": "vector_traced",
+   "page": 3,
+   "bbox": [
+    730,
+    250,
+    900,
+    378
+   ],
+   "caption": "原图照录（矢量化）",
+   "included": true,
+   "ssim": 0.961,
+   "ink_residual": 0
+  },
+  {
+   "id": "q14_fig",
+   "fallback": "student_drawing_blank",
+   "page": 3,
+   "bbox": [
+    730,
+    450,
+    860,
+    575
+   ],
+   "caption": "原卷无印刷图（学生手绘，按规则不转）",
+   "included": false,
+   "ssim": null,
+   "ink_residual": null
+  },
+  {
+   "id": "q20_fig",
+   "fallback": "student_drawing_blank",
+   "page": 4,
+   "bbox": [
+    100,
+    575,
+    385,
+    735
+   ],
+   "caption": "原卷无印刷图（学生手绘，按规则不转）",
+   "included": false,
+   "ssim": null,
+   "ink_residual": null
+  }
+ ],
+ "checks": {
+  "twenty_questions_1_20": true,
+  "pages_4_5": true,
+  "nonlast_fill_ge_70": true,
+  "all_ssim_ge_0_9": true,
+  "all_figures_zero_ink_residual": true,
+  "student_drawings_zero_included": true
+ },
+ "restore": {
+  "method": "printed-layer-separation + handwriting removal + vector trace",
+  "no_semantic_reconstruction": true,
+  "ssim_threshold": 0.9
+ }
+}

@@ -1,40 +1,42 @@
 ﻿{
-    "agent_board":  {
-                        "pipelines":  [
-                                          "rebuild",
-                                          "diagnose"
-                                      ],
-                        "endpoint":  "/api/paper-tools/agent-board"
-                    },
-    "nightly":  {
-                    "gate":  "new_paper_v23",
-                    "retry":  "once per step",
-                    "checks":  "4-5 pages, nonlast fill\u003e=70, printed missing=0, student drawings=0"
-                },
-    "timestamp":  "2026-12-05T10:37:16+08:00",
-    "ask":  "WorkBuddy: 开闸复跑诊断 10 题",
-    "new_paper":  {
-                      "pdf":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_rebuild.pdf",
-                      "acceptance":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_acceptance_v23.json",
-                      "questions":  "1-20",
-                      "metrics":  {
-                                      "printed_figures_missing":  0,
-                                      "student_drawings_in_paper":  0
-                                  },
-                      "fallbacks":  [
-                                        "Q1 clean",
-                                        "Q10/Q13 original_with_marks",
-                                        "Q14/Q20 student_drawing_blank"
-                                    ],
-                      "pages":  4,
-                      "per_page_fill_pct":  [
-                                                91.2,
-                                                90.2,
-                                                93.5,
-                                                72.8
-                                            ]
+    "figure_restore":  {
+                           "block_on_fail":  true,
+                           "pdf":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_rebuild.pdf",
+                           "acceptance":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_acceptance_v24.json",
+                           "q10":  {
+                                       "method":  "vector_traced",
+                                       "ssim":  0.939,
+                                       "ink_residual":  0
+                                   },
+                           "q13":  {
+                                       "method":  "vector_traced",
+                                       "ssim":  0.961,
+                                       "ink_residual":  0
+                                   },
+                           "pages":  4,
+                           "q14_q20":  "student_drawing_blank"
+                       },
+    "version":  "rebuild-figure-v2.4 + diagnosis-v5",
+    "timestamp":  "2026-12-05T11:05:43+08:00",
+    "diagnosis":  {
+                      "unit":  "6/6",
+                      "rules":  "diagnosis-rules-v5",
+                      "regression":  {
+                                         "correctAgreement":  "10/10",
+                                         "q4":  "K1",
+                                         "wrongOrNa":  "2/3",
+                                         "mainCause":  "4/5",
+                                         "q2":  "A1"
+                                     }
                   },
-    "frontend_bundle":  "assets/index-Dz5Z9fyP.js",
+    "nightly":  {
+                    "gate":  "new_paper_v24",
+                    "pipelines":  [
+                                      "rebuild",
+                                      "diagnose"
+                                  ],
+                    "agentBoard":  "/api/paper-tools/agent-board"
+                },
     "status":  "A_RULES_DEPLOYED",
-    "version":  "rebuild-figure-v2.3"
+    "ask":  "WorkBuddy: 开闸复跑诊断 10 题"
 }

@@ -54,11 +54,14 @@ const DIAG_PROMPT = (stem, answer, steps, process, fullScore) => `请对下面�
 分类规则（必须遵守）：
 1) 抄写/化简中遗漏项（如分母漏写、符号丢项、移项漏项）→ **A1 运算**；只有纯格式/书写不规范（不影响实质）才归 **P3 表达**；不得把“漏写分母/丢项”判成 P3。
 2) 对定义理解错误（如定义域/向量夹角/函数奇偶性定义理解错）→ **K1 概念**。
+   K1 反例（这 10 类明确判 K1，不要判 K3/K2）：①向量夹角必须共起点，学生把平移后夹角当原夹角；②奇偶性定义域不关于原点对称仍判奇偶；③定义域与值域概念混淆；④复数相等实部虚部对应关系理解错；⑤充分/必要条件方向理解反；⑥椭圆定义中 2a 与 |F1F2| 关系理解错；⑦数量积/投影概念理解错；⑧对数定义底数>0 且≠1 理解错；⑨互斥与独立事件定义混淆；⑩单调性定义“区间内任取”理解错。
 3) 定理/公式适用条件遗漏（如基本不等式未验正数/等号、导数未验可导条件、几何定理前提缺失）→ **K3 定理条件**；K1 是“定义本身理解错”，K3 是“定义/定理会用但条件漏”，两者不得混判。
-4) 学生最终答案为空/完全不可读 → 服务端已走 NA 规则；若学生有过程但最终答案缺失/未给出结论 → 输出 undetermined=true，不得判错。
-5) 选项题未讨论完所有选项、或只讨论了部分就下结论 → undetermined=true，不判 P1。
-6) 判定前必须**先逐行复述学生步骤**：evidence 每条必须引用学生原文（一行一条），不得臆断/脑补学生没有写的辅助步骤（如把学生引入的 y=2x 当成无关项、把递推变形当成错写）；证据不足 → undetermined=true。
-7) 答对题（correct=true）：mainCause/secondaryCause 必须 null；若学生有显著优势（策略巧、运算简、审题准等），填写 strength（P1-P4/K/A 代码）+ strength_evidence（引用原文）；**strength 不占错因**，不得填入 mainCause/secondaryCause。correct=true 时 strength 不能为 null（确实无优势时填 null 并在 strength_evidence 说明“无明显优势”）。
+   K3 反例（这 10 类明确判 K3）：①基本不等式未验“正数/定值/等号可取”；②用导数判单调性漏定义域；③等比求和未讨论 q=1；④直线与圆相切漏斜率不存在；⑤均值不等式未验取等条件；⑥线面平行判定漏“平面外”；⑦对数式漏底数/真数条件；⑧圆锥曲线联立漏判别式或斜率不存在；⑨数列递推漏验 n=1；⑩概率公式漏前提（条件概率/全概率）。
+4) 化简/代入/解方程/通分/移项出现错误 → **A1 运算**，即使过程中涉及公式也不要判 K2；只有“公式本身记错、套错公式且直接导致整段错误”才判 **K2 公式**。典型：第2题复数除法漏写分母 → A1，不是 K2。
+5) 学生最终答案为空/完全不可读 → 服务端已走 NA 规则；若学生有过程但最终答案缺失/未给出结论 → 输出 undetermined=true，不得判错。
+6) 选项题未讨论完所有选项、或只讨论了部分就下结论 → undetermined=true，不判 P1。
+7) 判定前必须**先逐行复述学生步骤**：evidence 每条必须引用学生原文（一行一条），不得臆断/脑补学生没有写的辅助步骤（如把学生引入的 y=2x 当成无关项、把递推变形当成错写）；证据不足 → undetermined=true。
+8) 答对题（correct=true）：mainCause/secondaryCause 必须 null；若学生有显著优势（策略巧、运算简、审题准等），填写 strength（P1-P4/K/A 代码）+ strength_evidence（引用原文）；**strength 不占错因**，不得填入 mainCause/secondaryCause。correct=true 时 strength 不能为 null（确实无优势时填 null 并在 strength_evidence 说明“无明显优势”）。
 
 规则：
 - 学生过程与标准答案实质一致（方法不同但正确也算）→ correct=true、score=${fullScore}、firstFailStep=-1、mainCause=null、undetermined=false；
@@ -221,6 +224,26 @@ async function inferStrength({ stem, answer, processText }) {
   }
 }
 
+/**
+ * v5 主因硬规则（可单测）：
+ *  - 化简/代入/解方程/通分/移项/漏写分母 → A1，即使涉及公式；
+ *  - 定义/概念/位置关系理解错（公切线、外切等）→ K1，而不是 K3。
+ */
+export function applyCauseRulesV5({ correct = false, mainCause = null, secondaryCause = null, processText = '', evidence = [] } = {}) {
+  let main = normCause(mainCause)
+  let second = normCause(secondaryCause)
+  if (correct) return { mainCause: null, secondaryCause: null }
+  const text = `${processText} ${Array.isArray(evidence) ? evidence.join(' ') : ''}`
+  if (main === 'K2' && /(分母|漏写|遗漏|丢项|化简|代入|解方程|通分|移项|计算)/.test(text)) {
+    main = 'A1'
+  }
+  if (main === 'K3' && /(公切线|外切|内切|位置关系|概念|定义|理解)/.test(text)
+      && !/(未验|等号|判别式|定义域|适用条件)/.test(text)) {
+    main = 'K1'
+  }
+  return { mainCause: main, secondaryCause: second }
+}
+
 export async function diagnoseQuestion(input = {}) {
   const stem = String(input.stem || '').trim()
   const answer = String(input.standardAnswer || input.answer || '').trim()
@@ -320,6 +343,13 @@ export async function diagnoseQuestion(input = {}) {
       strengthCode = 'P2'
     }
   }
+  // v5 主因硬规则（人工口径优先，防止模型把“运算/概念”误判成 K2/K3）
+  const cause = applyCauseRulesV5({
+    correct, mainCause: data.mainCause, secondaryCause: data.secondaryCause,
+    processText, evidence,
+  })
+  const mainCause = correct ? null : cause.mainCause
+  const secondaryCause = correct ? null : cause.secondaryCause
   return {
     correct,
     score: correct ? fullScore : clampScore(data.score, fullScore),
@@ -330,8 +360,8 @@ export async function diagnoseQuestion(input = {}) {
       ability: normDim(data.dimensions, 'ability'),
       process: normDim(data.dimensions, 'process'),
     },
-    mainCause: correct ? null : normCause(data.mainCause),
-    secondaryCause: correct ? null : normCause(data.secondaryCause),
+    mainCause,
+    secondaryCause,
     evidence,
     confidence,
     undetermined: false,

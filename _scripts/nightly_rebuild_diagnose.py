@@ -69,7 +69,7 @@ t0 = time.time()
 run["steps"]["rebuild"] = run_step("rebuild_v3", os.path.join(REPO, r"_scripts\rebuild_v3.py"))
 run["steps"]["diagnose"] = run_step("diagnose", os.path.join(REPO, r"_scripts\diff_ocr_vlm.py"), 1800)
 run["steps"]["figure_reconcile"] = run_step("figure_reconcile", os.path.join(REPO, r"_scripts\reconcile_question_figures.py"), 1800)
-run["steps"]["new_paper_v23"] = run_step("new_paper_v23", os.path.join(REPO, r"_scripts\nightly_new_paper_check.py"), 600)
+run["steps"]["new_paper_v24"] = run_step("new_paper_v24", os.path.join(REPO, r"_scripts\nightly_new_paper_check.py"), 600)
 
 # 落盘产物
 for name in ("rebuild_v3.pdf", "rebuild_v3.docx", "DIFF_LIST.md", "DIFF_LOG.json",
@@ -78,7 +78,7 @@ for name in ("rebuild_v3.pdf", "rebuild_v3.docx", "DIFF_LIST.md", "DIFF_LOG.json
     src = os.path.join(SRC, name)
     if os.path.isfile(src):
         shutil.copy2(src, os.path.join(OUT, name))
-for name in ("new_paper_rebuild.pdf", "new_paper_acceptance_v23.json"):
+for name in ("new_paper_rebuild.pdf", "new_paper_acceptance_v24.json"):
     src = os.path.join(NEWP, name)
     if os.path.isfile(src):
         shutil.copy2(src, os.path.join(OUT, name))
