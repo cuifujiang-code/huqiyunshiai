@@ -1,0 +1,9 @@
+{
+ "count": "50",
+ "sample": "CFJ-001|B01|已知函数 $f(x)=ae^{x}-\\ln(x+1)$，$a\\in\\mathbf{R}$。（1）若函|导数·切线|解答|author_bank/B01_p01_fig.png\nCFJ-002|B01|（2）若函数 $f(x)$ 存在两个极值点，求 $a$ 的取值范围。|导数·极值点|解答|author_bank/B01_p01_fig.png\nCFJ-003|B01|（3）若 $m,n\\in\\mathbf{R}$，满足 $f(m)=f(n)+\\dfrac{1}{e}|导数·双变量证明|证明|author_bank/B01_p02_fig.png\nCFJ-004|B02|从正方体六个面的对角线中任取两条作为一对，其中所成的角为 $60^{\\circ}$ 的共有（　）|立体几何·异面直线角|选择|author_bank/B02_p01_fig.png\nCFJ-005|B02|已知 $n\\in\\mathbf{N}^{*}$，记 $|A|$ 为集合 $A$ 中元素的个数，$\\m|集合·新定义|多选|author_bank/B02_p02_fig.png",
+ "figcount": "50",
+ "imgs": "37",
+ "backup": "/var/backups/pre_author_20261205_1501.dump",
+ "schema": "0",
+ "backup_sha256": "c2ca864f5d88dcb4004ce2018134994782a098821e890758212d5fdf6700d1d4  /var/backups/pre_author_20261205_1501.dump"
+}

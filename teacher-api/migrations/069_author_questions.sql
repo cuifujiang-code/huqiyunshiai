@@ -17,8 +17,8 @@ CREATE TABLE IF NOT EXISTS author_questions (
   updated_at   timestamptz NOT NULL DEFAULT now()
 );
 
-CREATE UNIQUE INDEX IF NOT EXISTS author_questions_content_hash_uidx
-  ON author_questions (content_hash) WHERE content_hash IS NOT NULL;
+CREATE INDEX IF NOT EXISTS author_questions_content_hash_idx
+  ON author_questions (content_hash);
 CREATE INDEX IF NOT EXISTS author_questions_source_idx ON author_questions (source);
 CREATE INDEX IF NOT EXISTS author_questions_topic_idx ON author_questions (topic);
 CREATE INDEX IF NOT EXISTS author_questions_type_idx ON author_questions (type);
