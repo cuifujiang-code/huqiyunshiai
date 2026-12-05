@@ -40,6 +40,8 @@ export const DEFAULT_LAYOUT = {
   showSeal: true,           // 密封线 + 考生信息
   pageNumbers: true,
   sealLine: true,
+  // v2.3：允许题块在题内分页，按内容高度填满页面，避免半页空白
+  avoidPageGaps: true,
 }
 
 const FONT_PT = { 五号: '10.5pt', 小四: '12pt', 四号: '14pt' }
@@ -345,6 +347,8 @@ h3 { font-size:11pt; margin:11pt 0 5pt; }
 p { margin:0 0 8pt; }
 /* 整题不可跨页/跨栏切断 */
 .qblock { break-inside:avoid; page-break-inside:avoid; display:block; margin-bottom:3pt; orphans:3; widows:3; }
+/* ★ v2.3 分页优化：允许题目块在题内分页，避免大块题目把整页顶到下一页造成半页空白 */
+${L.avoidPageGaps ? '.qblock { break-inside:auto !important; page-break-inside:auto !important; } .options, figure { break-inside:avoid; }' : ''}
 .question { text-indent:0; padding-left:1.9em; position:relative; margin-bottom:7pt; font-weight:600; }
 .question .qno { position:absolute; left:0; color:var(--paper-accent); font-weight:700; }
 .subq { text-indent:0; padding-left:2.6em; margin:2pt 0 4pt; font-weight:400; }

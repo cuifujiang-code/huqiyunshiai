@@ -1,23 +1,22 @@
 ﻿{
-    "ask":  "WorkBuddy: 开闸复跑诊断 10 题",
-    "backend":  [
-                    "structuredPaper.js",
-                    "examLayoutEngine.js",
-                    "api/paper/render.js",
-                    "api/paper/diagnose.js",
-                    "server/agent/pipelineMetrics.js",
-                    "server/agent/agentBoard.js"
-                ],
-    "version":  "rebuild-figure-v2.2",
+    "agent_board":  {
+                        "pipelines":  [
+                                          "rebuild",
+                                          "diagnose"
+                                      ],
+                        "endpoint":  "/api/paper-tools/agent-board"
+                    },
     "nightly":  {
-                    "gate":  "new_paper_v22",
+                    "gate":  "new_paper_v23",
                     "retry":  "once per step",
-                    "script":  "_scripts/nightly_rebuild_diagnose.py"
+                    "checks":  "4-5 pages, nonlast fill\u003e=70, printed missing=0, student drawings=0"
                 },
-    "frontend_bundle":  "assets/index-Dz5Z9fyP.js",
+    "timestamp":  "2026-12-05T10:37:16+08:00",
+    "ask":  "WorkBuddy: 开闸复跑诊断 10 题",
     "new_paper":  {
                       "pdf":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_rebuild.pdf",
-                      "acceptance":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_acceptance_v22.json",
+                      "acceptance":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_acceptance_v23.json",
+                      "questions":  "1-20",
                       "metrics":  {
                                       "printed_figures_missing":  0,
                                       "student_drawings_in_paper":  0
@@ -27,16 +26,15 @@
                                         "Q10/Q13 original_with_marks",
                                         "Q14/Q20 student_drawing_blank"
                                     ],
-                      "pages":  5,
-                      "questions":  "1-20"
+                      "pages":  4,
+                      "per_page_fill_pct":  [
+                                                91.2,
+                                                90.2,
+                                                93.5,
+                                                72.8
+                                            ]
                   },
-    "timestamp":  "2026-12-05T10:26:46+08:00",
+    "frontend_bundle":  "assets/index-Dz5Z9fyP.js",
     "status":  "A_RULES_DEPLOYED",
-    "agent_board":  {
-                        "pipelines":  [
-                                          "rebuild",
-                                          "diagnose"
-                                      ],
-                        "endpoint":  "/api/paper-tools/agent-board"
-                    }
+    "version":  "rebuild-figure-v2.3"
 }

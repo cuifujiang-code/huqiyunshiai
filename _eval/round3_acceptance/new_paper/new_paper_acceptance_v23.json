@@ -1,0 +1,182 @@
+{
+ "paper": "浦江中学高二数学周练（p1-p4）",
+ "version": "rebuild-figure-v2.3",
+ "generatedAt": "2026-12-05T10:36:46+0800",
+ "pdf": "new_paper_rebuild.pdf",
+ "pdf_pages": 4,
+ "pagination": {
+  "layout": {
+   "fontSize": "五号",
+   "answerSpace": 0,
+   "avoidPageGaps": true,
+   "title": "5号/无作答区/允许题内分页"
+  },
+  "per_page_fill_pct": [
+   91.2,
+   90.2,
+   93.5,
+   72.8
+  ],
+  "nonlast_pages_min_fill": 90.2,
+  "nonlast_fill_ge_70": true
+ },
+ "questions_found": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "questions_1_20_continuous": true,
+ "figures": [
+  {
+   "id": "p1_f1",
+   "fallback": "clean",
+   "page": 1,
+   "bbox": [
+    207,
+    195,
+    343,
+    273
+   ],
+   "caption": "原图照录",
+   "compare": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\figure_compare_p1_f1.png",
+   "included": true
+  },
+  {
+   "id": "p1_f2",
+   "fallback": "clean",
+   "page": 1,
+   "bbox": [
+    376,
+    193,
+    506,
+    271
+   ],
+   "caption": "原图照录",
+   "compare": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\figure_compare_p1_f2.png",
+   "included": true
+  },
+  {
+   "id": "p1_f3",
+   "fallback": "clean",
+   "page": 1,
+   "bbox": [
+    563,
+    188,
+    703,
+    268
+   ],
+   "caption": "原图照录",
+   "compare": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\figure_compare_p1_f3.png",
+   "included": true
+  },
+  {
+   "id": "p1_f4",
+   "fallback": "clean",
+   "page": 1,
+   "bbox": [
+    757,
+    183,
+    893,
+    263
+   ],
+   "caption": "原图照录",
+   "compare": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\figure_compare_p1_f4.png",
+   "included": true
+  },
+  {
+   "id": "p2_f1",
+   "fallback": "original_with_marks",
+   "page": 2,
+   "bbox": [
+    600,
+    570,
+    875,
+    730
+   ],
+   "caption": "原图照录（含学生笔迹）",
+   "compare": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\figure_compare_p2_f1.png",
+   "included": true
+  },
+  {
+   "id": "p3_f1",
+   "fallback": "original_with_marks",
+   "page": 3,
+   "bbox": [
+    730,
+    250,
+    900,
+    378
+   ],
+   "caption": "原图照录（含学生笔迹）",
+   "compare": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\figure_compare_p3_f1.png",
+   "included": true
+  },
+  {
+   "id": "q14_fig",
+   "fallback": "student_drawing_blank",
+   "page": 3,
+   "bbox": [
+    730,
+    450,
+    860,
+    575
+   ],
+   "caption": "原卷无印刷图（学生手绘，按规则不转）",
+   "compare": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\figure_compare_q14_fig.png",
+   "included": false
+  },
+  {
+   "id": "q20_fig",
+   "fallback": "student_drawing_blank",
+   "page": 4,
+   "bbox": [
+    100,
+    575,
+    385,
+    735
+   ],
+   "caption": "原卷无印刷图（学生手绘，按规则不转）",
+   "compare": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\figure_compare_q20_fig.png",
+   "included": false
+  }
+ ],
+ "metrics": {
+  "printed_figures_missing": 0,
+  "student_drawings_in_paper": 0
+ },
+ "checks": {
+  "twenty_questions_1_20": true,
+  "pages_4_5": true,
+  "nonlast_fill_ge_70": true,
+  "printed_figures_zero_missing": true,
+  "student_drawings_zero_included": true
+ },
+ "hard_rules": {
+  "q10_q13_tight_crop_no_stem_text": true,
+  "no_redraw": true,
+  "q14_q20_student_drawing_blank": true
+ },
+ "screenshots": [
+  "new_paper_p1.png",
+  "new_paper_p2.png",
+  "new_paper_p3.png",
+  "new_paper_p4.png"
+ ]
+}
