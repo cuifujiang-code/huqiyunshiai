@@ -1,46 +1,41 @@
 ﻿{
-    "figure_restore":  {
-                           "block_on_fail":  true,
-                           "pdf":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_rebuild.pdf",
-                           "acceptance":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_acceptance_v25.json",
-                           "q10":  {
-                                       "method":  "vector_traced",
-                                       "ssim":  0.933,
-                                       "labels":  10,
-                                       "ink_residual":  0,
-                                       "dash_count":  3
-                                   },
-                           "q13":  {
-                                       "method":  "vector_traced",
-                                       "ssim":  0.96,
-                                       "labels":  7,
-                                       "ink_residual":  0,
-                                       "dash_count":  0
-                                   },
-                           "pages":  4,
-                           "q14_q20":  "student_drawing_blank"
-                       },
-    "version":  "rebuild-figure-v2.5 + diagnosis-v5",
-    "timestamp":  "2026-12-05T11:08:36+08:00",
+    "version":  "diagnosis-v5-clean + figure-v2.5",
+    "timestamp":  "2026-12-05T11:28:32+08:00",
     "diagnosis":  {
-                      "unit":  "6/6",
-                      "rules":  "diagnosis-rules-v5",
+                      "q4":  "false/K1",
+                      "cleaned_eval_examples":  true,
+                      "no_rollback_reason":  "指标无退步",
+                      "q2":  "false/A1",
                       "regression":  {
                                          "correctAgreement":  "10/10",
-                                         "q4":  "K1",
-                                         "wrongOrNa":  "2/3",
+                                         "naAgreement":  "2/2",
                                          "mainCause":  "4/5",
-                                         "q2":  "A1"
-                                     }
+                                         "wrongOrNa":  "2/3"
+                                     },
+                      "rules":  "diagnosis-rules-v5-clean",
+                      "q8_q9":  "NA",
+                      "na_rule":  "过程残缺但有确定性错误 -\u003e 判错归因；仅缺答案且过程无错 -\u003e NA"
                   },
     "nightly":  {
-                    "gate":  "new_paper_v25",
-                    "pipelines":  [
-                                      "rebuild",
-                                      "diagnose"
-                                  ],
-                    "agentBoard":  "/api/paper-tools/agent-board"
+                    "agentBoard":  "/api/paper-tools/agent-board",
+                    "gate":  "new_paper_v25"
                 },
+    "figure":  {
+                   "pdf":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_rebuild.pdf",
+                   "q10":  {
+                               "ink_residual":  0,
+                               "labels":  10,
+                               "ssim":  0.933,
+                               "dash":  3
+                           },
+                   "acceptance":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_acceptance_v25.json",
+                   "q13":  {
+                               "ink_residual":  0,
+                               "labels":  7,
+                               "ssim":  0.96,
+                               "dash":  0
+                           }
+               },
     "status":  "A_RULES_DEPLOYED",
-    "ask":  "WorkBuddy: 开闸复跑诊断 10 题"
+    "ask":  "WorkBuddy: 开闸复跑诊断 10 题（生产 eval 入口 Q2=A1 已验证）"
 }

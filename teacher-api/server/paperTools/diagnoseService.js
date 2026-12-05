@@ -57,8 +57,8 @@ const DIAG_PROMPT = (stem, answer, steps, process, fullScore) => `请对下面�
    K1 反例（这 10 类明确判 K1，不要判 K3/K2）：①向量夹角必须共起点，学生把平移后夹角当原夹角；②奇偶性定义域不关于原点对称仍判奇偶；③定义域与值域概念混淆；④复数相等实部虚部对应关系理解错；⑤充分/必要条件方向理解反；⑥椭圆定义中 2a 与 |F1F2| 关系理解错；⑦数量积/投影概念理解错；⑧对数定义底数>0 且≠1 理解错；⑨互斥与独立事件定义混淆；⑩单调性定义“区间内任取”理解错。
 3) 定理/公式适用条件遗漏（如基本不等式未验正数/等号、导数未验可导条件、几何定理前提缺失）→ **K3 定理条件**；K1 是“定义本身理解错”，K3 是“定义/定理会用但条件漏”，两者不得混判。
    K3 反例（这 10 类明确判 K3）：①基本不等式未验“正数/定值/等号可取”；②用导数判单调性漏定义域；③等比求和未讨论 q=1；④直线与圆相切漏斜率不存在；⑤均值不等式未验取等条件；⑥线面平行判定漏“平面外”；⑦对数式漏底数/真数条件；⑧圆锥曲线联立漏判别式或斜率不存在；⑨数列递推漏验 n=1；⑩概率公式漏前提（条件概率/全概率）。
-4) 化简/代入/解方程/通分/移项出现错误 → **A1 运算**，即使过程中涉及公式也不要判 K2；只有“公式本身记错、套错公式且直接导致整段错误”才判 **K2 公式**。典型：第2题复数除法漏写分母 → A1，不是 K2。
-5) 学生最终答案为空/完全不可读 → 服务端已走 NA 规则；若学生有过程但最终答案缺失/未给出结论 → 输出 undetermined=true，不得判错。
+4) 化简/代入/解方程/通分/移项出现错误 → **A1 运算**，即使过程中涉及公式也不要判 K2；只有“公式本身记错、套错公式且直接导致整段错误”才判 **K2 公式**。典型：分式化简漏写分母 → A1，不是 K2。
+5) **NA 细化**：学生过程不完整/缺最终答案时——① 若过程中存在**确定性错误**（能指出具体错步/漏项/错算）→ 判 correct=false 并归因，不得判 NA；② 仅缺最终答案、过程本身无确定错误 → undetermined=true（NA）；③ 完全无作答证据 → 服务端直接 NA。
 6) 选项题未讨论完所有选项、或只讨论了部分就下结论 → undetermined=true，不判 P1。
 7) 判定前必须**先逐行复述学生步骤**：evidence 每条必须引用学生原文（一行一条），不得臆断/脑补学生没有写的辅助步骤（如把学生引入的 y=2x 当成无关项、把递推变形当成错写）；证据不足 → undetermined=true。
 8) 答对题（correct=true）：mainCause/secondaryCause 必须 null；若学生有显著优势（策略巧、运算简、审题准等），填写 strength（P1-P4/K/A 代码）+ strength_evidence（引用原文）；**strength 不占错因**，不得填入 mainCause/secondaryCause。correct=true 时 strength 不能为 null（确实无优势时填 null 并在 strength_evidence 说明“无明显优势”）。
@@ -227,7 +227,7 @@ async function inferStrength({ stem, answer, processText }) {
 /**
  * v5 主因硬规则（可单测）：
  *  - 化简/代入/解方程/通分/移项/漏写分母 → A1，即使涉及公式；
- *  - 定义/概念/位置关系理解错（公切线、外切等）→ K1，而不是 K3。
+ *  - 定义/概念/位置关系理解错（相切、相交等）→ K1，而不是 K3。
  */
 export function applyCauseRulesV5({ correct = false, mainCause = null, secondaryCause = null, processText = '', evidence = [] } = {}) {
   let main = normCause(mainCause)
@@ -237,11 +237,29 @@ export function applyCauseRulesV5({ correct = false, mainCause = null, secondary
   if (main === 'K2' && /(分母|漏写|遗漏|丢项|化简|代入|解方程|通分|移项|计算)/.test(text)) {
     main = 'A1'
   }
-  if (main === 'K3' && /(公切线|外切|内切|位置关系|概念|定义|理解)/.test(text)
+  if (main === 'K3' && /(位置关系|图形位置|相切|切线|相交|概念|定义|理解)/.test(text)
       && !/(未验|等号|判别式|定义域|适用条件)/.test(text)) {
     main = 'K1'
   }
   return { mainCause: main, secondaryCause: second }
+}
+
+/**
+ * NA 细化规则（可单测）：
+ *  - 选择题未给出任何选项选择，且过程没有“确定性错误”→ NA（如只写了一个无关式子）；
+ *  - 若过程已有明确错算/漏项（如漏写分母）→ 判错并归因，不转 NA。
+ * 返回 null 表示不覆盖；返回 {reason} 表示应转 NA。
+ */
+export function applyNaRulesV5({ stem = '', processText = '', correct = null, evidence = [] } = {}) {
+  if (correct !== false) return null
+  const choice = /A\s*[.．、][\s\S]*B\s*[.．、][\s\S]*C\s*[.．、][\s\S]*D\s*[.．、]/.test(String(stem))
+  if (!choice) return null
+  const selected = /(?:答案|选|选项)\s*[:：]?\s*[A-D]|\b[A-D]\b/.test(String(processText))
+  if (selected) return null
+  const txt = Array.isArray(evidence) ? evidence.join(' ') : ''
+  const definite = /(未完成分母|分母实数化|漏写|遗漏|丢项|错算|算错|计算错误|错误列写|错误将|错误地|符号错|移项不变号|分母.{0,6}漏|漏.{0,6}分母|误判为|错把|代入错|等同)/.test(txt)
+  if (definite) return null
+  return { reason: '选择题未给出选项且过程无确定性错误，转 NA（不判错）' }
 }
 
 export async function diagnoseQuestion(input = {}) {
@@ -350,6 +368,15 @@ export async function diagnoseQuestion(input = {}) {
   })
   const mainCause = correct ? null : cause.mainCause
   const secondaryCause = correct ? null : cause.secondaryCause
+  // NA 细化：选择题无选项且过程无确定性错误 → NA（如只写无关辅助式，不判 P1）
+  const naOverride = applyNaRulesV5({ stem, processText, correct, evidence })
+  if (naOverride) {
+    return {
+      ...naResult(fullScore, naOverride.reason),
+      evidence: evidence.length ? evidence : [naOverride.reason],
+      student_process_text: processText, ocr_used: ocrUsed,
+    }
+  }
   return {
     correct,
     score: correct ? fullScore : clampScore(data.score, fullScore),
