@@ -1,71 +1,109 @@
 {
-  "version": "v2_frozen_20261205",
-  "frozen_at": "2026-12-05T13:38:08+08:00",
-  "status": "frozen",
-  "base_count": 19,
-  "freeze_note": "19 条冻结为 v2 基集；不再凑 20，缺口 1 条单列，不从其他数据集补、不合成、不重复。",
-  "item_ids": [
-    "PP002", "PP004", "PP008", "PP015", "PP016", "PP017", "PP018",
-    "PP011", "PP012", "PP019", "PP005", "PP001", "PP003", "PP006",
-    "PP007", "PP009", "PP010", "PP013", "PP014"
-  ],
-  "files": {
-    "gold": {
-      "path": "gold52_v2_provisional_19.json",
-      "sha256": "066903a68bcb9038f2d126e720f1549744373a67eee41208dbb80fb95c9e1fff"
-    },
-    "blind": {
-      "path": "blind52_v2_input_19.json",
-      "sha256": "8c718b55ce29360cdbaeb95ffe6ecb1e5679cf8bad97be25331f0476d917dc46"
-    },
-    "annotation_pending": {
-      "path": "ANNOTATION_PENDING_maincause52_v2.csv",
-      "sha256": "6bc94399506884e8c7a6c562aa310b77399099d646d041ceb95b05da5b3978b0"
-    },
-    "baseline_result": {
-      "path": "model_results_mc52_v2_baseline.json",
-      "sha256": "201c2bf961f751eeb6a0d523c3ed4a642990bede50ec74f0cc7a0545f303be7d"
-    }
+ "version": "v2_frozen_20261205",
+ "frozen_at": "2026-12-05T13:38:08+08:00",
+ "status": "frozen",
+ "base_count": 19,
+ "freeze_note": "19 条冻结为 v2 基集；不再凑 20，缺口 1 条单列，不从其他数据集补、不合成、不重复。",
+ "item_ids": [
+  "PP002",
+  "PP004",
+  "PP008",
+  "PP015",
+  "PP016",
+  "PP017",
+  "PP018",
+  "PP011",
+  "PP012",
+  "PP019",
+  "PP005",
+  "PP001",
+  "PP003",
+  "PP006",
+  "PP007",
+  "PP009",
+  "PP010",
+  "PP013",
+  "PP014"
+ ],
+ "files": {
+  "gold": {
+   "path": "gold52_v2_provisional_19.json",
+   "sha256": "066903a68bcb9038f2d126e720f1549744373a67eee41208dbb80fb95c9e1fff"
   },
-  "data_gap": {
-    "requested_total": 20,
-    "actual_total": 19,
-    "shortfall": 1,
-    "reason": "real01–04 共 19 条，v1 已用 11 条，剩余仅 8 条；无法从 19 条构造 20 条不重复专项集",
-    "handling": "冻结为 19 条基集，缺口单列；不再凑数"
+  "blind": {
+   "path": "blind52_v2_input_19.json",
+   "sha256": "8c718b55ce29360cdbaeb95ffe6ecb1e5679cf8bad97be25331f0476d917dc46"
   },
-  "acceptance": {
-    "level1_primary": {
-      "metric": "三维度 K/A/P 一致率",
-      "cohort": "有效 11 条（真实错步证据，旧专项集已用 PP 题）",
-      "cohort_ids": [
-        "PP002", "PP004", "PP008", "PP015", "PP016", "PP017", "PP018",
-        "PP011", "PP012", "PP019", "PP005"
-      ],
-      "target": "8/11",
-      "is_acceptance_metric": true
-    },
-    "level2_reference": {
-      "metric": "8 码完全一致（K1/K2/K3/A1/A2/P1/P2/P3）",
-      "is_acceptance_metric": false,
-      "usage": "仅作诊断定位混淆用，不作验收依据"
-    },
-    "mapping": {
-      "K": ["K1", "K2", "K3"],
-      "A": ["A1", "A2", "A3", "A4", "A5"],
-      "P": ["P1", "P2", "P3", "P4"],
-      "NA": "null / NA / 无法归类"
-    }
-  },
-  "gold_status": "provisional_unsigned",
-  "teacher_signoff": false,
-  "accuracy_reported": false,
-  "expansion_gate": {
-    "target_count": 50,
-    "additional_needed": 31,
-    "status": "blocked",
-    "blocked_by": "老师签核 19 条（gold_status=signed 且 teacher_signoff=true）",
-    "source_requirement": "从真实卷补题：学生手写作答 + 真实答案；不得用模型参考解充数；不合成；不重复",
-    "note": "签核前不扩集；本轮仅冻结基集与改造计分，不做扩集动作"
+  "annotation_pending": {
+   "path": "ANNOTATION_PENDING_maincause52_v2.csv",
+   "sha256": "6bc94399506884e8c7a6c562aa310b77399099d646d041ceb95b05da5b3978b0"
   }
+ },
+ "data_gap": {
+  "requested_total": 20,
+  "actual_total": 19,
+  "shortfall": 1,
+  "reason": "real01–04 共 19 条，v1 已用 11 条，剩余仅 8 条；无法从 19 条构造 20 条不重复专项集",
+  "handling": "冻结为 19 条基集，缺口单列；不再凑数",
+  "baseline_result": "model_results_mc52_v2_baseline.json 未随包提供；已从 frozen 文件列表移除，保留缺口说明。"
+ },
+ "acceptance": {
+  "level1_primary": {
+   "metric": "三维度 K/A/P 一致率",
+   "cohort": "有效 11 条（真实错步证据，旧专项集已用 PP 题）",
+   "cohort_ids": [
+    "PP002",
+    "PP004",
+    "PP008",
+    "PP015",
+    "PP016",
+    "PP017",
+    "PP018",
+    "PP011",
+    "PP012",
+    "PP019",
+    "PP005"
+   ],
+   "target": "8/11",
+   "is_acceptance_metric": true
+  },
+  "level2_reference": {
+   "metric": "8 码完全一致（K1/K2/K3/A1/A2/P1/P2/P3）",
+   "is_acceptance_metric": false,
+   "usage": "仅作诊断定位混淆用，不作验收依据"
+  },
+  "mapping": {
+   "K": [
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "A": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "P": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+   ],
+   "NA": "null / NA / 无法归类"
+  }
+ },
+ "gold_status": "provisional_unsigned",
+ "teacher_signoff": false,
+ "accuracy_reported": false,
+ "expansion_gate": {
+  "target_count": 50,
+  "additional_needed": 31,
+  "status": "blocked",
+  "blocked_by": "老师签核 19 条（gold_status=signed 且 teacher_signoff=true）",
+  "source_requirement": "从真实卷补题：学生手写作答 + 真实答案；不得用模型参考解充数；不合成；不重复",
+  "note": "签核前不扩集；本轮仅冻结基集与改造计分，不做扩集动作"
+ },
+ "manifest_updated_at": "2026-12-05T14:36:49+0800"
 }

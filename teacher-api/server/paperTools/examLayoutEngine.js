@@ -21,6 +21,7 @@ import { promisify } from 'node:util'
 import { createRequire } from 'node:module'
 import katex from 'katex'
 import puppeteer from 'puppeteer'
+import { applyLemniscateTemplates } from './figureTemplatesV3.js'
 
 const require = createRequire(import.meta.url)
 const execFileAsync = promisify(execFile)
@@ -473,7 +474,9 @@ function browserExecutable() {
  */
 export async function generateExamPdf(input = {}) {
   const title = String(input.title || '试卷').slice(0, 80)
-  const bodyHtml = markdownToExamBodyHtml(input.markdown || '', input.figures || [], input.layout || {})
+  // 模板优先：双纽线从题干方程生成；失败保留原图（不阻断整卷）
+  const templated = applyLemniscateTemplates(input.markdown || '', input.figures || [])
+  const bodyHtml = markdownToExamBodyHtml(input.markdown || '', templated.figures, input.layout || {})
   if (!bodyHtml.trim()) throw new Error('试卷内容为空，无法生成 PDF')
   const answerSheetHtml = input.layout && input.layout.answerSheet ? buildAnswerSheetHtml(input.markdown || '') : ''
   const html = buildExamHtml(bodyHtml, title, input.layout || {}, { answerSheetHtml })

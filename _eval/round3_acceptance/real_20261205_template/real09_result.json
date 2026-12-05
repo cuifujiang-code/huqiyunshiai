@@ -1,0 +1,59 @@
+{
+ "parseHttp": 200,
+ "success": true,
+ "title": "浦江中学高二数学周练",
+ "markdown": "# 浦江中学高二数学周练\n\n姓名：_______ 班级：_______\n## 一、单选题（本题共 8 小题，每小题 5 分，共 40 分）\n1. 已知三棱锥 $S-ABC$ 的体积为 7，$M$ 是空间中一点，$\\overrightarrow{SM}=-\\frac{1}{7}\\overrightarrow{SA}+\\frac{6}{7}\\overrightarrow{SB}+\\overrightarrow{SC}$，则三棱锥 $M-ABC$ 的体积是（ ）\n\nA. 5\n\nB. 7\n\nC. 9\n\nD. 12\n\n2. 已知 $O$ 为坐标原点，直线 $l$ 与椭圆 $E:\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1(a>b>0)$ 交于 $A$，$B$ 两点，$OH \\perp AB$，垂足为 $H$，若 $OA \\perp OB$，$OH=\\sqrt{2}$，则 $\\frac{1}{a^2}+\\frac{1}{b^2}$ 的值为（ ）\n\nA. $\\frac{\\sqrt{2}}{2}$\n\nB. $\\sqrt{2}$\n\nC. $\\frac{1}{2}$\n\nD. 2\n\n3. 设 $a=0.3^{0.3}$，$b=0.4^{0.3}$，$c=0.3^{0.4}$，则 $a$，$b$，$c$ 的大小关系为（ ）\n\nA. $c<b<a$\n\nB. $a<c<b$\n\nC. $b<c<a$\n\nD. $c<a<b$\n\n4. 已知定义在 $\\mathbf{R}$ 上的函数 $f(x)$ 满足对任意实数 $x$ 有 $f(x+2)=f(x+1)-f(x)$，若 $y=f(2x)$ 的图象关于直线 $x=\\frac{1}{2}$ 对称，$f(1)=2$，则 $f(1)+f(2)+f(3)+\\cdots+f(2027)=$（ ）\n\nA. $-2$\n\nB. $-1$\n\nC. $1$\n\nD. $2$\n\n5. 如图，在三棱锥 $P-ABC$ 中，点 $D$ 满足 $\\overrightarrow{PB}=4\\overrightarrow{PD}$，$\\overrightarrow{CD}=x\\overrightarrow{AB}+y\\overrightarrow{AC}+z\\overrightarrow{AP}$，则 $x-y+z=$（ ）\n\n[[FIG:p1_f5]]\n\nA. $\\frac{1}{2}$\n\nB. $\\frac{3}{2}$\n\nC. 2\n\nD. $\\frac{7}{4}$\n\n6. 若经过点 $(1,2)$ 且半径大于 1 的圆与两坐标轴都相切，若该圆上至少有三个不同的点到直线 $x+y+c=0$ 的距离等于 $5-2\\sqrt{2}$，则实数 $c$ 的取值范围是（ ）\n\nA. $[-6,6]$\n\nB. $(-6,6)$\n\nC. $[-14,-6]$\n\nD. $(-14,-6)$\n\n7. 已知双曲线 $C:\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1(a>0,b>0)$ 的左、右焦点分别为 $F_1,F_2$，$P$ 为双曲线上的一点，$I$ 为 $\\triangle PF_1F_2$ 的内心，且 $\\overrightarrow{IF_1}+2\\overrightarrow{IF_2}=2\\overrightarrow{PI}$，则 $C$ 的离心率为（ ）\n\nA. 3\n\nB. $\\frac{5}{2}$\n\nC. $\\sqrt{3}$\n（第7题选项D印刷内容被遮挡，无法识别）\n\n[[PENDING:第 7 题缺：选项 D，请核对原卷]]",
+ "stats": {
+  "mathCount": 64,
+  "questionCount": 7,
+  "duplicatesRemoved": 0,
+  "duplicatesMerged": 0,
+  "figureCount": 1,
+  "failedFigures": 0,
+  "skippedFigures": 0,
+  "originalCropFigures": 0,
+  "commanderRedrawFigures": 1,
+  "tightVisualFigures": 0,
+  "standardRedrawFigures": 0,
+  "unverifiedSchematicFigures": 0,
+  "dirtyForcedRedraw": 1,
+  "redrawnFigures": 0,
+  "expertRedrawFigures": 0,
+  "redrawFallbacks": 0
+ },
+ "warnings": [
+  "第 1 页图形「p1_f5」检测到手写/噪点（残留彩色笔迹 1.48%），已强制矢量重绘，不使用原卷裁切。",
+  "第7题缺少选项 D（跨页或识别截断，请核对原卷）",
+  "待补：第 7 题缺：选项 D"
+ ],
+ "figures": [
+  {
+   "id": "p1_f5",
+   "source": "redrawn-commander",
+   "hasImg": true,
+   "note": "主控自愈重绘（QA 认证，印刷级矢量图）",
+   "redraw": {
+    "engine": "master-commander",
+    "taskId": "cmd_mxa1evbs_65d2e364",
+    "shape": "pyramid3",
+    "qa": "PASS",
+    "attempt": "重试后通过"
+   },
+   "caption": "三棱锥P-ABC，点D在侧棱PB上，连接AD、CD",
+   "srcW": 294,
+   "srcH": 306
+  }
+ ],
+ "parseMs": 36618,
+ "pdfHttp": 200,
+ "pdfBytes": 341679,
+ "batch": {
+  "id": "real09",
+  "file": "real09.jpg",
+  "source": "浦江中学高二数学周练",
+  "page": 1,
+  "content": "单选1-7",
+  "notes": "含三棱锥P-ABC、双曲线草图",
+  "elapsedMs": 40058
+ }
+}
