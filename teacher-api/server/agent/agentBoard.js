@@ -9,6 +9,7 @@
  * 数据源：agent_tasks（PostgreSQL）。数据库不可用时返回 { available:false }，不抛错。
  */
 import { createRequire } from 'node:module'
+import { getPipelineMetrics } from './pipelineMetrics.js'
 
 const require = createRequire(import.meta.url)
 let pg
@@ -66,8 +67,8 @@ export async function getAgentBoard() {
         },
       }
     })
-    return { available: true, generatedAt, agents }
+    return { available: true, generatedAt, agents, pipelines: getPipelineMetrics().pipelines }
   } catch (e) {
-    return { available: false, generatedAt, agents: [], error: String(e?.message || e).slice(0, 300) }
+    return { available: false, generatedAt, agents: [], pipelines: getPipelineMetrics().pipelines, error: String(e?.message || e).slice(0, 300) }
   }
 }

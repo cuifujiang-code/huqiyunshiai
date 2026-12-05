@@ -18,10 +18,12 @@
  * 因此本机无 LibreOffice / report-docx 服务时 PDF 仍可真实产出。
  */
 import { renderIrDocx, irToMarkdown } from '../../server/office/renderIrDocx.js'
+import { recordPipelineRun } from '../../server/agent/pipelineMetrics.js'
 import { generateExamPdf } from '../../server/paperTools/examLayoutEngine.js'
 import { auditPaperCompleteness } from '../../server/paperTools/structuredPaper.js'
 
 export default async function paperRenderHandler(req, res) {
+  const metricsT0 = Date.now()
   try {
     const method = (req.method || 'GET').toUpperCase()
     if (method === 'GET') {
@@ -69,6 +71,10 @@ export default async function paperRenderHandler(req, res) {
       const pending = [...(audit.pending || []), ...badFigs]
       const warnings = audit.warnings || []
       if (pending.length) {
+        recordPipelineRun('rebuild', {
+          ok: false, durationMs: Date.now() - metricsT0, reason: 'PAPER_INCOMPLETE',
+          selfCheck: { format, pending: pending.length, requireComplete: true },
+        })
         return res.status(422).json({
           success: false,
           code: 'PAPER_INCOMPLETE',
@@ -99,11 +105,31 @@ export default async function paperRenderHandler(req, res) {
       'Content-Type',
       format === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
     )
+    // 自检 + 指标（agent-board）：页数/题数/图数/完整性
+    try {
+      const pdfText = format === 'pdf' ? buffer.toString('latin1') : ''
+      const pages = format === 'pdf' ? (pdfText.match(/\/Type\s*\/Page[^s]/g) || []).length : null
+      const metricMd = irToMarkdown(input)
+      const questions = (metricMd.match(/^\s*\d{1,3}\s*[.．、]/gm) || []).length
+      recordPipelineRun('rebuild', {
+        ok: true, durationMs: Date.now() - metricsT0,
+        selfCheck: {
+          format, pages, questions,
+          figures: (body.figures || []).filter((f) => f && f.dataUrl).length,
+          requireComplete: body.requireComplete === true,
+        },
+      })
+    } catch (e) {
+      console.warn('[paper/render] metrics selfcheck failed', String(e?.message || e).slice(0, 120))
+    }
     res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(filename)}"`)
     res.setHeader('Content-Length', String(buffer.length))
     return res.status(200).send(buffer)
   } catch (e) {
     console.error('[paper/render]', e)
+    try {
+      recordPipelineRun('rebuild', { ok: false, durationMs: Date.now() - metricsT0, reason: String(e?.message || e).slice(0, 180) })
+    } catch { /* noop */ }
     return res.status(500).json({ success: false, message: String(e?.message || e).slice(0, 300) })
   }
 }

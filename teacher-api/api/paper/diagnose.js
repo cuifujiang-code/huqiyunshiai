@@ -13,8 +13,10 @@
  * 输出：{ success:true, correct, error_cause, basis, confidence, student_process_text, ocr_used }
  */
 import { diagnoseQuestion } from '../../server/paperTools/diagnoseService.js'
+import { recordPipelineRun } from '../../server/agent/pipelineMetrics.js'
 
 export default async function paperDiagnoseHandler(req, res) {
+  const t0 = Date.now()
   try {
     if ((req.method || 'GET').toUpperCase() !== 'POST') {
       return res.status(405).json({ success: false, message: 'Method not allowed' })
@@ -31,9 +33,23 @@ export default async function paperDiagnoseHandler(req, res) {
       fullScore: body.fullScore,
       maxTokens: body.maxTokens,
     })
+    try {
+      recordPipelineRun('diagnose', {
+        ok: true, durationMs: Date.now() - t0,
+        selfCheck: {
+          correct: result?.correct ?? null,
+          mainCause: result?.mainCause ?? null,
+          strength: result?.strength?.code ?? null,
+          undetermined: result?.undetermined === true || result?.answer_unreadable === true,
+        },
+      })
+    } catch { /* noop */ }
     return res.status(200).json({ success: true, ...result })
   } catch (e) {
     console.error('[paper/diagnose]', e)
+    try {
+      recordPipelineRun('diagnose', { ok: false, durationMs: Date.now() - t0, reason: String(e?.message || e).slice(0, 180) })
+    } catch { /* noop */ }
     return res.status(500).json({ success: false, message: String(e?.message || e).slice(0, 300) })
   }
 }

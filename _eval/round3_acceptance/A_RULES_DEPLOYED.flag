@@ -1,22 +1,46 @@
 ﻿{
+    "ask":  "WorkBuddy: 开闸复跑诊断 10 题；A_RULES_DEPLOYED.flag 已就绪",
     "backend":  [
                     "structuredPaper.js",
-                    "examLayoutEngine.js"
+                    "examLayoutEngine.js",
+                    "api/paper/render.js",
+                    "api/paper/diagnose.js",
+                    "server/agent/pipelineMetrics.js",
+                    "server/agent/agentBoard.js"
                 ],
-    "version":  "rebuild-figure-v2.1",
+    "version":  "rebuild-figure-v2.1-final",
+    "nightly":  {
+                    "script":  "_scripts/nightly_rebuild_diagnose.py",
+                    "retry":  "each step retries once, attempts recorded",
+                    "new_test_set":  "new_paper_v21 (20q/1-20/\u003c=5 pages/figure_ink_residual all 0)"
+                },
     "frontend_bundle":  "assets/index-Dz5Z9fyP.js",
-    "timestamp":  "2026-12-05T10:19:15+08:00",
     "new_paper":  {
                       "acceptance":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_acceptance_v21.json",
                       "pdf":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_rebuild.pdf",
-                      "q1":  "4 option figures clean",
-                      "q10":  "printed figure kept (strong clean)",
+                      "figure_ink_residual":  "all 0",
+                      "q1":  "A/B/C/D clean, no handwriting",
+                      "q10":  "blank: 原图含手写，未能清洗，请核对",
                       "q14":  "blank: 原卷无印刷图（学生手绘，按规则不转）",
                       "questions":  "1-20",
                       "q13":  "blank: 原图含手写，未能清洗，请核对",
                       "q20":  "blank: 原卷无印刷图（学生手绘，按规则不转）",
                       "pages":  4
                   },
+    "timestamp":  "2026-12-05T10:22:21+08:00",
     "status":  "A_RULES_DEPLOYED",
-    "ask":  "WorkBuddy: 开闸复跑诊断 10 题；诊断 v4 规则已部署（NA/长文本/A1/K1K3/不臆断/strength）"
+    "agent_board":  {
+                        "verified":  {
+                                         "pages":  4,
+                                         "rebuild_successRate":  100,
+                                         "questions":  20,
+                                         "suspended":  false
+                                     },
+                        "endpoint":  "/api/paper-tools/agent-board",
+                        "metrics":  "successRate/avgDurationSec/failureReasons/selfCheck/suspended",
+                        "pipelines":  [
+                                          "rebuild",
+                                          "diagnose"
+                                      ]
+                    }
 }
