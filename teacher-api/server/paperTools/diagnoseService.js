@@ -52,10 +52,10 @@ const DIAG_PROMPT = (stem, answer, steps, process, fullScore) => `请对下面�
 - process: P1 审题、P2 策略、P3 表达、P4 检验
 
 分类规则（必须遵守）：
-1) 抄写/化简中遗漏项（如分母漏写、符号丢项、移项漏项）→ **A1 运算**；只有纯格式/书写不规范（不影响实质）才归 **P3 表达**；不得把“漏写分母/丢项”判成 P3。
+1) 抄写/化简中遗漏项（如分母漏写、符号丢项、移项漏项）→ **A1 运算**；不是 **P1 审题**；只有纯格式/书写不规范（不影响实质）才归 **P3 表达**；不得把“漏写分母/丢项”判成 P3/P1。
 2) 对定义理解错误（如定义域/向量夹角/函数奇偶性定义理解错）→ **K1 概念**。
    K1 反例（这 10 类明确判 K1，不要判 K3/K2）：①向量夹角必须共起点，学生把平移后夹角当原夹角；②奇偶性定义域不关于原点对称仍判奇偶；③定义域与值域概念混淆；④复数相等实部虚部对应关系理解错；⑤充分/必要条件方向理解反；⑥椭圆定义中 2a 与 |F1F2| 关系理解错；⑦数量积/投影概念理解错；⑧对数定义底数>0 且≠1 理解错；⑨互斥与独立事件定义混淆；⑩单调性定义“区间内任取”理解错。
-3) 定理/公式适用条件遗漏（如基本不等式未验正数/等号、导数未验可导条件、几何定理前提缺失）→ **K3 定理条件**；K1 是“定义本身理解错”，K3 是“定义/定理会用但条件漏”，两者不得混判。
+3) 定理/公式适用条件遗漏（如基本不等式未验正数/等号、导数未验可导条件、几何定理前提缺失）→ **K3 定理条件**；K1 是“定义本身理解错”，K3 是“定义/定理会用但条件漏”，两者不得混判。位置关系/相切判断错误 → **K1**，不能判 NA。
    K3 反例（这 10 类明确判 K3）：①基本不等式未验“正数/定值/等号可取”；②用导数判单调性漏定义域；③等比求和未讨论 q=1；④直线与圆相切漏斜率不存在；⑤均值不等式未验取等条件；⑥线面平行判定漏“平面外”；⑦对数式漏底数/真数条件；⑧圆锥曲线联立漏判别式或斜率不存在；⑨数列递推漏验 n=1；⑩概率公式漏前提（条件概率/全概率）。
 4) 化简/代入/解方程/通分/移项出现错误 → **A1 运算**，即使过程中涉及公式也不要判 K2；只有“公式本身记错、套错公式且直接导致整段错误”才判 **K2 公式**。典型：分式化简漏写分母 → A1，不是 K2。
 5) **NA 细化**：学生过程不完整/缺最终答案时——① 若过程中存在**确定性错误**（能指出具体错步/漏项/错算）→ 判 correct=false 并归因，不得判 NA；② 仅缺最终答案、过程本身无确定错误 → undetermined=true（NA）；③ 完全无作答证据 → 服务端直接 NA。
@@ -262,6 +262,44 @@ export function applyNaRulesV5({ stem = '', processText = '', correct = null, ev
   return { reason: '选择题未给出选项且过程无确定性错误，转 NA（不判错）' }
 }
 
+/**
+ * 主因专项规则（可单测）：不改变对错/NA 判分，只纠正“主因代码”。
+ * 重点：
+ *  - 分母漏写/漏项/移项/代入/解方程出错 → A1，不能判 P1 审题；
+ *  - 位置关系/相切/公切线判断错误 → K1，不能判 NA/K3；
+ *  - 其余按 K2/K3/A2/P1/P2/P3 证据词收敛。
+ */
+export function applyMainCauseRulesV5({ mainCause = null, correct = false, stem = '', processText = '', evidence = [] } = {}) {
+  if (correct) return null
+  const text = `${stem} ${processText} ${Array.isArray(evidence) ? evidence.join(' ') : ''}`
+  const base = normCause(mainCause)
+  // A1 优先：分母/漏项/移项/代入/解方程/通分/计算错误（即使模型判 P1/K2/K3）
+  if (/(分母.{0,8}(漏|不见|漏写|未写|丢)|漏写.{0,8}分母|漏项|丢项|移项|通分|代入|解方程|算错|计算错误|漏乘)/.test(text)) {
+    return 'A1'
+  }
+  // 审题类（P1）优先于“定义/概念”泛化，避免“看错条件”被误归 K1
+  if (base === 'P1' && /(审题|看错|读错|漏读|题意|求错对象)/.test(text)
+      && !/(位置关系|相切|切线|公切线|外切|内切|相交)/.test(text)) {
+    return 'P1'
+  }
+  // 定义/概念理解错 → K1（即使模型判 P1/K3/NA）
+  if (/(定义|概念|理解)/.test(text) && /(错|误|混淆|弄反|不清楚|未理解)/.test(text)) {
+    return 'K1'
+  }
+  // 定义/位置关系/相切判断错误 → K1（即使模型判 NA/K3/P1）
+  if (/(位置关系|相切|切线|公切线|外切|内切|相交|图形位置)/.test(text)
+      && /(错|误判|理解|概念|定义|不符合|弄反|未使用|不能|无法)/.test(text)) {
+    return 'K1'
+  }
+  if (base === 'K2' && /(公式|定理).{0,10}(记错|套错|用错|背错|误用)/.test(text)) return 'K2'
+  if (base === 'K3' && /(未验|条件|前提|等号|判别式|定义域|适用)/.test(text)) return 'K3'
+  if (base === 'A2' && /(推理|逻辑|论证|演绎|跳跃|不成立)/.test(text)) return 'A2'
+  if (base === 'P1' && /(审题|看错|读错|漏读|题意|求错对象)/.test(text)) return 'P1'
+  if (base === 'P2' && /(策略|方法|思路|选择|解法|不会|没想到)/.test(text)) return 'P2'
+  if (base === 'P3' && /(表达|书写|格式|跳步|符号|不规范|漏写单位)/.test(text)) return 'P3'
+  return base
+}
+
 export async function diagnoseQuestion(input = {}) {
   const stem = String(input.stem || '').trim()
   const answer = String(input.standardAnswer || input.answer || '').trim()
@@ -324,6 +362,25 @@ export async function diagnoseQuestion(input = {}) {
     ? data.evidence.map((x) => String(x || '').trim()).filter(Boolean).slice(0, 8)
     : []
   if (undetermined) {
+    // 主因专项：位置关系/相切判断错误不能被 NA 吞掉（Q4 口径），强制判错并归 K1；
+    // 不改动其它 NA 判分逻辑。
+    const forcedCause = applyMainCauseRulesV5({
+      mainCause: 'NA', correct: false, stem, processText, evidence,
+    })
+    if (forcedCause && forcedCause !== 'NA') {
+      return {
+        ...naResult(fullScore, evidence[0] || `主因纠正为 ${forcedCause}`),
+        correct: false,
+        score: 0,
+        mainCause: forcedCause,
+        secondaryCause: null,
+        undetermined: false,
+        answer_unreadable: false,
+        evidence: evidence.length ? evidence : [`主因纠正为 ${forcedCause}`],
+        student_process_text: processText,
+        ocr_used: ocrUsed,
+      }
+    }
     return {
       ...naResult(fullScore, evidence[0] || '判定证据不足（NA）'),
       evidence: evidence.length ? evidence : ['判定证据不足（NA）'],
@@ -366,7 +423,9 @@ export async function diagnoseQuestion(input = {}) {
     correct, mainCause: data.mainCause, secondaryCause: data.secondaryCause,
     processText, evidence,
   })
-  const mainCause = correct ? null : cause.mainCause
+  const mainCause = correct ? null : applyMainCauseRulesV5({
+    mainCause: cause.mainCause, correct, stem, processText, evidence,
+  })
   const secondaryCause = correct ? null : cause.secondaryCause
   // NA 细化：选择题无选项且过程无确定性错误 → NA（如只写无关辅助式，不判 P1）
   const naOverride = applyNaRulesV5({ stem, processText, correct, evidence })

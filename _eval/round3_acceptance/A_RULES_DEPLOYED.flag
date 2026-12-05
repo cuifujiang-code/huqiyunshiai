@@ -1,27 +1,18 @@
 ﻿{
-    "version":  "diagnosis-v5-clean + figure-v2.5 + card3-min",
-    "timestamp":  "2026-12-05T11:35:09+08:00",
-    "diagnosis":  {
-                      "regression":  {
-                                         "na":  "2/2",
-                                         "correct":  "10/10",
-                                         "mainCause":  "4/5",
-                                         "wrongOrNa":  "2/3"
-                                     },
-                      "eval_examples_removed":  true
-                  },
-    "card3":  {
-                  "numbers":  "1-20",
-                  "answer_sheet_pdf":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_rebuild_answersheet.pdf",
-                  "spec_table_xlsx":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_spec_table.xlsx",
-                  "answer_sheet_one_page":  true,
-                  "spec_cols":  [
-                                    "题号",
-                                    "知识点",
-                                    "难度",
-                                    "分值"
-                                ]
-              },
+    "version":  "main-cause-v5 + diagnosis-v5-clean + card3-min",
+    "timestamp":  "2026-12-05T11:36:42+08:00",
+    "main_cause":  {
+                       "production_probe":  {
+                                                "q4":  "false/K1",
+                                                "q8":  "NA",
+                                                "q2":  "false/A1"
+                                            },
+                       "q4":  "位置关系/相切判断错 -\u003e K1，不判 NA",
+                       "q2":  "分母漏写/漏项 -\u003e A1，不判 P1",
+                       "unit_tests":  "22/22 (20 category cases + Q2/Q4)"
+                   },
+    "note":  "未改通用判分/NA 规则；仅主因专项纠正",
+    "authority":  "WorkBuddy v5-clean 评测数字为准；本地自测仅参考",
     "status":  "A_RULES_DEPLOYED",
-    "ask":  "WorkBuddy: v5-clean 已就绪，可开闸复跑诊断 10 题；卡3可验收答题卡/细目表"
+    "ask":  "WorkBuddy: 按 v5-clean 评测口径复核主因"
 }
