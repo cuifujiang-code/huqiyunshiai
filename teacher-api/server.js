@@ -72,6 +72,14 @@ app.use((req, res, next) => {
   next()
 })
 
+// ─── 作者题库图片静态映射（/uploads/author_bank/<file> → /var/teacher-api/uploads/author_bank/<file>）───
+app.use('/uploads', express.static(process.env.UPLOADS_ROOT || '/var/teacher-api/uploads', {
+  index: false,
+  fallthrough: true,
+  maxAge: '30d',
+  setHeaders: (res) => { res.setHeader('Cache-Control', 'public, max-age=2592000') },
+}))
+
 // ─── 全局身份收口：Bearer Token 是唯一权威身份（放在 banGuard 之前）───
 app.use(globalIdentityGuard)
 
@@ -131,6 +139,7 @@ const studentRouteMod = await safeImport('./server/studentRoute.js', 'student ro
 const paperAnalysisExportMod = await safeImport('./server/student/paperAnalysisExportRoute.js', 'paperAnalysisExport')
 // 本地认证（替代 Supabase Auth）
 const authHandler = await safeImport('./api/auth/index.js', 'auth')
+const authorBankHandler = await safeImport('./server/authorBankRoute.js', 'author-bank')
 
 // ─── 注册路由 ───
 
@@ -150,6 +159,9 @@ app.get('/', (req, res) => {
 // batch/* — single handler handles all sub-routes via req.query.path
 // ─── 本地认证（替代 Supabase Auth）───
 app.all(/^\/api\/auth(\/.*)?$/, authHandler)
+
+// ─── 作者题库只读 API（登录用户可读）───
+app.all(/^\/api\/author-bank(\/.*)?$/, authorBankHandler)
 
 app.all('/api/batch/upload', batchRouter)
 app.all('/api/batch/start', batchRouter)
