@@ -1,0 +1,57 @@
+{
+ "parseHttp": 200,
+ "success": true,
+ "title": "（试卷页眉印刷标题未完整显示）",
+ "markdown": "# （试卷页眉印刷标题未完整显示）\n\n## 解答题（本题共2小题，总分值未标注）\n\n18. 已知平面直角坐标系 $xOy$ 上一动点 $Q$ 满足 $|QE|-|QF|=2\\sqrt{2}$，$E(-\\sqrt{3},0),F(\\sqrt{3},0)$。\n(1) 求点 $Q$ 的轨迹曲线 $C$ 的方程；\n(2) 斜率为 $-1$ 的直线与曲线 $C$ 交于 $A$，$B$ 两点，点 $P(2,1)$。\n(i) 求直线 $AP$，$BP$ 的斜率之和；\n(ii) $\\triangle PAB$ 的外接圆圆心 $M$ 是否在某定直线上？说明理由。\n\n[[FIG:p1_f1]]\n\n19. 已知函数 $f(x)=\\sin x$。\n(1) 当 $x \\ge 0$ 时，$f(x) \\le ax$，求实数 $a$ 的取值范围。\n(2) 若 $0<\\alpha<\\beta<\\frac{\\pi}{2}$，求证：$f(\\beta)-f(\\alpha)<(\\beta-\\alpha)\\cos\\alpha$。\n(3) 若 $n \\in N^*$，$a_1=0$，$a_2$，$a_3$，…，$a_{n+1}$ 为正实数，且 $a_1+a_2+\\dots+a_{n+1}=1$，求证：\n$$1 \\le \\sum_{i=2}^{n+1} \\frac{a_i}{\\sqrt{1+a_1+\\dots+a_{i-1}} \\cdot \\sqrt{a_i+a_{i+1}+\\dots+a_{n+1}}} < \\frac{\\pi}{2}$$\n",
+ "stats": {
+  "mathCount": 28,
+  "questionCount": 2,
+  "duplicatesRemoved": 0,
+  "duplicatesMerged": 0,
+  "figureCount": 1,
+  "failedFigures": 0,
+  "skippedFigures": 0,
+  "originalCropFigures": 0,
+  "commanderRedrawFigures": 1,
+  "tightVisualFigures": 0,
+  "standardRedrawFigures": 0,
+  "unverifiedSchematicFigures": 0,
+  "dirtyForcedRedraw": 1,
+  "redrawnFigures": 0,
+  "expertRedrawFigures": 0,
+  "redrawFallbacks": 0
+ },
+ "warnings": [
+  "第 1 页图形「p1_f1」检测到手写/噪点（残留彩色笔迹 8.17%），已强制矢量重绘，不使用原卷裁切。"
+ ],
+ "figures": [
+  {
+   "id": "p1_f1",
+   "source": "redrawn-commander",
+   "hasImg": true,
+   "note": "主控自愈重绘（QA 认证，印刷级矢量图）",
+   "redraw": {
+    "engine": "master-commander",
+    "taskId": "cmd_mx9zlzk8_c930b02e",
+    "shape": "none",
+    "qa": "PASS",
+    "attempt": "首版通过"
+   },
+   "caption": "平面直角坐标系内绘制的双曲线及相关点、辅助线示意图",
+   "srcW": 316,
+   "srcH": 318
+  }
+ ],
+ "parseMs": 28157,
+ "pdfHttp": 200,
+ "pdfBytes": 349912,
+ "batch": {
+  "id": "real04",
+  "file": "real04.jpg",
+  "source": "2027届三校联考数学",
+  "page": 4,
+  "content": "18圆锥曲线、19函数",
+  "notes": "含手写坐标系草图",
+  "elapsedMs": 31636
+ }
+}

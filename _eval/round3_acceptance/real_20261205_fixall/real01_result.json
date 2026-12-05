@@ -1,0 +1,41 @@
+{
+ "parseHttp": 200,
+ "success": true,
+ "title": "2027届高三第七次三校联考数学试题卷(2026.10)",
+ "markdown": "# 2027届高三第七次三校联考数学试题卷(2026.10)\n\n## 一、单选题（本题共 8 小题，每小题 5 分，共 40 分）\n\n1. 已知集合 $A=\\{-2,-1,0,1,2\\}$，$B=\\{x|x^{\\frac{1}{2}}=x\\}$，则 $A \\cap B=$（）\n\nA. $\\{0,1\\}$\n\nB. $\\{0,1,2\\}$\n\nC. $\\{-1,1\\}$\n\nD. $\\{-2,-1,0\\}$\n\n2. $\\dfrac{3+i}{1+i}=$（）\n\nA. $1+2i$\n\nB. $1-2i$\n\nC. $2+i$\n\nD. $2-i$\n\n3. 已知向量 $\\vec{a}=(1,3)$，$\\vec{b}=(-2,4)$，且 $\\vec{a}$ 在 $\\vec{b}$ 上的投影向量为 $\\mu \\vec{b}$，则 $\\vec{a}-\\mu \\vec{b}$ 与 $\\vec{b}$ 的夹角为（）\n\nA. $\\dfrac{\\pi}{6}$\n\nB. $\\dfrac{\\pi}{2}$\n\nC. $\\dfrac{\\pi}{4}$\n\nD. $\\dfrac{3\\pi}{4}$\n\n4. 已知圆 $C_1:x^2+y^2-4y+3=0$ 与圆 $C_2:(x-3)^2+(y+2)^2=a^2(a>0)$ 有且仅有二条公切线，则 $a=$（）\n\nA. $2$\n\nB. $3$\n\nC. $4$\n\nD. $5$\n\n5. 已知 $S_n$ 为等比数列 $\\{a_n\\}$ 的前 $n$ 项和，若 $a_4=4a_3-4a_2$，则 $\\dfrac{S_4}{a_1+a_2}=$（）\n\nA. $5$\n\nB. $9$\n\nC. $-9$\n\nD. $-5$\n\n6. 已知随机变量 $\\xi_1$ 和 $\\xi_2$ 满足分布列如右图所示：记 $E\\xi_1$、$E\\xi_2$ 分别为 $\\xi_1$、$\\xi_2$ 的期望，$D\\xi_1$、$D\\xi_2$ 分别为 $\\xi_1$、$\\xi_2$ 的方差，则（）\n\n| $\\xi_1$ | $x_1$ | $x_2$ | $x_3$ |\n| ---- | ---- | ---- | ---- |\n| $P$ | $\\dfrac{1}{3}$ | $\\dfrac{1}{3}$ | $\\dfrac{1}{3}$ |\n\n| $\\xi_2$ | $\\dfrac{x_1+x_2}{2}$ | $\\dfrac{x_2+x_3}{2}$ | $\\dfrac{x_3+x_1}{2}$ |\n| ---- | ---- | ---- | ---- |\n| $P$ | $\\dfrac{1}{3}$ | $\\dfrac{1}{3}$ | $\\dfrac{1}{3}$ |\n\nA. $E(\\xi_1)=E(\\xi_2)$，$D(\\xi_1)<D(\\xi_2)$\n\nB. $E(\\xi_1)=E(\\xi_2)$，$D(\\xi_1)>D(\\xi_2)$\n\nC. $E(\\xi_1)>E(\\xi_2)$，$D(\\xi_1)=D(\\xi_2)$\n\nD. $E(\\xi_1)<E(\\xi_2)$，$D(\\xi_1)>D(\\xi_2)$\n\n7. 已知 $F_1$，$F_2$ 是椭圆 $C$ 的两个焦点，$P$ 是 $C$ 上的一点，若以 $F_1F_2$ 为直径的圆过点 $P$，$\\angle PF_2F_1=2\\angle PF_1F_2$，则 $C$ 的离心率为（）\n\nA. $\\dfrac{1-\\sqrt{3}}{2}$\n\nB. $\\dfrac{\\sqrt{3}-1}{2}$\n\nC. $\\sqrt{3}-1$\n\nD. $2-\\sqrt{3}$\n\n8. 已知函数 $f(x)$ 的定义域为 $R$，$f(x-1)=f(x)+f(x-2)$，且 $f(35)>f(25)$，则下列结论中一定正确的是（）\n\nA. $f(20)>100$\n\nB. $f(20)<1000$\n\nC. $f(30)>1000$\n\nD. $f(30)<10000$\n## 二、多选题（本题共 3 小题，每小题 6 分，共 18 分）\n\n9. 一组样本数据 $(x_i,y_i)$，$i \\in \\{1,2,3,\\dots,100\\}$，其中 $x_i>1895$，$\\sum\\limits_{i=1}^{100}x_i=2 \\times 10^5$，$\\sum\\limits_{i=1}^{100}y_i=970$，求得其经验回归方程为：$\\hat{y}=-0.02x+\\hat{a}_1$，残差为 $\\hat{e}_i$。对样本数据进行处理：$x_i'=\\ln(x_i-1895)$，得到新的数据 $(x_i',y_i)$，求得其经验回归方程为：$\\hat{y}=-0.42x'+\\hat{a}_2$，其残差为 $u_i$。$e_i,u_i$ 分布如下图所示，且 $\\hat{e} \\sim N(0,\\sigma_1^2)$，$\\hat{u} \\sim N(0,\\sigma_2^2)$，则（）\n\nA. 样本 $(x_i,y_i)$ 负相关\n\nB. $\\hat{a}_1=49.7$\n\nC. $\\sigma_1^2<\\sigma_2^2$\n\nD. 处理后的决定系数变大\n",
+ "stats": {
+  "mathCount": 111,
+  "questionCount": 9,
+  "duplicatesRemoved": 0,
+  "duplicatesMerged": 0,
+  "figureCount": 0,
+  "failedFigures": 0,
+  "skippedFigures": 0,
+  "originalCropFigures": 0,
+  "commanderRedrawFigures": 0,
+  "tightVisualFigures": 0,
+  "standardRedrawFigures": 0,
+  "unverifiedSchematicFigures": 0,
+  "dirtyForcedRedraw": 0,
+  "redrawnFigures": 0,
+  "expertRedrawFigures": 0,
+  "redrawFallbacks": 0
+ },
+ "warnings": [
+  "第 6 题题干引用图但未定位到图形占位，已提示核对（不静默重画）",
+  "第 9 题题干引用图但未定位到图形占位，已提示核对（不静默重画）"
+ ],
+ "figures": [],
+ "parseMs": 29,
+ "pdfHttp": 200,
+ "pdfBytes": 326909,
+ "batch": {
+  "id": "real01",
+  "file": "real01.jpg",
+  "source": "2027届三校联考数学（2026.10）",
+  "page": 1,
+  "content": "单选1-8、多选9-11前半",
+  "notes": "红笔批注极多，含分数89",
+  "elapsedMs": 3762
+ }
+}

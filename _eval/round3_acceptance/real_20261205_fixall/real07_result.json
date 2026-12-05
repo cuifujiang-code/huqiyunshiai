@@ -1,0 +1,57 @@
+{
+ "parseHttp": 200,
+ "success": true,
+ "title": "数学立体几何专项练习题",
+ "markdown": "# 数学立体几何专项练习题\n\n## 一、解答题（本题共1小题，共40分）\n\n1. 如图，正方形 $ADEF$ 与梯形 $ABCD$ 所在平面互相垂直，已知 $AB \\parallel CD$，$AD \\perp CD$，$AB = AD = \\frac{1}{2}CD$。\n\n[[FIG:p1_f1]]\n\n(1) 求证：$CD \\perp ED$；\n(2) 求平面 $BDF$ 与平面 $CDE$ 夹角的余弦值；\n(3) 线段 $EC$ 上是否存在点 $M$，使平面 $MDF \\perp$ 平面 $BDF$？若存在，求出 $\\frac{EM}{EC}$ 的值；若不存在，请说明理由。\n",
+ "stats": {
+  "mathCount": 13,
+  "questionCount": 1,
+  "duplicatesRemoved": 0,
+  "duplicatesMerged": 0,
+  "figureCount": 1,
+  "failedFigures": 0,
+  "skippedFigures": 0,
+  "originalCropFigures": 0,
+  "commanderRedrawFigures": 1,
+  "tightVisualFigures": 0,
+  "standardRedrawFigures": 0,
+  "unverifiedSchematicFigures": 0,
+  "dirtyForcedRedraw": 1,
+  "redrawnFigures": 0,
+  "expertRedrawFigures": 0,
+  "redrawFallbacks": 0
+ },
+ "warnings": [
+  "第 1 页图形「p1_f1」检测到手写/噪点（裁切混入题干文字 1 行（7 笔画），裁切框需收紧），已强制矢量重绘，不使用原卷裁切。"
+ ],
+ "figures": [
+  {
+   "id": "p1_f1",
+   "source": "redrawn-commander",
+   "hasImg": true,
+   "note": "主控自愈重绘（QA 认证，印刷级矢量图）",
+   "redraw": {
+    "engine": "master-commander",
+    "taskId": "cmd_mx9zoqv9_ff120df6",
+    "shape": "square-trapezoid",
+    "qa": "PASS",
+    "attempt": "重试后通过"
+   },
+   "caption": "由正方形ADEF和梯形ABCD组成的空间立体图形，标注顶点A,B,C,D,E,F",
+   "srcW": 457,
+   "srcH": 267
+  }
+ ],
+ "parseMs": 33647,
+ "pdfHttp": 200,
+ "pdfBytes": 249223,
+ "batch": {
+  "id": "real07",
+  "file": "real07.jpg",
+  "source": "浦江中学高二数学限时练",
+  "page": 3,
+  "content": "16正方形ADEF与梯形ABCD",
+  "notes": "含空间坐标系图",
+  "elapsedMs": 37055
+ }
+}

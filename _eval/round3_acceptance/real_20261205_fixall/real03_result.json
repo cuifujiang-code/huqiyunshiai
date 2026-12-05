@@ -1,0 +1,38 @@
+{
+ "parseHttp": 200,
+ "success": true,
+ "title": "数学试题",
+ "markdown": "# 数学试题\n\n## 解答题\n\n16. 在 $\\triangle ABC$ 中，$A,B,C$ 的对边分别为 $a,b,c$，$a\\cos B - 2a\\cos C = (2c - b)\\cos A$。\n(1) 若 $c = \\sqrt{3}a$，求 $\\cos B$ 的值；\n(2) 若 $b = 1$，$\\angle BAC$ 的平分线 $AD$ 交 $BC$ 于点 $D$，求 $AD$ 长度的取值范围。\n\n17. 已知数列 $\\{a_n\\}$ 的各项均为正数，前 $n$ 项和为 $S_n$，且 $2S_n a_n - a_n^2 = 4$。\n(1) 求 $S_n$；\n(2) 设 $b_n = \\frac{(-1)^n}{a_n}$，求数列 $\\{b_n\\}$ 的前 $n$ 项和 $T_n$。\n",
+ "stats": {
+  "mathCount": 21,
+  "questionCount": 2,
+  "duplicatesRemoved": 0,
+  "duplicatesMerged": 0,
+  "figureCount": 0,
+  "failedFigures": 0,
+  "skippedFigures": 0,
+  "originalCropFigures": 0,
+  "commanderRedrawFigures": 0,
+  "tightVisualFigures": 0,
+  "standardRedrawFigures": 0,
+  "unverifiedSchematicFigures": 0,
+  "dirtyForcedRedraw": 0,
+  "redrawnFigures": 0,
+  "expertRedrawFigures": 0,
+  "redrawFallbacks": 0
+ },
+ "warnings": [],
+ "figures": [],
+ "parseMs": 22,
+ "pdfHttp": 200,
+ "pdfBytes": 225180,
+ "batch": {
+  "id": "real03",
+  "file": "real03.jpg",
+  "source": "2027届三校联考数学",
+  "page": 3,
+  "content": "16三角形、17数列",
+  "notes": "题干含手写推导",
+  "elapsedMs": 3558
+ }
+}

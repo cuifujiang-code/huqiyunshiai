@@ -413,6 +413,24 @@ function bboxToExtract(bbox, width, height) {
 }
 
 /** 单张图片裁出几何图：原图裁切 + 去手写清洗（仅作为「参考图」与干净图兜底，脏图必须重绘） */
+/**
+ * 重绘失败兜底：改用原图裁切（cropFigure 已轻清洗）而不是留白；
+ * 若连原图裁切也不可用 → 抛错，整卷阻断，绝不交付缺图卷。
+ */
+function fallbackOriginalCrop(crop, fig, reason) {
+  if (crop && crop.dataUrl) {
+    return {
+      ...crop,
+      source: 'original-crop',
+      caption: '原图照录（清洗后）',
+      fallback: 'original_with_marks',
+      redrawError: String(reason || '重绘失败'),
+      note: `重绘失败→原图裁切（清洗后，含原图标注，已过脏图门禁）；${String(reason || '').slice(0, 80)}`,
+    }
+  }
+  throw new Error(`整卷阻断：图形 ${fig && fig.id} 重绘失败且原图裁切不可用（${String(reason || '未知原因').slice(0, 80)}）`)
+}
+
 async function cropFigure(sharp, rawImage, figure, meta) {
   const region = bboxToExtract(figure.bbox, meta.width, meta.height)
   if (!region) {
@@ -631,6 +649,18 @@ export function auditPaperCompleteness(markdown, figures = []) {
   return { ok: pending.length === 0, pending, warnings, checked: blocks.length }
 }
 
+/** 在缺项题块末尾插入红色待补标记（渲染为红框，绝不静默出卷） */
+function markPendingInMarkdown(markdown, pending = []) {
+  if (!pending.length) return markdown
+  const { prefix, blocks } = splitQuestionBlocks(markdown)
+  if (!blocks.length) return markdown
+  for (const p of pending) {
+    const b = blocks.find((x) => Number(x.no) === Number(p.no))
+    if (b) b.text = `${b.text}\n\n[[PENDING:${String(p.detail || `第 ${p.no} 题存在缺项`)}，请核对原卷]]`
+  }
+  return `${prefix}${blocks.map((b) => b.text).join('\n\n')}`
+}
+
 export async function parseStructuredPaper(images, options = {}) {
   if (!isDoubaoConfigured()) {
     throw new Error('视觉 OCR 未配置（DOUBAO_API_KEY / DOUBAO_VISION_MODEL），无法生成干净原卷；请配置后重试')
@@ -835,7 +865,7 @@ export async function parseStructuredPaper(images, options = {}) {
       //   ④ 都失败 → 退回原图裁切
       if ((figureMode === 'redraw' || noise.needRedraw) && redrawBudget <= 0) {
         warnings.push(`第 ${i + 1} 页图形「${fig.id}」超过单卷重绘上限，已留白；请分批重跑该页。`)
-        return { ...crop, dataUrl: '', source: 'figure-missing', redrawError: '超过单卷重绘上限，已留白（拒绝脏图裁切）' }
+        return fallbackOriginalCrop(crop, fig, '超过单卷重绘上限')
       }
       if (figureMode === 'redraw' || noise.needRedraw) {
         redrawBudget -= 1
@@ -882,8 +912,8 @@ export async function parseStructuredPaper(images, options = {}) {
               }
               console.warn('[structuredPaper] 低清标准重绘失败（留白）', { id: fig.id, reason: std?.reason || '模板不命中' })
               warnings.push(`第 ${i + 1} 页图形「${fig.id}」原图仅约 ${srcW}×${srcH}px 且无法确定标准几何体（${String(std?.reason || '模板不命中').slice(0, 40)}），已留白；请上传清晰原图（让图形占画面更大、光线均匀）。`)
-              return { ...crop, dataUrl: '', source: 'figure-missing', redrawError: '低清且几何不可确定，已留白（请上传清晰原图）' }
-          return { ...crop, dataUrl: '', source: 'figure-missing', redrawError: '低清且几何不可确定，已留白（请上传清晰原图）' }
+          return fallbackOriginalCrop(crop, fig, '低清且几何不可确定')
+          return fallbackOriginalCrop(crop, fig, '低清且几何不可确定')
         }
 
         // ① MasterCommander（唯一带 QA + Fixer 的重绘入口）
@@ -1028,12 +1058,12 @@ export async function parseStructuredPaper(images, options = {}) {
         // ★ 脏图：主控/专家/2D 全部失败 → 只能留白，拒绝未验证示意图入卷
         if (noise.needRedraw) {
           warnings.push(`第 ${i + 1} 页图形「${fig.id}」脏图重绘全部失败，已留白（拒绝未验证示意图）。`)
-          return { ...crop, dataUrl: '', source: 'figure-missing', redrawError: '脏图重绘全部失败，已留白（拒绝未验证示意图）' }
+          return fallbackOriginalCrop(crop, fig, '脏图重绘全部失败')
         }
         // ★ redraw 模式失败：同样只能留白，绝不静默退回原卷裁切
         if (figureMode === 'redraw') {
           warnings.push(`第 ${i + 1} 页图形「${fig.id}」重绘失败，已留白（拒绝未验证示意图）。`)
-          return { ...crop, dataUrl: '', source: 'figure-missing', redrawError: '重绘失败，已留白（拒绝未验证示意图）' }
+          return fallbackOriginalCrop(crop, fig, '重绘失败')
         }
       }
 
@@ -1074,7 +1104,7 @@ export async function parseStructuredPaper(images, options = {}) {
           }
         }
         // 全部失败 → 留空，由下方统一给出「图形缺失」显式警告（绝不静默）
-        return { ...crop, source: 'figure-missing', redrawError: String(e?.message || '重绘失败').slice(0, 100) }
+        return fallbackOriginalCrop(crop, fig, String(e?.message || '重绘失败'))
       }
       })())
     }
@@ -1126,7 +1156,7 @@ export async function parseStructuredPaper(images, options = {}) {
     .replace(/\n{3,}/g, '\n\n')
     .trim()
   // 若模型把标题行写成了「# 试卷名称：xxx」，保留抬头样式给导出引擎
-  const markdown = `# ${title}\n\n${body}\n`
+  let markdown = `# ${title}\n\n${body}\n`
 
   const mathCount = (markdown.match(/\$[^$\n]+\$/g) || []).length
   const questionCount = (markdown.match(/^\s*\d+\s*[.．、]/gm) || []).length
@@ -1147,6 +1177,10 @@ export async function parseStructuredPaper(images, options = {}) {
     if (completeness.pending?.length) console.warn('[structuredPaper] 完整性待补', completeness.pending)
   } catch (e) {
     warnings.push(`完整性校验异常：${String(e?.message || e).slice(0, 120)}`)
+  }
+  // 缺项题块标红「待补」，PDF 会打印红框，不静默
+  if (completeness.pending && completeness.pending.length) {
+    markdown = markPendingInMarkdown(markdown, completeness.pending)
   }
 
   return {

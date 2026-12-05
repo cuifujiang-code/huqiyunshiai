@@ -1,0 +1,57 @@
+{
+ "parseHttp": 200,
+ "success": true,
+ "title": "四、解答题",
+ "markdown": "# 四、解答题\n\n## 四、解答题\n\n18. 如图，在三棱柱 $ABC-A_1B_1C_1$ 中，底面 $\\triangle ABC$ 为等腰直角三角形，$AB=BC=2$，$\\angle ABC=90^\\circ$，$O$ 为 $AB$ 的中点，$A_1O=2$，$AA_1=\\sqrt{5}$，且 $BC \\perp$ 平面 $ABB_1A_1$。\n\n[[FIG:p1_f1]]\n\n(1) 求证：$A_1O \\perp$ 底面 $ABC$；\n(2) 求 $AC_1$ 与平面 $ABC$ 所成角的正弦值；\n(3) 点 $M$ 在线段 $CC_1$ 上，求平面 $A_1BM$ 与底面 $ABC$ 所成锐二面角的余弦值的最小值。\n\n19. 在单位圆 $x^2+y^2=1$ 上任取一点 $E$，过点 $E$ 作 $y$ 轴的垂线，垂足为 $H$，若 $\\overrightarrow{HE}=\\overrightarrow{EF}$，当点 $E$ 在圆上运动时，点 $F$ 的轨迹为椭圆 $C$，设 $A,B$ 分别是椭圆 $C$ 的左右顶点，点 $P$ 是直线 $y=2$ 上一动点，且满足直线 $PA,PB$ 与椭圆 $C$ 的另一个交点分别为 $M,N$ 两点，直线 $PA,PB$ 的斜率分别记为 $k_1,k_2$。\n(1) 求椭圆 $C$ 的方程；\n(2) 若 $k_1>0$，$k_2>0$，求 $4k_1-k_2$ 的最大值；\n(3) 当 $M,N$ 两点在 $x$ 轴上方时，求四边形 $ABNM$ 的面积 $S$ 的取值范围。\n",
+ "stats": {
+  "mathCount": 44,
+  "questionCount": 2,
+  "duplicatesRemoved": 0,
+  "duplicatesMerged": 0,
+  "figureCount": 1,
+  "failedFigures": 0,
+  "skippedFigures": 0,
+  "originalCropFigures": 0,
+  "commanderRedrawFigures": 1,
+  "tightVisualFigures": 0,
+  "standardRedrawFigures": 0,
+  "unverifiedSchematicFigures": 0,
+  "dirtyForcedRedraw": 1,
+  "redrawnFigures": 0,
+  "expertRedrawFigures": 0,
+  "redrawFallbacks": 0
+ },
+ "warnings": [
+  "第 1 页图形「p1_f1」检测到手写/噪点（裁切混入题干文字 2 行（16 笔画），裁切框需收紧），已强制矢量重绘，不使用原卷裁切。"
+ ],
+ "figures": [
+  {
+   "id": "p1_f1",
+   "source": "redrawn-commander",
+   "hasImg": true,
+   "note": "主控自愈重绘（QA 认证，印刷级矢量图）",
+   "redraw": {
+    "engine": "master-commander",
+    "taskId": "cmd_mx9zs0dn_71a3e891",
+    "shape": "prism3",
+    "qa": "PASS",
+    "attempt": "首版通过"
+   },
+   "caption": "三棱柱$ABC-A_1B_1C_1$，标注各顶点，$O$为$AB$中点",
+   "srcW": 328,
+   "srcH": 302
+  }
+ ],
+ "parseMs": 21627,
+ "pdfHttp": 200,
+ "pdfBytes": 360147,
+ "batch": {
+  "id": "real11",
+  "file": "real11.jpg",
+  "source": "浦江中学高二数学周练",
+  "page": 3,
+  "content": "18三棱柱、19椭圆",
+  "notes": "含三棱柱与椭圆坐标图",
+  "elapsedMs": 25182
+ }
+}

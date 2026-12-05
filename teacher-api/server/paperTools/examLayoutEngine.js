@@ -223,6 +223,13 @@ export function markdownToExamBodyHtml(markdown, figures = [], layout = {}) {
       continue
     }
 
+    // 缺项「待补」红框（不静默出卷）
+    const pendMatch = line.match(/^\[\[PENDING:([^\]]+)\]\]$/)
+    if (pendMatch) {
+      flushParagraph(para); para = []
+      emit(`<div style="color:#c0392b;border:1pt dashed #c0392b;background:#fff7f7;padding:4pt 6pt;margin:5pt 0;font-size:9pt;">⚠️ 待补：${escapeHtml(pendMatch[1])}</div>`)
+      continue
+    }
     // 图形占位 [[FIG:id]] 或 [[FIG:题号]]
     const figMatch = line.match(/^\[\[FIG:([^\]]+)\]\]$/)
     if (figMatch) {
