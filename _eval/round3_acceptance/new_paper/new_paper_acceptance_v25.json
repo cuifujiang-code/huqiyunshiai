@@ -1,0 +1,134 @@
+{
+ "version": "rebuild-figure-v2.5",
+ "generatedAt": "2026-12-05T11:08:17+0800",
+ "pdf": "new_paper_rebuild.pdf",
+ "pdf_pages": 4,
+ "questions_found": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "per_page_fill_pct": [
+  91.2,
+  90.2,
+  93.5,
+  72.8
+ ],
+ "figures": [
+  {
+   "id": "p1_f1",
+   "fallback": "clean",
+   "caption": "原图照录",
+   "restore": null,
+   "included": true
+  },
+  {
+   "id": "p1_f2",
+   "fallback": "clean",
+   "caption": "原图照录",
+   "restore": null,
+   "included": true
+  },
+  {
+   "id": "p1_f3",
+   "fallback": "clean",
+   "caption": "原图照录",
+   "restore": null,
+   "included": true
+  },
+  {
+   "id": "p1_f4",
+   "fallback": "clean",
+   "caption": "原图照录",
+   "restore": null,
+   "included": true
+  },
+  {
+   "id": "p2_f1",
+   "fallback": "vector_traced",
+   "caption": "原图照录（矢量描摹+印刷标注）",
+   "restore": {
+    "ssim": 0.933,
+    "chamfer_px": 6.69,
+    "labels": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "A1",
+     "B1",
+     "C1",
+     "D1",
+     "E",
+     "F"
+    ],
+    "dash_count": 3,
+    "ink_residual": 0
+   },
+   "included": true
+  },
+  {
+   "id": "p3_f1",
+   "fallback": "vector_traced",
+   "caption": "原图照录（矢量描摹+印刷标注）",
+   "restore": {
+    "ssim": 0.96,
+    "chamfer_px": 4.02,
+    "labels": [
+     "A",
+     "M",
+     "D",
+     "B",
+     "N",
+     "C",
+     "A'"
+    ],
+    "dash_count": 0,
+    "ink_residual": 0
+   },
+   "included": true
+  },
+  {
+   "id": "q14_fig",
+   "fallback": "student_drawing_blank",
+   "caption": "原卷无印刷图（学生手绘，按规则不转）",
+   "restore": null,
+   "included": false
+  },
+  {
+   "id": "q20_fig",
+   "fallback": "student_drawing_blank",
+   "caption": "原卷无印刷图（学生手绘，按规则不转）",
+   "restore": null,
+   "included": false
+  }
+ ],
+ "checks": {
+  "twenty_questions_1_20": true,
+  "pages_4_5": true,
+  "nonlast_fill_ge_70": true,
+  "q10_labels_complete": true,
+  "q13_labels_complete": true,
+  "dash_counts_match": true,
+  "all_ssim_ge_0_9": true,
+  "all_ink_residual_zero": true,
+  "student_drawings_zero_included": true
+ }
+}
