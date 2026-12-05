@@ -1,0 +1,8 @@
+{
+ "count": "50",
+ "sample": "CFJ-001|已知函数 $f(x)=ae^{x}-\\ln(x+1)$，$a\\in\\mathbf{R}$。（1）若函数 $f(x)$ 在|author_bank/B01_p01_fig.png\nCFJ-002|（2）若函数 $f(x)$ 存在两个极值点，求 $a$ 的取值范围。|author_bank/B01_p01_fig.png\nCFJ-003|（3）若 $m,n\\in\\mathbf{R}$，满足 $f(m)=f(n)+\\dfrac{1}{e}>0$，证明：$|n|author_bank/B01_p02_fig.png\nCFJ-004|从正方体六个面的对角线中任取两条作为一对，其中所成的角为 $60^{\\circ}$ 的共有（　）|author_bank/B02_p01_fig.png\nCFJ-005|已知 $n\\in\\mathbf{N}^{*}$，记 $|A|$ 为集合 $A$ 中元素的个数，$\\min(A)$ 为集合|author_bank/B02_p02_fig.png",
+ "figcount": "50",
+ "backup": "/var/backups/pre_v1_20261205_1504.dump",
+ "images": "37",
+ "backup_sha256": "c5169ce34f535750be1e5be1af82042138a4ae4ead5dbee2fcdb1746137b5397  /var/backups/pre_v1_20261205_1504.dump"
+}

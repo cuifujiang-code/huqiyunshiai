@@ -32,6 +32,7 @@ def main():
     ap.add_argument("--sql", required=True)
     ap.add_argument("--images", required=True)
     ap.add_argument("--source", default="author_bank")
+    ap.add_argument("--upsert", action="store_true", help="v2：按 id 更新 figure_path/stem/solution（不用 DO NOTHING）")
     args = ap.parse_args()
     if not os.path.isfile(args.sql):
         raise SystemExit(f"SQL 不存在: {args.sql}")
@@ -90,7 +91,10 @@ def main():
     ex(f"sudo mkdir -p {REMOTE_UPLOADS} && sudo cp -n {REMOTE_IMG}/* {REMOTE_UPLOADS}/ 2>/dev/null || true")
     ex(f"sudo chown -R $(id -u):$(id -g) /var/teacher-api/uploads")
 
-    print("[5/5] staging → public（幂等：content_hash/id 冲突跳过）")
+    print("[5/5] staging → public（v1 幂等跳过 / v2 upsert 更新图路径）")
+    where_sql = "" if args.upsert else "WHERE NOT EXISTS (SELECT 1 FROM public.author_questions q WHERE q.id = author_import_staging.author_questions.id)"
+    conflict_sql = ("ON CONFLICT (id) DO UPDATE SET figure_path=EXCLUDED.figure_path, stem=EXCLUDED.stem, solution=EXCLUDED.solution, updated_at=now()"
+                    if args.upsert else "ON CONFLICT DO NOTHING")
     merge = f"""
 INSERT INTO public.author_questions
   (id, source, stem, options, solution, review, answer, figure_path, topic, type, style_tag, content_hash)
@@ -104,7 +108,8 @@ SELECT
   md5(coalesce(source,'')||'|'||coalesce(stem,'')||'|'||coalesce(options::text,'')||'|'||coalesce(answer,''))
 FROM author_import_staging.author_questions
 WHERE stem IS NOT NULL AND stem <> ''
-ON CONFLICT DO NOTHING;
+{where_sql}
+{conflict_sql};
 """
     sftp = cli.open_sftp()
     with sftp.open("/tmp/author_merge.sql", "w") as f:
