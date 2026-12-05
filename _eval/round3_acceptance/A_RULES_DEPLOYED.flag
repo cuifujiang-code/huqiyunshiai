@@ -1,0 +1,22 @@
+﻿{
+    "backend":  [
+                    "structuredPaper.js",
+                    "examLayoutEngine.js"
+                ],
+    "version":  "rebuild-figure-v2.1",
+    "frontend_bundle":  "assets/index-Dz5Z9fyP.js",
+    "timestamp":  "2026-12-05T10:19:15+08:00",
+    "new_paper":  {
+                      "acceptance":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_acceptance_v21.json",
+                      "pdf":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_rebuild.pdf",
+                      "q1":  "4 option figures clean",
+                      "q10":  "printed figure kept (strong clean)",
+                      "q14":  "blank: 原卷无印刷图（学生手绘，按规则不转）",
+                      "questions":  "1-20",
+                      "q13":  "blank: 原图含手写，未能清洗，请核对",
+                      "q20":  "blank: 原卷无印刷图（学生手绘，按规则不转）",
+                      "pages":  4
+                  },
+    "status":  "A_RULES_DEPLOYED",
+    "ask":  "WorkBuddy: 开闸复跑诊断 10 题；诊断 v4 规则已部署（NA/长文本/A1/K1K3/不臆断/strength）"
+}

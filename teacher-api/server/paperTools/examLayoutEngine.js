@@ -105,6 +105,9 @@ function figureHtml(fig, qno) {
     return `<figure><img src="${fig.dataUrl}" alt="${escapeHtml(fig.caption || '题图')}" loading="lazy"/>`
       + (cap ? `<figcaption>${escapeHtml(cap)}</figcaption>` : '') + foot + '</figure>'
   }
+  // 学生手绘图：按规则不转，留白并打印明确图注（不静默、不带手写入卷）
+  const skipMsg = fig && ((fig.source === 'figure-missing-handwritten' || fig.source === 'figure-missing-dirty') ? (fig.caption || fig.skipReason) : '')
+  if (skipMsg) return `<p class="figure-missing figure-handwritten">${escapeHtml(String(skipMsg))}</p>`
   return `<p class="figure-missing">${FIGURE_MISSING_TOKEN}</p>`
 }
 

@@ -613,6 +613,8 @@ export function auditPaperCompleteness(markdown, figures = []) {
     const phs = [...new Set([...t.matchAll(/\[\[FIG:([\w-]+)\]\]/g)].map((m) => m[1]))]
     for (const id of phs) {
       const fig = figMap.get(String(id).toLowerCase())
+      // 学生手绘图：按规则不转，属“有意留白”，不算缺项
+      if (fig && (fig.source === 'figure-missing-handwritten' || fig.source === 'figure-missing-dirty' || fig.skipReason)) continue
       if (!fig || !fig.dataUrl) missing.push(`图 ${id} 缺失`)
     }
     if (!phs.length && /(如图|下图|图中|图所示)/.test(t)) {

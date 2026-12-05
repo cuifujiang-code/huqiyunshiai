@@ -1,0 +1,280 @@
+{
+ "paper": "浦江中学高二数学周练（p1-p4）",
+ "version": "rebuild-figure-v2.1",
+ "generatedAt": "2026-12-05T10:18:46+0800",
+ "pdf": "new_paper_rebuild.pdf",
+ "pdf_pages": 4,
+ "questions_found": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "questions_1_20_continuous": true,
+ "figure_comparisons": [
+  {
+   "id": "p1_f1",
+   "compare": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\figure_compare_p1_f1.png",
+   "status": "cleaned",
+   "page": 1,
+   "bbox": [
+    205,
+    195,
+    345,
+    278
+   ],
+   "original": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\v21b_raw_1_205_195.png",
+   "cleaned": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\v21b_final_1_205_195.png",
+   "embedded_pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\v21b_embedded_p1_25.png",
+   "stats": {
+    "src_width": 179,
+    "src_height": 142,
+    "mode": "strong",
+    "colored_pen_px": 0,
+    "colored_pen_ratio": 0.0,
+    "pen_dilate_kernel": 3,
+    "pen_repair_radius": 3,
+    "block_size": 17,
+    "c_value": 12,
+    "inkLayer": "full",
+    "layerSplit": [
+     121,
+     182
+    ],
+    "skeletonKeep": 0.602,
+    "specks_removed": 49,
+    "scale": 4.0,
+    "ink_ratio": 0.0757,
+    "width": 716,
+    "height": 568
+   }
+  },
+  {
+   "id": "p1_f2",
+   "compare": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\figure_compare_p1_f2.png",
+   "status": "cleaned",
+   "page": 1,
+   "bbox": [
+    370,
+    190,
+    510,
+    275
+   ],
+   "original": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\v21b_raw_1_370_190.png",
+   "cleaned": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\v21b_final_1_370_190.png",
+   "embedded_pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\v21b_embedded_p1_27.png",
+   "stats": {
+    "src_width": 179,
+    "src_height": 145,
+    "mode": "strong",
+    "colored_pen_px": 0,
+    "colored_pen_ratio": 0.0,
+    "pen_dilate_kernel": 3,
+    "pen_repair_radius": 3,
+    "block_size": 17,
+    "c_value": 12,
+    "inkLayer": "full",
+    "layerSplit": [
+     115,
+     177
+    ],
+    "skeletonKeep": 0.526,
+    "specks_removed": 70,
+    "scale": 4.0,
+    "ink_ratio": 0.0778,
+    "width": 716,
+    "height": 580
+   }
+  },
+  {
+   "id": "p1_f3",
+   "compare": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\figure_compare_p1_f3.png",
+   "status": "cleaned",
+   "page": 1,
+   "bbox": [
+    560,
+    185,
+    705,
+    272
+   ],
+   "original": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\v21b_raw_1_560_185.png",
+   "cleaned": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\v21b_final_1_560_185.png",
+   "embedded_pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\v21b_embedded_p1_28.png",
+   "stats": {
+    "src_width": 186,
+    "src_height": 149,
+    "mode": "strong",
+    "colored_pen_px": 0,
+    "colored_pen_ratio": 0.0,
+    "pen_dilate_kernel": 3,
+    "pen_repair_radius": 3,
+    "block_size": 17,
+    "c_value": 12,
+    "inkLayer": "full",
+    "layerSplit": [
+     120,
+     181
+    ],
+    "skeletonKeep": 0.567,
+    "specks_removed": 53,
+    "scale": 4.0,
+    "ink_ratio": 0.0654,
+    "width": 744,
+    "height": 596
+   }
+  },
+  {
+   "id": "p1_f4",
+   "compare": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\figure_compare_p1_f4.png",
+   "status": "cleaned",
+   "page": 1,
+   "bbox": [
+    750,
+    180,
+    900,
+    270
+   ],
+   "original": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\v21b_raw_1_750_180.png",
+   "cleaned": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\v21b_final_1_750_180.png",
+   "embedded_pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\v21b_embedded_p1_29.png",
+   "stats": {
+    "src_width": 192,
+    "src_height": 153,
+    "mode": "strong",
+    "colored_pen_px": 0,
+    "colored_pen_ratio": 0.0,
+    "pen_dilate_kernel": 3,
+    "pen_repair_radius": 3,
+    "block_size": 19,
+    "c_value": 12,
+    "inkLayer": "full",
+    "layerSplit": [
+     125,
+     182
+    ],
+    "skeletonKeep": 0.535,
+    "specks_removed": 95,
+    "scale": 4.0,
+    "ink_ratio": 0.0673,
+    "width": 768,
+    "height": 612
+   }
+  },
+  {
+   "id": "p2_f1",
+   "compare": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\figure_compare_p2_f1.png",
+   "status": "cleaned",
+   "page": 2,
+   "bbox": [
+    600,
+    510,
+    870,
+    650
+   ],
+   "original": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\v21b_raw_2_600_510.png",
+   "cleaned": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\v21b_final_2_600_510.png",
+   "embedded_pdf": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\v21b_embedded_p3_129.png",
+   "stats": {
+    "src_width": 345,
+    "src_height": 239,
+    "mode": "strong",
+    "colored_pen_px": 1672,
+    "colored_pen_ratio": 0.0203,
+    "pen_dilate_kernel": 5,
+    "pen_repair_radius": 4,
+    "block_size": 29,
+    "c_value": 12,
+    "inkLayer": "full",
+    "layerSplit": [
+     123,
+     182
+    ],
+    "skeletonKeep": 0.586,
+    "specks_removed": 254,
+    "scale": 2.609,
+    "ink_ratio": 0.0904,
+    "width": 900,
+    "height": 623
+   }
+  },
+  {
+   "id": "p3_f1",
+   "compare": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\figure_compare_p3_f1.png",
+   "status": "skipped_uncleanable",
+   "page": 3,
+   "bbox": [
+    640,
+    290,
+    885,
+    450
+   ],
+   "original": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\v21b_raw_3_640_290.png",
+   "cleaned": null,
+   "embedded_pdf": null,
+   "stats": null
+  },
+  {
+   "id": "q14_fig",
+   "compare": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\figure_compare_q14_fig.png",
+   "status": "skipped_handwritten",
+   "page": 3,
+   "bbox": [
+    730,
+    450,
+    860,
+    575
+   ],
+   "original": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\v21b_raw_3_730_450.png",
+   "cleaned": null,
+   "embedded_pdf": null,
+   "stats": null
+  },
+  {
+   "id": "q20_fig",
+   "compare": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\figure_compare_q20_fig.png",
+   "status": "skipped_handwritten",
+   "page": 4,
+   "bbox": [
+    100,
+    575,
+    385,
+    735
+   ],
+   "original": "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\v21b_raw_4_100_575.png",
+   "cleaned": null,
+   "embedded_pdf": null,
+   "stats": null
+  }
+ ],
+ "hard_rules": {
+  "q1_four_options_no_handwriting": true,
+  "q10_figure": "printed original crop + strong clean + despeckle, kept",
+  "q13_figure": "原图含手写/无法只保留印刷细线 -> 留白 + 原图含手写，未能清洗，请核对（不带手写入卷）",
+  "q14_figure": "hand-drawn: not converted, blank + 原卷无印刷图（学生手绘，按规则不转）",
+  "q20_figure": "hand-drawn: not converted, blank + 原卷无印刷图（学生手绘，按规则不转）",
+  "no_redraw": true,
+  "no_handwriting_in_figures": true
+ },
+ "screenshots": [
+  "new_paper_p1.png",
+  "new_paper_p2.png",
+  "new_paper_p3.png",
+  "new_paper_p4.png"
+ ]
+}
