@@ -1,25 +1,27 @@
 ﻿{
-    "version":  "diagnosis-v5-clean + figure-v2.5",
-    "timestamp":  "2026-12-05T11:30:48+08:00",
+    "version":  "diagnosis-v5-clean + figure-v2.5 + card3-min",
+    "timestamp":  "2026-12-05T11:35:09+08:00",
     "diagnosis":  {
-                      "production_eval_verified":  true,
-                      "na_rule":  "过程残缺但有确定性错误 -\u003e 判错归因；仅缺答案且过程无错 -\u003e NA",
-                      "eval_examples_removed":  true,
                       "regression":  {
-                                         "q4":  "false/K1",
-                                         "q2":  "false/A1",
-                                         "mainCause":  "4/5",
-                                         "correct":  "10/10",
                                          "na":  "2/2",
-                                         "q8_q9":  "NA",
+                                         "correct":  "10/10",
+                                         "mainCause":  "4/5",
                                          "wrongOrNa":  "2/3"
-                                     }
+                                     },
+                      "eval_examples_removed":  true
                   },
-    "figure":  {
-                   "q10_ssim":  0.933,
-                   "q13_ssim":  0.96,
-                   "acceptance":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_acceptance_v25.json"
-               },
+    "card3":  {
+                  "numbers":  "1-20",
+                  "answer_sheet_pdf":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_rebuild_answersheet.pdf",
+                  "spec_table_xlsx":  "E:\\华祺云师AI\\_eval\\round3_acceptance\\new_paper\\new_paper_spec_table.xlsx",
+                  "answer_sheet_one_page":  true,
+                  "spec_cols":  [
+                                    "题号",
+                                    "知识点",
+                                    "难度",
+                                    "分值"
+                                ]
+              },
     "status":  "A_RULES_DEPLOYED",
-    "ask":  "WorkBuddy: 开闸复跑诊断 10 题（生产 eval Q2=A1、Q8=NA 已复核）"
+    "ask":  "WorkBuddy: v5-clean 已就绪，可开闸复跑诊断 10 题；卡3可验收答题卡/细目表"
 }

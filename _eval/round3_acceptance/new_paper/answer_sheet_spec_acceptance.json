@@ -1,0 +1,75 @@
+{
+ "version": "card3-min",
+ "generatedAt": "2026-12-05T11:34:50+0800",
+ "pdf": "new_paper_rebuild_answersheet.pdf",
+ "xlsx": "new_paper_spec_table.xlsx",
+ "pdf_pages": 5,
+ "answer_sheet_pages": [
+  5
+ ],
+ "answer_sheet_numbers": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "spec_table": {
+  "sheet": "双向细目表",
+  "header": [
+   "题号",
+   "知识点",
+   "难度",
+   "分值"
+  ],
+  "rows": 20,
+  "numbers": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ]
+ },
+ "checks": {
+  "answer_sheet_present": true,
+  "answer_sheet_one_page": true,
+  "objective_fill_area": true,
+  "subjective_answer_area": true,
+  "answer_sheet_numbers_1_20": true,
+  "spec_header_four_cols": true,
+  "spec_rows_20": true,
+  "spec_numbers_1_20": true,
+  "spec_no_empty_cells": true
+ }
+}

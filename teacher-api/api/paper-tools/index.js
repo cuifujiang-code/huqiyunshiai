@@ -16,6 +16,8 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PAPER_SIZES } from '../../server/paperTools/imageToPdf.js'
+import { buildSpecTableXlsx } from '../../server/paperTools/specTable.js'
+import { irToMarkdown } from '../../server/office/renderIrDocx.js'
 import { generateExplainScript } from '../../server/paperTools/explainScript.js'
 import { parseStructuredPaper, normalizeStructuredInput } from '../../server/paperTools/structuredPaper.js'
 import { generateStructuredPaperPdf } from '../../server/paperTools/structuredPdf.js'
@@ -671,16 +673,31 @@ export default async function paperToolsHandler(req, res) {
       res.setHeader('Cache-Control', 'no-store')
       return res.status(200).json({ ok: board.available, ...board })
     }
-    // 重建卷校对台：读现成 rebuild_v3.docx / DIFF_LIST，不做假数据
+    // 双向细目表（最小版）：IR → Excel 四列
+    if (pathname === '/api/paper-tools/spec-table' && method === 'POST') {
+      const body = req.body && typeof req.body === 'object' ? req.body : {}
+      let markdown = String(body.markdown || '').trim()
+      if (!markdown && (body.ir || body.structured)) markdown = irToMarkdown(body.ir || body.structured)
+      if (!markdown) return fail(res, 400, '缺少 ir/markdown，无法生成细目表')
+      const { buffer, count } = buildSpecTableXlsx(markdown)
+      const filename = encodeURIComponent(String(body.filename || '双向细目表.xlsx').replace(/\.xlsx$/i, '') + '.xlsx')
+      res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+      res.setHeader('Content-Disposition', `attachment; filename="${filename}"`)
+      res.setHeader('Content-Length', String(buffer.length))
+      return res.status(200).send(buffer)
+    }
+    // 重建卷校对台：默认读 new_paper 真实重建结果；?source=rebuild_v3 可回退旧测试集
     if (pathname === '/api/paper-tools/proofread' && method === 'GET') {
-      const bundle = getProofreadBundle()
+      const source = new URL(raw, 'http://localhost').searchParams.get('source') === 'rebuild_v3' ? 'rebuild_v3' : 'new_paper'
+      const bundle = getProofreadBundle(source)
       if (!bundle.available) return fail(res, 503, bundle.message || '校对台数据源不可用', { available: false })
-      return res.status(200).json({ success: true, ...bundle })
+      return res.status(200).json({ success: true, ...bundle, source })
     }
     if (pathname === '/api/paper-tools/proofread/export' && method === 'POST') {
       const body = req.body && typeof req.body === 'object' ? req.body : {}
-      const out = await exportProofreadPdf(body.decisions || [])
-      return res.status(200).json({ success: true, ...out })
+      const source = body.source === 'rebuild_v3' ? 'rebuild_v3' : 'new_paper'
+      const out = await exportProofreadPdf(body.decisions || [], source)
+      return res.status(200).json({ success: true, source, ...out })
     }
     if (pathname === '/api/paper-tools/parse' && method === 'POST') return await handleParse(req, res)
     if (pathname === '/api/paper-tools/redraw-figure' && method === 'POST') return await handleRedrawFigure(req, res)

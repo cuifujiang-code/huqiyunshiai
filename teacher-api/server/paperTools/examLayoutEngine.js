@@ -42,6 +42,9 @@ export const DEFAULT_LAYOUT = {
   sealLine: true,
   // v2.3：允许题块在题内分页，按内容高度填满页面，避免半页空白
   avoidPageGaps: true,
+  // v2.4：按原页版式——目标页数与强制分页题号（由前端按原卷图片页数/题号分布计算）
+  targetPages: null,
+  pageBreakBeforeQuestions: null,
 }
 
 const FONT_PT = { 五号: '10.5pt', 小四: '12pt', 四号: '14pt' }
@@ -131,6 +134,13 @@ export function markdownToExamBodyHtml(markdown, figures = [], layout = {}) {
   let curQNo = null            // 当前题号（用于逐题覆盖作答区高度）
   let inAnswerSection = false  // 是否进入参考答案区
   const mathStore = []
+  // 按原页：只在这些题号前强制分页，且不在首页前留空白页。
+  const breakBefore = new Set(
+    Array.isArray(L.pageBreakBeforeQuestions)
+      ? L.pageBreakBeforeQuestions.map((n) => Number(n)).filter((n) => Number.isFinite(n))
+      : [],
+  )
+  let emittedQuestion = false
 
   const openBlock = () => { if (!qblock) qblock = [] }
   const closeBlock = () => { if (qblock && qblock.length) { out.push(`<div class="qblock">${qblock.join('\n')}</div>`) } qblock = null }
@@ -157,7 +167,10 @@ export function markdownToExamBodyHtml(markdown, figures = [], layout = {}) {
     const qm = text.match(/^(\d{1,3})\s*[.．、]\s*([\s\S]*)$/)
     if (qm) {
       curQNo = qm[1]
-      closeBlock(); openBlock()
+      closeBlock()
+      if (breakBefore.has(Number(qm[1])) && emittedQuestion) out.push('<div class="page-break"></div>')
+      emittedQuestion = true
+      openBlock()
       emit(`<p class="question"><span class="qno">${qm[1]}.</span>${inline(qm[2], mathStore)}</p>`)
       return
     }
@@ -309,7 +322,49 @@ export function markdownToExamBodyHtml(markdown, figures = [], layout = {}) {
 }
 
 /** 组装完整 HTML（版式 CSS 全在这里） */
-export function buildExamHtml(bodyHtml, title, layout = {}) {
+export function buildAnswerSheetHtml(markdown = '') {
+  const lines = String(markdown || '').split(/\r?\n/)
+  let section = ''
+  const questions = []
+  for (const line of lines) {
+    if (/^##\s+/.test(line)) { section = line.replace(/^##\s+/, '').trim(); continue }
+    const m = line.match(/^\s*(\d{1,2})\s*[.．、]/)
+    if (m) questions.push({ no: Number(m[1]), section })
+  }
+  const objective = questions.filter((q) => /单选题|多选题|选择题/.test(q.section))
+  const fill = questions.filter((q) => /填空题/.test(q.section))
+  const solve = questions.filter((q) => /解答题|证明题|计算题|综合题|应用题|简答题/.test(q.section))
+  const other = questions.filter((q) => !objective.includes(q) && !fill.includes(q) && !solve.includes(q))
+  const objCells = objective.map((q) => `<div class="ans-cell"><span class="ans-no">${q.no}.</span><span class="ans-abcd"><span>A</span><span>B</span><span>C</span><span>D</span></span></div>`).join('')
+  const subRows = [...fill, ...solve, ...other].sort((a, b) => a.no - b.no).map((q) => {
+    const kind = /解答题|证明题|计算题|综合题|应用题|简答题/.test(q.section) ? 'solve' : 'fill'
+    return `<div class="ans-row ${kind}"><span class="ans-row-no">${q.no}.</span><span class="ans-row-label">${kind === 'solve' ? '解答区' : '作答区'}</span></div>`
+  }).join('')
+  return `<style>
+.answer-sheet{page-break-before:always;break-before:page;font-family:"SimSun",serif;color:#111}
+.answer-sheet h1{text-align:center;font-size:16pt;margin:0 0 6pt}
+.answer-sheet .ans-meta{display:flex;gap:18pt;font-size:10pt;border-bottom:1pt solid #999;padding-bottom:6pt;margin-bottom:8pt}
+.answer-sheet h2{font-size:11pt;margin:8pt 0 4pt;color:#c0392b;border-bottom:.8pt solid #c0392b;padding-bottom:2pt}
+.ans-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:3pt}
+.ans-cell{border:.7pt solid #666;padding:2pt 3pt;font-size:9pt;display:flex;align-items:center;justify-content:space-between}
+.ans-no{font-weight:700}
+.ans-abcd{display:flex;gap:2pt}
+.ans-abcd span{border:.6pt solid #444;width:12pt;height:12pt;line-height:12pt;text-align:center;font-size:8pt}
+.ans-row{border:.7pt solid #666;margin:3pt 0;padding:2pt 4pt;position:relative}
+.ans-row.fill{height:12mm}.ans-row.solve{height:23mm}
+.ans-row-no{font-weight:700;font-size:9pt}
+.ans-row-label{position:absolute;right:5pt;top:3pt;color:#888;font-size:8pt}
+</style><div class="answer-sheet">
+<h1>答题卡</h1>
+<div class="ans-meta"><span>姓名：____________</span><span>班级：____________</span><span>考号：____________</span><span>得分：________</span></div>
+<h2>一、客观题填涂区（题号 + A/B/C/D）</h2>
+<div class="ans-grid">${objCells}</div>
+<h2>二、主观题作答区</h2>
+${subRows}
+</div>`
+}
+
+export function buildExamHtml(bodyHtml, title, layout = {}, extra = {}) {
   const L = { ...DEFAULT_LAYOUT, ...layout }
   const size = String(L.paperSize).toUpperCase() === 'A3' ? 'A3' : 'A4'
   const bodyPt = FONT_PT[L.fontSize] || '12pt'
@@ -345,6 +400,8 @@ h2 + .qblock, h2 + .options, h2 + p { break-before:avoid; page-break-before:avoi
 h2:first-child { margin-top:0; }
 h3 { font-size:11pt; margin:11pt 0 5pt; }
 p { margin:0 0 8pt; }
+/* 按原页：只在题号边界强制换页，不产生空白首页 */
+.page-break { break-before:page; page-break-before:always; height:0; margin:0; padding:0; }
 /* 整题不可跨页/跨栏切断 */
 .qblock { break-inside:avoid; page-break-inside:avoid; display:block; margin-bottom:3pt; orphans:3; widows:3; }
 /* ★ v2.3 分页优化：允许题目块在题内分页，避免大块题目把整页顶到下一页造成半页空白 */
@@ -382,7 +439,7 @@ strong { font-weight:700; }
 .seal-vertical { position:absolute; left:0; top:0; height:80pt; writing-mode:vertical-rl; white-space:nowrap; font-size:7pt; color:#bbb; letter-spacing:1pt; }
 .seal-rule { position:absolute; left:17pt; top:0; bottom:0; border-left:.4pt dashed #d8d8d8; }
 .seal-blanks { position:absolute; left:26pt; top:4pt; font-size:8pt; color:#9a9a9a; }
-</style></head><body>${seal}<div class="paper-body">${bodyHtml}</div></body></html>`
+</style></head><body>${seal}<div class="paper-body">${bodyHtml}</div>${extra.answerSheetHtml || ''}</body></html>`
 }
 
 function browserExecutable() {
@@ -411,7 +468,8 @@ export async function generateExamPdf(input = {}) {
   const title = String(input.title || '试卷').slice(0, 80)
   const bodyHtml = markdownToExamBodyHtml(input.markdown || '', input.figures || [], input.layout || {})
   if (!bodyHtml.trim()) throw new Error('试卷内容为空，无法生成 PDF')
-  const html = buildExamHtml(bodyHtml, title, input.layout || {})
+  const answerSheetHtml = input.layout && input.layout.answerSheet ? buildAnswerSheetHtml(input.markdown || '') : ''
+  const html = buildExamHtml(bodyHtml, title, input.layout || {}, { answerSheetHtml })
   const exe = browserExecutable()
   const browser = await puppeteer.launch({
     headless: true, ...(exe ? { executablePath: exe } : {}),
