@@ -12,6 +12,7 @@
 
 import crypto from 'crypto'
 import pg from 'pg'
+import bcrypt from 'bcryptjs'
 
 const { Pool } = pg
 const pool = new Pool({
@@ -37,6 +38,10 @@ function hashPassword(password, salt) {
 
 function verifyPassword(password, salt, expected) {
   try {
+    // 正式客户账号使用 bcrypt（$2a/$2b/$2y）；历史账号继续 scrypt 兼容
+    if (typeof expected === 'string' && /^\$2[aby]\$/.test(expected)) {
+      return bcrypt.compareSync(String(password), expected)
+    }
     const actual = crypto.scryptSync(password, salt, 64).toString('hex')
     return crypto.timingSafeEqual(Buffer.from(actual, 'hex'), Buffer.from(expected, 'hex'))
   } catch {
